@@ -10,31 +10,14 @@
   <div id="bill-board" class="board">
     <header class="board-head">
       <h1>2027 General Session bills</h1>
-      <p class="board-note">One thread per bill. Read the plain-language summary, then talk about it.</p>
-      <input id="filter" type="search" placeholder="Filter by number, title or sponsor" aria-label="Filter bills">
+      <p class="board-note">Tap a bill to read what it does and what people think. Vote yea or nay and add your take.</p>
+      <p class="test-note">Test mode: votes and comments only save in this browser for now.</p>
+      <input id="filter" type="search" placeholder="Search by number, title, sponsor or topic" aria-label="Search bills">
+      <p id="count" class="count"></p>
     </header>
     <ol id="bill-list" class="bill-list"></ol>
     <p id="status" class="status" hidden></p>
   </div>
-
-  <section id="bill-view" class="bill-view" hidden>
-    <a href="#" class="back">Back to all bills</a>
-    <article id="bill-body"></article>
-    <div class="thread">
-      <h2>Discussion</h2>
-      <form id="comment-form">
-        <textarea id="comment-text" rows="3" maxlength="2000" placeholder="What do you think?"></textarea>
-        <div class="comment-row">
-          <label><input type="radio" name="stance" value="yea"> Yea</label>
-          <label><input type="radio" name="stance" value="nay"> Nay</label>
-          <label><input type="checkbox" id="comment-anon" checked> Post anonymously</label>
-          <button type="submit">Post</button>
-        </div>
-      </form>
-      <ul id="comment-list" class="comment-list"></ul>
-    </div>
-  </section>
-
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+<!-- Paste into a Squarespace Code block on the discussion (/bill-discussion) page. -->
+<!-- Change the two paths below if your Squarespace page URLs are different. -->
+<div id="bill-board-mount">Loading bills...</div>
+<script>
+window.BILL_BOARD = { boardUrl: '/bills', discussionUrl: '/bill-discussion' };
+(function () {
+  var base = 'https://david-chappell-it.github.io/session/';
+  var src = base + 'discussion.html?t=' + Date.now();
+  var box = document.getElementById('bill-board-mount');
+
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = base + 'styles.css';
+  document.head.appendChild(css);
+
+  fetch(src, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('script').forEach(function (s) { s.remove(); });
+      box.innerHTML = doc.body.innerHTML;
+      var s = document.createElement('script');
+      s.src = base + 'app.js?t=' + Date.now();
+      box.appendChild(s);
+    })
+    .catch(function () {
+      box.innerHTML = 'The bill board did not load. Try again in a minute.';
+    });
+})();
+</script>
