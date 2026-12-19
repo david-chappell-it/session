@@ -4,10 +4,10 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 
 ## Layout
 
-- `scraper/scrape_bills.py` reads the bill list from le.utah.gov and writes `site/data/bills_2027GS.json`.
+- `scraper/scrape_bills.py` reads the bill list from le.utah.gov and writes `docs/data/bills_2027GS.json`.
 - `scraper/summarize.py` adds plain-language summaries. Provider is a stub.
-- `site/` is the static page. GitHub Pages serves it at `https://david-chappell-it.github.io/session/`.
-- `site/squarespace-loader.html` goes in a Squarespace code block. It fetches the Pages version and runs it, same pattern as gethelp.
+- `docs/` is the static page. GitHub Pages serves it at `https://david-chappell-it.github.io/session/`.
+- `docs/squarespace-loader.html` goes in a Squarespace code block. It fetches the Pages version and runs it, same pattern as gethelp.
 - `api/README.md` lists the planned accounts, votes, comments and CSV export. Nothing is built yet.
 
 ## Run it
@@ -18,7 +18,7 @@ python3 scraper/scrape_bills.py --source saved.html   # offline, from a saved co
 python3 scraper/summarize.py               # needs SUMMARY_PROVIDER set
 ```
 
-Then open `site/index.html` in a browser, or serve the folder with `python3 -m http.server -d site`.
+Then open `docs/index.html` in a browser, or serve the folder with `python3 -m http.server -d docs`.
 
 ## Notes
 

@@ -1,6 +1,6 @@
 """Add plain-language summaries to each bill.
 
-Reads site/data/bills_2027GS.json, fills in summary for bills that do not have one,
+Reads docs/data/bills_2027GS.json, fills in summary for bills that do not have one,
 and writes the file back. Summaries are cached by bill id, so reruns only touch
 new or changed bills.
 
@@ -13,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "site" / "data" / "bills_2027GS.json"
+DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 PROMPT = (
     "Summarize this Utah bill in plain language for a general reader. "
     "Three sentences. Say what it changes, who it affects, and what is still unknown. "
