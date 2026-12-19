@@ -1,6 +1,6 @@
 """Pull the 2027 General Session bill list from le.utah.gov.
 
-Stdlib only. Writes site/data/bills_2027GS.json, which the site reads.
+Stdlib only. Writes docs/data/bills_2027GS.json, which the site reads.
 The list page is plain HTML, one <li> per bill. Bill-level pages
 (/~2027/bills/static/HB0011.html) hold the full text and fiscal notes,
 so they are fetched only when --detail is passed.
@@ -23,7 +23,7 @@ ROW_RE = re.compile(
     re.IGNORECASE,
 )
 USER_AGENT = "bill-discussion-starter/0.1 (contact: site maintainer)"
-OUT_PATH = Path(__file__).resolve().parent.parent / "site" / "data" / "bills_2027GS.json"
+OUT_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 
 
 def fetch(url, delay=1.0):
