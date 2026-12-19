@@ -1,0 +1,1768 @@
+{
+  "session": "2027GS",
+  "source": "https://le.utah.gov/billlist.jsp?session=2027GS",
+  "scraped_at": "2026-12-19T17:34:56+00:00",
+  "count": 220,
+  "bills": [
+    {
+      "id": "HB0011",
+      "label": "H.B. 11",
+      "title": "Health Care Patient Reporting to the Division of Professional Licensing",
+      "sponsor": "Rep. Gricius, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0011.html",
+      "legislature_updated": "Thu, 3 Dec 2026 08:29 -0700"
+    },
+    {
+      "id": "HB0012",
+      "label": "H.B. 12",
+      "title": "Respiratory Care Interstate Compact",
+      "sponsor": "Rep. Hall, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0012.html",
+      "legislature_updated": "Thu, 3 Dec 2026 11:31 -0700"
+    },
+    {
+      "id": "HB0013",
+      "label": "H.B. 13",
+      "title": "Energy Procurement Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0013.html",
+      "legislature_updated": "Thu, 3 Dec 2026 12:26 -0700"
+    },
+    {
+      "id": "HB0014",
+      "label": "H.B. 14",
+      "title": "Alarm System and Security Licensing Advisory Board Amendments",
+      "sponsor": "Rep. Maloy, A. Cory",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0014.html",
+      "legislature_updated": "Thu, 3 Dec 2026 13:30 -0700"
+    },
+    {
+      "id": "HB0015",
+      "label": "H.B. 15",
+      "title": "Sexual Abuse of a Child Amendments",
+      "sponsor": "Rep. Cutler, P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0015.html",
+      "legislature_updated": "Thu, 3 Dec 2026 13:44 -0700"
+    },
+    {
+      "id": "HB0016",
+      "label": "H.B. 16",
+      "title": "Wastewater Treatment Security Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0016.html",
+      "legislature_updated": "Thu, 3 Dec 2026 13:57 -0700"
+    },
+    {
+      "id": "HB0017",
+      "label": "H.B. 17",
+      "title": "Off-highway Vehicle Modifications",
+      "sponsor": "Rep. Christofferson, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0017.html",
+      "legislature_updated": "Thu, 3 Dec 2026 14:14 -0700"
+    },
+    {
+      "id": "HB0018",
+      "label": "H.B. 18",
+      "title": "Rural Opportunity Amendments",
+      "sponsor": "Rep. Larson, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0018.html",
+      "legislature_updated": "Thu, 3 Dec 2026 14:49 -0700"
+    },
+    {
+      "id": "HB0019",
+      "label": "H.B. 19",
+      "title": "Criminal Penalty Adjustments",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0019.html",
+      "legislature_updated": "Thu, 3 Dec 2026 15:33 -0700"
+    },
+    {
+      "id": "HB0020",
+      "label": "H.B. 20",
+      "title": "Motorcycle Amendments",
+      "sponsor": "Rep. Brooks, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0020.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:25 -0700"
+    },
+    {
+      "id": "HB0021",
+      "label": "H.B. 21",
+      "title": "Commercial Driver Licenses Amendments",
+      "sponsor": "Rep. Pierucci, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0021.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:41 -0700"
+    },
+    {
+      "id": "HB0022",
+      "label": "H.B. 22",
+      "title": "Land Conservation Board Amendments",
+      "sponsor": "Rep. Shipp, R.P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0022.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:45 -0700"
+    },
+    {
+      "id": "HB0023",
+      "label": "H.B. 23",
+      "title": "Professional Licensing Modifications",
+      "sponsor": "Rep. Hall, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0023.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:48 -0700"
+    },
+    {
+      "id": "HB0024",
+      "label": "H.B. 24",
+      "title": "Resource Development Coordinating Committee Sunset Extension",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0024.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:56 -0700"
+    },
+    {
+      "id": "HB0025",
+      "label": "H.B. 25",
+      "title": "Transfer of Water Interests",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0025.html",
+      "legislature_updated": "Fri, 4 Dec 2026 11:31 -0700"
+    },
+    {
+      "id": "HB0026",
+      "label": "H.B. 26",
+      "title": "Health Profession Licensing Modifications",
+      "sponsor": "Rep. Ward, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0026.html",
+      "legislature_updated": "Fri, 4 Dec 2026 11:36 -0700"
+    },
+    {
+      "id": "HB0027",
+      "label": "H.B. 27",
+      "title": "Colorado River Authority Membership Amendments",
+      "sponsor": "Rep. Chew, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0027.html",
+      "legislature_updated": "Fri, 4 Dec 2026 12:33 -0700"
+    },
+    {
+      "id": "HB0028",
+      "label": "H.B. 28",
+      "title": "Water Rights Restricted Account Amendments",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0028.html",
+      "legislature_updated": "Fri, 4 Dec 2026 12:41 -0700"
+    },
+    {
+      "id": "HB0029",
+      "label": "H.B. 29",
+      "title": "Portable Solar Device Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0029.html",
+      "legislature_updated": "Fri, 4 Dec 2026 12:52 -0700"
+    },
+    {
+      "id": "HB0030",
+      "label": "H.B. 30",
+      "title": "Flower Sales Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0030.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:06 -0700"
+    },
+    {
+      "id": "HB0031",
+      "label": "H.B. 31",
+      "title": "Marriage License Amendments",
+      "sponsor": "Rep. Abbott, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0031.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:08 -0700"
+    },
+    {
+      "id": "HB0032",
+      "label": "H.B. 32",
+      "title": "Animal Depredation Amendments",
+      "sponsor": "Rep. Shipp, R.P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0032.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:17 -0700"
+    },
+    {
+      "id": "HB0033",
+      "label": "H.B. 33",
+      "title": "Water Related Advisory Councils Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0033.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:39 -0700"
+    },
+    {
+      "id": "HB0034",
+      "label": "H.B. 34",
+      "title": "Outdoor Recreation Sunset Extensions",
+      "sponsor": "Rep. Monson, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0034.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:45 -0700"
+    },
+    {
+      "id": "HB0035",
+      "label": "H.B. 35",
+      "title": "Amendments to Protective Orders and Stalking Injunctions",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0035.html",
+      "legislature_updated": "Fri, 4 Dec 2026 14:53 -0700"
+    },
+    {
+      "id": "HB0036",
+      "label": "H.B. 36",
+      "title": "Municipal Incorporation Revisions",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0036.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:20 -0700"
+    },
+    {
+      "id": "HB0037",
+      "label": "H.B. 37",
+      "title": "Municipal Incorporation Modifications",
+      "sponsor": "Rep. Shipp, R.P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0037.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:56 -0700"
+    },
+    {
+      "id": "HB0038",
+      "label": "H.B. 38",
+      "title": "Water Rights Transparency Amendments",
+      "sponsor": "Rep. Shallenberger, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0038.html",
+      "legislature_updated": "Mon, 7 Dec 2026 13:04 -0700"
+    },
+    {
+      "id": "HB0039",
+      "label": "H.B. 39",
+      "title": "School Threat Assessment Amendments",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0039.html",
+      "legislature_updated": "Mon, 7 Dec 2026 13:16 -0700"
+    },
+    {
+      "id": "HB0040",
+      "label": "H.B. 40",
+      "title": "First Responder Mental Health Adjustments",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0040.html",
+      "legislature_updated": "Mon, 7 Dec 2026 13:21 -0700"
+    },
+    {
+      "id": "HB0041",
+      "label": "H.B. 41",
+      "title": "Tier I Lump-Sum Payment Option",
+      "sponsor": "Rep. Christofferson, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0041.html",
+      "legislature_updated": "Mon, 7 Dec 2026 13:33 -0700"
+    },
+    {
+      "id": "HB0042",
+      "label": "H.B. 42",
+      "title": "Tribal Flag Display",
+      "sponsor": "Rep. Romero, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0042.html",
+      "legislature_updated": "Mon, 7 Dec 2026 14:11 -0700"
+    },
+    {
+      "id": "HB0043",
+      "label": "H.B. 43",
+      "title": "Voter Registration Records Amendments",
+      "sponsor": "Rep. Cutler, P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0043.html",
+      "legislature_updated": "Mon, 7 Dec 2026 15:15 -0700"
+    },
+    {
+      "id": "HB0044",
+      "label": "H.B. 44",
+      "title": "Election Deadlines Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0044.html",
+      "legislature_updated": "Mon, 7 Dec 2026 15:27 -0700"
+    },
+    {
+      "id": "HB0045",
+      "label": "H.B. 45",
+      "title": "Ballot Measure Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0045.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:15 -0700"
+    },
+    {
+      "id": "HB0046",
+      "label": "H.B. 46",
+      "title": "Division of Purchasing Modifications",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0046.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:22 -0700"
+    },
+    {
+      "id": "HB0047",
+      "label": "H.B. 47",
+      "title": "Reauthorization of Administrative Rules",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0047.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:43 -0700"
+    },
+    {
+      "id": "HB0048",
+      "label": "H.B. 48",
+      "title": "General Oversight Amendments",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0048.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:46 -0700"
+    },
+    {
+      "id": "HB0049",
+      "label": "H.B. 49",
+      "title": "Skilled Nursing Facility Upper Payment Limit Amendments",
+      "sponsor": "Rep. Hall, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0049.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:19 -0700"
+    },
+    {
+      "id": "HB0050",
+      "label": "H.B. 50",
+      "title": "Health and Human Services Sunset Extensions",
+      "sponsor": "Rep. Chevrier, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0050.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:29 -0700"
+    },
+    {
+      "id": "HB0051",
+      "label": "H.B. 51",
+      "title": "Social Media Settlement Fund Amendments",
+      "sponsor": "Rep. Peterson, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0051.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:36 -0700"
+    },
+    {
+      "id": "HB0052",
+      "label": "H.B. 52",
+      "title": "Health Insurance Amendments",
+      "sponsor": "Rep. Shallenberger, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0052.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:41 -0700"
+    },
+    {
+      "id": "HB0053",
+      "label": "H.B. 53",
+      "title": "Increasing State Hospital Capacity",
+      "sponsor": "Rep. Pace, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0053.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:51 -0700"
+    },
+    {
+      "id": "HB0054",
+      "label": "H.B. 54",
+      "title": "Office of Artificial Intelligence Policy Sunset Amendments",
+      "sponsor": "Rep. Maloy, A. Cory",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0054.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:58 -0700"
+    },
+    {
+      "id": "HB0055",
+      "label": "H.B. 55",
+      "title": "Flag Display Modifications",
+      "sponsor": "Rep. Stoddard, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0055.html",
+      "legislature_updated": "Tue, 8 Dec 2026 11:33 -0700"
+    },
+    {
+      "id": "HB0056",
+      "label": "H.B. 56",
+      "title": "Human Development Instruction",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0056.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:11 -0700"
+    },
+    {
+      "id": "HB0057",
+      "label": "H.B. 57",
+      "title": "Child Suicide Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0057.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:22 -0700"
+    },
+    {
+      "id": "HB0058",
+      "label": "H.B. 58",
+      "title": "Sexual Material Modifications",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0058.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:32 -0700"
+    },
+    {
+      "id": "HB0059",
+      "label": "H.B. 59",
+      "title": "Firearm Storage Requirements",
+      "sponsor": "Rep. Stoddard, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0059.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:37 -0700"
+    },
+    {
+      "id": "HB0060",
+      "label": "H.B. 60",
+      "title": "Certified Teacher Librarian Amendments",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0060.html",
+      "legislature_updated": "Tue, 8 Dec 2026 13:43 -0700"
+    },
+    {
+      "id": "HB0061",
+      "label": "H.B. 61",
+      "title": "First Responder Volunteer Tax Credit",
+      "sponsor": "Rep. Monson, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0061.html",
+      "legislature_updated": "Tue, 8 Dec 2026 13:47 -0700"
+    },
+    {
+      "id": "HB0062",
+      "label": "H.B. 62",
+      "title": "Income Tax Rate Amendments",
+      "sponsor": "Rep. Christofferson, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0062.html",
+      "legislature_updated": "Tue, 8 Dec 2026 13:53 -0700"
+    },
+    {
+      "id": "HB0063",
+      "label": "H.B. 63",
+      "title": "Educator Liability Insurance",
+      "sponsor": "Rep. Monson, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0063.html",
+      "legislature_updated": "Wed, 9 Dec 2026 09:37 -0700"
+    },
+    {
+      "id": "HB0064",
+      "label": "H.B. 64",
+      "title": "County Clerk Payment Amendments",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0064.html",
+      "legislature_updated": "Wed, 9 Dec 2026 09:46 -0700"
+    },
+    {
+      "id": "HB0065",
+      "label": "H.B. 65",
+      "title": "Guest Worker and Sponsored Resident Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0065.html",
+      "legislature_updated": "Wed, 9 Dec 2026 10:17 -0700"
+    },
+    {
+      "id": "HB0066",
+      "label": "H.B. 66",
+      "title": "School Materials Amendments",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0066.html",
+      "legislature_updated": "Wed, 9 Dec 2026 10:51 -0700"
+    },
+    {
+      "id": "HB0067",
+      "label": "H.B. 67",
+      "title": "Unlawful Administration of a Substance Amendments",
+      "sponsor": "Rep. Matthews, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0067.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:02 -0700"
+    },
+    {
+      "id": "HB0068",
+      "label": "H.B. 68",
+      "title": "School Board Election Amendments",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0068.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:05 -0700"
+    },
+    {
+      "id": "HB0069",
+      "label": "H.B. 69",
+      "title": "Open Carry of a Firearm Amendments",
+      "sponsor": "Rep. Mauga, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0069.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:19 -0700"
+    },
+    {
+      "id": "HB0070",
+      "label": "H.B. 70",
+      "title": "Political Advertising Amendments",
+      "sponsor": "Rep. Hayes, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0070.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:39 -0700"
+    },
+    {
+      "id": "HB0071",
+      "label": "H.B. 71",
+      "title": "Educator Salary Adjustment",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0071.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:43 -0700"
+    },
+    {
+      "id": "HB0072",
+      "label": "H.B. 72",
+      "title": "Unlawful Materials or Performances Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0072.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:54 -0700"
+    },
+    {
+      "id": "HB0073",
+      "label": "H.B. 73",
+      "title": "Statutes of Limitations Removal for Sex Crimes Against Minors",
+      "sponsor": "Rep. Defay, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0073.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:01 -0700"
+    },
+    {
+      "id": "HB0074",
+      "label": "H.B. 74",
+      "title": "Offender DNA Testing and Collection Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0074.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:05 -0700"
+    },
+    {
+      "id": "HB0075",
+      "label": "H.B. 75",
+      "title": "Fraud Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0075.html",
+      "legislature_updated": "Wed, 9 Dec 2026 15:33 -0700"
+    },
+    {
+      "id": "HB0076",
+      "label": "H.B. 76",
+      "title": "Students with Lice Amendments",
+      "sponsor": "Rep. Welton, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0076.html",
+      "legislature_updated": "Thu, 10 Dec 2026 11:49 -0700"
+    },
+    {
+      "id": "HB0077",
+      "label": "H.B. 77",
+      "title": "Student Record Amendments",
+      "sponsor": "Rep. Romero, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0077.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:21 -0700"
+    },
+    {
+      "id": "HB0078",
+      "label": "H.B. 78",
+      "title": "State-Law Procedures to Address Federal Constitutional Violations Amendments",
+      "sponsor": "Rep. Stoddard, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0078.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:39 -0700"
+    },
+    {
+      "id": "HB0079",
+      "label": "H.B. 79",
+      "title": "Transportation Network Company Registration Amendments",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0079.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:45 -0700"
+    },
+    {
+      "id": "HB0080",
+      "label": "H.B. 80",
+      "title": "Peace Officer and Dispatcher Citizenship Qualifications",
+      "sponsor": "Rep. Wilcox, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0080.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:57 -0700"
+    },
+    {
+      "id": "HB0081",
+      "label": "H.B. 81",
+      "title": "Social Security Tax Amendments",
+      "sponsor": "Rep. Brooks, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0081.html",
+      "legislature_updated": "Thu, 10 Dec 2026 14:07 -0700"
+    },
+    {
+      "id": "HB0082",
+      "label": "H.B. 82",
+      "title": "Medical Cannabis Governance Amendments",
+      "sponsor": "Rep. Dailey-Provost, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0082.html",
+      "legislature_updated": "Thu, 10 Dec 2026 14:26 -0700"
+    },
+    {
+      "id": "HB0083",
+      "label": "H.B. 83",
+      "title": "Nicotine Product Tax Modifications",
+      "sponsor": "Rep. Dailey-Provost, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0083.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:33 -0700"
+    },
+    {
+      "id": "HB0084",
+      "label": "H.B. 84",
+      "title": "Penalty Adjustments for Controlled Substances in Correctional Facilities",
+      "sponsor": "Rep. Welton, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0084.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:38 -0700"
+    },
+    {
+      "id": "HB0085",
+      "label": "H.B. 85",
+      "title": "Parent Taught Driver Education Amendments",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0085.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:44 -0700"
+    },
+    {
+      "id": "HB0086",
+      "label": "H.B. 86",
+      "title": "Unlicensed Construction Penalties",
+      "sponsor": "Rep. Cutler, P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0086.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:47 -0700"
+    },
+    {
+      "id": "HB0087",
+      "label": "H.B. 87",
+      "title": "Secretary of State Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0087.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:55 -0700"
+    },
+    {
+      "id": "HB0088",
+      "label": "H.B. 88",
+      "title": "Domestic Violence in the Presence of a Child",
+      "sponsor": "Rep. Mauga, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0088.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:28 -0700"
+    },
+    {
+      "id": "HB0089",
+      "label": "H.B. 89",
+      "title": "Domestic Violence Prevention Public Awareness",
+      "sponsor": "Rep. Elison, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0089.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:31 -0700"
+    },
+    {
+      "id": "HB0090",
+      "label": "H.B. 90",
+      "title": "Theft Amendments",
+      "sponsor": "Rep. Gricius, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0090.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:37 -0700"
+    },
+    {
+      "id": "HB0091",
+      "label": "H.B. 91",
+      "title": "Health Insurance Prosthetic Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0091.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:42 -0700"
+    },
+    {
+      "id": "HB0092",
+      "label": "H.B. 92",
+      "title": "Victim Amendments",
+      "sponsor": "Rep. Romero, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0092.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:45 -0700"
+    },
+    {
+      "id": "HB0093",
+      "label": "H.B. 93",
+      "title": "Public Display of an Anatomically Explicit Item Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0093.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:49 -0700"
+    },
+    {
+      "id": "HB0094",
+      "label": "H.B. 94",
+      "title": "Stray Voltage and Current Reporting Amendments",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0094.html",
+      "legislature_updated": "Thu, 10 Dec 2026 17:00 -0700"
+    },
+    {
+      "id": "HB0095",
+      "label": "H.B. 95",
+      "title": "Changes to Family Law Actions",
+      "sponsor": "Rep. Miller, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0095.html",
+      "legislature_updated": "Fri, 11 Dec 2026 09:29 -0700"
+    },
+    {
+      "id": "HB0096",
+      "label": "H.B. 96",
+      "title": "Domestic Violence Enhancement Amendments",
+      "sponsor": "Rep. Matagi, O.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0096.html",
+      "legislature_updated": "Fri, 11 Dec 2026 10:29 -0700"
+    },
+    {
+      "id": "HB0097",
+      "label": "H.B. 97",
+      "title": "Criminal Fee and Surcharge Amendments",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0097.html",
+      "legislature_updated": "Fri, 11 Dec 2026 10:32 -0700"
+    },
+    {
+      "id": "HB0098",
+      "label": "H.B. 98",
+      "title": "Utah Rural Jobs Act Tax Credit Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0098.html",
+      "legislature_updated": "Fri, 11 Dec 2026 10:46 -0700"
+    },
+    {
+      "id": "HB0099",
+      "label": "H.B. 99",
+      "title": "Water Conservancy District Amendments",
+      "sponsor": "Rep. Jack, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0099.html",
+      "legislature_updated": "Fri, 11 Dec 2026 11:10 -0700"
+    },
+    {
+      "id": "HB0100",
+      "label": "H.B. 100",
+      "title": "Teacher National Board Certification",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0100.html",
+      "legislature_updated": "Fri, 11 Dec 2026 11:13 -0700"
+    },
+    {
+      "id": "HB0101",
+      "label": "H.B. 101",
+      "title": "Speech Pathology Amendments",
+      "sponsor": "Rep. Welton, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0101.html",
+      "legislature_updated": "Fri, 11 Dec 2026 13:58 -0700"
+    },
+    {
+      "id": "HB0102",
+      "label": "H.B. 102",
+      "title": "Charter School System Amendments",
+      "sponsor": "Rep. Miller, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0102.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:01 -0700"
+    },
+    {
+      "id": "HB0103",
+      "label": "H.B. 103",
+      "title": "Rental Amendments",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0103.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:20 -0700"
+    },
+    {
+      "id": "HB0104",
+      "label": "H.B. 104",
+      "title": "Veterans and Military Affairs Commission Amendments",
+      "sponsor": "Rep. Peterson, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0104.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:30 -0700"
+    },
+    {
+      "id": "HB0105",
+      "label": "H.B. 105",
+      "title": "State-chartered Credit Union Amendments",
+      "sponsor": "Rep. Mauga, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0105.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:33 -0700"
+    },
+    {
+      "id": "HB0106",
+      "label": "H.B. 106",
+      "title": "Local Land Use Revisions",
+      "sponsor": "Rep. Ward, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0106.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:36 -0700"
+    },
+    {
+      "id": "HB0107",
+      "label": "H.B. 107",
+      "title": "Safety Restraint Requirements",
+      "sponsor": "Rep. Fitisemanu, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0107.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:41 -0700"
+    },
+    {
+      "id": "HB0108",
+      "label": "H.B. 108",
+      "title": "National Guard Active Duty Amendments",
+      "sponsor": "Rep. Howells, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0108.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:48 -0700"
+    },
+    {
+      "id": "HB0109",
+      "label": "H.B. 109",
+      "title": "Department of Workforce Services Amendments",
+      "sponsor": "Rep. Cutler, P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0109.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:55 -0700"
+    },
+    {
+      "id": "HB0110",
+      "label": "H.B. 110",
+      "title": "Nuclear Regulatory Amendments",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0110.html",
+      "legislature_updated": "Mon, 14 Dec 2026 09:13 -0700"
+    },
+    {
+      "id": "HB0111",
+      "label": "H.B. 111",
+      "title": "Bus Service Funding Amendments",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0111.html",
+      "legislature_updated": "Mon, 14 Dec 2026 12:03 -0700"
+    },
+    {
+      "id": "HB0112",
+      "label": "H.B. 112",
+      "title": "Service Member Transition and Advocacy Amendments",
+      "sponsor": "Rep. Howells, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0112.html",
+      "legislature_updated": "Mon, 14 Dec 2026 12:19 -0700"
+    },
+    {
+      "id": "HB0113",
+      "label": "H.B. 113",
+      "title": "Wildlife Amendments",
+      "sponsor": "Rep. Gricius, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0113.html",
+      "legislature_updated": "Mon, 14 Dec 2026 12:26 -0700"
+    },
+    {
+      "id": "HB0114",
+      "label": "H.B. 114",
+      "title": "Civil Penalty for Crimes Amendments",
+      "sponsor": "Rep. Stoddard, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0114.html",
+      "legislature_updated": "Mon, 14 Dec 2026 12:31 -0700"
+    },
+    {
+      "id": "HB0115",
+      "label": "H.B. 115",
+      "title": "Fire Code Amendments",
+      "sponsor": "Rep. Peterson, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0115.html",
+      "legislature_updated": "Mon, 14 Dec 2026 13:26 -0700"
+    },
+    {
+      "id": "HB0116",
+      "label": "H.B. 116",
+      "title": "Airport Transition Amendments",
+      "sponsor": "Rep. Gricius, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0116.html",
+      "legislature_updated": "Mon, 14 Dec 2026 13:34 -0700"
+    },
+    {
+      "id": "HB0117",
+      "label": "H.B. 117",
+      "title": "Water Quality Testing in Schools and Child Care Centers",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0117.html",
+      "legislature_updated": "Mon, 14 Dec 2026 13:37 -0700"
+    },
+    {
+      "id": "HB0118",
+      "label": "H.B. 118",
+      "title": "Rental Insurance Product Amendments",
+      "sponsor": "Rep. Stoddard, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0118.html",
+      "legislature_updated": "Mon, 14 Dec 2026 13:55 -0700"
+    },
+    {
+      "id": "HB0119",
+      "label": "H.B. 119",
+      "title": "Material Harmful to Minors Amendments",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0119.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:00 -0700"
+    },
+    {
+      "id": "HB0120",
+      "label": "H.B. 120",
+      "title": "Cougar Management",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0120.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:03 -0700"
+    },
+    {
+      "id": "HB0121",
+      "label": "H.B. 121",
+      "title": "State Veterans Nursing Home Capacity Amendments",
+      "sponsor": "Rep. Peterson, V.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0121.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:07 -0700"
+    },
+    {
+      "id": "HB0122",
+      "label": "H.B. 122",
+      "title": "Course Choice Empowerment Program Amendments",
+      "sponsor": "Rep. Hayes, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0122.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:10 -0700"
+    },
+    {
+      "id": "HB0123",
+      "label": "H.B. 123",
+      "title": "Public Health Hazard Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0123.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:16 -0700"
+    },
+    {
+      "id": "HB0124",
+      "label": "H.B. 124",
+      "title": "Employee Protection Amendments",
+      "sponsor": "Rep. Hayes, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0124.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:20 -0700"
+    },
+    {
+      "id": "HB0125",
+      "label": "H.B. 125",
+      "title": "Noise Camera Amendments",
+      "sponsor": "Rep. Arthur, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0125.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:23 -0700"
+    },
+    {
+      "id": "HB0126",
+      "label": "H.B. 126",
+      "title": "Government Surveillance on Private Property",
+      "sponsor": "Rep. Chew, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0126.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:43 -0700"
+    },
+    {
+      "id": "HB0127",
+      "label": "H.B. 127",
+      "title": "Multi-agency Strike Force Reporting Amendments",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0127.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:47 -0700"
+    },
+    {
+      "id": "HB0128",
+      "label": "H.B. 128",
+      "title": "Financial Protection Amendments",
+      "sponsor": "Rep. Cutler, P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0128.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:50 -0700"
+    },
+    {
+      "id": "HB0129",
+      "label": "H.B. 129",
+      "title": "Social Security Tax Revisions",
+      "sponsor": "Rep. Finch, M.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0129.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:53 -0700"
+    },
+    {
+      "id": "HB0130",
+      "label": "H.B. 130",
+      "title": "Pregnancy Medicaid Coverage Amendments",
+      "sponsor": "Rep. Lesser, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0130.html",
+      "legislature_updated": "Tue, 15 Dec 2026 11:20 -0700"
+    },
+    {
+      "id": "HB0131",
+      "label": "H.B. 131",
+      "title": "Presidential Fitness Amendments",
+      "sponsor": "Rep. Hall, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0131.html",
+      "legislature_updated": "Tue, 15 Dec 2026 12:08 -0700"
+    },
+    {
+      "id": "HB0132",
+      "label": "H.B. 132",
+      "title": "Artificial Intelligence in Criminal Sentencing Amendments",
+      "sponsor": "Rep. Owens, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0132.html",
+      "legislature_updated": "Tue, 15 Dec 2026 12:11 -0700"
+    },
+    {
+      "id": "HB0133",
+      "label": "H.B. 133",
+      "title": "Hunter Education Amendments",
+      "sponsor": "Rep. Bitner, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0133.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:08 -0700"
+    },
+    {
+      "id": "HB0134",
+      "label": "H.B. 134",
+      "title": "Department of Agriculture and Food Amendments",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0134.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:15 -0700"
+    },
+    {
+      "id": "HB0135",
+      "label": "H.B. 135",
+      "title": "Nurse Staffing Amendments",
+      "sponsor": "Rep. Fitisemanu, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0135.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:43 -0700"
+    },
+    {
+      "id": "HB0136",
+      "label": "H.B. 136",
+      "title": "Disaster Recovery Funding Amendments",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0136.html",
+      "legislature_updated": "Thu, 17 Dec 2026 13:54 -0700"
+    },
+    {
+      "id": "HB0137",
+      "label": "H.B. 137",
+      "title": "Radon Disclosure Amendments",
+      "sponsor": "Rep. Ward, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0137.html",
+      "legislature_updated": "Thu, 17 Dec 2026 14:07 -0700"
+    },
+    {
+      "id": "HB0138",
+      "label": "H.B. 138",
+      "title": "Statewide Water Storage",
+      "sponsor": "Rep. Brooks, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0138.html",
+      "legislature_updated": "Thu, 17 Dec 2026 14:16 -0700"
+    },
+    {
+      "id": "HB0139",
+      "label": "H.B. 139",
+      "title": "Electricity Rate Amendments",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0139.html",
+      "legislature_updated": "Thu, 17 Dec 2026 15:00 -0700"
+    },
+    {
+      "id": "HB0140",
+      "label": "H.B. 140",
+      "title": "License Plate Reader Amendments",
+      "sponsor": "Rep. Chevrier, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0140.html",
+      "legislature_updated": "Thu, 17 Dec 2026 15:04 -0700"
+    },
+    {
+      "id": "HB0141",
+      "label": "H.B. 141",
+      "title": "Missing Individuals Investigation Training Amendments",
+      "sponsor": "Rep. Romero, A.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0141.html",
+      "legislature_updated": "Fri, 18 Dec 2026 10:48 -0700"
+    },
+    {
+      "id": "HB0142",
+      "label": "H.B. 142",
+      "title": "Trailer Registration Amendments",
+      "sponsor": "Rep. Chew, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0142.html",
+      "legislature_updated": "Fri, 18 Dec 2026 10:52 -0700"
+    },
+    {
+      "id": "HCR0001",
+      "label": "H.C.R. 1",
+      "title": "Concurrent Resolution Authorizing Adult Sentencing and Supervision Length Guidelines and Juvenile Disposition Guidelines",
+      "sponsor": "Rep. Abbott, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HCR001.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:25 -0700"
+    },
+    {
+      "id": "HJR0001",
+      "label": "H.J.R. 1",
+      "title": "Joint Resolution Supporting Devolution of Power from the U.S. Department of Education to the States",
+      "sponsor": "Rep. Peck, N.",
+      "url": "https://le.utah.gov/~2027/bills/static/HJR001.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:15 -0700"
+    },
+    {
+      "id": "HJR0002",
+      "label": "H.J.R. 2",
+      "title": "Joint Resolution Celebrating Utah's Dark Skies and Perseid Meteor Shower",
+      "sponsor": "Rep. Welton, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HJR002.html",
+      "legislature_updated": "Thu, 10 Dec 2026 12:09 -0700"
+    },
+    {
+      "id": "HJR0003",
+      "label": "H.J.R. 3",
+      "title": "Joint Rules Resolution - Constitutional Review Notes",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HJR003.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:20 -0700"
+    },
+    {
+      "id": "HJR0004",
+      "label": "H.J.R. 4",
+      "title": "Joint Resolution Amending the Rules of Criminal Procedure",
+      "sponsor": "Rep. Miller, G.",
+      "url": "https://le.utah.gov/~2027/bills/static/HJR004.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:34 -0700"
+    },
+    {
+      "id": "HJR0005",
+      "label": "H.J.R. 5",
+      "title": "Proposal to Amend Utah Constitution - Secretary of State",
+      "sponsor": "Rep. Shepherd, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/HJR005.html",
+      "legislature_updated": "Fri, 11 Dec 2026 11:17 -0700"
+    },
+    {
+      "id": "HR0001",
+      "label": "H.R. 1",
+      "title": "House Rules Resolution - Amendments to House Rules",
+      "sponsor": "Rep. Pierucci, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HR0001.html",
+      "legislature_updated": "Tue, 8 Dec 2026 11:21 -0700"
+    },
+    {
+      "id": "SB0011",
+      "label": "S.B. 11",
+      "title": "Nuclear Energy Consortium Sunset Repeal",
+      "sponsor": "Sen. Owens, D.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0011.html",
+      "legislature_updated": "Thu, 3 Dec 2026 11:21 -0700"
+    },
+    {
+      "id": "SB0012",
+      "label": "S.B. 12",
+      "title": "Public Safety Sunset Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0012.html",
+      "legislature_updated": "Thu, 3 Dec 2026 11:49 -0700"
+    },
+    {
+      "id": "SB0013",
+      "label": "S.B. 13",
+      "title": "Workers' Compensation Advisory Council Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0013.html",
+      "legislature_updated": "Thu, 3 Dec 2026 13:00 -0700"
+    },
+    {
+      "id": "SB0014",
+      "label": "S.B. 14",
+      "title": "National Register Review Committee Sunset Amendments",
+      "sponsor": "Sen. Kwan, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0014.html",
+      "legislature_updated": "Thu, 3 Dec 2026 14:08 -0700"
+    },
+    {
+      "id": "SB0015",
+      "label": "S.B. 15",
+      "title": "Sunset Extension for Service Programs",
+      "sponsor": "Sen. Kwan, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0015.html",
+      "legislature_updated": "Thu, 3 Dec 2026 14:11 -0700"
+    },
+    {
+      "id": "SB0016",
+      "label": "S.B. 16",
+      "title": "Criminal Provision Technical Corrections",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0016.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:18 -0700"
+    },
+    {
+      "id": "SB0017",
+      "label": "S.B. 17",
+      "title": "Domesticated Elk Advisory Council Sunset Extension",
+      "sponsor": "Sen. Owens, D.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0017.html",
+      "legislature_updated": "Thu, 3 Dec 2026 16:52 -0700"
+    },
+    {
+      "id": "SB0018",
+      "label": "S.B. 18",
+      "title": "Department of Financial Institutions Fee Amendments",
+      "sponsor": "Sen. Tran, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0018.html",
+      "legislature_updated": "Fri, 4 Dec 2026 12:18 -0700"
+    },
+    {
+      "id": "SB0019",
+      "label": "S.B. 19",
+      "title": "Health Professions Licensing Amendments",
+      "sponsor": "Sen. Grover, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0019.html",
+      "legislature_updated": "Fri, 4 Dec 2026 12:46 -0700"
+    },
+    {
+      "id": "SB0020",
+      "label": "S.B. 20",
+      "title": "Sales Tax Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0020.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:11 -0700"
+    },
+    {
+      "id": "SB0021",
+      "label": "S.B. 21",
+      "title": "Utah Retirement Systems Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0021.html",
+      "legislature_updated": "Fri, 4 Dec 2026 13:29 -0700"
+    },
+    {
+      "id": "SB0022",
+      "label": "S.B. 22",
+      "title": "Tax Amendments",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0022.html",
+      "legislature_updated": "Fri, 4 Dec 2026 14:28 -0700"
+    },
+    {
+      "id": "SB0023",
+      "label": "S.B. 23",
+      "title": "Tax Notice Amendments",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0023.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:17 -0700"
+    },
+    {
+      "id": "SB0024",
+      "label": "S.B. 24",
+      "title": "Judiciary Amendments",
+      "sponsor": "Sen. Brammer, B.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0024.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:29 -0700"
+    },
+    {
+      "id": "SB0025",
+      "label": "S.B. 25",
+      "title": "Judicial Performance Evaluation Commission Modifications",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0025.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:33 -0700"
+    },
+    {
+      "id": "SB0026",
+      "label": "S.B. 26",
+      "title": "Telecommunications Amendments",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0026.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:38 -0700"
+    },
+    {
+      "id": "SB0027",
+      "label": "S.B. 27",
+      "title": "Homelessness Amendments",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0027.html",
+      "legislature_updated": "Fri, 4 Dec 2026 15:50 -0700"
+    },
+    {
+      "id": "SB0028",
+      "label": "S.B. 28",
+      "title": "Road Jurisdiction Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0028.html",
+      "legislature_updated": "Fri, 4 Dec 2026 16:02 -0700"
+    },
+    {
+      "id": "SB0029",
+      "label": "S.B. 29",
+      "title": "Infrastructure Financing Districts Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0029.html",
+      "legislature_updated": "Mon, 7 Dec 2026 11:29 -0700"
+    },
+    {
+      "id": "SB0030",
+      "label": "S.B. 30",
+      "title": "DUI and Alcohol Amendments",
+      "sponsor": "Sen. Ipson, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0030.html",
+      "legislature_updated": "Mon, 7 Dec 2026 11:57 -0700"
+    },
+    {
+      "id": "SB0031",
+      "label": "S.B. 31",
+      "title": "Open and Public Meeting Modifications",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0031.html",
+      "legislature_updated": "Mon, 7 Dec 2026 12:07 -0700"
+    },
+    {
+      "id": "SB0032",
+      "label": "S.B. 32",
+      "title": "Municipal Annexation Modifications",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0032.html",
+      "legislature_updated": "Mon, 7 Dec 2026 12:13 -0700"
+    },
+    {
+      "id": "SB0033",
+      "label": "S.B. 33",
+      "title": "Property Tax Levy Modifications",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0033.html",
+      "legislature_updated": "Mon, 7 Dec 2026 13:08 -0700"
+    },
+    {
+      "id": "SB0034",
+      "label": "S.B. 34",
+      "title": "Law Enforcement Technology Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0034.html",
+      "legislature_updated": "Mon, 7 Dec 2026 14:16 -0700"
+    },
+    {
+      "id": "SB0035",
+      "label": "S.B. 35",
+      "title": "Rental Housing Amendments",
+      "sponsor": "Sen. Hollist, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0035.html",
+      "legislature_updated": "Mon, 7 Dec 2026 14:20 -0700"
+    },
+    {
+      "id": "SB0036",
+      "label": "S.B. 36",
+      "title": "Government Operations Sunset Extension Amendments",
+      "sponsor": "Sen. Winterton, R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0036.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:25 -0700"
+    },
+    {
+      "id": "SB0037",
+      "label": "S.B. 37",
+      "title": "Public Lands Planning Amendments",
+      "sponsor": "Sen. Stratton, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0037.html",
+      "legislature_updated": "Mon, 7 Dec 2026 16:35 -0700"
+    },
+    {
+      "id": "SB0038",
+      "label": "S.B. 38",
+      "title": "Independent Entities Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0038.html",
+      "legislature_updated": "Tue, 8 Dec 2026 09:54 -0700"
+    },
+    {
+      "id": "SB0039",
+      "label": "S.B. 39",
+      "title": "Behavioral Health Amendments",
+      "sponsor": "Sen. Wilson, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0039.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:01 -0700"
+    },
+    {
+      "id": "SB0040",
+      "label": "S.B. 40",
+      "title": "Housing Incentive Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0040.html",
+      "legislature_updated": "Tue, 8 Dec 2026 10:54 -0700"
+    },
+    {
+      "id": "SB0041",
+      "label": "S.B. 41",
+      "title": "Use of Force Amendments",
+      "sponsor": "Sen. Riebe, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0041.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:26 -0700"
+    },
+    {
+      "id": "SB0042",
+      "label": "S.B. 42",
+      "title": "Peace Officer and Dispatcher Standards Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0042.html",
+      "legislature_updated": "Tue, 8 Dec 2026 12:29 -0700"
+    },
+    {
+      "id": "SB0043",
+      "label": "S.B. 43",
+      "title": "Juvenile Offender Registration Corrections",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0043.html",
+      "legislature_updated": "Tue, 8 Dec 2026 13:56 -0700"
+    },
+    {
+      "id": "SB0044",
+      "label": "S.B. 44",
+      "title": "Offender Sentencing Amendments",
+      "sponsor": "Sen. Owens, D.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0044.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:16 -0700"
+    },
+    {
+      "id": "SB0045",
+      "label": "S.B. 45",
+      "title": "Elected Official Publicity Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0045.html",
+      "legislature_updated": "Wed, 9 Dec 2026 11:51 -0700"
+    },
+    {
+      "id": "SB0046",
+      "label": "S.B. 46",
+      "title": "Inmate Financial Literacy Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0046.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:09 -0700"
+    },
+    {
+      "id": "SB0047",
+      "label": "S.B. 47",
+      "title": "Criminal Electronic Harassment Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0047.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:12 -0700"
+    },
+    {
+      "id": "SB0048",
+      "label": "S.B. 48",
+      "title": "Driver License Amendments for Unhoused Individuals",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0048.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:44 -0700"
+    },
+    {
+      "id": "SB0049",
+      "label": "S.B. 49",
+      "title": "Utah Retirement Systems Contribution Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0049.html",
+      "legislature_updated": "Wed, 9 Dec 2026 12:48 -0700"
+    },
+    {
+      "id": "SB0050",
+      "label": "S.B. 50",
+      "title": "School Employee and Former Student Relationship Amendments",
+      "sponsor": "Sen. Wilson, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0050.html",
+      "legislature_updated": "Thu, 10 Dec 2026 12:32 -0700"
+    },
+    {
+      "id": "SB0051",
+      "label": "S.B. 51",
+      "title": "Summons Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0051.html",
+      "legislature_updated": "Thu, 10 Dec 2026 12:58 -0700"
+    },
+    {
+      "id": "SB0052",
+      "label": "S.B. 52",
+      "title": "Eviction Record Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0052.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:50 -0700"
+    },
+    {
+      "id": "SB0053",
+      "label": "S.B. 53",
+      "title": "Private Probation Provider Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0053.html",
+      "legislature_updated": "Thu, 10 Dec 2026 13:53 -0700"
+    },
+    {
+      "id": "SB0054",
+      "label": "S.B. 54",
+      "title": "School District Staffing",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0054.html",
+      "legislature_updated": "Thu, 10 Dec 2026 14:04 -0700"
+    },
+    {
+      "id": "SB0055",
+      "label": "S.B. 55",
+      "title": "Tax Revenue Administration Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0055.html",
+      "legislature_updated": "Thu, 10 Dec 2026 14:11 -0700"
+    },
+    {
+      "id": "SB0056",
+      "label": "S.B. 56",
+      "title": "Sex, Kidnap, and Child Abuse Offender Registry Amendments",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0056.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:17 -0700"
+    },
+    {
+      "id": "SB0057",
+      "label": "S.B. 57",
+      "title": "Utah Exemptions Act Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0057.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:21 -0700"
+    },
+    {
+      "id": "SB0058",
+      "label": "S.B. 58",
+      "title": "Educational Data Amendments",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0058.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:24 -0700"
+    },
+    {
+      "id": "SB0059",
+      "label": "S.B. 59",
+      "title": "Criminal Animal Abuse Repercussions",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0059.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:23 -0700"
+    },
+    {
+      "id": "SB0060",
+      "label": "S.B. 60",
+      "title": "Vital Records Access Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0060.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:52 -0700"
+    },
+    {
+      "id": "SB0061",
+      "label": "S.B. 61",
+      "title": "Natural Organic Reduction Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0061.html",
+      "legislature_updated": "Thu, 10 Dec 2026 16:56 -0700"
+    },
+    {
+      "id": "SB0062",
+      "label": "S.B. 62",
+      "title": "Eyewear Sales Tax Amendments",
+      "sponsor": "Sen. Balderree, H.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0062.html",
+      "legislature_updated": "Fri, 11 Dec 2026 09:33 -0700"
+    },
+    {
+      "id": "SB0063",
+      "label": "S.B. 63",
+      "title": "Outcome-based Investment Grant Pilot Framework Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0063.html",
+      "legislature_updated": "Fri, 11 Dec 2026 09:38 -0700"
+    },
+    {
+      "id": "SB0064",
+      "label": "S.B. 64",
+      "title": "Educational Technology Regulatory Sandbox",
+      "sponsor": "Sen. Johnson, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0064.html",
+      "legislature_updated": "Fri, 11 Dec 2026 09:43 -0700"
+    },
+    {
+      "id": "SB0065",
+      "label": "S.B. 65",
+      "title": "Animal Control First Responder Amendments",
+      "sponsor": "Sen. Plumb, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0065.html",
+      "legislature_updated": "Fri, 11 Dec 2026 10:38 -0700"
+    },
+    {
+      "id": "SB0066",
+      "label": "S.B. 66",
+      "title": "Chiropractic Radiology Amendments",
+      "sponsor": "Sen. Balderree, H.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0066.html",
+      "legislature_updated": "Fri, 11 Dec 2026 10:42 -0700"
+    },
+    {
+      "id": "SB0067",
+      "label": "S.B. 67",
+      "title": "County Criminal Justice Requirements",
+      "sponsor": "Sen. Brammer, B.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0067.html",
+      "legislature_updated": "Fri, 11 Dec 2026 11:22 -0700"
+    },
+    {
+      "id": "SB0068",
+      "label": "S.B. 68",
+      "title": "Nicotine Product Tax Amendments",
+      "sponsor": "Sen. Benson, B.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0068.html",
+      "legislature_updated": "Fri, 11 Dec 2026 11:26 -0700"
+    },
+    {
+      "id": "SB0069",
+      "label": "S.B. 69",
+      "title": "Water Right Protest Application Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0069.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:17 -0700"
+    },
+    {
+      "id": "SB0070",
+      "label": "S.B. 70",
+      "title": "Post Conviction Amendments",
+      "sponsor": "Sen. Pitcher, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0070.html",
+      "legislature_updated": "Fri, 11 Dec 2026 14:44 -0700"
+    },
+    {
+      "id": "SB0071",
+      "label": "S.B. 71",
+      "title": "Firearm Safety Hold Agreement Amendments",
+      "sponsor": "Sen. Wilson, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0071.html",
+      "legislature_updated": "Mon, 14 Dec 2026 12:13 -0700"
+    },
+    {
+      "id": "SB0072",
+      "label": "S.B. 72",
+      "title": "Division of Professional Licensing Amendments",
+      "sponsor": "Sen. Sandall, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0072.html",
+      "legislature_updated": "Mon, 14 Dec 2026 13:48 -0700"
+    },
+    {
+      "id": "SB0073",
+      "label": "S.B. 73",
+      "title": "Residential Construction Claim Amendments",
+      "sponsor": "Sen. Sandall, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0073.html",
+      "legislature_updated": "Mon, 14 Dec 2026 14:56 -0700"
+    },
+    {
+      "id": "SB0074",
+      "label": "S.B. 74",
+      "title": "Early Mathematics Education",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0074.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:27 -0700"
+    },
+    {
+      "id": "SB0075",
+      "label": "S.B. 75",
+      "title": "Landscape-Scale Lands Amendments",
+      "sponsor": "Sen. Stratton, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0075.html",
+      "legislature_updated": "Tue, 15 Dec 2026 11:22 -0700"
+    },
+    {
+      "id": "SB0076",
+      "label": "S.B. 76",
+      "title": "Unfair and Deceptive Pricing Amendments",
+      "sponsor": "Sen. Hollist, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0076.html",
+      "legislature_updated": "Tue, 15 Dec 2026 11:34 -0700"
+    },
+    {
+      "id": "SB0077",
+      "label": "S.B. 77",
+      "title": "Uniform Unlawful Restrictions in Land Records",
+      "sponsor": "Sen. Hollist, S.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0077.html",
+      "legislature_updated": "Tue, 15 Dec 2026 11:47 -0700"
+    },
+    {
+      "id": "SB0078",
+      "label": "S.B. 78",
+      "title": "Online Age Verification Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0078.html",
+      "legislature_updated": "Tue, 15 Dec 2026 12:04 -0700"
+    },
+    {
+      "id": "SB0079",
+      "label": "S.B. 79",
+      "title": "Construction Fraud Amendments",
+      "sponsor": "Sen. Musselman, C.R.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0079.html",
+      "legislature_updated": "Tue, 15 Dec 2026 12:25 -0700"
+    },
+    {
+      "id": "SB0080",
+      "label": "S.B. 80",
+      "title": "Incident Management Amendments",
+      "sponsor": "Sen. Kwan, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0080.html",
+      "legislature_updated": "Tue, 15 Dec 2026 12:29 -0700"
+    },
+    {
+      "id": "SB0081",
+      "label": "S.B. 81",
+      "title": "School Turnaround Amendments",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0081.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:34 -0700"
+    },
+    {
+      "id": "SB0082",
+      "label": "S.B. 82",
+      "title": "Biomarker Testing Privacy",
+      "sponsor": "Sen. Grover, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0082.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:51 -0700"
+    },
+    {
+      "id": "SB0083",
+      "label": "S.B. 83",
+      "title": "Untraceable Firearm Amendments",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0083.html",
+      "legislature_updated": "Tue, 15 Dec 2026 13:57 -0700"
+    },
+    {
+      "id": "SB0084",
+      "label": "S.B. 84",
+      "title": "Social Security Income Tax Amendments",
+      "sponsor": "Sen. Wilson, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0084.html",
+      "legislature_updated": "Thu, 17 Dec 2026 14:03 -0700"
+    },
+    {
+      "id": "SB0085",
+      "label": "S.B. 85",
+      "title": "Airspace Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0085.html",
+      "legislature_updated": "Thu, 17 Dec 2026 14:10 -0700"
+    },
+    {
+      "id": "SB0086",
+      "label": "S.B. 86",
+      "title": "Department of Cultural and Community Engagement Amendments",
+      "sponsor": "Sen. Tran, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0086.html",
+      "legislature_updated": "Thu, 17 Dec 2026 14:22 -0700"
+    },
+    {
+      "id": "SCR0001",
+      "label": "S.C.R. 1",
+      "title": "Concurrent Resolution Regarding Nuclear Weapons Testing",
+      "sponsor": "Sen. Riebe, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SCR001.html",
+      "legislature_updated": "Tue, 8 Dec 2026 11:56 -0700"
+    },
+    {
+      "id": "SCR0002",
+      "label": "S.C.R. 2",
+      "title": "Concurrent Resolution Concerning Federal Educational Data Collection",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SCR002.html",
+      "legislature_updated": "Thu, 10 Dec 2026 15:27 -0700"
+    },
+    {
+      "id": "SCR0003",
+      "label": "S.C.R. 3",
+      "title": "Concurrent Resolution Regarding Artificial Intelligence Policies in Public Education",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SCR003.html",
+      "legislature_updated": "Mon, 14 Dec 2026 15:39 -0700"
+    },
+    {
+      "id": "SJR0001",
+      "label": "S.J.R. 1",
+      "title": "Joint Rules Resolution - Modifications to Joint Rules",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SJR001.html",
+      "legislature_updated": "Tue, 8 Dec 2026 11:02 -0700"
+    },
+    {
+      "id": "SR0001",
+      "label": "S.R. 1",
+      "title": "Senate Rules Resolution - Amendments to Senate Rules",
+      "sponsor": "Sen. Fillmore, L.",
+      "url": "https://le.utah.gov/~2027/bills/static/SR0001.html",
+      "legislature_updated": "Tue, 8 Dec 2026 11:14 -0700"
+    }
+  ]
+}
