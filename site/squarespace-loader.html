@@ -1,0 +1,28 @@
+<div id="bill-board-mount">Loading bills...</div>
+<script>
+(function () {
+  var box = document.getElementById('bill-board-mount');
+  var src = 'https://david-chappell-it.github.io/session/index.html?t=' + Date.now();
+
+  var base = 'https://david-chappell-it.github.io/session/';
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = base + 'styles.css';
+  document.head.appendChild(css);
+
+  fetch(src, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      box.innerHTML = doc.body.innerHTML;
+      doc.querySelectorAll('script').forEach(function (old) {
+        var s = document.createElement('script');
+        if (old.src) s.src = new URL(old.getAttribute('src'), src).href; else s.textContent = old.textContent;
+        box.appendChild(s);
+      });
+    })
+    .catch(function () {
+      box.innerHTML = 'The bill board did not load. Try again in a minute.';
+    });
+})();
+</script>
