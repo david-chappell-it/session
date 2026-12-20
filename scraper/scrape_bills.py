@@ -8,8 +8,9 @@ Two sources:
      It carries the staff-written "General Description" and "Highlighted
      Provisions", subjects and last action. These feed the summarizer.
 
-Bill details are only refetched when the list says the bill changed, and any
-summary already in the output file is kept.
+Every run refetches each bill's JSON, because a committee referral or a new
+hearing does not always change the list date. Summaries already in the output
+file are kept.
 """
 import argparse
 import html
@@ -79,6 +80,51 @@ def provisions(raw):
     return [p for p in items if p and p.lower().rstrip(":") != "this bill"]
 
 
+# Where the bill sits, from its last non-fiscal action. The fiscal-note steps
+# (LFA1..LFA4) move the "owner" to staff, which says nothing about the next vote.
+STAFF = ("Legislative Fiscal", "Version Sponsor", "Released")
+
+
+def stage_for(d):
+    owner = ""
+    for a in d.get("actionHistoryList") or []:
+        if a.get("actionClass") == "F" or a.get("owner", "").startswith(STAFF):
+            continue
+        owner = a.get("owner") or owner
+    owner = owner or d.get("lastActionOwner") or ""
+    chamber = "H" if owner.startswith("House") or owner == "Clerk of the House" else (
+        "S" if owner.startswith("Senate") else "")
+
+    if "file for bills not passed" in owner:
+        kind = "dead"
+    elif owner.startswith("Lieutenant Governor"):
+        kind = "law"
+    elif "Governor" in owner or "Enrolling" in owner:
+        kind = "governor"
+    elif owner == "Conference Committee":
+        kind = "floor"
+    elif "Committee" in owner:
+        kind = "committee"
+    elif "Calendar" in owner or owner in ("House Speaker", "Senate President"):
+        kind = "floor"
+    elif owner in ("Clerk of the House", "Senate Secretary") or owner.startswith("Waiting for Introduction"):
+        kind = "introduced"
+        if owner.endswith("House"):
+            chamber = "H"
+        elif owner.endswith("Senate"):
+            chamber = "S"
+    else:
+        kind = "drafting"  # numbered, not yet read in
+
+    hearing = None
+    for g in d.get("agendaList") or []:
+        if g.get("upcomming"):
+            hearing = {"date": g.get("mtgDate", "")[:16], "place": g.get("mtgPlace", ""),
+                       "committee": g.get("committeeName", ""), "committee_id": g.get("committeeID", "")}
+            break
+    return {"kind": kind, "chamber": chamber, "place": owner, "hearing": hearing}
+
+
 def parse_detail(d):
     versions = d.get("billVersionList") or []
     active = next((v for v in versions if v.get("activeVersion")), versions[-1] if versions else {})
@@ -90,6 +136,7 @@ def parse_detail(d):
         "subjects": [s["description"] for s in active.get("subjectList") or [] if s.get("description")],
         "last_action": plain(d.get("lastAction")),
         "last_action_date": d.get("lastActionDate") or "",
+        "stage": stage_for(d),
     }
 
 
@@ -98,7 +145,8 @@ def main():
     ap.add_argument("--source", help="read list HTML from a local file instead of the network")
     ap.add_argument("--out", default=str(OUT_PATH))
     ap.add_argument("--no-detail", action="store_true", help="skip the per-bill JSON")
-    ap.add_argument("--refresh", action="store_true", help="refetch details even if unchanged")
+    ap.add_argument("--quick", action="store_true",
+                    help="skip bills whose list date did not change (status and hearings can go stale)")
     args = ap.parse_args()
 
     markup = Path(args.source).read_text(encoding="utf-8") if args.source else fetch(LIST_URL, 0)
@@ -117,10 +165,10 @@ def main():
         for k in KEEP:
             if k in prev:
                 bill[k] = prev[k]
-        unchanged = prev.get("legislature_updated") == bill["legislature_updated"] and "description" in prev
-        if args.no_detail or (unchanged and not args.refresh):
+        unchanged = prev.get("legislature_updated") == bill["legislature_updated"] and "stage" in prev
+        if args.no_detail or (unchanged and args.quick):
             for k in ("description", "provisions", "appropriations", "floor_sponsor",
-                      "subjects", "last_action", "last_action_date"):
+                      "subjects", "last_action", "last_action_date", "stage"):
                 if k in prev:
                     bill[k] = prev[k]
             continue
@@ -129,7 +177,7 @@ def main():
             fetched += 1
         except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as err:
             print(f"  {bill['id']}: detail fetch failed ({err}), keeping old data", file=sys.stderr)
-            for k in ("description", "provisions", "subjects"):
+            for k in ("description", "provisions", "subjects", "stage"):
                 if k in prev:
                     bill[k] = prev[k]
 

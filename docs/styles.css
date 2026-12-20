@@ -9,143 +9,285 @@
   font-display: swap;
 }
 
-/* Everything is scoped to .board so it can sit inside a Squarespace page. */
+/* Same palette and shapes as the Get Help page (gethelp.html).
+   Everything sits under .board and resets what Squarespace adds to lists,
+   buttons and headings, so the page looks the same embedded or alone. */
 .board {
+  --bg: #dcd2ab;
+  --card: #ebe5cc;
+  --border: #c4b88a;
   --brown: #7e4f14;
+  --brown-dark: #4a2e07;
   --green: #59841b;
-  --tan: #dcd2ab;
-  --paper: #faf7ee;
-  --ink: #2a2217;
-  --muted: #6e6352;
+  --green-dark: #2d4a0a;
+  --green-light: #e8f5d4;
+  --amber: #ffa71b;
+  --light: #f2efe2;
+  --muted: #7a6548;
 
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-  color: var(--ink);
-  font: 17px/1.5 "VS Trailhead", system-ui, sans-serif;
+  padding: 1.25rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--brown-dark);
+  font-family: "VS Trailhead", "Fredoka", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
 }
-.board *, .board *::before, .board *::after { box-sizing: border-box; }
+.board *, .board *::before, .board *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.board ol, .board ul { list-style: none !important; }
+.board li::before, .board li::marker { content: none !important; display: none !important; }
+.board button { font: inherit; letter-spacing: normal; text-transform: none; box-shadow: none; }
+.board button:focus:not(:focus-visible) { outline: none; }
+.board :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.board a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
+.board p { line-height: 1.55; }
 
-.board h1, .board h2, .card-num {
+.board .bb-title {
   font-family: "VS John Muir Serif", Georgia, serif;
-  color: var(--brown);
   font-weight: normal;
+  color: var(--green);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin: 1rem 0 .4rem;
 }
-.board-head h1 { margin: 0 0 .3rem; font-size: 2.1rem; line-height: 1.1; }
-.board-note { margin: 0 0 .4rem; }
-.test-note { margin: 0 0 1rem; font-size: .85rem; color: var(--muted); }
+.board .bb-lede { margin-bottom: 1.5rem; }
+.board .bb-lede strong { color: var(--brown); }
 
-#filter {
+.board .bb-step {
+  font-family: "VS John Muir Serif", Georgia, serif;
+  font-weight: normal;
+  color: var(--green);
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin-bottom: .7rem;
+}
+.board .bb-sub {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--brown);
+  margin-bottom: .35rem;
+}
+.board .bb-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+.board .bb-label i { font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.board .bb-hint { font-size: 13.5px; color: var(--muted); }
+.board .bb-fine { font-size: 12.5px; color: var(--muted); margin-top: .4rem; }
+
+.board input[type=text], .board input[type=search], .board textarea {
   width: 100%;
-  padding: .65rem .8rem;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--light);
   font: inherit;
-  border: 2px solid var(--tan);
-  border-radius: 6px;
-  background: #fff;
+  font-size: 15px;
+  color: var(--brown-dark);
+  outline: none;
 }
-#filter:focus { outline: none; border-color: var(--green); }
-.count { margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
+.board input:focus, .board textarea:focus { border-color: var(--brown); }
 
-/* Bill rows. Flat list with a rule between rows; the open row gets a tan wash. */
-.bill-list { list-style: none; padding: 0; margin: 1.25rem 0 0; border-top: 2px solid var(--brown); }
-.card { border-bottom: 1px solid var(--tan); }
-.card:has(.card-head[aria-expanded="true"]) { background: var(--paper); }
+.board .bb-btn {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.board .bb-btn:hover { background: var(--green-dark); }
+.board .bb-btn:disabled { opacity: .6; cursor: wait; }
+.board .bb-linkbtn {
+  border: 0;
+  background: none;
+  color: var(--green);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
 
-.card-head {
-  all: unset;
-  box-sizing: border-box;
+/* Your legislators */
+.board .bb-you {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+.board .bb-addr-row { display: flex; gap: 8px; }
+.board .bb-you .bb-hint { margin-top: 6px; }
+
+/* Search */
+.board .bb-search { margin-bottom: .75rem; }
+.board .bb-count { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* Bills: one card each, the open one grows in place. */
+.board .bb-list { display: grid; gap: 10px; }
+.board .bb-bill {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.board .bb-bill:has(.bb-head[aria-expanded="true"]) { border-color: var(--brown); }
+
+.board .bb-head {
   display: grid;
-  grid-template-columns: 5.5rem 1fr 1.25rem;
-  gap: .1rem .9rem;
+  grid-template-columns: 5.2rem 1fr auto;
+  gap: 2px 14px;
   width: 100%;
-  padding: .85rem .5rem;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
 }
-.card-head:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-.card-head::after {
-  content: "+";
+.board .bb-head:hover { background: rgba(255, 255, 255, .25); }
+.board .bb-num {
+  grid-row: 1 / span 2;
+  font-family: "VS John Muir Serif", Georgia, serif;
+  color: var(--brown);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.board .bb-name-line { grid-column: 2; font-weight: 600; line-height: 1.3; }
+.board .bb-meta { grid-column: 2; font-size: 13px; color: var(--muted); }
+.board .bb-stage {
   grid-column: 3;
   grid-row: 1 / span 2;
   align-self: center;
-  font-size: 1.3rem;
-  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-align: right;
+  max-width: 11rem;
 }
-.card-head[aria-expanded="true"]::after { content: "\2212"; }
-.card-num { grid-row: 1 / span 2; font-size: 1.05rem; padding-top: .1rem; white-space: nowrap; }
-.card-title { grid-column: 2; font-weight: 600; line-height: 1.3; }
-.card-meta { grid-column: 2; font-size: .85rem; color: var(--muted); margin: 0; }
+.board .bb-stage.is-committee, .board .bb-stage.is-floor, .board .bb-stage.is-governor { color: var(--brown); }
+.board .bb-stage.is-law { color: var(--green); }
 
-.card-body { padding: 0 .5rem 1.1rem 6.9rem; }
+.board .bb-body {
+  padding: 4px 16px 16px calc(5.2rem + 30px);
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
 
-.summary { border-left: 3px solid var(--green); padding-left: .9rem; margin: .2rem 0 .8rem; }
-.summary p { margin: 0 0 .3rem; }
-.fine { font-size: .82rem; color: var(--muted); margin: .3rem 0; }
+.board .bb-summary { border-left: 3px solid var(--green); padding-left: 12px; margin-bottom: .9rem; }
 
-.provisions { margin: .6rem 0; }
-.provisions summary { cursor: pointer; color: var(--brown); font-weight: 600; }
-.provisions ul { margin: .4rem 0; padding-left: 1.2rem; }
-.provisions li { margin-bottom: .25rem; }
+.board details summary {
+  cursor: pointer;
+  color: var(--brown);
+  font-weight: 600;
+  list-style: none;
+}
+.board details summary::-webkit-details-marker { display: none; }
+.board details summary::before { content: "+ "; color: var(--green); font-weight: 700; }
+.board details[open] summary::before { content: "\2212 "; }
+.board .bb-provisions { margin-bottom: 1rem; }
+.board .bb-provisions ul { margin: .4rem 0 0 1rem; }
+.board .bb-provisions li { margin-bottom: .3rem; position: relative; padding-left: .9rem; }
+.board .bb-provisions li::after { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
 
-.vote { display: flex; align-items: center; gap: .5rem; margin: .9rem 0 .6rem; }
-.vote-label { font-size: .85rem; color: var(--muted); margin-right: .2rem; }
-.vote-btn {
-  font: inherit;
-  font-size: .9rem;
-  padding: .3rem .95rem;
-  border: 2px solid var(--tan);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--ink);
+.board .bb-vote { display: flex; align-items: center; gap: 8px; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.board .bb-vote .bb-label { margin: 0 6px 0 0; }
+.board .bb-vote-btn {
+  padding: 6px 18px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--brown-dark);
+  font-weight: 600;
   cursor: pointer;
 }
-.vote-yea[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-.vote-nay[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: #fff; }
+.board .bb-vote-btn.is-yea[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.board .bb-vote-btn.is-nay[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: #fff; }
 
-.card-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .6rem; font-size: .92rem; }
-.board a { color: var(--green); }
-.card-links .go { font-weight: 600; color: var(--brown); }
+/* Who to call */
+.board .bb-call-box { border-top: 1px solid var(--border); padding-top: .9rem; margin-bottom: .6rem; }
+.board .bb-next { font-weight: 600; margin-bottom: .3rem; }
+.board .bb-nudge { font-size: 14px; color: var(--brown); margin: .4rem 0; }
+.board .bb-callees { margin: .5rem 0; }
+.board .bb-person {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(196, 184, 138, .6);
+}
+.board .bb-person:last-child { border-bottom: 0; }
+.board .bb-person.is-mine { box-shadow: inset 3px 0 0 var(--amber); padding-left: 10px; margin-left: -10px; }
+.board .bb-face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--border); display: block; }
+.board .bb-role { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.board .is-mine .bb-role { color: var(--brown); }
+.board .bb-name { font-weight: 600; }
+.board .bb-party { font-weight: 400; color: var(--muted); font-size: 13px; }
+.board .bb-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.board .bb-act .bb-call {
+  padding: 5px 14px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.board .bb-act .bb-call:hover { background: var(--green-dark); }
 
-.comment-list { list-style: none; padding: 0; margin: 1rem 0 0; }
-.comment { padding: .7rem 0; border-bottom: 1px solid var(--tan); }
-.comment p { margin: .15rem 0 0; }
-.comment.empty { color: var(--muted); }
-.comment-list.compact { margin: .4rem 0 0; }
-.comment-list.compact .comment { padding: .45rem 0; font-size: .92rem; }
-.comment-who { font-size: .8rem; color: var(--muted); }
+.board .bb-phone { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.board .bb-act .bb-mail { font-size: 13px; }
+.board .bb-script { margin-top: .4rem; }
+.board .bb-script p { margin-top: .4rem; background: var(--light); border-radius: 12px; padding: 10px 12px; font-size: 15px; }
 
-.status { color: var(--muted); margin-top: 1rem; }
+.board .bb-comments { margin-top: .8rem; }
+.board .bb-comment { padding: .55rem 0; border-bottom: 1px solid rgba(196, 184, 138, .6); }
+.board .bb-comment p { margin-top: .1rem; }
+.board .bb-comments.is-compact .bb-comment { font-size: 14.5px; }
+
+.board .bb-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: .7rem; font-size: 14.5px; }
+.board .bb-go { font-weight: 600; color: var(--brown); }
 
 /* Discussion page */
-.back { display: inline-block; margin-bottom: 1rem; }
-.back::before { content: "\2190  "; }
-.disc-title { font-size: 1.7rem; line-height: 1.15; margin: 0 0 .3rem; }
-.thread { margin-top: 2.2rem; border-top: 2px solid var(--brown); padding-top: 1rem; }
-.thread h2 { margin: 0 0 .3rem; font-size: 1.4rem; }
-.thread textarea {
-  width: 100%;
-  font: inherit;
-  padding: .6rem;
-  border: 2px solid var(--tan);
-  border-radius: 6px;
-  background: #fff;
+.board .bb-back { display: inline-block; margin: .5rem 0 .25rem; }
+.board .bb-back::before { content: "\2190  "; }
+.board .bb-disc {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem 1.2rem;
 }
-.comment-row { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; justify-content: space-between; margin-top: .5rem; }
-.comment-row button {
-  font: inherit;
-  padding: .4rem 1.2rem;
-  border: 0;
-  border-radius: 4px;
-  background: var(--brown);
-  color: #fff;
-  cursor: pointer;
-}
+.board .bb-disc .bb-title { margin-top: .2rem; font-size: clamp(1.4rem, 4vw, 1.9rem); }
+.board .bb-disc .bb-stage { text-align: left; max-width: none; }
+.board .bb-disc .bb-meta { margin-bottom: 1rem; display: block; }
+.board .bb-thread { margin-top: 1.8rem; }
+.board .bb-thread textarea { min-height: 120px; resize: vertical; }
+.board .bb-comment-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.board .bb-check { display: flex; align-items: center; gap: 6px; font-size: 14.5px; }
 
-@media (max-width: 560px) {
-  .card-head { grid-template-columns: 1fr 1.25rem; }
-  .card-num { grid-row: auto; }
-  .card-title, .card-meta { grid-column: 1; }
-  .card-head::after { grid-row: 1 / span 3; grid-column: 2; }
-  .card-body { padding-left: .5rem; }
+@media (max-width: 600px) {
+  .board .bb-head { grid-template-columns: 1fr; gap: 2px; }
+  .board .bb-num, .board .bb-name-line, .board .bb-meta, .board .bb-stage { grid-column: 1; grid-row: auto; }
+  .board .bb-stage { text-align: left; max-width: none; margin-top: 4px; }
+  .board .bb-body { padding-left: 16px; }
+  .board .bb-person { grid-template-columns: 36px 1fr; }
+  .board .bb-act { grid-column: 1 / -1; justify-content: flex-start; padding-left: 48px; }
+  .board .bb-addr-row { flex-direction: column; }
 }
+.board .bb-more { margin: .2rem 0 .6rem; }

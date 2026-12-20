@@ -7,10 +7,16 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 - `scraper/scrape_bills.py` reads the bill list from le.utah.gov, then each bill's JSON at `le.utah.gov/data/2027GS/<ID>.json` (the file the Legislature's own bill page loads). That adds the staff-written description, highlighted provisions, topics and last action. Writes `docs/data/bills_2027GS.json`.
 - `scraper/summarize.py` turns the Legislature's description into a 2 to 3 sentence plain-language summary. Only new or changed bills are sent.
 - `.github/workflows/refresh-bills.yml` runs both every morning and commits the data.
+- `scraper/scrape_people.py` writes `docs/data/legislators.json`: every legislator's phone, email and photo, plus the House and Senate standing committee rosters. It reads le.utah.gov and falls back to `scraper/seed_2027.json` until le.utah.gov lists the 2027 members.
+- Each bill gets a `stage` (not introduced, in committee, on the floor, governor, passed, dead) plus any upcoming hearing. The page uses it to decide who to call.
 - `docs/index.html` is the one-page board. Each bill is a row that expands to show the summary, your vote, the latest comments and a link to its full discussion.
 - `docs/discussion.html?bill=HB0011` is the full discussion page for one bill.
 - `docs/squarespace-loader.html` goes in a Code block on the Squarespace bills page. `docs/squarespace-loader-discussion.html` goes on a second Squarespace page for the full discussion. Both set the page paths at the top (`/bills` and `/bill-discussion` by default).
 - `api/README.md` lists the planned accounts, votes, comments and CSV export. Nothing is built yet.
+
+## Address lookup
+
+The "Your legislators" box posts `{action: "districts"}` to the Get Help Apps Script, which geocodes with UGRC and returns House and Senate district numbers. The page keeps only those two numbers in localStorage. The Apps Script needs the `lookupBothDistricts` function from `website/gethelp-apps-script/Code.gs` in the project files and a new deployment of the same web app.
 
 ## Turn on AI summaries
 

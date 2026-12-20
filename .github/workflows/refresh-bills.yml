@@ -25,6 +25,9 @@ jobs:
       - name: Scrape bill list and details
         run: python3 scraper/scrape_bills.py
 
+      - name: Refresh legislators and committees (uses seed_2027.json until le.utah.gov lists the new term)
+        run: python3 scraper/scrape_people.py
+
       - name: Summarize new or changed bills
         env:
           SUMMARY_PROVIDER: ${{ vars.SUMMARY_PROVIDER || 'cloudflare' }}

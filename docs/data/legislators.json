@@ -1,0 +1,2293 @@
+{
+ "source": "house.utleg.gov + senate.utah.gov 2027 assignments; contact info from le.utah.gov",
+ "scraped_at": "2026-12-20T02:37:20+00:00",
+ "legislators": [
+  {
+   "chamber": "H",
+   "district": 1,
+   "name": "Thomas W. Peterson",
+   "party": "R",
+   "id": "PETERT",
+   "phone": "435-720-3516",
+   "email": "tpeterson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PETERT.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 2,
+   "name": "Michael J. Petersen",
+   "party": "R",
+   "id": "PETERM",
+   "phone": "435-770-6925",
+   "email": "mpetersen@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PETERM.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 3,
+   "name": "Patrick Belmont",
+   "party": "I",
+   "id": "NEW-H3",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 4,
+   "name": "Zane Woolstenhulme",
+   "party": "D",
+   "id": "NEW-H4",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 5,
+   "name": "Casey Snider",
+   "party": "R",
+   "id": "SNIDEC",
+   "phone": "435-770-4081",
+   "email": "csnider@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SNIDEC.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 6,
+   "name": "Rob Bishop",
+   "party": "R",
+   "id": "BISHORW",
+   "phone": "801-538-1029",
+   "email": "rbishop@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/BISHORW.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 7,
+   "name": "Ryan D. Wilcox",
+   "party": "R",
+   "id": "WILCORD",
+   "phone": "385-600-3306",
+   "email": "ryanwilcox@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WILCORD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 8,
+   "name": "Kim James",
+   "party": "D",
+   "id": "NEW-H8",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 9,
+   "name": "Angela Choberka",
+   "party": "D",
+   "id": "NEW-H9",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 10,
+   "name": "Rosemary Lesser",
+   "party": "D",
+   "id": "NEW-H10",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 11,
+   "name": "Katy Hall",
+   "party": "R",
+   "id": "HALLK",
+   "phone": "801-834-3059",
+   "email": "khall@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/HALLK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 12,
+   "name": "Mike Schultz",
+   "party": "R",
+   "id": "SCHULM",
+   "phone": "",
+   "email": "mikeschultz@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SCHULM.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 13,
+   "name": "Erik Craythorne",
+   "party": "R",
+   "id": "NEW-H13",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 14,
+   "name": "John Taylor",
+   "party": "R",
+   "id": "NEW-H14",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 15,
+   "name": "Ariel Defay",
+   "party": "R",
+   "id": "DEFAYA",
+   "phone": "801-793-8944",
+   "email": "adefay@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/DEFAYA.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 16,
+   "name": "Bob Stevenson",
+   "party": "R",
+   "id": "NEW-H16",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 17,
+   "name": "Lili Bitner",
+   "party": "R",
+   "id": "NEW-H17",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 18,
+   "name": "Paul A. Cutler",
+   "party": "R",
+   "id": "CUTLEP",
+   "phone": "801-923-4618",
+   "email": "pcutler@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/CUTLEP.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 19,
+   "name": "Raymond P. Ward",
+   "party": "R",
+   "id": "WARDR",
+   "phone": "",
+   "email": "rayward@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WARDR.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 20,
+   "name": "Phil Graves",
+   "party": "D",
+   "id": "NEW-H20",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 21,
+   "name": "Stephen Otterstrom",
+   "party": "D",
+   "id": "NEW-H21",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 22,
+   "name": "Jennifer Dailey-Provost",
+   "party": "D",
+   "id": "DAILEJ",
+   "phone": "385-321-7827",
+   "email": "jdprovost@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/DAILEJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 23,
+   "name": "Hoang Nguyen",
+   "party": "D",
+   "id": "NGUYEH",
+   "phone": "801-538-1029",
+   "email": "hnguyen@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/NGUYEH.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 24,
+   "name": "Grant Amjad Miller",
+   "party": "D",
+   "id": "MILLGR",
+   "phone": "801-520-0099",
+   "email": "gmiller@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MILLGR.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 25,
+   "name": "Angela Romero",
+   "party": "D",
+   "id": "ROMERAY",
+   "phone": "801-538-1408",
+   "email": "angelaromero@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ROMERAY.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 26,
+   "name": "Michael Finch",
+   "party": "D",
+   "id": "NEW-H26",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 27,
+   "name": "Liz Oates",
+   "party": "D",
+   "id": "NEW-H27",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 28,
+   "name": "Nicholeen Peck",
+   "party": "R",
+   "id": "PECKNI",
+   "phone": "801-834-5495",
+   "email": "npeck@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PECKNI.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 29,
+   "name": "Sheldon Birch",
+   "party": "R",
+   "id": "NEW-H29",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 30,
+   "name": "Jake Fitisemanu",
+   "party": "D",
+   "id": "FITISJ",
+   "phone": "801-633-4546",
+   "email": "jfitisemanu@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/FITISJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 31,
+   "name": "Verona Mauga",
+   "party": "D",
+   "id": "MAUGAV",
+   "phone": "801-573-8279",
+   "email": "vmauga@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MAUGAV.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 32,
+   "name": "Sahara Hayes",
+   "party": "D",
+   "id": "HAYESS",
+   "phone": "801-657-0395",
+   "email": "shayes@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/HAYESS.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 33,
+   "name": "Doug Owens",
+   "party": "D",
+   "id": "OWENSDO",
+   "phone": "385-499-3761",
+   "email": "dougowens@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/OWENSDO.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 34,
+   "name": "Julie Jackson",
+   "party": "D",
+   "id": "NEW-H34",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 35,
+   "name": "Rosalba Dominguez",
+   "party": "D",
+   "id": "DOMINR",
+   "phone": "801-419-3283",
+   "email": "rdominguez@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/DOMINR.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 36,
+   "name": "Blake Townsend",
+   "party": "D",
+   "id": "NEW-H36",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 37,
+   "name": "Ashlee Matthews",
+   "party": "D",
+   "id": "MATTHA",
+   "phone": "801-538-1029",
+   "email": "amatthews@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MATTHA.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 38,
+   "name": "Sergio Sotelo",
+   "party": "I",
+   "id": "NEW-H38",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 39,
+   "name": "Drew Howells",
+   "party": "D",
+   "id": "NEW-H39",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 40,
+   "name": "Andrew Stoddard",
+   "party": "D",
+   "id": "STODDA",
+   "phone": "385-256-3281",
+   "email": "astoddard@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/STODDA.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 41,
+   "name": "John Arthur",
+   "party": "D",
+   "id": "ARTHUJ",
+   "phone": "801-518-3407",
+   "email": "jarthur@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ARTHUJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 42,
+   "name": "Iva Williams",
+   "party": "D",
+   "id": "NEW-H42",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 43,
+   "name": "Ofa Matagi",
+   "party": "D",
+   "id": "NEW-H43",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 44,
+   "name": "Jess Birtcher",
+   "party": "D",
+   "id": "NEW-H44",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 45,
+   "name": "Tracy Miller",
+   "party": "R",
+   "id": "MILLET",
+   "phone": "(801) 707-5768",
+   "email": "tmiller@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MILLET.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 46,
+   "name": "Calvin Roberts",
+   "party": "R",
+   "id": "ROBERC",
+   "phone": "",
+   "email": "croberts@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ROBERC.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 47,
+   "name": "Mark A. Strong",
+   "party": "R",
+   "id": "STRONMA",
+   "phone": "385-275-5682",
+   "email": "mstrong@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/STRONMA.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 48,
+   "name": "Jake Hunsaker",
+   "party": "R",
+   "id": "NEW-H48",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 49,
+   "name": "Candice P. Pierucci",
+   "party": "R",
+   "id": "PIERUC",
+   "phone": "385-414-1488",
+   "email": "cpierucci@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PIERUC.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 50,
+   "name": "Stephanie Gricius",
+   "party": "R",
+   "id": "GRICIS",
+   "phone": "801-901-8251",
+   "email": "sgricius@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/GRICIS.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 51,
+   "name": "Leah Hansen",
+   "party": "R",
+   "id": "LHANSEN",
+   "phone": "385-418-9942",
+   "email": "lhansen@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/LHANSEN.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 52,
+   "name": "A. Cory Maloy",
+   "party": "R",
+   "id": "MALOYC",
+   "phone": "801-477-0019",
+   "email": "corymaloy@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MALOYC.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 53,
+   "name": "Kay J. Christofferson",
+   "party": "R",
+   "id": "CHRISKJ",
+   "phone": "801-592-5709",
+   "email": "kchristofferson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/CHRISKJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 54,
+   "name": "Kristen Chevrier",
+   "party": "R",
+   "id": "CHEVRK",
+   "phone": "801-520-6773",
+   "email": "kchevrier@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/CHEVRK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 55,
+   "name": "Jon Hawkins",
+   "party": "R",
+   "id": "HAWKIJ",
+   "phone": "801-368-2534",
+   "email": "jhawkins@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/HAWKIJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 56,
+   "name": "Val L. Peterson",
+   "party": "R",
+   "id": "PETERVL",
+   "phone": "801-224-4473",
+   "email": "vpeterson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PETERVL.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 57,
+   "name": "Nelson T. Abbott",
+   "party": "R",
+   "id": "ABBOTN",
+   "phone": "385-358-3269",
+   "email": "nabbott@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ABBOTN.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 58,
+   "name": "David Shallenberger",
+   "party": "R",
+   "id": "SHALLD",
+   "phone": "801-214-5989",
+   "email": "dshallenberger@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SHALLD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 59,
+   "name": "Celeste T. Johnson",
+   "party": "D",
+   "id": "NEW-H59",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 60,
+   "name": "Grant Pace",
+   "party": "R",
+   "id": "PACEG",
+   "phone": "801-835-8860",
+   "email": "gpace@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PACEG.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 61,
+   "name": "Lisa Shepherd",
+   "party": "R",
+   "id": "SHEPHL",
+   "phone": "801-903-8998",
+   "email": "lshepherd@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SHEPHL.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 62,
+   "name": "David Chappell",
+   "party": "D",
+   "id": "NEW-H62",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 63,
+   "name": "Stephen L. Whyte",
+   "party": "R",
+   "id": "WHYTESL",
+   "phone": "385-271-8435",
+   "email": "swhyte@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WHYTESL.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 64,
+   "name": "Jackie Larson",
+   "party": "R",
+   "id": "LARSOJ",
+   "phone": "801-573-7204",
+   "email": "jlarson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/LARSOJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 65,
+   "name": "Douglas R. Welton",
+   "party": "R",
+   "id": "WELTOD",
+   "phone": "385-977-3870",
+   "email": "dwelton@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WELTOD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 66,
+   "name": "Troy Shelley",
+   "party": "R",
+   "id": "SHELLT",
+   "phone": "(435) 691-6000",
+   "email": "tshelley@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SHELLT.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 67,
+   "name": "JR Bird",
+   "party": "R",
+   "id": "NEW-H67",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "H",
+   "district": 68,
+   "name": "Scott H. Chew",
+   "party": "R",
+   "id": "CHEWSH",
+   "phone": "435-630-0221",
+   "email": "scottchew@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/CHEWSH.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 69,
+   "name": "Logan Monson",
+   "party": "R",
+   "id": "MONSOL",
+   "phone": "801-834-5270",
+   "email": "lmonson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MONSOL.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 70,
+   "name": "Carl R. Albrecht",
+   "party": "R",
+   "id": "ALBRECR",
+   "phone": "435-979-6578",
+   "email": "carlalbrecht@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ALBRECR.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 71,
+   "name": "Rex Shipp",
+   "party": "R",
+   "id": "SHIPPRP",
+   "phone": "435-590-1073",
+   "email": "rshipp@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SHIPPRP.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 72,
+   "name": "Joseph Elison",
+   "party": "R",
+   "id": "ELISOJ",
+   "phone": "801-657-1006",
+   "email": "jelison@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ELISOJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 73,
+   "name": "Colin W. Jack",
+   "party": "R",
+   "id": "JACKC",
+   "phone": "435-301-4878",
+   "email": "cjack@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/JACKC.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 74,
+   "name": "R. Neil Walter",
+   "party": "R",
+   "id": "WALTER",
+   "phone": "435-627-5720",
+   "email": "nwalter@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WALTER.jpg",
+   "new": false
+  },
+  {
+   "chamber": "H",
+   "district": 75,
+   "name": "Walt Brooks",
+   "party": "R",
+   "id": "BROOKW",
+   "phone": "801-520-3898",
+   "email": "wbrooks@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/BROOKW.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 1,
+   "name": "Scott Sandall",
+   "party": "R",
+   "id": "SANDASD",
+   "phone": "435-279-7551",
+   "email": "ssandall@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/SANDASD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 2,
+   "name": "Chris H. Wilson",
+   "party": "R",
+   "id": "WILSOCH",
+   "phone": "435-770-2861",
+   "email": "cwilson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WILSOCH.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 3,
+   "name": "John D. Johnson",
+   "party": "R",
+   "id": "JOHNSJD",
+   "phone": "385-272-7428",
+   "email": "jjohnson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/JOHNSJD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 4,
+   "name": "Cal Musselman",
+   "party": "R",
+   "id": "MUSSECR",
+   "phone": "801-941-6188",
+   "email": "cmusselman@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MUSSECR.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 5,
+   "name": "Christina Hernandez",
+   "party": "D",
+   "id": "NEW-S5",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 6,
+   "name": "Tami Tran",
+   "party": "R",
+   "id": "NEW-S6",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 7,
+   "name": "Stephanie Hollist",
+   "party": "R",
+   "id": "NEW-S7",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 8,
+   "name": "Todd Weiler",
+   "party": "R",
+   "id": "WEILET",
+   "phone": "801-599-9823",
+   "email": "tweiler@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WEILET.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 9,
+   "name": "Jennifer Plumb",
+   "party": "D",
+   "id": "PLUMBJ",
+   "phone": "801-870-0228",
+   "email": "jplumb@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PLUMBJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 10,
+   "name": "Luz Escamilla",
+   "party": "D",
+   "id": "ESCAML",
+   "phone": "801-550-6434",
+   "email": "lescamilla@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/ESCAML.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 11,
+   "name": "Brooks Benson",
+   "party": "R",
+   "id": "NEW-S11",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 12,
+   "name": "Karen Kwan",
+   "party": "D",
+   "id": "KWANK",
+   "phone": "385-249-0683",
+   "email": "kkwan@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/KWANK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 13,
+   "name": "Silvia Catten",
+   "party": "D",
+   "id": "NEW-S13",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 14,
+   "name": "Stephanie Pitcher",
+   "party": "D",
+   "id": "PITCHS",
+   "phone": "385-272-8032",
+   "email": "spitcher@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/PITCHS.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 15,
+   "name": "Kathleen Riebe",
+   "party": "D",
+   "id": "RIEBEK",
+   "phone": "801-599-5753",
+   "email": "kriebe@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/RIEBEK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 16,
+   "name": "Wayne Harper",
+   "party": "R",
+   "id": "HARPEWA",
+   "phone": "801-566-5466",
+   "email": "wharper@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/HARPEWA.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 17,
+   "name": "Lincoln Fillmore",
+   "party": "R",
+   "id": "FILLML",
+   "phone": "801-548-0144",
+   "email": "lfillmore@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/FILLML.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 18,
+   "name": "Doug Fiefia",
+   "party": "R",
+   "id": "FIEFID",
+   "phone": "385-312-0050",
+   "email": "dfiefia@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/FIEFID.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 19,
+   "name": "Shana Anderson",
+   "party": "D",
+   "id": "NEW-S19",
+   "phone": "",
+   "email": "",
+   "image": "",
+   "new": true
+  },
+  {
+   "chamber": "S",
+   "district": 20,
+   "name": "Ronald Winterton",
+   "party": "R",
+   "id": "WINTER",
+   "phone": "435-299-8531",
+   "email": "rwinterton@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/WINTER.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 21,
+   "name": "Brady Brammer",
+   "party": "R",
+   "id": "BRAMMB",
+   "phone": "801-709-1790",
+   "email": "bbrammer@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/BRAMMB.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 22,
+   "name": "Heidi Balderree",
+   "party": "R",
+   "id": "BALDEH",
+   "phone": "385-910-3237",
+   "email": "hbalderree@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/BALDEH.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 23,
+   "name": "Keith Grover",
+   "party": "R",
+   "id": "GROVEK",
+   "phone": "801-319-0170",
+   "email": "keithgrover@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/GROVEK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 24,
+   "name": "Keven Stratton",
+   "party": "R",
+   "id": "STRATKJ",
+   "phone": "801-836-6010",
+   "email": "kstratton@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/STRATKJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 25,
+   "name": "Mike McKell",
+   "party": "R",
+   "id": "MCKELMK",
+   "phone": "801-210-1495",
+   "email": "mmckell@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/MCKELMK.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 26,
+   "name": "David Hinkins",
+   "party": "R",
+   "id": "HINKIDP",
+   "phone": "4357492828",
+   "email": "dhinkins@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/HINKIDP.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 27,
+   "name": "Derrin Owens",
+   "party": "R",
+   "id": "OWENSD",
+   "phone": "435-851-1284",
+   "email": "derrinowens@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/OWENSD.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 28,
+   "name": "Evan Vickers",
+   "party": "R",
+   "id": "VICKEEJ",
+   "phone": "435-817-5565",
+   "email": "evickers@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/VICKEEJ.jpg",
+   "new": false
+  },
+  {
+   "chamber": "S",
+   "district": 29,
+   "name": "Don Ipson",
+   "party": "R",
+   "id": "IPSONDL",
+   "phone": "435-817-5281",
+   "email": "dipson@le.utah.gov",
+   "image": "https://le.utah.gov/images/legislator/IPSONDL.jpg",
+   "new": false
+  }
+ ],
+ "committees": [
+  {
+   "name": "House Business, Labor, and Commerce Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "MALOYC",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-H13",
+     "position": "vice chair"
+    },
+    {
+     "id": "NEW-H17",
+     "position": "member"
+    },
+    {
+     "id": "BROOKW",
+     "position": "member"
+    },
+    {
+     "id": "PETERT",
+     "position": "member"
+    },
+    {
+     "id": "PETERVL",
+     "position": "member"
+    },
+    {
+     "id": "ROBERC",
+     "position": "member"
+    },
+    {
+     "id": "SCHULM",
+     "position": "member"
+    },
+    {
+     "id": "WHYTESL",
+     "position": "member"
+    },
+    {
+     "id": "WILCORD",
+     "position": "member"
+    },
+    {
+     "id": "MATTHA",
+     "position": "member"
+    },
+    {
+     "id": "NGUYEH",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H42",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H4",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H38",
+     "position": "member"
+    }
+   ],
+   "id": "HSTBUS"
+  },
+  {
+   "name": "House Economic Development and Workforce Services Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "HAWKIJ",
+     "position": "chair"
+    },
+    {
+     "id": "LARSOJ",
+     "position": "vice chair"
+    },
+    {
+     "id": "CUTLEP",
+     "position": "member"
+    },
+    {
+     "id": "LHANSEN",
+     "position": "member"
+    },
+    {
+     "id": "SHALLD",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H16",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H62",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H43",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H21",
+     "position": "member"
+    },
+    {
+     "id": "OWENSDO",
+     "position": "member"
+    }
+   ],
+   "id": "HSTEDW"
+  },
+  {
+   "name": "House Education Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "DEFAYA",
+     "position": "chair"
+    },
+    {
+     "id": "PETERM",
+     "position": "vice chair"
+    },
+    {
+     "id": "BISHORW",
+     "position": "member"
+    },
+    {
+     "id": "ELISOJ",
+     "position": "member"
+    },
+    {
+     "id": "MILLET",
+     "position": "member"
+    },
+    {
+     "id": "PECKNI",
+     "position": "member"
+    },
+    {
+     "id": "PIERUC",
+     "position": "member"
+    },
+    {
+     "id": "SNIDEC",
+     "position": "member"
+    },
+    {
+     "id": "WALTER",
+     "position": "member"
+    },
+    {
+     "id": "WELTOD",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H44",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H20",
+     "position": "member"
+    },
+    {
+     "id": "HAYESS",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H34",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H36",
+     "position": "member"
+    }
+   ],
+   "id": "HSTEDU"
+  },
+  {
+   "name": "House Government Operations Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "STRONMA",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-H14",
+     "position": "vice chair"
+    },
+    {
+     "id": "BROOKW",
+     "position": "member"
+    },
+    {
+     "id": "GRICIS",
+     "position": "member"
+    },
+    {
+     "id": "MALOYC",
+     "position": "member"
+    },
+    {
+     "id": "PETERT",
+     "position": "member"
+    },
+    {
+     "id": "PIERUC",
+     "position": "member"
+    },
+    {
+     "id": "SCHULM",
+     "position": "member"
+    },
+    {
+     "id": "SHEPHL",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H62",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H26",
+     "position": "member"
+    },
+    {
+     "id": "HAYESS",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H39",
+     "position": "member"
+    },
+    {
+     "id": "MILLGR",
+     "position": "member"
+    },
+    {
+     "id": "STODDA",
+     "position": "member"
+    }
+   ],
+   "id": "HSTGOC"
+  },
+  {
+   "name": "House Health and Human Services Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "HALLK",
+     "position": "chair"
+    },
+    {
+     "id": "CHEVRK",
+     "position": "vice chair"
+    },
+    {
+     "id": "NEW-H29",
+     "position": "member"
+    },
+    {
+     "id": "GRICIS",
+     "position": "member"
+    },
+    {
+     "id": "MONSOL",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H14",
+     "position": "member"
+    },
+    {
+     "id": "WARDR",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H9",
+     "position": "member"
+    },
+    {
+     "id": "DAILEJ",
+     "position": "member"
+    },
+    {
+     "id": "FITISJ",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H10",
+     "position": "member"
+    },
+    {
+     "id": "MAUGAV",
+     "position": "member"
+    }
+   ],
+   "id": "HSTHHS"
+  },
+  {
+   "name": "House Judiciary Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "GRICIS",
+     "position": "chair"
+    },
+    {
+     "id": "ABBOTN",
+     "position": "vice chair"
+    },
+    {
+     "id": "CHEVRK",
+     "position": "member"
+    },
+    {
+     "id": "LHANSEN",
+     "position": "member"
+    },
+    {
+     "id": "HAWKIJ",
+     "position": "member"
+    },
+    {
+     "id": "PACEG",
+     "position": "member"
+    },
+    {
+     "id": "PETERM",
+     "position": "member"
+    },
+    {
+     "id": "PIERUC",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H44",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H34",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H8",
+     "position": "member"
+    },
+    {
+     "id": "MAUGAV",
+     "position": "member"
+    },
+    {
+     "id": "MILLGR",
+     "position": "member"
+    }
+   ],
+   "id": "HSTJUD"
+  },
+  {
+   "name": "House Law Enforcement and Criminal Justice Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "WILCORD",
+     "position": "chair"
+    },
+    {
+     "id": "SHEPHL",
+     "position": "vice chair"
+    },
+    {
+     "id": "HALLK",
+     "position": "member"
+    },
+    {
+     "id": "JACKC",
+     "position": "member"
+    },
+    {
+     "id": "PETERVL",
+     "position": "member"
+    },
+    {
+     "id": "SNIDEC",
+     "position": "member"
+    },
+    {
+     "id": "WHYTESL",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H26",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H59",
+     "position": "member"
+    },
+    {
+     "id": "ROMERAY",
+     "position": "member"
+    },
+    {
+     "id": "STODDA",
+     "position": "member"
+    }
+   ],
+   "id": "HSTLAW"
+  },
+  {
+   "name": "House Natural Resources, Agriculture, and Environment Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "ALBRECR",
+     "position": "chair"
+    },
+    {
+     "id": "SHELLT",
+     "position": "vice chair"
+    },
+    {
+     "id": "NEW-H67",
+     "position": "member"
+    },
+    {
+     "id": "BISHORW",
+     "position": "member"
+    },
+    {
+     "id": "CHEWSH",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H13",
+     "position": "member"
+    },
+    {
+     "id": "SCHULM",
+     "position": "member"
+    },
+    {
+     "id": "SHALLD",
+     "position": "member"
+    },
+    {
+     "id": "SHIPPRP",
+     "position": "member"
+    },
+    {
+     "id": "SNIDEC",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H20",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H43",
+     "position": "member"
+    },
+    {
+     "id": "NGUYEH",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H27",
+     "position": "member"
+    },
+    {
+     "id": "OWENSDO",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H38",
+     "position": "member"
+    }
+   ],
+   "id": "HSTNAE"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "CUTLEP",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-H48",
+     "position": "vice chair"
+    },
+    {
+     "id": "NEW-H29",
+     "position": "member"
+    },
+    {
+     "id": "LARSOJ",
+     "position": "member"
+    },
+    {
+     "id": "MILLET",
+     "position": "member"
+    },
+    {
+     "id": "MONSOL",
+     "position": "member"
+    },
+    {
+     "id": "ROBERC",
+     "position": "member"
+    },
+    {
+     "id": "WARDR",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H9",
+     "position": "member"
+    },
+    {
+     "id": "FITISJ",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H59",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H21",
+     "position": "member"
+    },
+    {
+     "id": "ROMERAY",
+     "position": "member"
+    }
+   ],
+   "id": "HSTPOL"
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "JACKC",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-H67",
+     "position": "vice chair"
+    },
+    {
+     "id": "ALBRECR",
+     "position": "member"
+    },
+    {
+     "id": "CHEWSH",
+     "position": "member"
+    },
+    {
+     "id": "PECKNI",
+     "position": "member"
+    },
+    {
+     "id": "SHELLT",
+     "position": "member"
+    },
+    {
+     "id": "SHIPPRP",
+     "position": "member"
+    },
+    {
+     "id": "ARTHUJ",
+     "position": "member"
+    },
+    {
+     "id": "DOMINR",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H8",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H36",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H3",
+     "position": "member"
+    }
+   ],
+   "id": "HSTPUT"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "ELISOJ",
+     "position": "chair"
+    },
+    {
+     "id": "PACEG",
+     "position": "vice chair"
+    },
+    {
+     "id": "ABBOTN",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H17",
+     "position": "member"
+    },
+    {
+     "id": "CHRISKJ",
+     "position": "member"
+    },
+    {
+     "id": "WALTER",
+     "position": "member"
+    },
+    {
+     "id": "WHYTESL",
+     "position": "member"
+    },
+    {
+     "id": "DAILEJ",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H10",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H27",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H42",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H4",
+     "position": "member"
+    }
+   ],
+   "id": "HSTREV"
+  },
+  {
+   "name": "House Transportation Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "CHRISKJ",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-H16",
+     "position": "vice chair"
+    },
+    {
+     "id": "DEFAYA",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H48",
+     "position": "member"
+    },
+    {
+     "id": "ROBERC",
+     "position": "member"
+    },
+    {
+     "id": "STRONMA",
+     "position": "member"
+    },
+    {
+     "id": "WELTOD",
+     "position": "member"
+    },
+    {
+     "id": "ARTHUJ",
+     "position": "member"
+    },
+    {
+     "id": "DOMINR",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H39",
+     "position": "member"
+    },
+    {
+     "id": "MATTHA",
+     "position": "member"
+    },
+    {
+     "id": "NEW-H3",
+     "position": "member"
+    }
+   ],
+   "id": "HSTTRA"
+  },
+  {
+   "name": "House Rules Committee",
+   "chamber": "H",
+   "members": [
+    {
+     "id": "WALTER",
+     "position": "chair"
+    },
+    {
+     "id": "BISHORW",
+     "position": "vice chair"
+    },
+    {
+     "id": "ALBRECR",
+     "position": "member"
+    },
+    {
+     "id": "GRICIS",
+     "position": "member"
+    },
+    {
+     "id": "HALLK",
+     "position": "member"
+    },
+    {
+     "id": "WHYTESL",
+     "position": "member"
+    },
+    {
+     "id": "FITISJ",
+     "position": "member"
+    },
+    {
+     "id": "HAYESS",
+     "position": "member"
+    },
+    {
+     "id": "MILLGR",
+     "position": "member"
+    }
+   ],
+   "id": "HSTRUL"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "GROVEK",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-S19",
+     "position": "member"
+    },
+    {
+     "id": "BRAMMB",
+     "position": "member"
+    },
+    {
+     "id": "FIEFID",
+     "position": "member"
+    },
+    {
+     "id": "MUSSECR",
+     "position": "member"
+    },
+    {
+     "id": "PITCHS",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S6",
+     "position": "member"
+    },
+    {
+     "id": "WEILET",
+     "position": "member"
+    }
+   ],
+   "id": "SSTBUS"
+  },
+  {
+   "name": "Senate Economic Development and Workforce Services Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "NEW-S7",
+     "position": "chair"
+    },
+    {
+     "id": "FIEFID",
+     "position": "member"
+    },
+    {
+     "id": "GROVEK",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S5",
+     "position": "member"
+    },
+    {
+     "id": "IPSONDL",
+     "position": "member"
+    },
+    {
+     "id": "KWANK",
+     "position": "member"
+    },
+    {
+     "id": "PITCHS",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S6",
+     "position": "member"
+    }
+   ],
+   "id": "SSTEDW"
+  },
+  {
+   "name": "Senate Education Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "FILLML",
+     "position": "chair"
+    },
+    {
+     "id": "BALDEH",
+     "position": "member"
+    },
+    {
+     "id": "JOHNSJD",
+     "position": "member"
+    },
+    {
+     "id": "KWANK",
+     "position": "member"
+    },
+    {
+     "id": "MCKELMK",
+     "position": "member"
+    },
+    {
+     "id": "OWENSD",
+     "position": "member"
+    },
+    {
+     "id": "RIEBEK",
+     "position": "member"
+    },
+    {
+     "id": "WILSOCH",
+     "position": "member"
+    }
+   ],
+   "id": "SSTEDU"
+  },
+  {
+   "name": "Senate Government Operations and Political Subdivisions Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "WINTER",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-S11",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S13",
+     "position": "member"
+    },
+    {
+     "id": "HINKIDP",
+     "position": "member"
+    },
+    {
+     "id": "MCKELMK",
+     "position": "member"
+    },
+    {
+     "id": "PLUMBJ",
+     "position": "member"
+    },
+    {
+     "id": "SANDASD",
+     "position": "member"
+    },
+    {
+     "id": "VICKEEJ",
+     "position": "member"
+    }
+   ],
+   "id": "SSTGOP"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "HARPEWA",
+     "position": "chair"
+    },
+    {
+     "id": "ESCAML",
+     "position": "vice chair"
+    },
+    {
+     "id": "PLUMBJ",
+     "position": "member"
+    },
+    {
+     "id": "SANDASD",
+     "position": "member"
+    },
+    {
+     "id": "STRATKJ",
+     "position": "member"
+    },
+    {
+     "id": "VICKEEJ",
+     "position": "member"
+    },
+    {
+     "id": "WINTER",
+     "position": "member"
+    }
+   ],
+   "id": "SSTHHS"
+  },
+  {
+   "name": "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "WEILET",
+     "position": "chair"
+    },
+    {
+     "id": "BALDEH",
+     "position": "member"
+    },
+    {
+     "id": "ESCAML",
+     "position": "member"
+    },
+    {
+     "id": "FILLML",
+     "position": "member"
+    },
+    {
+     "id": "MCKELMK",
+     "position": "member"
+    },
+    {
+     "id": "MUSSECR",
+     "position": "member"
+    },
+    {
+     "id": "PITCHS",
+     "position": "member"
+    }
+   ],
+   "id": "SSTJLC"
+  },
+  {
+   "name": "Senate Natural Resources, Agriculture, and Environment Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "OWENSD",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-S13",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S5",
+     "position": "member"
+    },
+    {
+     "id": "HINKIDP",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S7",
+     "position": "member"
+    },
+    {
+     "id": "SANDASD",
+     "position": "member"
+    },
+    {
+     "id": "STRATKJ",
+     "position": "member"
+    }
+   ],
+   "id": "SSTNAE"
+  },
+  {
+   "name": "Senate Revenue and Taxation Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "FILLML",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-S19",
+     "position": "member"
+    },
+    {
+     "id": "BRAMMB",
+     "position": "member"
+    },
+    {
+     "id": "ESCAML",
+     "position": "member"
+    },
+    {
+     "id": "HARPEWA",
+     "position": "member"
+    },
+    {
+     "id": "JOHNSJD",
+     "position": "member"
+    },
+    {
+     "id": "STRATKJ",
+     "position": "member"
+    },
+    {
+     "id": "WILSOCH",
+     "position": "member"
+    }
+   ],
+   "id": "SSTREV"
+  },
+  {
+   "name": "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "HARPEWA",
+     "position": "chair"
+    },
+    {
+     "id": "NEW-S11",
+     "position": "member"
+    },
+    {
+     "id": "FIEFID",
+     "position": "member"
+    },
+    {
+     "id": "IPSONDL",
+     "position": "member"
+    },
+    {
+     "id": "KWANK",
+     "position": "member"
+    },
+    {
+     "id": "PLUMBJ",
+     "position": "member"
+    },
+    {
+     "id": "RIEBEK",
+     "position": "member"
+    },
+    {
+     "id": "WILSOCH",
+     "position": "member"
+    },
+    {
+     "id": "WINTER",
+     "position": "member"
+    }
+   ],
+   "id": "SSTTPT"
+  },
+  {
+   "name": "Senate Rules Committee",
+   "chamber": "S",
+   "members": [
+    {
+     "id": "MUSSECR",
+     "position": "chair"
+    },
+    {
+     "id": "OWENSD",
+     "position": "vice chair"
+    },
+    {
+     "id": "BRAMMB",
+     "position": "member"
+    },
+    {
+     "id": "ESCAML",
+     "position": "member"
+    },
+    {
+     "id": "HARPEWA",
+     "position": "member"
+    },
+    {
+     "id": "NEW-S7",
+     "position": "member"
+    },
+    {
+     "id": "KWANK",
+     "position": "member"
+    },
+    {
+     "id": "PLUMBJ",
+     "position": "member"
+    },
+    {
+     "id": "WEILET",
+     "position": "member"
+    },
+    {
+     "id": "WINTER",
+     "position": "member"
+    }
+   ],
+   "id": "SSTRUL"
+  }
+ ]
+}
