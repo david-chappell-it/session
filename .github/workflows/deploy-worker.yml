@@ -2,7 +2,7 @@ name: Deploy worker
 
 on:
   push:
-    branches: [main, claude/project-thread-n3dr16]
+    branches: [main]
     paths: [worker/**, wrangler.jsonc, package.json, .github/workflows/deploy-worker.yml]
   workflow_dispatch:
 
@@ -15,10 +15,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Check account id
-        env:
-          A: ${{ secrets.CF_ACCOUNT_ID }}
-        run: echo "secret account id starts with ${A:0:4}, length ${#A}"
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
