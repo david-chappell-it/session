@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027 Utah bills, discussed</title>
+  <title>2027 Utah bills: read, vote, call</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="bill-board" class="board">
-    <header class="board-head">
-      <h1>2027 General Session bills</h1>
-      <p class="board-note">Tap a bill to read what it does and what people think. Vote yea or nay and add your take.</p>
-      <p class="test-note">Test mode: votes and comments only save in this browser for now.</p>
+    <h1 class="bb-title">2027 General Session bills</h1>
+    <p class="bb-lede">Open a bill to see what it does, where it is, and who's voting on it next. Then call. A two-minute call to <strong>your own legislator</strong> counts most.</p>
+
+    <section class="bb-you" id="bb-you" aria-labelledby="bb-you-h">
+      <h2 class="bb-step" id="bb-you-h">Your legislators</h2>
+      <div id="bb-you-form">
+        <label class="bb-label" for="bb-addr">Home address <i>(we only keep your district numbers, never the address)</i></label>
+        <div class="bb-addr-row">
+          <input id="bb-addr" type="text" autocomplete="street-address" placeholder="123 N 500 W, Provo 84601">
+          <button type="button" id="bb-find" class="bb-btn">Find them</button>
+        </div>
+        <p id="bb-you-msg" class="bb-hint"></p>
+      </div>
+      <div id="bb-you-list" class="bb-people" hidden></div>
+    </section>
+
+    <div class="bb-search">
       <input id="filter" type="search" placeholder="Search by number, title, sponsor or topic" aria-label="Search bills">
-      <p id="count" class="count"></p>
-    </header>
-    <ol id="bill-list" class="bill-list"></ol>
-    <p id="status" class="status" hidden></p>
+      <p id="count" class="bb-count"></p>
+    </div>
+    <ol id="bill-list" class="bb-list"></ol>
+    <p id="status" class="bb-hint" hidden></p>
+    <p class="bb-fine">Votes and comments only save in this browser for now. Bill status and summaries refresh every morning from le.utah.gov.</p>
   </div>
   <script src="app.js"></script>
 </body>
