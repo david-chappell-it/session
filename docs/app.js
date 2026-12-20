@@ -6,6 +6,16 @@
 
 (function () {
   const here = document.currentScript.src;
+  // Bump with every style change. The Squarespace loader only copies the page body,
+  // so the stylesheet is added here with a version to get past browser caches.
+  const VERSION = "4";
+  if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = new URL("styles.css?v=" + VERSION, here).href;
+    css.dataset.bbCss = VERSION;
+    document.head.appendChild(css);
+  }
   const DATA = (f) => new URL(`data/${f}`, here).href;
   const cfg = Object.assign(
     { boardUrl: new URL("index.html", here).href, discussionUrl: new URL("discussion.html", here).href },
@@ -166,7 +176,7 @@
     }
     const who = make("div", "bb-who");
     let role = item.role;
-    if (item.mine && item.onCommittee) role += " · on this committee";
+    if (item.mine && item.onCommittee) role += " \u00b7 on this committee";
     who.append(make("span", "bb-role", role));
     const nm = make("span", "bb-name", p.name);
     if (p.party) nm.append(make("span", "bb-party", ` (${p.party}${p.district ? `, ${p.chamber === "S" ? "SD" : "HD"} ${p.district}` : ""})`));
@@ -288,7 +298,7 @@
   function commentItem(c) {
     const li = make("li", "bb-comment");
     const when = new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    li.append(make("span", "bb-hint", `${c.author} · ${when}`), make("p", null, c.text));
+    li.append(make("span", "bb-hint", `${c.author} \u00b7 ${when}`), make("p", null, c.text));
     return li;
   }
 
@@ -300,7 +310,7 @@
 
   function sponsorLine(bill) {
     let s = bill.sponsor || "No sponsor listed";
-    if (bill.floor_sponsor) s += ` · Floor sponsor: ${bill.floor_sponsor}`;
+    if (bill.floor_sponsor) s += ` \u00b7 Floor sponsor: ${bill.floor_sponsor}`;
     return s;
   }
 
@@ -341,7 +351,7 @@
       const change = make("button", "bb-linkbtn", "Change address");
       change.type = "button";
       change.addEventListener("click", () => { mine.set({}); show(); onChange(); });
-      const note = make("p", "bb-hint", `House District ${m.house || "?"} · Senate District ${m.senate || "?"}. `);
+      const note = make("p", "bb-hint", `House District ${m.house || "?"} \u00b7 Senate District ${m.senate || "?"}. `);
       note.append(change);
       list.replaceChildren(ul, note);
     }
@@ -354,7 +364,7 @@
         return;
       }
       btn.disabled = true;
-      btn.textContent = "Looking…";
+      btn.textContent = "Looking\u2026";
       msg.textContent = "";
       try {
         const res = await fetch(DISTRICT_URL, {
