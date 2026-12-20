@@ -15,7 +15,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Check account id
+        env:
+          A: ${{ secrets.CF_ACCOUNT_ID }}
+        run: echo "secret account id starts with ${A:0:4}, length ${#A}"
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
