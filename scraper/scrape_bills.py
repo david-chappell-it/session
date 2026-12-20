@@ -38,11 +38,12 @@ OUT_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / f"bills_{S
 KEEP = ("summary", "summary_model", "summary_source_hash", "summary_at")
 
 
-def fetch(url, delay=0.5):
+def fetch(url, delay=0.5, binary=False):
     time.sleep(delay)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        raw = resp.read()
+    return raw if binary else raw.decode("utf-8", errors="replace")
 
 
 def slug_for(label):
@@ -85,36 +86,59 @@ def provisions(raw):
 STAFF = ("Legislative Fiscal", "Version Sponsor", "Released")
 
 
-def stage_for(d):
-    owner = ""
-    for a in d.get("actionHistoryList") or []:
-        if a.get("actionClass") == "F" or a.get("owner", "").startswith(STAFF):
-            continue
-        owner = a.get("owner") or owner
-    owner = owner or d.get("lastActionOwner") or ""
-    chamber = "H" if owner.startswith("House") or owner == "Clerk of the House" else (
-        "S" if owner.startswith("Senate") else "")
+def chamber_of(owner):
+    if owner.startswith("House") or owner == "Clerk of the House" or owner.endswith("in the House"):
+        return "H"
+    if owner.startswith("Senate") or owner.endswith("in the Senate"):
+        return "S"
+    return ""
 
-    if "file for bills not passed" in owner:
+
+# Steps every bill can take. The page draws these as a row of arrows.
+#  0 numbered and public   1 origin Rules   2 origin committee   3 origin floor
+#  4 second chamber committee   5 second chamber floor   6 governor   7 law
+def stage_for(d, bill_id):
+    origin = "S" if bill_id.startswith("S") else "H"
+    step, owner, status, status_date, dead = 0, "", "", "", False
+    for a in d.get("actionHistoryList") or []:
+        own = a.get("owner") or ""
+        if a.get("actionClass") == "F" or own.startswith(STAFF):
+            continue
+        owner = own or owner
+        status, status_date = plain(a.get("description")), (a.get("actionDate") or "")[:10]
+        c = chamber_of(own)
+        if "file for bills not passed" in own:
+            dead = True
+        elif own.startswith("Lieutenant Governor"):
+            step = max(step, 7)
+        elif "Governor" in own or "Enrolling" in own:
+            step = max(step, 6)
+        elif c and c != origin:
+            step = max(step, 5 if "Calendar" in own else 4)
+        elif c == origin:
+            if own.endswith("Rules Committee"):
+                step = max(step, 1)
+            elif "Committee" in own and own != "Conference Committee":
+                step = max(step, 2)
+            elif "Calendar" in own:
+                step = max(step, 3)
+
+    # Which body votes next, so the page knows who to call.
+    where = chamber_of(owner) or origin
+    if dead:
         kind = "dead"
-    elif owner.startswith("Lieutenant Governor"):
+    elif step == 7:
         kind = "law"
-    elif "Governor" in owner or "Enrolling" in owner:
+    elif step == 6:
         kind = "governor"
-    elif owner == "Conference Committee":
-        kind = "floor"
-    elif "Committee" in owner:
+    elif owner.endswith("Committee") and owner != "Conference Committee":
         kind = "committee"
-    elif "Calendar" in owner or owner in ("House Speaker", "Senate President"):
+    elif "Calendar" in owner or owner in ("House Speaker", "Senate President", "Conference Committee"):
         kind = "floor"
-    elif owner in ("Clerk of the House", "Senate Secretary") or owner.startswith("Waiting for Introduction"):
-        kind = "introduced"
-        if owner.endswith("House"):
-            chamber = "H"
-        elif owner.endswith("Senate"):
-            chamber = "S"
     else:
-        kind = "drafting"  # numbered, not yet read in
+        # numbered, or received by the clerk/secretary: Rules decides where it goes
+        kind = "committee"
+        owner = ("House" if where == "H" else "Senate") + " Rules Committee"
 
     hearing = None
     for g in d.get("agendaList") or []:
@@ -122,10 +146,11 @@ def stage_for(d):
             hearing = {"date": g.get("mtgDate", "")[:16], "place": g.get("mtgPlace", ""),
                        "committee": g.get("committeeName", ""), "committee_id": g.get("committeeID", "")}
             break
-    return {"kind": kind, "chamber": chamber, "place": owner, "hearing": hearing}
+    return {"kind": kind, "chamber": where, "origin": origin, "step": step, "place": owner,
+            "status": status or "Not yet numbered", "status_date": status_date, "hearing": hearing}
 
 
-def parse_detail(d):
+def parse_detail(d, bill_id):
     versions = d.get("billVersionList") or []
     active = next((v for v in versions if v.get("activeVersion")), versions[-1] if versions else {})
     return {
@@ -136,8 +161,45 @@ def parse_detail(d):
         "subjects": [s["description"] for s in active.get("subjectList") or [] if s.get("description")],
         "last_action": plain(d.get("lastAction")),
         "last_action_date": d.get("lastActionDate") or "",
-        "stage": stage_for(d),
+        "stage": stage_for(d, bill_id),
+        "sections": len(active.get("sectionAffectedList") or []),
+        "doc_url": next((BASE + x["url"] for x in active.get("billDocs") or [] if x.get("url", "").endswith(".xml")), ""),
+        "fiscal_note_url": next((x["url"] for x in active.get("billDocs") or [] if x.get("fileType") == "PubFN" and x.get("url", "").endswith(".html")), ""),
     }
+
+
+def text_stats(bill, prev):
+    """Word count of the bill text, plus the first part of it for search.
+    The XML only changes with a new version, so reuse the old count when the URL is the same."""
+    if prev.get("doc_url") == bill.get("doc_url") and prev.get("words", 0) > 50:
+        return {"words": prev["words"]}
+    if not bill.get("doc_url"):
+        return {}
+    raw = fetch(bill["doc_url"].replace(" ", "%20"), 0.3, binary=True)
+    enc = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
+    text = raw.decode(enc, errors="replace")
+    return {"words": len(plain(text).split())}
+
+
+def add_sponsor_party(bills):
+    """'Rep. Gricius, S.' -> R/D/I, from the 2027 seed and le.utah.gov's roster."""
+    people = []
+    seed = Path(__file__).resolve().parent / "seed_2027.json"
+    if seed.exists():
+        people += [(p["chamber"], p["name"], p["party"]) for p in json.loads(seed.read_text(encoding="utf-8"))["legislators"]]
+    try:
+        people += [(p["house"], p["formatName"], p["party"]) for p in json.loads(fetch(BASE + "/data/legislators.json", 0))["legislators"]]
+    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+        pass
+    for b in bills:
+        m = re.match(r"(Rep|Sen)\.\s+([^,]+),\s*(\S)?", b.get("sponsor", ""))
+        if not m:
+            continue
+        ch, lastname, init = ("S" if m[1] == "Sen" else "H"), m[2].strip().split()[-1].lower(), (m[3] or "").lower()
+        hits = {p[2] for p in people if p[0] == ch and p[1].split()[-1].lower() == lastname
+                and (not init or p[1][0].lower() == init)}
+        if len(hits) == 1:
+            b["sponsor_party"] = hits.pop()
 
 
 def main():
@@ -168,18 +230,22 @@ def main():
         unchanged = prev.get("legislature_updated") == bill["legislature_updated"] and "stage" in prev
         if args.no_detail or (unchanged and args.quick):
             for k in ("description", "provisions", "appropriations", "floor_sponsor",
-                      "subjects", "last_action", "last_action_date", "stage"):
+                      "subjects", "last_action", "last_action_date", "stage",
+                      "sections", "doc_url", "fiscal_note_url", "words"):
                 if k in prev:
                     bill[k] = prev[k]
             continue
         try:
-            bill.update(parse_detail(json.loads(fetch(DETAIL_URL.format(session=SESSION, id=bill["id"])))))
+            bill.update(parse_detail(json.loads(fetch(DETAIL_URL.format(session=SESSION, id=bill["id"]))), bill["id"]))
+            bill.update(text_stats(bill, prev))
             fetched += 1
         except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as err:
             print(f"  {bill['id']}: detail fetch failed ({err}), keeping old data", file=sys.stderr)
             for k in ("description", "provisions", "subjects", "stage"):
                 if k in prev:
                     bill[k] = prev[k]
+
+    add_sponsor_party(bills)
 
     payload = {
         "session": SESSION,
