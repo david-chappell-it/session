@@ -40,6 +40,7 @@ jobs:
           else
             python3 scraper/summarize.py
           fi
+          if [ -n "$CF_API_TOKEN" ]; then python3 scraper/embed.py; fi
 
       - name: Commit data if it changed
         run: |

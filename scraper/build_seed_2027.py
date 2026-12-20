@@ -72,6 +72,7 @@ def attach_contact(seats, le):
         p = hits[0] if len(hits) == 1 else None
         s["id"] = p["id"] if p else f"NEW-{s['chamber']}{s['district']}"
         s["phone"] = (p.get("cell") or p.get("workPhone") or p.get("homePhone") or "") if p else ""
+        s["can_text"] = bool(p and p.get("cell"))
         s["email"] = p.get("email", "") if p else ""
         s["image"] = p.get("image", "") if p else ""
         s["new"] = p is None

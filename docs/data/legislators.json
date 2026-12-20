@@ -1,6 +1,6 @@
 {
  "source": "house.utleg.gov + senate.utah.gov 2027 assignments; contact info from le.utah.gov",
- "scraped_at": "2026-12-20T02:37:20+00:00",
+ "scraped_at": "2026-12-20T08:43:28+00:00",
  "legislators": [
   {
    "chamber": "H",
@@ -9,6 +9,7 @@
    "party": "R",
    "id": "PETERT",
    "phone": "435-720-3516",
+   "can_text": true,
    "email": "tpeterson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PETERT.jpg",
    "new": false
@@ -20,6 +21,7 @@
    "party": "R",
    "id": "PETERM",
    "phone": "435-770-6925",
+   "can_text": true,
    "email": "mpetersen@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PETERM.jpg",
    "new": false
@@ -31,6 +33,7 @@
    "party": "I",
    "id": "NEW-H3",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -42,6 +45,7 @@
    "party": "D",
    "id": "NEW-H4",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -53,6 +57,7 @@
    "party": "R",
    "id": "SNIDEC",
    "phone": "435-770-4081",
+   "can_text": true,
    "email": "csnider@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SNIDEC.jpg",
    "new": false
@@ -64,6 +69,7 @@
    "party": "R",
    "id": "BISHORW",
    "phone": "801-538-1029",
+   "can_text": false,
    "email": "rbishop@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/BISHORW.jpg",
    "new": false
@@ -75,6 +81,7 @@
    "party": "R",
    "id": "WILCORD",
    "phone": "385-600-3306",
+   "can_text": true,
    "email": "ryanwilcox@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WILCORD.jpg",
    "new": false
@@ -86,6 +93,7 @@
    "party": "D",
    "id": "NEW-H8",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -97,6 +105,7 @@
    "party": "D",
    "id": "NEW-H9",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -108,6 +117,7 @@
    "party": "D",
    "id": "NEW-H10",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -119,6 +129,7 @@
    "party": "R",
    "id": "HALLK",
    "phone": "801-834-3059",
+   "can_text": true,
    "email": "khall@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/HALLK.jpg",
    "new": false
@@ -130,6 +141,7 @@
    "party": "R",
    "id": "SCHULM",
    "phone": "",
+   "can_text": false,
    "email": "mikeschultz@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SCHULM.jpg",
    "new": false
@@ -141,6 +153,7 @@
    "party": "R",
    "id": "NEW-H13",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -152,6 +165,7 @@
    "party": "R",
    "id": "NEW-H14",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -163,6 +177,7 @@
    "party": "R",
    "id": "DEFAYA",
    "phone": "801-793-8944",
+   "can_text": true,
    "email": "adefay@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/DEFAYA.jpg",
    "new": false
@@ -174,6 +189,7 @@
    "party": "R",
    "id": "NEW-H16",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -185,6 +201,7 @@
    "party": "R",
    "id": "NEW-H17",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -196,6 +213,7 @@
    "party": "R",
    "id": "CUTLEP",
    "phone": "801-923-4618",
+   "can_text": true,
    "email": "pcutler@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/CUTLEP.jpg",
    "new": false
@@ -207,6 +225,7 @@
    "party": "R",
    "id": "WARDR",
    "phone": "",
+   "can_text": false,
    "email": "rayward@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WARDR.jpg",
    "new": false
@@ -218,6 +237,7 @@
    "party": "D",
    "id": "NEW-H20",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -229,6 +249,7 @@
    "party": "D",
    "id": "NEW-H21",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -240,6 +261,7 @@
    "party": "D",
    "id": "DAILEJ",
    "phone": "385-321-7827",
+   "can_text": true,
    "email": "jdprovost@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/DAILEJ.jpg",
    "new": false
@@ -251,6 +273,7 @@
    "party": "D",
    "id": "NGUYEH",
    "phone": "801-538-1029",
+   "can_text": true,
    "email": "hnguyen@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/NGUYEH.jpg",
    "new": false
@@ -262,6 +285,7 @@
    "party": "D",
    "id": "MILLGR",
    "phone": "801-520-0099",
+   "can_text": true,
    "email": "gmiller@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MILLGR.jpg",
    "new": false
@@ -273,6 +297,7 @@
    "party": "D",
    "id": "ROMERAY",
    "phone": "801-538-1408",
+   "can_text": true,
    "email": "angelaromero@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ROMERAY.jpg",
    "new": false
@@ -284,6 +309,7 @@
    "party": "D",
    "id": "NEW-H26",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -295,6 +321,7 @@
    "party": "D",
    "id": "NEW-H27",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -306,6 +333,7 @@
    "party": "R",
    "id": "PECKNI",
    "phone": "801-834-5495",
+   "can_text": true,
    "email": "npeck@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PECKNI.jpg",
    "new": false
@@ -317,6 +345,7 @@
    "party": "R",
    "id": "NEW-H29",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -328,6 +357,7 @@
    "party": "D",
    "id": "FITISJ",
    "phone": "801-633-4546",
+   "can_text": true,
    "email": "jfitisemanu@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/FITISJ.jpg",
    "new": false
@@ -339,6 +369,7 @@
    "party": "D",
    "id": "MAUGAV",
    "phone": "801-573-8279",
+   "can_text": true,
    "email": "vmauga@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MAUGAV.jpg",
    "new": false
@@ -350,6 +381,7 @@
    "party": "D",
    "id": "HAYESS",
    "phone": "801-657-0395",
+   "can_text": true,
    "email": "shayes@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/HAYESS.jpg",
    "new": false
@@ -361,6 +393,7 @@
    "party": "D",
    "id": "OWENSDO",
    "phone": "385-499-3761",
+   "can_text": true,
    "email": "dougowens@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/OWENSDO.jpg",
    "new": false
@@ -372,6 +405,7 @@
    "party": "D",
    "id": "NEW-H34",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -383,6 +417,7 @@
    "party": "D",
    "id": "DOMINR",
    "phone": "801-419-3283",
+   "can_text": true,
    "email": "rdominguez@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/DOMINR.jpg",
    "new": false
@@ -394,6 +429,7 @@
    "party": "D",
    "id": "NEW-H36",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -405,6 +441,7 @@
    "party": "D",
    "id": "MATTHA",
    "phone": "801-538-1029",
+   "can_text": true,
    "email": "amatthews@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MATTHA.jpg",
    "new": false
@@ -416,6 +453,7 @@
    "party": "I",
    "id": "NEW-H38",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -427,6 +465,7 @@
    "party": "D",
    "id": "NEW-H39",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -438,6 +477,7 @@
    "party": "D",
    "id": "STODDA",
    "phone": "385-256-3281",
+   "can_text": true,
    "email": "astoddard@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/STODDA.jpg",
    "new": false
@@ -449,6 +489,7 @@
    "party": "D",
    "id": "ARTHUJ",
    "phone": "801-518-3407",
+   "can_text": true,
    "email": "jarthur@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ARTHUJ.jpg",
    "new": false
@@ -460,6 +501,7 @@
    "party": "D",
    "id": "NEW-H42",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -471,6 +513,7 @@
    "party": "D",
    "id": "NEW-H43",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -482,6 +525,7 @@
    "party": "D",
    "id": "NEW-H44",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -493,6 +537,7 @@
    "party": "R",
    "id": "MILLET",
    "phone": "(801) 707-5768",
+   "can_text": true,
    "email": "tmiller@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MILLET.jpg",
    "new": false
@@ -504,6 +549,7 @@
    "party": "R",
    "id": "ROBERC",
    "phone": "",
+   "can_text": false,
    "email": "croberts@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ROBERC.jpg",
    "new": false
@@ -515,6 +561,7 @@
    "party": "R",
    "id": "STRONMA",
    "phone": "385-275-5682",
+   "can_text": true,
    "email": "mstrong@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/STRONMA.jpg",
    "new": false
@@ -526,6 +573,7 @@
    "party": "R",
    "id": "NEW-H48",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -537,6 +585,7 @@
    "party": "R",
    "id": "PIERUC",
    "phone": "385-414-1488",
+   "can_text": true,
    "email": "cpierucci@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PIERUC.jpg",
    "new": false
@@ -548,6 +597,7 @@
    "party": "R",
    "id": "GRICIS",
    "phone": "801-901-8251",
+   "can_text": true,
    "email": "sgricius@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/GRICIS.jpg",
    "new": false
@@ -559,6 +609,7 @@
    "party": "R",
    "id": "LHANSEN",
    "phone": "385-418-9942",
+   "can_text": true,
    "email": "lhansen@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/LHANSEN.jpg",
    "new": false
@@ -570,6 +621,7 @@
    "party": "R",
    "id": "MALOYC",
    "phone": "801-477-0019",
+   "can_text": true,
    "email": "corymaloy@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MALOYC.jpg",
    "new": false
@@ -581,6 +633,7 @@
    "party": "R",
    "id": "CHRISKJ",
    "phone": "801-592-5709",
+   "can_text": true,
    "email": "kchristofferson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/CHRISKJ.jpg",
    "new": false
@@ -592,6 +645,7 @@
    "party": "R",
    "id": "CHEVRK",
    "phone": "801-520-6773",
+   "can_text": true,
    "email": "kchevrier@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/CHEVRK.jpg",
    "new": false
@@ -603,6 +657,7 @@
    "party": "R",
    "id": "HAWKIJ",
    "phone": "801-368-2534",
+   "can_text": true,
    "email": "jhawkins@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/HAWKIJ.jpg",
    "new": false
@@ -614,6 +669,7 @@
    "party": "R",
    "id": "PETERVL",
    "phone": "801-224-4473",
+   "can_text": false,
    "email": "vpeterson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PETERVL.jpg",
    "new": false
@@ -625,6 +681,7 @@
    "party": "R",
    "id": "ABBOTN",
    "phone": "385-358-3269",
+   "can_text": true,
    "email": "nabbott@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ABBOTN.jpg",
    "new": false
@@ -636,6 +693,7 @@
    "party": "R",
    "id": "SHALLD",
    "phone": "801-214-5989",
+   "can_text": true,
    "email": "dshallenberger@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SHALLD.jpg",
    "new": false
@@ -647,6 +705,7 @@
    "party": "D",
    "id": "NEW-H59",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -658,6 +717,7 @@
    "party": "R",
    "id": "PACEG",
    "phone": "801-835-8860",
+   "can_text": true,
    "email": "gpace@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PACEG.jpg",
    "new": false
@@ -669,6 +729,7 @@
    "party": "R",
    "id": "SHEPHL",
    "phone": "801-903-8998",
+   "can_text": true,
    "email": "lshepherd@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SHEPHL.jpg",
    "new": false
@@ -680,6 +741,7 @@
    "party": "D",
    "id": "NEW-H62",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -691,6 +753,7 @@
    "party": "R",
    "id": "WHYTESL",
    "phone": "385-271-8435",
+   "can_text": true,
    "email": "swhyte@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WHYTESL.jpg",
    "new": false
@@ -702,6 +765,7 @@
    "party": "R",
    "id": "LARSOJ",
    "phone": "801-573-7204",
+   "can_text": true,
    "email": "jlarson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/LARSOJ.jpg",
    "new": false
@@ -713,6 +777,7 @@
    "party": "R",
    "id": "WELTOD",
    "phone": "385-977-3870",
+   "can_text": true,
    "email": "dwelton@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WELTOD.jpg",
    "new": false
@@ -724,6 +789,7 @@
    "party": "R",
    "id": "SHELLT",
    "phone": "(435) 691-6000",
+   "can_text": true,
    "email": "tshelley@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SHELLT.jpg",
    "new": false
@@ -735,6 +801,7 @@
    "party": "R",
    "id": "NEW-H67",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -746,6 +813,7 @@
    "party": "R",
    "id": "CHEWSH",
    "phone": "435-630-0221",
+   "can_text": true,
    "email": "scottchew@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/CHEWSH.jpg",
    "new": false
@@ -757,6 +825,7 @@
    "party": "R",
    "id": "MONSOL",
    "phone": "801-834-5270",
+   "can_text": true,
    "email": "lmonson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MONSOL.jpg",
    "new": false
@@ -768,6 +837,7 @@
    "party": "R",
    "id": "ALBRECR",
    "phone": "435-979-6578",
+   "can_text": true,
    "email": "carlalbrecht@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ALBRECR.jpg",
    "new": false
@@ -779,6 +849,7 @@
    "party": "R",
    "id": "SHIPPRP",
    "phone": "435-590-1073",
+   "can_text": true,
    "email": "rshipp@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SHIPPRP.jpg",
    "new": false
@@ -790,6 +861,7 @@
    "party": "R",
    "id": "ELISOJ",
    "phone": "801-657-1006",
+   "can_text": true,
    "email": "jelison@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ELISOJ.jpg",
    "new": false
@@ -801,6 +873,7 @@
    "party": "R",
    "id": "JACKC",
    "phone": "435-301-4878",
+   "can_text": true,
    "email": "cjack@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/JACKC.jpg",
    "new": false
@@ -812,6 +885,7 @@
    "party": "R",
    "id": "WALTER",
    "phone": "435-627-5720",
+   "can_text": true,
    "email": "nwalter@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WALTER.jpg",
    "new": false
@@ -823,6 +897,7 @@
    "party": "R",
    "id": "BROOKW",
    "phone": "801-520-3898",
+   "can_text": true,
    "email": "wbrooks@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/BROOKW.jpg",
    "new": false
@@ -834,6 +909,7 @@
    "party": "R",
    "id": "SANDASD",
    "phone": "435-279-7551",
+   "can_text": true,
    "email": "ssandall@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/SANDASD.jpg",
    "new": false
@@ -845,6 +921,7 @@
    "party": "R",
    "id": "WILSOCH",
    "phone": "435-770-2861",
+   "can_text": true,
    "email": "cwilson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WILSOCH.jpg",
    "new": false
@@ -856,6 +933,7 @@
    "party": "R",
    "id": "JOHNSJD",
    "phone": "385-272-7428",
+   "can_text": true,
    "email": "jjohnson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/JOHNSJD.jpg",
    "new": false
@@ -867,6 +945,7 @@
    "party": "R",
    "id": "MUSSECR",
    "phone": "801-941-6188",
+   "can_text": true,
    "email": "cmusselman@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MUSSECR.jpg",
    "new": false
@@ -878,6 +957,7 @@
    "party": "D",
    "id": "NEW-S5",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -889,6 +969,7 @@
    "party": "R",
    "id": "NEW-S6",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -900,6 +981,7 @@
    "party": "R",
    "id": "NEW-S7",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -911,6 +993,7 @@
    "party": "R",
    "id": "WEILET",
    "phone": "801-599-9823",
+   "can_text": true,
    "email": "tweiler@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WEILET.jpg",
    "new": false
@@ -922,6 +1005,7 @@
    "party": "D",
    "id": "PLUMBJ",
    "phone": "801-870-0228",
+   "can_text": true,
    "email": "jplumb@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PLUMBJ.jpg",
    "new": false
@@ -933,6 +1017,7 @@
    "party": "D",
    "id": "ESCAML",
    "phone": "801-550-6434",
+   "can_text": true,
    "email": "lescamilla@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/ESCAML.jpg",
    "new": false
@@ -944,6 +1029,7 @@
    "party": "R",
    "id": "NEW-S11",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -955,6 +1041,7 @@
    "party": "D",
    "id": "KWANK",
    "phone": "385-249-0683",
+   "can_text": true,
    "email": "kkwan@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/KWANK.jpg",
    "new": false
@@ -966,6 +1053,7 @@
    "party": "D",
    "id": "NEW-S13",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -977,6 +1065,7 @@
    "party": "D",
    "id": "PITCHS",
    "phone": "385-272-8032",
+   "can_text": true,
    "email": "spitcher@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/PITCHS.jpg",
    "new": false
@@ -988,6 +1077,7 @@
    "party": "D",
    "id": "RIEBEK",
    "phone": "801-599-5753",
+   "can_text": true,
    "email": "kriebe@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/RIEBEK.jpg",
    "new": false
@@ -999,6 +1089,7 @@
    "party": "R",
    "id": "HARPEWA",
    "phone": "801-566-5466",
+   "can_text": false,
    "email": "wharper@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/HARPEWA.jpg",
    "new": false
@@ -1010,6 +1101,7 @@
    "party": "R",
    "id": "FILLML",
    "phone": "801-548-0144",
+   "can_text": true,
    "email": "lfillmore@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/FILLML.jpg",
    "new": false
@@ -1021,6 +1113,7 @@
    "party": "R",
    "id": "FIEFID",
    "phone": "385-312-0050",
+   "can_text": true,
    "email": "dfiefia@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/FIEFID.jpg",
    "new": false
@@ -1032,6 +1125,7 @@
    "party": "D",
    "id": "NEW-S19",
    "phone": "",
+   "can_text": false,
    "email": "",
    "image": "",
    "new": true
@@ -1043,6 +1137,7 @@
    "party": "R",
    "id": "WINTER",
    "phone": "435-299-8531",
+   "can_text": true,
    "email": "rwinterton@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/WINTER.jpg",
    "new": false
@@ -1054,6 +1149,7 @@
    "party": "R",
    "id": "BRAMMB",
    "phone": "801-709-1790",
+   "can_text": true,
    "email": "bbrammer@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/BRAMMB.jpg",
    "new": false
@@ -1065,6 +1161,7 @@
    "party": "R",
    "id": "BALDEH",
    "phone": "385-910-3237",
+   "can_text": true,
    "email": "hbalderree@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/BALDEH.jpg",
    "new": false
@@ -1076,6 +1173,7 @@
    "party": "R",
    "id": "GROVEK",
    "phone": "801-319-0170",
+   "can_text": true,
    "email": "keithgrover@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/GROVEK.jpg",
    "new": false
@@ -1087,6 +1185,7 @@
    "party": "R",
    "id": "STRATKJ",
    "phone": "801-836-6010",
+   "can_text": true,
    "email": "kstratton@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/STRATKJ.jpg",
    "new": false
@@ -1098,6 +1197,7 @@
    "party": "R",
    "id": "MCKELMK",
    "phone": "801-210-1495",
+   "can_text": true,
    "email": "mmckell@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/MCKELMK.jpg",
    "new": false
@@ -1109,6 +1209,7 @@
    "party": "R",
    "id": "HINKIDP",
    "phone": "4357492828",
+   "can_text": true,
    "email": "dhinkins@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/HINKIDP.jpg",
    "new": false
@@ -1120,6 +1221,7 @@
    "party": "R",
    "id": "OWENSD",
    "phone": "435-851-1284",
+   "can_text": true,
    "email": "derrinowens@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/OWENSD.jpg",
    "new": false
@@ -1131,6 +1233,7 @@
    "party": "R",
    "id": "VICKEEJ",
    "phone": "435-817-5565",
+   "can_text": true,
    "email": "evickers@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/VICKEEJ.jpg",
    "new": false
@@ -1142,6 +1245,7 @@
    "party": "R",
    "id": "IPSONDL",
    "phone": "435-817-5281",
+   "can_text": true,
    "email": "dipson@le.utah.gov",
    "image": "https://le.utah.gov/images/legislator/IPSONDL.jpg",
    "new": false

@@ -47,6 +47,7 @@ def from_le():
         "district": int(p["district"]),
         "party": p.get("party", ""),
         "phone": phone_for(p),
+        "can_text": bool(p.get("cell")),
         "email": p.get("email", ""),
         "image": p.get("image", ""),
     } for p in get(LEG_URL)["legislators"]]

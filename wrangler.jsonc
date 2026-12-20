@@ -1,0 +1,14 @@
+// Cloudflare Worker for the bill board: optional accounts, shared yea/nay
+// counts and the AI search box. Workers Builds deploys it on every push to main.
+// The D1 database has no id on purpose: wrangler 4.45+ creates it on first deploy.
+{
+  "name": "session",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "session-board" }],
+  "ai": { "binding": "AI" },
+  "vars": {
+    "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
+    "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+  }
+}

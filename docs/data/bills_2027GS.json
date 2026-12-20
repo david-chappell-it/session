@@ -1,7 +1,7 @@
 {
   "session": "2027GS",
   "source": "https://le.utah.gov/billlist.jsp?session=2027GS",
-  "scraped_at": "2026-12-20T02:32:26+00:00",
+  "scraped_at": "2026-12-20T08:40:37+00:00",
   "count": 220,
   "bills": [
     {
@@ -29,11 +29,20 @@
       "last_action": "",
       "last_action_date": "",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0011.xml",
+      "fiscal_note_url": "",
+      "words": 271,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0012",
@@ -65,11 +74,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0012.xml",
+      "fiscal_note_url": "",
+      "words": 8635,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0013",
@@ -99,11 +117,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 13,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0013.xml",
+      "fiscal_note_url": "",
+      "words": 417,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0014",
@@ -133,11 +160,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0014.xml",
+      "fiscal_note_url": "",
+      "words": 392,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0015",
@@ -168,11 +204,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 7,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0015.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0015.fn.html",
+      "words": 5115,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0016",
@@ -207,11 +252,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0016.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0016.fn.html",
+      "words": 8303,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0017",
@@ -246,11 +300,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0017.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0017.fn.html",
+      "words": 729,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0018",
@@ -282,11 +345,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0018.xml",
+      "fiscal_note_url": "",
+      "words": 1723,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0019",
@@ -320,11 +392,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 11,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0019.xml",
+      "fiscal_note_url": "",
+      "words": 5342,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0020",
@@ -363,11 +444,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0020.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0020.fn.html",
+      "words": 1593,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0021",
@@ -398,11 +488,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 8,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0021.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0021.fn.html",
+      "words": 8854,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0022",
@@ -434,11 +533,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0022.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0022.fn.html",
+      "words": 370,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0023",
@@ -487,11 +595,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 21,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0023.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0023.fn.html",
+      "words": 15261,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0024",
@@ -519,11 +636,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0024.xml",
+      "fiscal_note_url": "",
+      "words": 614,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0025",
@@ -555,11 +681,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0025.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0025.fn.html",
+      "words": 2299,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0026",
@@ -605,11 +740,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 27,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0026.xml",
+      "fiscal_note_url": "",
+      "words": 18677,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0027",
@@ -638,11 +782,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0027.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0027.fn.html",
+      "words": 1662,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0028",
@@ -671,11 +824,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0028.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0028.fn.html",
+      "words": 454,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0029",
@@ -708,11 +870,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0029.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0029.fn.html",
+      "words": 1680,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0030",
@@ -744,11 +915,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0030.xml",
+      "fiscal_note_url": "",
+      "words": 360,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0031",
@@ -776,11 +956,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0031.xml",
+      "fiscal_note_url": "",
+      "words": 492,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0032",
@@ -818,11 +1007,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0032.xml",
+      "fiscal_note_url": "",
+      "words": 4474,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0033",
@@ -862,11 +1060,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 6,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0033.xml",
+      "fiscal_note_url": "",
+      "words": 3411,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0034",
@@ -900,11 +1107,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0034.xml",
+      "fiscal_note_url": "",
+      "words": 313,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0035",
@@ -961,11 +1177,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 175,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0035.xml",
+      "fiscal_note_url": "",
+      "words": 91035,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0036",
@@ -1006,11 +1231,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0036.xml",
+      "fiscal_note_url": "",
+      "words": 6933,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0037",
@@ -1057,11 +1291,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 10,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0037.xml",
+      "fiscal_note_url": "",
+      "words": 6710,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0038",
@@ -1092,11 +1335,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0038.xml",
+      "fiscal_note_url": "",
+      "words": 954,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0039",
@@ -1141,11 +1393,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0039.xml",
+      "fiscal_note_url": "",
+      "words": 11692,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0040",
@@ -1187,11 +1448,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 5,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0040.xml",
+      "fiscal_note_url": "",
+      "words": 8832,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0041",
@@ -1222,11 +1492,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0041.xml",
+      "fiscal_note_url": "",
+      "words": 1349,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0042",
@@ -1258,11 +1537,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0042.xml",
+      "fiscal_note_url": "",
+      "words": 1948,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0043",
@@ -1306,11 +1594,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 16,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0043.xml",
+      "fiscal_note_url": "",
+      "words": 26941,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0044",
@@ -1338,11 +1635,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 107,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0044.xml",
+      "fiscal_note_url": "",
+      "words": 78202,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0045",
@@ -1387,11 +1693,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 22,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0045.xml",
+      "fiscal_note_url": "",
+      "words": 20944,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0046",
@@ -1424,11 +1739,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0046.xml",
+      "fiscal_note_url": "",
+      "words": 2051,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0047",
@@ -1455,11 +1779,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0047.xml",
+      "fiscal_note_url": "",
+      "words": 189,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0048",
@@ -1487,11 +1820,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0048.xml",
+      "fiscal_note_url": "",
+      "words": 2248,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0049",
@@ -1536,11 +1878,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0049.xml",
+      "fiscal_note_url": "",
+      "words": 4117,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0050",
@@ -1569,11 +1920,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0050.xml",
+      "fiscal_note_url": "",
+      "words": 1170,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0051",
@@ -1615,11 +1975,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0051.xml",
+      "fiscal_note_url": "",
+      "words": 2467,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0052",
@@ -1657,11 +2026,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0052.xml",
+      "fiscal_note_url": "",
+      "words": 1547,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0053",
@@ -1689,11 +2067,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0053.xml",
+      "fiscal_note_url": "",
+      "words": 774,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0054",
@@ -1724,11 +2111,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0054.xml",
+      "fiscal_note_url": "",
+      "words": 286,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0055",
@@ -1758,11 +2154,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0055.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0055.fn.html",
+      "words": 4720,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0056",
@@ -1798,11 +2203,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0056.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0056.fn.html",
+      "words": 2025,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0057",
@@ -1832,11 +2246,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0057.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0057.fn.html",
+      "words": 359,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0058",
@@ -1876,11 +2299,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0058.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0058.fn.html",
+      "words": 2119,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0059",
@@ -1909,11 +2341,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0059.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0059.fn.html",
+      "words": 524,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0060",
@@ -1951,11 +2392,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0060.xml",
+      "fiscal_note_url": "",
+      "words": 451,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0061",
@@ -1986,11 +2436,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0061.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0061.fn.html",
+      "words": 466,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0062",
@@ -2018,11 +2477,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0062.xml",
+      "fiscal_note_url": "",
+      "words": 441,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0063",
@@ -2054,11 +2522,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0063.xml",
+      "fiscal_note_url": "",
+      "words": 669,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0064",
@@ -2088,11 +2565,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0064.xml",
+      "fiscal_note_url": "",
+      "words": 164,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0065",
@@ -2132,11 +2618,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 47,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0065.xml",
+      "fiscal_note_url": "",
+      "words": 17541,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0066",
@@ -2168,11 +2663,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0066.xml",
+      "fiscal_note_url": "",
+      "words": 2196,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0067",
@@ -2203,11 +2707,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0067.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0067.fn.html",
+      "words": 861,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0068",
@@ -2247,11 +2760,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 16,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0068.xml",
+      "fiscal_note_url": "",
+      "words": 18332,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0069",
@@ -2280,11 +2802,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0069.xml",
+      "fiscal_note_url": "",
+      "words": 1719,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0070",
@@ -2327,11 +2858,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0070.xml",
+      "fiscal_note_url": "",
+      "words": 5171,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0071",
@@ -2361,11 +2901,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0071.xml",
+      "fiscal_note_url": "",
+      "words": 928,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0072",
@@ -2401,11 +2950,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 11,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0072.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0072.fn.html",
+      "words": 12198,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0073",
@@ -2443,11 +3001,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0073.xml",
+      "fiscal_note_url": "",
+      "words": 1550,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0074",
@@ -2482,11 +3049,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0074.xml",
+      "fiscal_note_url": "",
+      "words": 2004,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0075",
@@ -2518,11 +3094,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0075.xml",
+      "fiscal_note_url": "",
+      "words": 1413,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0076",
@@ -2555,11 +3140,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0076.xml",
+      "fiscal_note_url": "",
+      "words": 471,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0077",
@@ -2589,11 +3183,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0077.xml",
+      "fiscal_note_url": "",
+      "words": 467,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0078",
@@ -2624,11 +3227,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0078.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0078.fn.html",
+      "words": 514,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0079",
@@ -2665,11 +3277,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0079.xml",
+      "fiscal_note_url": "",
+      "words": 1912,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0080",
@@ -2701,11 +3322,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0080.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0080.fn.html",
+      "words": 1454,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0081",
@@ -2733,11 +3363,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0081.xml",
+      "fiscal_note_url": "",
+      "words": 655,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0082",
@@ -2768,11 +3407,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 91,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0082.xml",
+      "fiscal_note_url": "",
+      "words": 58040,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0083",
@@ -2802,11 +3450,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0083.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0083.fn.html",
+      "words": 120,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0084",
@@ -2839,11 +3496,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0084.xml",
+      "fiscal_note_url": "",
+      "words": 2413,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0085",
@@ -2880,11 +3546,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0085.xml",
+      "fiscal_note_url": "",
+      "words": 2691,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0086",
@@ -2923,11 +3598,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 7,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0086.xml",
+      "fiscal_note_url": "",
+      "words": 3437,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0087",
@@ -2969,11 +3653,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 35,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0087.xml",
+      "fiscal_note_url": "",
+      "words": 28772,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0088",
@@ -3002,11 +3695,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0088.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0088.fn.html",
+      "words": 588,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0089",
@@ -3046,11 +3748,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0089.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0089.fn.html",
+      "words": 3044,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0090",
@@ -3084,11 +3795,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 28,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0090.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0090.fn.html",
+      "words": 15312,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0091",
@@ -3118,11 +3838,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0091.xml",
+      "fiscal_note_url": "",
+      "words": 842,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0092",
@@ -3158,11 +3887,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0092.xml",
+      "fiscal_note_url": "",
+      "words": 3067,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0093",
@@ -3192,11 +3930,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0093.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0093.fn.html",
+      "words": 3373,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0094",
@@ -3226,11 +3973,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0094.xml",
+      "fiscal_note_url": "",
+      "words": 177,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0095",
@@ -3264,11 +4020,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0095.xml",
+      "fiscal_note_url": "",
+      "words": 2766,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0096",
@@ -3297,11 +4062,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0096.xml",
+      "fiscal_note_url": "",
+      "words": 2593,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0097",
@@ -3336,11 +4110,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0097.xml",
+      "fiscal_note_url": "",
+      "words": 3832,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0098",
@@ -3377,11 +4160,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 8,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0098.xml",
+      "fiscal_note_url": "",
+      "words": 6408,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0099",
@@ -3414,11 +4206,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0099.xml",
+      "fiscal_note_url": "",
+      "words": 6915,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0100",
@@ -3450,11 +4251,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0100.xml",
+      "fiscal_note_url": "",
+      "words": 729,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0101",
@@ -3484,11 +4294,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0101.xml",
+      "fiscal_note_url": "",
+      "words": 460,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0102",
@@ -3518,11 +4337,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0102.xml",
+      "fiscal_note_url": "",
+      "words": 1783,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0103",
@@ -3552,11 +4380,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0103.xml",
+      "fiscal_note_url": "",
+      "words": 590,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0104",
@@ -3590,11 +4427,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0104.xml",
+      "fiscal_note_url": "",
+      "words": 1107,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0105",
@@ -3628,11 +4474,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0105.xml",
+      "fiscal_note_url": "",
+      "words": 4008,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0106",
@@ -3668,11 +4523,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0106.xml",
+      "fiscal_note_url": "",
+      "words": 1230,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0107",
@@ -3710,11 +4574,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0107.xml",
+      "fiscal_note_url": "",
+      "words": 1200,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0108",
@@ -3742,11 +4615,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0108.xml",
+      "fiscal_note_url": "",
+      "words": 216,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0109",
@@ -3786,11 +4668,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 88,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0109.xml",
+      "fiscal_note_url": "",
+      "words": 42916,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0110",
@@ -3833,11 +4724,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0110.xml",
+      "fiscal_note_url": "",
+      "words": 1928,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0111",
@@ -3867,11 +4767,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0111.xml",
+      "fiscal_note_url": "",
+      "words": 3809,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0112",
@@ -3900,11 +4809,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0112.xml",
+      "fiscal_note_url": "",
+      "words": 927,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0113",
@@ -3959,11 +4877,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 16,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0113.xml",
+      "fiscal_note_url": "",
+      "words": 11879,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0114",
@@ -3994,11 +4921,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 9,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0114.xml",
+      "fiscal_note_url": "",
+      "words": 5421,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0115",
@@ -4028,11 +4964,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 5,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0115.xml",
+      "fiscal_note_url": "",
+      "words": 7566,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0116",
@@ -4071,11 +5016,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0116.xml",
+      "fiscal_note_url": "",
+      "words": 506,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0117",
@@ -4117,11 +5071,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0117.xml",
+      "fiscal_note_url": "",
+      "words": 1832,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0118",
@@ -4160,11 +5123,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0118.xml",
+      "fiscal_note_url": "",
+      "words": 2190,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0119",
@@ -4199,11 +5171,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0119.xml",
+      "fiscal_note_url": "",
+      "words": 2900,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0120",
@@ -4241,11 +5222,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 10,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0120.xml",
+      "fiscal_note_url": "",
+      "words": 3859,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0121",
@@ -4274,11 +5264,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0121.xml",
+      "fiscal_note_url": "",
+      "words": 224,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0122",
@@ -4308,11 +5307,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0122.xml",
+      "fiscal_note_url": "",
+      "words": 3946,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0123",
@@ -4349,11 +5357,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 7,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0123.xml",
+      "fiscal_note_url": "",
+      "words": 2283,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0124",
@@ -4389,11 +5406,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0124.xml",
+      "fiscal_note_url": "",
+      "words": 1594,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0125",
@@ -4432,11 +5458,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0125.xml",
+      "fiscal_note_url": "",
+      "words": 776,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0126",
@@ -4471,11 +5506,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0126.xml",
+      "fiscal_note_url": "",
+      "words": 2837,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0127",
@@ -4506,11 +5550,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0127.xml",
+      "fiscal_note_url": "",
+      "words": 910,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0128",
@@ -4547,11 +5600,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0128.xml",
+      "fiscal_note_url": "",
+      "words": 1686,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0129",
@@ -4580,11 +5642,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0129.xml",
+      "fiscal_note_url": "",
+      "words": 659,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0130",
@@ -4611,11 +5682,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0130.xml",
+      "fiscal_note_url": "",
+      "words": 677,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0131",
@@ -4651,11 +5731,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0131.xml",
+      "fiscal_note_url": "",
+      "words": 1446,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0132",
@@ -4689,11 +5778,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0132.xml",
+      "fiscal_note_url": "",
+      "words": 3606,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0133",
@@ -4724,11 +5822,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0133.xml",
+      "fiscal_note_url": "",
+      "words": 211,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0134",
@@ -4777,11 +5884,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 44,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0134.xml",
+      "fiscal_note_url": "",
+      "words": 19466,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0135",
@@ -4818,11 +5934,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0135.xml",
+      "fiscal_note_url": "",
+      "words": 648,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0136",
@@ -4856,11 +5981,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 5,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0136.xml",
+      "fiscal_note_url": "",
+      "words": 2995,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0137",
@@ -4889,11 +6023,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0137.xml",
+      "fiscal_note_url": "",
+      "words": 2223,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0138",
@@ -4929,11 +6072,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0138.xml",
+      "fiscal_note_url": "",
+      "words": 1786,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0139",
@@ -4966,11 +6118,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0139.xml",
+      "fiscal_note_url": "",
+      "words": 1574,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0140",
@@ -5012,11 +6173,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 9,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0140.xml",
+      "fiscal_note_url": "",
+      "words": 13392,
+      "sponsor_party": "R"
     },
     {
       "id": "HB0141",
@@ -5050,11 +6220,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/18/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-18",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0141.xml",
+      "fiscal_note_url": "",
+      "words": 2037,
+      "sponsor_party": "D"
     },
     {
       "id": "HB0142",
@@ -5079,11 +6258,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/18/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-18",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0142.xml",
+      "fiscal_note_url": "",
+      "words": 1319,
+      "sponsor_party": "R"
     },
     {
       "id": "HCR0001",
@@ -5091,7 +6279,8 @@
       "title": "Concurrent Resolution Authorizing Adult Sentencing and Supervision Length Guidelines and Juvenile Disposition Guidelines",
       "sponsor": "Rep. Abbott, N.",
       "url": "https://le.utah.gov/~2027/bills/static/HCR001.html",
-      "legislature_updated": "Fri, 4 Dec 2026 15:25 -0700"
+      "legislature_updated": "Fri, 4 Dec 2026 15:25 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "HJR0001",
@@ -5099,7 +6288,8 @@
       "title": "Joint Resolution Supporting Devolution of Power from the U.S. Department of Education to the States",
       "sponsor": "Rep. Peck, N.",
       "url": "https://le.utah.gov/~2027/bills/static/HJR001.html",
-      "legislature_updated": "Tue, 8 Dec 2026 12:15 -0700"
+      "legislature_updated": "Tue, 8 Dec 2026 12:15 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "HJR0002",
@@ -5107,7 +6297,8 @@
       "title": "Joint Resolution Celebrating Utah's Dark Skies and Perseid Meteor Shower",
       "sponsor": "Rep. Welton, D.",
       "url": "https://le.utah.gov/~2027/bills/static/HJR002.html",
-      "legislature_updated": "Thu, 10 Dec 2026 12:09 -0700"
+      "legislature_updated": "Thu, 10 Dec 2026 12:09 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "HJR0003",
@@ -5115,7 +6306,8 @@
       "title": "Joint Rules Resolution - Constitutional Review Notes",
       "sponsor": "Rep. Miller, G.",
       "url": "https://le.utah.gov/~2027/bills/static/HJR003.html",
-      "legislature_updated": "Thu, 10 Dec 2026 13:20 -0700"
+      "legislature_updated": "Thu, 10 Dec 2026 13:20 -0700",
+      "sponsor_party": "D"
     },
     {
       "id": "HJR0004",
@@ -5123,7 +6315,8 @@
       "title": "Joint Resolution Amending the Rules of Criminal Procedure",
       "sponsor": "Rep. Miller, G.",
       "url": "https://le.utah.gov/~2027/bills/static/HJR004.html",
-      "legislature_updated": "Thu, 10 Dec 2026 13:34 -0700"
+      "legislature_updated": "Thu, 10 Dec 2026 13:34 -0700",
+      "sponsor_party": "D"
     },
     {
       "id": "HJR0005",
@@ -5131,7 +6324,8 @@
       "title": "Proposal to Amend Utah Constitution - Secretary of State",
       "sponsor": "Rep. Shepherd, L.",
       "url": "https://le.utah.gov/~2027/bills/static/HJR005.html",
-      "legislature_updated": "Fri, 11 Dec 2026 11:17 -0700"
+      "legislature_updated": "Fri, 11 Dec 2026 11:17 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "HR0001",
@@ -5170,11 +6364,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HR0001.xml",
+      "fiscal_note_url": "",
+      "words": 3600,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0011",
@@ -5204,11 +6407,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0011.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0011.fn.html",
+      "words": 284,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0012",
@@ -5241,11 +6453,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0012.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0012.fn.html",
+      "words": 1472,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0013",
@@ -5277,11 +6498,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0013.xml",
+      "fiscal_note_url": "",
+      "words": 225,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0014",
@@ -5310,11 +6540,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0014.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0014.fn.html",
+      "words": 268,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0015",
@@ -5345,11 +6584,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0015.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0015.fn.html",
+      "words": 284,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0016",
@@ -5381,11 +6629,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 76,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0016.xml",
+      "fiscal_note_url": "",
+      "words": 30174,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0017",
@@ -5416,11 +6673,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/3/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-03",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0017.xml",
+      "fiscal_note_url": "",
+      "words": 696,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0018",
@@ -5453,11 +6719,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0018.xml",
+      "fiscal_note_url": "",
+      "words": 1930,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0019",
@@ -5499,11 +6774,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0019.xml",
+      "fiscal_note_url": "",
+      "words": 10640,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0020",
@@ -5530,11 +6814,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0020.xml",
+      "fiscal_note_url": "",
+      "words": 13761,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0021",
@@ -5570,11 +6863,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 7,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0021.xml",
+      "fiscal_note_url": "",
+      "words": 6298,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0022",
@@ -5644,11 +6946,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 44,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0022.xml",
+      "fiscal_note_url": "",
+      "words": 52239,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0023",
@@ -5681,11 +6992,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0023.xml",
+      "fiscal_note_url": "",
+      "words": 510,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0024",
@@ -5719,11 +7039,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0024.xml",
+      "fiscal_note_url": "",
+      "words": 2913,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0025",
@@ -5757,11 +7086,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0025.xml",
+      "fiscal_note_url": "",
+      "words": 747,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0026",
@@ -5799,11 +7137,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0026.xml",
+      "fiscal_note_url": "",
+      "words": 3006,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0027",
@@ -5844,11 +7191,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 12,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0027.xml",
+      "fiscal_note_url": "",
+      "words": 10770,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0028",
@@ -5872,11 +7228,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/4/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-04",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0028.xml",
+      "fiscal_note_url": "",
+      "words": 423,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0029",
@@ -5902,11 +7267,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 28,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0029.xml",
+      "fiscal_note_url": "",
+      "words": 18564,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0030",
@@ -5958,11 +7332,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 11,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0030.xml",
+      "fiscal_note_url": "",
+      "words": 13540,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0031",
@@ -5989,11 +7372,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0031.xml",
+      "fiscal_note_url": "",
+      "words": 1384,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0032",
@@ -6027,11 +7419,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 9,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0032.xml",
+      "fiscal_note_url": "",
+      "words": 9909,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0033",
@@ -6055,11 +7456,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 32,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml",
+      "fiscal_note_url": "",
+      "words": 12609,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0034",
@@ -6099,11 +7509,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0034.xml",
+      "fiscal_note_url": "",
+      "words": 3195,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0035",
@@ -6132,11 +7551,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0035.xml",
+      "fiscal_note_url": "",
+      "words": 1047,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0036",
@@ -6163,11 +7591,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0036.xml",
+      "fiscal_note_url": "",
+      "words": 842,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0037",
@@ -6206,11 +7643,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-07",
         "hearing": null
-      }
+      },
+      "sections": 40,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0037.xml",
+      "fiscal_note_url": "",
+      "words": 30646,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0038",
@@ -6255,11 +7701,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0038.xml",
+      "fiscal_note_url": "",
+      "words": 4508,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0039",
@@ -6325,11 +7780,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 67,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0039.xml",
+      "fiscal_note_url": "",
+      "words": 57801,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0040",
@@ -6354,11 +7818,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0040.xml",
+      "fiscal_note_url": "",
+      "words": 224,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0041",
@@ -6386,11 +7859,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0041.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0041.fn.html",
+      "words": 1317,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0042",
@@ -6417,11 +7899,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0042.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0042.fn.html",
+      "words": 1505,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0043",
@@ -6447,11 +7938,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0043.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0043.fn.html",
+      "words": 1756,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0044",
@@ -6479,11 +7979,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0044.xml",
+      "fiscal_note_url": "",
+      "words": 2149,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0045",
@@ -6509,11 +8018,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0045.xml",
+      "fiscal_note_url": "",
+      "words": 435,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0046",
@@ -6537,11 +8055,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0046.xml",
+      "fiscal_note_url": "",
+      "words": 801,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0047",
@@ -6570,11 +8097,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0047.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0047.fn.html",
+      "words": 1134,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0048",
@@ -6606,11 +8142,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0048.xml",
+      "fiscal_note_url": "",
+      "words": 1642,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0049",
@@ -6636,11 +8181,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-09",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0049.xml",
+      "fiscal_note_url": "",
+      "words": 1409,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0050",
@@ -6667,11 +8221,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0050.xml",
+      "fiscal_note_url": "",
+      "words": 1257,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0051",
@@ -6696,11 +8259,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0051.xml",
+      "fiscal_note_url": "",
+      "words": 959,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0052",
@@ -6725,11 +8297,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0052.xml",
+      "fiscal_note_url": "",
+      "words": 238,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0053",
@@ -6761,11 +8342,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0053.xml",
+      "fiscal_note_url": "",
+      "words": 1865,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0054",
@@ -6792,11 +8382,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0054.xml",
+      "fiscal_note_url": "",
+      "words": 398,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0055",
@@ -6839,11 +8438,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 30,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0055.xml",
+      "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0055.fn.html",
+      "words": 50700,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0056",
@@ -6871,11 +8479,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0056.xml",
+      "fiscal_note_url": "",
+      "words": 2272,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0057",
@@ -6900,11 +8517,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0057.xml",
+      "fiscal_note_url": "",
+      "words": 659,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0058",
@@ -6931,11 +8557,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0058.xml",
+      "fiscal_note_url": "",
+      "words": 503,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0059",
@@ -6983,11 +8618,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 9,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0059.xml",
+      "fiscal_note_url": "",
+      "words": 5992,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0060",
@@ -7011,11 +8655,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0060.xml",
+      "fiscal_note_url": "",
+      "words": 901,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0061",
@@ -7050,11 +8703,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-10",
         "hearing": null
-      }
+      },
+      "sections": 13,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0061.xml",
+      "fiscal_note_url": "",
+      "words": 8930,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0062",
@@ -7078,11 +8740,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0062.xml",
+      "fiscal_note_url": "",
+      "words": 13740,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0063",
@@ -7106,11 +8777,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0063.xml",
+      "fiscal_note_url": "",
+      "words": 858,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0064",
@@ -7171,11 +8851,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0064.xml",
+      "fiscal_note_url": "",
+      "words": 10800,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0065",
@@ -7200,11 +8889,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 6,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0065.xml",
+      "fiscal_note_url": "",
+      "words": 5394,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0066",
@@ -7231,11 +8929,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0066.xml",
+      "fiscal_note_url": "",
+      "words": 554,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0067",
@@ -7268,11 +8975,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0067.xml",
+      "fiscal_note_url": "",
+      "words": 1390,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0068",
@@ -7299,11 +9015,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0068.xml",
+      "fiscal_note_url": "",
+      "words": 1176,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0069",
@@ -7332,11 +9057,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0069.xml",
+      "fiscal_note_url": "",
+      "words": 405,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0070",
@@ -7368,11 +9102,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-11",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0070.xml",
+      "fiscal_note_url": "",
+      "words": 4647,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0071",
@@ -7396,11 +9139,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0071.xml",
+      "fiscal_note_url": "",
+      "words": 554,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0072",
@@ -7447,11 +9199,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 33,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0072.xml",
+      "fiscal_note_url": "",
+      "words": 25075,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0073",
@@ -7487,11 +9248,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 18,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0073.xml",
+      "fiscal_note_url": "",
+      "words": 4929,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0074",
@@ -7526,11 +9296,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-14",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0074.xml",
+      "fiscal_note_url": "",
+      "words": 5263,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0075",
@@ -7586,11 +9365,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0075.xml",
+      "fiscal_note_url": "",
+      "words": 4373,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0076",
@@ -7614,11 +9402,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0076.xml",
+      "fiscal_note_url": "",
+      "words": 1635,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0077",
@@ -7658,11 +9455,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0077.xml",
+      "fiscal_note_url": "",
+      "words": 2309,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0078",
@@ -7693,11 +9499,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 7,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0078.xml",
+      "fiscal_note_url": "",
+      "words": 3075,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0079",
@@ -7723,11 +9538,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0079.xml",
+      "fiscal_note_url": "",
+      "words": 498,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0080",
@@ -7753,11 +9577,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0080.xml",
+      "fiscal_note_url": "",
+      "words": 4661,
+      "sponsor_party": "D"
     },
     {
       "id": "SB0081",
@@ -7788,11 +9621,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0081.xml",
+      "fiscal_note_url": "",
+      "words": 2865,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0082",
@@ -7817,11 +9659,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0082.xml",
+      "fiscal_note_url": "",
+      "words": 1169,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0083",
@@ -7852,11 +9703,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-15",
         "hearing": null
-      }
+      },
+      "sections": 4,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0083.xml",
+      "fiscal_note_url": "",
+      "words": 3483,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0084",
@@ -7881,11 +9741,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0084.xml",
+      "fiscal_note_url": "",
+      "words": 660,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0085",
@@ -7911,11 +9780,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 8,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0085.xml",
+      "fiscal_note_url": "",
+      "words": 12821,
+      "sponsor_party": "R"
     },
     {
       "id": "SB0086",
@@ -7961,11 +9839,20 @@
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-17",
         "hearing": null
-      }
+      },
+      "sections": 32,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0086.xml",
+      "fiscal_note_url": "",
+      "words": 7834,
+      "sponsor_party": "R"
     },
     {
       "id": "SCR0001",
@@ -7973,7 +9860,8 @@
       "title": "Concurrent Resolution Regarding Nuclear Weapons Testing",
       "sponsor": "Sen. Riebe, K.",
       "url": "https://le.utah.gov/~2027/bills/static/SCR001.html",
-      "legislature_updated": "Tue, 8 Dec 2026 11:56 -0700"
+      "legislature_updated": "Tue, 8 Dec 2026 11:56 -0700",
+      "sponsor_party": "D"
     },
     {
       "id": "SCR0002",
@@ -7981,7 +9869,8 @@
       "title": "Concurrent Resolution Concerning Federal Educational Data Collection",
       "sponsor": "Sen. Fillmore, L.",
       "url": "https://le.utah.gov/~2027/bills/static/SCR002.html",
-      "legislature_updated": "Thu, 10 Dec 2026 15:27 -0700"
+      "legislature_updated": "Thu, 10 Dec 2026 15:27 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "SCR0003",
@@ -7989,7 +9878,8 @@
       "title": "Concurrent Resolution Regarding Artificial Intelligence Policies in Public Education",
       "sponsor": "Sen. Fillmore, L.",
       "url": "https://le.utah.gov/~2027/bills/static/SCR003.html",
-      "legislature_updated": "Mon, 14 Dec 2026 15:39 -0700"
+      "legislature_updated": "Mon, 14 Dec 2026 15:39 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "SJR0001",
@@ -7997,7 +9887,8 @@
       "title": "Joint Rules Resolution - Modifications to Joint Rules",
       "sponsor": "Sen. Fillmore, L.",
       "url": "https://le.utah.gov/~2027/bills/static/SJR001.html",
-      "legislature_updated": "Tue, 8 Dec 2026 11:02 -0700"
+      "legislature_updated": "Tue, 8 Dec 2026 11:02 -0700",
+      "sponsor_party": "R"
     },
     {
       "id": "SR0001",
@@ -8027,11 +9918,20 @@
       "last_action": "Bill Numbered but not Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
-        "kind": "drafting",
-        "chamber": "",
-        "place": "Legislative Research and General Counsel",
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-08",
         "hearing": null
-      }
+      },
+      "sections": 9,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SR0001.xml",
+      "fiscal_note_url": "",
+      "words": 2014,
+      "sponsor_party": "R"
     }
   ]
 }
