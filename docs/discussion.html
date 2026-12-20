@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill discussion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="discussion" class="board">
+    <a id="back" href="index.html" class="back">All bills</a>
+    <article id="bill-body"></article>
+    <div class="thread">
+      <h2>Discussion</h2>
+      <p class="test-note">Test mode: votes and comments only save in this browser for now.</p>
+      <form id="comment-form">
+        <textarea id="comment-text" rows="4" maxlength="2000" placeholder="What do you think?" aria-label="Your comment"></textarea>
+        <div class="comment-row">
+          <label><input type="checkbox" id="comment-anon" checked> Post anonymously</label>
+          <button type="submit">Post</button>
+        </div>
+      </form>
+      <ul id="comment-list" class="comment-list"></ul>
+    </div>
+    <p id="status" class="status" hidden></p>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
