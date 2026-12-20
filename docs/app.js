@@ -14,6 +14,8 @@
   // Same Apps Script the Get Help form uses. action "districts" geocodes with UGRC
   // and returns House and Senate district numbers. It saves nothing.
   const DISTRICT_URL = "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec";
+  // From the footers of house.utleg.gov and senate.utah.gov.
+  const MAIN_LINE = { H: "801-538-1408", S: "801-538-1035" };
   const GOVERNOR = { name: "Gov. Spencer Cox", role: "Governor's office", phone: "801-538-1000", url: "https://governor.utah.gov/contact/" };
 
   const $ = (id) => document.getElementById(id);
@@ -172,7 +174,9 @@
     li.append(who);
 
     const act = make("div", "bb-act");
-    if (p.phone) act.append(link("Call", `tel:${p.phone.replace(/[^\d+]/g, "")}`, "bb-call"), make("span", "bb-phone", p.phone));
+    // New members have no direct line posted yet; send people to the chamber's front desk.
+    const phone = p.phone || (p.chamber && MAIN_LINE[p.chamber]) || "";
+    if (phone) act.append(link("Call", `tel:${phone.replace(/[^\d+]/g, "")}`, "bb-call"), make("span", "bb-phone", p.phone ? phone : `${phone} (${chamberWord(p.chamber)} main line)`));
     if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-mail"));
     if (p.url) act.append(link("Contact page", p.url, "bb-mail", true));
     li.append(act);
