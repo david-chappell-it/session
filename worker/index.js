@@ -208,7 +208,8 @@ async function ask(req, env) {
     top = ranked.filter((r) => r.s > 0.55).slice(0, 12);
   } else {
     // No vectors yet (embed.py hasn't run), so fall back to plain word matches.
-    const words = q.toLowerCase().match(/[a-z]{4,}/g) || [];
+    const skip = /^(bill|bills|what|which|about|doing|there|their|would|does|have|that|this|with|from|utah|legislature|session|laws?)$/;
+    const words = (q.toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !skip.test(w));
     ranked = bills
       .map((b) => {
         const text = [b.title, b.summary, b.description, (b.subjects || []).join(" ")].join(" ").toLowerCase();
