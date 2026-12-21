@@ -1,8 +1,8 @@
 {
   "session": "2027GS",
   "source": "https://le.utah.gov/billlist.jsp?session=2027GS",
-  "scraped_at": "2026-12-21T17:55:20+00:00",
-  "count": 220,
+  "scraped_at": "2026-12-21T21:43:10+00:00",
+  "count": 224,
   "bills": [
     {
       "id": "HB0011",
@@ -42,11 +42,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0011.xml",
       "fiscal_note_url": "",
       "words": 271,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0012",
@@ -91,11 +87,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0012.xml",
       "fiscal_note_url": "",
       "words": 8635,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0013",
@@ -138,12 +130,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0013.xml",
       "fiscal_note_url": "",
       "words": 417,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTPUT",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0014",
@@ -186,11 +173,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0014.xml",
       "fiscal_note_url": "",
       "words": 392,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0015",
@@ -234,12 +217,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0015.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0015.fn.html",
       "words": 5115,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0016",
@@ -287,11 +265,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0016.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0016.fn.html",
       "words": 8303,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0017",
@@ -339,12 +313,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0017.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0017.fn.html",
       "words": 729,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE",
-        "HSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0018",
@@ -389,12 +358,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0018.xml",
       "fiscal_note_url": "",
       "words": 1723,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTEDW",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0019",
@@ -441,11 +405,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0019.xml",
       "fiscal_note_url": "",
       "words": 5342,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0020",
@@ -497,11 +457,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0020.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0020.fn.html",
       "words": 1593,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTTRA"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0021",
@@ -545,11 +501,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0021.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0021.fn.html",
       "words": 8854,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTTRA"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0022",
@@ -594,11 +546,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0022.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0022.fn.html",
       "words": 370,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0023",
@@ -660,11 +608,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0023.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0023.fn.html",
       "words": 15261,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0024",
@@ -705,12 +649,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0024.xml",
       "fiscal_note_url": "",
       "words": 614,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0025",
@@ -755,11 +694,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0025.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0025.fn.html",
       "words": 2299,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0026",
@@ -818,11 +753,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0026.xml",
       "fiscal_note_url": "",
       "words": 18677,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0027",
@@ -864,12 +795,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0027.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0027.fn.html",
       "words": 1662,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0028",
@@ -911,11 +837,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0028.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0028.fn.html",
       "words": 454,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0029",
@@ -961,12 +883,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0029.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0029.fn.html",
       "words": 1680,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTPUT",
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0030",
@@ -1011,12 +928,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0030.xml",
       "fiscal_note_url": "",
       "words": 360,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTPOL",
-        "HSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0031",
@@ -1057,11 +969,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0031.xml",
       "fiscal_note_url": "",
       "words": 492,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0032",
@@ -1112,12 +1020,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0032.xml",
       "fiscal_note_url": "",
       "words": 4474,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0033",
@@ -1170,11 +1073,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0033.xml",
       "fiscal_note_url": "",
       "words": 3411,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0034",
@@ -1221,11 +1120,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0034.xml",
       "fiscal_note_url": "",
       "words": 313,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0035",
@@ -1295,12 +1190,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0035.xml",
       "fiscal_note_url": "",
       "words": 91035,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0036",
@@ -1354,12 +1244,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0036.xml",
       "fiscal_note_url": "",
       "words": 6933,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0037",
@@ -1419,12 +1304,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0037.xml",
       "fiscal_note_url": "",
       "words": 6710,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0038",
@@ -1452,7 +1332,7 @@
         "Water Rights",
         "Water"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -1468,11 +1348,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0038.xml",
       "fiscal_note_url": "",
       "words": 954,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0039",
@@ -1530,12 +1406,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0039.xml",
       "fiscal_note_url": "",
       "words": 11692,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0040",
@@ -1574,7 +1445,7 @@
         "New Rulemaking Authority",
         "Peace Officer Standards and Training"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -1590,12 +1461,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0040.xml",
       "fiscal_note_url": "",
       "words": 8832,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0041",
@@ -1639,11 +1505,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0041.xml",
       "fiscal_note_url": "",
       "words": 1349,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0042",
@@ -1672,7 +1534,7 @@
         "Government Operations (State Issues)",
         "Capitol Hill"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -1688,11 +1550,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0042.xml",
       "fiscal_note_url": "",
       "words": 1948,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0043",
@@ -1749,12 +1607,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0043.xml",
       "fiscal_note_url": "",
       "words": 26941,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0044",
@@ -1795,11 +1648,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0044.xml",
       "fiscal_note_url": "",
       "words": 78202,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0045",
@@ -1857,12 +1706,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0045.xml",
       "fiscal_note_url": "",
       "words": 20944,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0046",
@@ -1908,11 +1752,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0046.xml",
       "fiscal_note_url": "",
       "words": 2051,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0047",
@@ -1952,11 +1792,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0047.xml",
       "fiscal_note_url": "",
       "words": 189,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0048",
@@ -1981,7 +1817,7 @@
         "Administrative Rulemaking and Procedures",
         "Administrative Rulemaking and Procedures"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -1997,11 +1833,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0048.xml",
       "fiscal_note_url": "",
       "words": 2248,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0049",
@@ -2059,11 +1891,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0049.xml",
       "fiscal_note_url": "",
       "words": 4117,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0050",
@@ -2089,7 +1917,7 @@
         "Legislative Operations",
         "Sunsets and Repealers"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2105,11 +1933,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0050.xml",
       "fiscal_note_url": "",
       "words": 1170,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0051",
@@ -2148,7 +1972,7 @@
         "Crisis Line",
         "Division of Finance"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2164,12 +1988,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0051.xml",
       "fiscal_note_url": "",
       "words": 2467,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0052",
@@ -2220,11 +2039,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0052.xml",
       "fiscal_note_url": "",
       "words": 1547,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0053",
@@ -2265,11 +2080,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0053.xml",
       "fiscal_note_url": "",
       "words": 774,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0054",
@@ -2297,7 +2108,7 @@
         "Sunsets and Repealers",
         "Artificial Intelligence"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2313,11 +2124,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0054.xml",
       "fiscal_note_url": "",
       "words": 286,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0055",
@@ -2344,7 +2151,7 @@
         "State Officers and Employees",
         "School Facilities"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2360,12 +2167,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0055.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0055.fn.html",
       "words": 4720,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0056",
@@ -2398,7 +2200,7 @@
         "Child Development",
         "Standards and Curriculum"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2414,11 +2216,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0056.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0056.fn.html",
       "words": 2025,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0057",
@@ -2445,7 +2243,7 @@
         "Defenses",
         "Homicide"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2461,12 +2259,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0057.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0057.fn.html",
       "words": 359,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0058",
@@ -2503,7 +2296,7 @@
         "Sexual Offenses",
         "Civil Litigation"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2519,12 +2312,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0058.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0058.fn.html",
       "words": 2119,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0059",
@@ -2566,11 +2354,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0059.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0059.fn.html",
       "words": 524,
-      "sponsor_party": "D",
-      "contention": 5,
-      "likely_committees": [
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0060",
@@ -2605,7 +2389,7 @@
         "School Districts",
         "Standards and Curriculum"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -2621,11 +2405,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0060.xml",
       "fiscal_note_url": "",
       "words": 451,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0061",
@@ -2669,11 +2449,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0061.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0061.fn.html",
       "words": 466,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0062",
@@ -2714,11 +2490,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0062.xml",
       "fiscal_note_url": "",
       "words": 441,
-      "sponsor_party": "R",
-      "contention": 5,
-      "likely_committees": [
-        "HSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0063",
@@ -2747,7 +2519,7 @@
         "Department of Government Operations",
         "Government Operations (State Issues)"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -2763,12 +2535,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0063.xml",
       "fiscal_note_url": "",
       "words": 669,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0064",
@@ -2811,11 +2578,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0064.xml",
       "fiscal_note_url": "",
       "words": 164,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0065",
@@ -2868,12 +2631,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0065.xml",
       "fiscal_note_url": "",
       "words": 17541,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTBUS",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0066",
@@ -2918,11 +2676,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0066.xml",
       "fiscal_note_url": "",
       "words": 2196,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0067",
@@ -2966,12 +2720,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0067.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0067.fn.html",
       "words": 861,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTHHS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0068",
@@ -3008,7 +2757,7 @@
         "Political Parties",
         "Elected Official"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -3024,12 +2773,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0068.xml",
       "fiscal_note_url": "",
       "words": 18332,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0069",
@@ -3071,12 +2815,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0069.xml",
       "fiscal_note_url": "",
       "words": 1719,
-      "sponsor_party": "D",
-      "contention": 5,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0070",
@@ -3116,7 +2855,7 @@
         "Elected Official",
         "Social Media"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -3132,12 +2871,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0070.xml",
       "fiscal_note_url": "",
       "words": 5171,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTJUD"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0071",
@@ -3180,11 +2914,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0071.xml",
       "fiscal_note_url": "",
       "words": 928,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0072",
@@ -3217,7 +2947,7 @@
         "Law Enforcement and Criminal Justice",
         "Pornography"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -3233,12 +2963,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0072.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0072.fn.html",
       "words": 12198,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0073",
@@ -3273,7 +2998,7 @@
         "Sexual Offenses",
         "Statute of Limitations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -3289,12 +3014,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0073.xml",
       "fiscal_note_url": "",
       "words": 1550,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0074",
@@ -3342,12 +3062,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0074.xml",
       "fiscal_note_url": "",
       "words": 2004,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0075",
@@ -3392,12 +3107,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0075.xml",
       "fiscal_note_url": "",
       "words": 1413,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0076",
@@ -3427,7 +3137,7 @@
         "K-12 Education",
         "Local Education Agencies (LEAs)"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -3443,12 +3153,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0076.xml",
       "fiscal_note_url": "",
       "words": 471,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0077",
@@ -3475,7 +3180,7 @@
         "Local Education Agencies (LEAs)",
         "Special Education"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -3491,11 +3196,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0077.xml",
       "fiscal_note_url": "",
       "words": 467,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0078",
@@ -3539,12 +3240,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0078.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0078.fn.html",
       "words": 514,
-      "sponsor_party": "D",
-      "contention": 4,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0079",
@@ -3594,12 +3290,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0079.xml",
       "fiscal_note_url": "",
       "words": 1912,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTTRA",
-        "HSTBUS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0080",
@@ -3644,12 +3335,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0080.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0080.fn.html",
       "words": 1454,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0081",
@@ -3674,7 +3360,7 @@
         "Revenue and Taxation",
         "Tax Credits"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -3690,11 +3376,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0081.xml",
       "fiscal_note_url": "",
       "words": 655,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0082",
@@ -3722,7 +3404,7 @@
         "Agriculture & Food",
         "Medical Cannabis"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -3738,12 +3420,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0082.xml",
       "fiscal_note_url": "",
       "words": 58040,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS",
-        "HSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0083",
@@ -3786,11 +3463,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0083.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0083.fn.html",
       "words": 120,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTREV"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0084",
@@ -3836,12 +3509,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0084.xml",
       "fiscal_note_url": "",
       "words": 2413,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0085",
@@ -3875,7 +3543,7 @@
         "Driver License Division",
         "New Rulemaking Authority"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -3891,12 +3559,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0085.xml",
       "fiscal_note_url": "",
       "words": 2691,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTTRA"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0086",
@@ -3948,12 +3611,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0086.xml",
       "fiscal_note_url": "",
       "words": 3437,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTBUS",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0087",
@@ -4008,11 +3666,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0087.xml",
       "fiscal_note_url": "",
       "words": 28772,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0088",
@@ -4038,7 +3692,7 @@
         "Law Enforcement and Criminal Justice",
         "Sexual Offenses"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -4054,12 +3708,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0088.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0088.fn.html",
       "words": 588,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0089",
@@ -4112,12 +3761,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0089.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0089.fn.html",
       "words": 3044,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0090",
@@ -4148,7 +3792,7 @@
         "Law Enforcement and Criminal Justice",
         "Theft"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -4164,12 +3808,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0090.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0090.fn.html",
       "words": 15312,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0091",
@@ -4212,11 +3851,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0091.xml",
       "fiscal_note_url": "",
       "words": 842,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0092",
@@ -4249,7 +3884,7 @@
         "Jails",
         "Correctional Facilities"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -4265,12 +3900,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0092.xml",
       "fiscal_note_url": "",
       "words": 3067,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0093",
@@ -4297,7 +3927,7 @@
         "Crimes",
         "Law Enforcement and Criminal Justice"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -4313,12 +3943,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0093.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0093.fn.html",
       "words": 3373,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0094",
@@ -4361,11 +3986,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0094.xml",
       "fiscal_note_url": "",
       "words": 177,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTPUT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0095",
@@ -4396,7 +4017,7 @@
         "Judicial Operations",
         "Judicial Operations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4412,11 +4033,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0095.xml",
       "fiscal_note_url": "",
       "words": 2766,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0096",
@@ -4442,7 +4059,7 @@
         "Judicial Operations",
         "Law Enforcement and Criminal Justice"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4458,12 +4075,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0096.xml",
       "fiscal_note_url": "",
       "words": 2593,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0097",
@@ -4511,12 +4123,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0097.xml",
       "fiscal_note_url": "",
       "words": 3832,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTREV"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0098",
@@ -4550,7 +4157,7 @@
         "Governor's Office of Economic Opportunity",
         "Tax Credits"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4566,12 +4173,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0098.xml",
       "fiscal_note_url": "",
       "words": 6408,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTREV",
-        "HSTEDW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0099",
@@ -4617,12 +4219,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0099.xml",
       "fiscal_note_url": "",
       "words": 6915,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTPOL",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0100",
@@ -4651,7 +4248,7 @@
         "School Personnel",
         "State Board of Education"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4667,11 +4264,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0100.xml",
       "fiscal_note_url": "",
       "words": 729,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0101",
@@ -4714,11 +4307,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0101.xml",
       "fiscal_note_url": "",
       "words": 460,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0102",
@@ -4761,11 +4350,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0102.xml",
       "fiscal_note_url": "",
       "words": 1783,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0103",
@@ -4792,7 +4377,7 @@
         "Real Property",
         "Civil Litigation"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4808,12 +4393,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0103.xml",
       "fiscal_note_url": "",
       "words": 590,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTBUS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0104",
@@ -4844,7 +4424,7 @@
         "Boards and Committees",
         "Government Operations (State Issues)"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4860,11 +4440,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0104.xml",
       "fiscal_note_url": "",
       "words": 1107,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0105",
@@ -4895,7 +4471,7 @@
         "Financial Institutions",
         "Credit Unions"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -4911,11 +4487,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0105.xml",
       "fiscal_note_url": "",
       "words": 4008,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "HSTBUS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0106",
@@ -4964,11 +4536,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0106.xml",
       "fiscal_note_url": "",
       "words": 1230,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0107",
@@ -5003,7 +4571,7 @@
         "Fines",
         "Traffic Violations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -5019,11 +4587,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0107.xml",
       "fiscal_note_url": "",
       "words": 1200,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTTRA"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0108",
@@ -5064,11 +4628,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0108.xml",
       "fiscal_note_url": "",
       "words": 216,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0109",
@@ -5121,12 +4681,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0109.xml",
       "fiscal_note_url": "",
       "words": 42916,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDW",
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0110",
@@ -5182,12 +4737,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0110.xml",
       "fiscal_note_url": "",
       "words": 1928,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE",
-        "HSTPUT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0111",
@@ -5214,7 +4764,7 @@
         "Transportation Funding",
         "Transportation Investment Fund of 2005"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5230,11 +4780,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0111.xml",
       "fiscal_note_url": "",
       "words": 3809,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTTRA"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0112",
@@ -5260,7 +4806,7 @@
         "Veterans and Military Affairs",
         "Department of Veterans and Military Affairs"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5276,11 +4822,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0112.xml",
       "fiscal_note_url": "",
       "words": 927,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0113",
@@ -5348,11 +4890,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0113.xml",
       "fiscal_note_url": "",
       "words": 11879,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0114",
@@ -5396,12 +4934,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0114.xml",
       "fiscal_note_url": "",
       "words": 5421,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0115",
@@ -5428,7 +4961,7 @@
         "Fire Protection",
         "Public Safety"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5444,11 +4977,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0115.xml",
       "fiscal_note_url": "",
       "words": 7566,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0116",
@@ -5484,7 +5013,7 @@
         "Transportation",
         "Department of Transportation"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5500,12 +5029,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0116.xml",
       "fiscal_note_url": "",
       "words": 506,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTTRA"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0117",
@@ -5544,7 +5068,7 @@
         "School Facilities",
         "Water"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5560,12 +5084,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0117.xml",
       "fiscal_note_url": "",
       "words": 1832,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS",
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0118",
@@ -5617,12 +5136,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0118.xml",
       "fiscal_note_url": "",
       "words": 2190,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTBUS",
-        "HSTJUD"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0119",
@@ -5670,12 +5184,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0119.xml",
       "fiscal_note_url": "",
       "words": 2900,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0120",
@@ -5726,12 +5235,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0120.xml",
       "fiscal_note_url": "",
       "words": 3859,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0121",
@@ -5773,12 +5277,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0121.xml",
       "fiscal_note_url": "",
       "words": 224,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0122",
@@ -5805,7 +5304,7 @@
         "Legislative Staff Offices",
         "Online Learning and/or Technology"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5821,11 +5320,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0122.xml",
       "fiscal_note_url": "",
       "words": 3946,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0123",
@@ -5859,7 +5354,7 @@
         "Department of Health and Human Services",
         "Local Health Departments"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5875,12 +5370,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0123.xml",
       "fiscal_note_url": "",
       "words": 2283,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0124",
@@ -5929,12 +5419,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0124.xml",
       "fiscal_note_url": "",
       "words": 1594,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTBUS",
-        "HSTJUD"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0125",
@@ -5970,7 +5455,7 @@
         "Local Government Ordinances",
         "Traffic Violations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -5986,12 +5471,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0125.xml",
       "fiscal_note_url": "",
       "words": 776,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTPOL"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0126",
@@ -6039,12 +5519,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0126.xml",
       "fiscal_note_url": "",
       "words": 2837,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTJUD"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0127",
@@ -6088,12 +5563,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0127.xml",
       "fiscal_note_url": "",
       "words": 910,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0128",
@@ -6143,12 +5613,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0128.xml",
       "fiscal_note_url": "",
       "words": 1686,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0129",
@@ -6174,7 +5639,7 @@
         "Revenue and Taxation",
         "Tax Credits"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -6190,11 +5655,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0129.xml",
       "fiscal_note_url": "",
       "words": 659,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTREV"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0130",
@@ -6222,7 +5683,7 @@
         "Department of Health and Human Services",
         "Medicaid"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
         "kind": "committee",
@@ -6238,11 +5699,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0130.xml",
       "fiscal_note_url": "",
       "words": 677,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTHHS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0131",
@@ -6291,11 +5748,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0131.xml",
       "fiscal_note_url": "",
       "words": 1446,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0132",
@@ -6342,12 +5795,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0132.xml",
       "fiscal_note_url": "",
       "words": 3606,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTJUD",
-        "HSTLAW"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0133",
@@ -6391,11 +5839,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0133.xml",
       "fiscal_note_url": "",
       "words": 211,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0134",
@@ -6441,7 +5885,7 @@
         "Animal Food Products",
         "Food"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
         "kind": "committee",
@@ -6457,11 +5901,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0134.xml",
       "fiscal_note_url": "",
       "words": 19466,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0135",
@@ -6495,7 +5935,7 @@
         "Nurses",
         "New Rulemaking Authority"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
         "kind": "committee",
@@ -6511,12 +5951,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0135.xml",
       "fiscal_note_url": "",
       "words": 648,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "HSTHHS",
-        "HSTBUS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0136",
@@ -6563,12 +5998,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0136.xml",
       "fiscal_note_url": "",
       "words": 2995,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTPOL"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0137",
@@ -6610,12 +6040,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0137.xml",
       "fiscal_note_url": "",
       "words": 2223,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTHHS",
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0138",
@@ -6648,7 +6073,7 @@
         "Water",
         "New Rulemaking Authority"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
         "kind": "committee",
@@ -6664,11 +6089,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0138.xml",
       "fiscal_note_url": "",
       "words": 1786,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0139",
@@ -6698,7 +6119,7 @@
         "Public Utilities and Technology",
         "Investor-owned Utilities"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
         "kind": "committee",
@@ -6714,11 +6135,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0139.xml",
       "fiscal_note_url": "",
       "words": 1574,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTPUT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0140",
@@ -6757,7 +6174,7 @@
         "Transportation",
         "Data and Cyber Security"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
       "stage": {
         "kind": "committee",
@@ -6773,12 +6190,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0140.xml",
       "fiscal_note_url": "",
       "words": 13392,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "HSTGOC",
-        "HSTLAW"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "HB0141",
@@ -6809,7 +6221,7 @@
       "subjects": [
         "Native American Affairs"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/18/2026",
       "stage": {
         "kind": "committee",
@@ -6825,12 +6237,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0141.xml",
       "fiscal_note_url": "",
       "words": 2037,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "HSTLAW",
-        "HSTGOC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "HB0142",
@@ -6852,7 +6259,7 @@
       "subjects": [
         "Transportation"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/18/2026",
       "stage": {
         "kind": "committee",
@@ -6868,12 +6275,95 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0142.xml",
       "fiscal_note_url": "",
       "words": 1319,
-      "sponsor_party": "R",
-      "contention": 2,
+      "sponsor_party": "R"
+    },
+    {
+      "id": "HB0143",
+      "label": "H.B. 143",
+      "title": "Interstate Agreement for Medical Cannabis",
+      "sponsor": "Rep. Dailey-Provost, J.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0143.html",
+      "legislature_updated": "Mon, 21 Dec 2026 14:07 -0700",
+      "description": "This bill amends provisions related to medical cannabis.",
+      "provisions": [
+        "allows the Specialized Product Licensing Board to enter into an agreement with another state to allow for the transfer of medical cannabis products between Utah and the other state."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Health and Human Services"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 0,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0143.xml",
+      "fiscal_note_url": "",
+      "words": 467,
+      "sponsor_party": "D",
+      "summary": "The Specialized Product Licensing Board can now make deals with other states to move medical cannabis products between Utah and them. This allows for interstate transfers of medical cannabis. No money is involved.",
+      "contention": 3,
       "likely_committees": [
-        "HSTTRA",
-        "HSTREV"
-      ]
+        "HSTHHS",
+        "HSTJUD"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "e7f595aff3a51a1a",
+      "summary_at": "2026-12-21T21:43:12+00:00"
+    },
+    {
+      "id": "HB0144",
+      "label": "H.B. 144",
+      "title": "School Board Referendum Amendments",
+      "sponsor": "Rep. Shipp, R.P.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0144.html",
+      "legislature_updated": "Mon, 21 Dec 2026 14:10 -0700",
+      "description": "This bill amends provisions related to local referendums.",
+      "provisions": [
+        "defines terms;",
+        "subject to certain exceptions, establishes a process for voters who are residents of a school district to hold a referendum on a law passed by the school district's local school board, including a law that increases a tax or imposes a new tax; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Government Operations (State Issues)"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 27,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0144.xml",
+      "fiscal_note_url": "",
+      "words": 35089,
+      "sponsor_party": "R",
+      "summary": "Voters in a school district can now hold a referendum on laws passed by their local school board, including tax increases. The bill sets up the process for these referendums. It defines relevant terms and makes technical changes.",
+      "contention": 4,
+      "likely_committees": [
+        "HSTEDU",
+        "HSTPOL"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "fcaa39f26c1cf032",
+      "summary_at": "2026-12-21T21:43:14+00:00"
     },
     {
       "id": "HCR0001",
@@ -6963,7 +6453,7 @@
         "Legislative Operations",
         "Legislative Operations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -6979,11 +6469,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HR0001.xml",
       "fiscal_note_url": "",
       "words": 3600,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "HSTGOC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0011",
@@ -7026,11 +6512,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0011.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0011.fn.html",
       "words": 284,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTTPT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0012",
@@ -7076,12 +6558,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0012.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0012.fn.html",
       "words": 1472,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0013",
@@ -7126,11 +6603,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0013.xml",
       "fiscal_note_url": "",
       "words": 225,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTBUS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0014",
@@ -7172,11 +6645,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0014.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0014.fn.html",
       "words": 268,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0015",
@@ -7220,11 +6689,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0015.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0015.fn.html",
       "words": 284,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0016",
@@ -7269,11 +6734,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0016.xml",
       "fiscal_note_url": "",
       "words": 30174,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0017",
@@ -7317,11 +6778,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0017.xml",
       "fiscal_note_url": "",
       "words": 696,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0018",
@@ -7367,11 +6824,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0018.xml",
       "fiscal_note_url": "",
       "words": 1930,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0019",
@@ -7426,11 +6879,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0019.xml",
       "fiscal_note_url": "",
       "words": 10640,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0020",
@@ -7470,11 +6919,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0020.xml",
       "fiscal_note_url": "",
       "words": 13761,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0021",
@@ -7523,11 +6968,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0021.xml",
       "fiscal_note_url": "",
       "words": 6298,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0022",
@@ -7610,12 +7051,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0022.xml",
       "fiscal_note_url": "",
       "words": 52239,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "SSTREV",
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0023",
@@ -7661,11 +7097,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0023.xml",
       "fiscal_note_url": "",
       "words": 510,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0024",
@@ -7712,11 +7144,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0024.xml",
       "fiscal_note_url": "",
       "words": 2913,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0025",
@@ -7763,11 +7191,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0025.xml",
       "fiscal_note_url": "",
       "words": 747,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0026",
@@ -7818,12 +7242,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0026.xml",
       "fiscal_note_url": "",
       "words": 3006,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTTPT",
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0027",
@@ -7877,12 +7296,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0027.xml",
       "fiscal_note_url": "",
       "words": 10770,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0028",
@@ -7923,11 +7337,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0028.xml",
       "fiscal_note_url": "",
       "words": 423,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTTPT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0029",
@@ -7970,11 +7380,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0029.xml",
       "fiscal_note_url": "",
       "words": 18564,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0030",
@@ -8043,11 +7449,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0030.xml",
       "fiscal_note_url": "",
       "words": 13540,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0031",
@@ -8075,7 +7477,7 @@
         "Political Subdivisions (Local Issues)",
         "Government Operations (State Issues)"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -8091,12 +7493,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0031.xml",
       "fiscal_note_url": "",
       "words": 1384,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0032",
@@ -8147,11 +7544,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0032.xml",
       "fiscal_note_url": "",
       "words": 9909,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0033",
@@ -8192,11 +7585,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml",
       "fiscal_note_url": "",
       "words": 12609,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0034",
@@ -8237,7 +7626,7 @@
         "Artificial Intelligence",
         "Data and Cyber Security"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/7/2026",
       "stage": {
         "kind": "committee",
@@ -8253,11 +7642,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0034.xml",
       "fiscal_note_url": "",
       "words": 3195,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0035",
@@ -8303,11 +7688,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0035.xml",
       "fiscal_note_url": "",
       "words": 1047,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0036",
@@ -8351,11 +7732,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0036.xml",
       "fiscal_note_url": "",
       "words": 842,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0037",
@@ -8411,11 +7788,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0037.xml",
       "fiscal_note_url": "",
       "words": 30646,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "SSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0038",
@@ -8477,11 +7850,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0038.xml",
       "fiscal_note_url": "",
       "words": 4508,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0039",
@@ -8564,12 +7933,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0039.xml",
       "fiscal_note_url": "",
       "words": 57801,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTHHS",
-        "SSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0040",
@@ -8595,7 +7959,7 @@
         "Workforce Services",
         "Affordable Housing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -8611,11 +7975,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0040.xml",
       "fiscal_note_url": "",
       "words": 224,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0041",
@@ -8660,11 +8020,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0041.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0041.fn.html",
       "words": 1317,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0042",
@@ -8692,7 +8048,7 @@
         "Department of Public Safety",
         "Peace Officer Standards and Training"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -8708,11 +8064,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0042.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0042.fn.html",
       "words": 1505,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0043",
@@ -8739,7 +8091,7 @@
         "Sexual Offenses",
         "Offender Registries"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -8755,11 +8107,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0043.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0043.fn.html",
       "words": 1756,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0044",
@@ -8788,7 +8136,7 @@
         "Punishment",
         "Sentencing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -8804,11 +8152,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0044.xml",
       "fiscal_note_url": "",
       "words": 2149,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0045",
@@ -8835,7 +8179,7 @@
         "Candidates",
         "Elected Official"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -8851,11 +8195,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0045.xml",
       "fiscal_note_url": "",
       "words": 435,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0046",
@@ -8896,11 +8236,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0046.xml",
       "fiscal_note_url": "",
       "words": 801,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0047",
@@ -8946,11 +8282,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0047.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0047.fn.html",
       "words": 1134,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0048",
@@ -8983,7 +8315,7 @@
         "Local Education Agencies (LEAs)",
         "Driver License Division"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -8999,12 +8331,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0048.xml",
       "fiscal_note_url": "",
       "words": 1642,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTTPT",
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0049",
@@ -9031,7 +8358,7 @@
         "Utah Retirement Systems (URS)",
         "Tier 2 Retirement"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/9/2026",
       "stage": {
         "kind": "committee",
@@ -9047,11 +8374,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0049.xml",
       "fiscal_note_url": "",
       "words": 1409,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0050",
@@ -9095,12 +8418,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0050.xml",
       "fiscal_note_url": "",
       "words": 1257,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTEDU",
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0051",
@@ -9126,7 +8444,7 @@
         "Law Enforcement and Criminal Justice",
         "Arrest and Detention"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9142,11 +8460,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0051.xml",
       "fiscal_note_url": "",
       "words": 959,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0052",
@@ -9172,7 +8486,7 @@
         "Real Property",
         "Expungement"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9188,11 +8502,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0052.xml",
       "fiscal_note_url": "",
       "words": 238,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0053",
@@ -9241,12 +8551,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0053.xml",
       "fiscal_note_url": "",
       "words": 1865,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0054",
@@ -9290,11 +8595,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0054.xml",
       "fiscal_note_url": "",
       "words": 398,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0055",
@@ -9338,7 +8639,7 @@
         "Sales Tax Exemptions",
         "Tax Increment Financing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9354,11 +8655,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0055.xml",
       "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0055.fn.html",
       "words": 50700,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0056",
@@ -9387,7 +8684,7 @@
         "Department of Public Safety",
         "Offender Registries"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9403,11 +8700,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0056.xml",
       "fiscal_note_url": "",
       "words": 2272,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0057",
@@ -9449,11 +8742,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0057.xml",
       "fiscal_note_url": "",
       "words": 659,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0058",
@@ -9497,11 +8786,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0058.xml",
       "fiscal_note_url": "",
       "words": 503,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0059",
@@ -9566,12 +8851,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0059.xml",
       "fiscal_note_url": "",
       "words": 5992,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC",
-        "SSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0060",
@@ -9596,7 +8876,7 @@
         "Health and Human Services",
         "Government Operations (State Issues)"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9612,12 +8892,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0060.xml",
       "fiscal_note_url": "",
       "words": 901,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0061",
@@ -9653,7 +8928,7 @@
         "Funeral and Death Care Services",
         "Occupational and Professional Licensing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/10/2026",
       "stage": {
         "kind": "committee",
@@ -9669,12 +8944,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0061.xml",
       "fiscal_note_url": "",
       "words": 8930,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTHHS"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0062",
@@ -9699,7 +8969,7 @@
         "Revenue and Taxation",
         "Sales Tax Exemptions"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -9715,11 +8985,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0062.xml",
       "fiscal_note_url": "",
       "words": 13740,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0063",
@@ -9744,7 +9010,7 @@
         "Appropriations",
         "Legislative Staff Offices"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -9760,11 +9026,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0063.xml",
       "fiscal_note_url": "",
       "words": 858,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0064",
@@ -9842,12 +9104,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0064.xml",
       "fiscal_note_url": "",
       "words": 10800,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTEDU",
-        "SSTTPT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0065",
@@ -9889,11 +9146,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0065.xml",
       "fiscal_note_url": "",
       "words": 5394,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0066",
@@ -9937,11 +9190,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0066.xml",
       "fiscal_note_url": "",
       "words": 554,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0067",
@@ -9991,11 +9240,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0067.xml",
       "fiscal_note_url": "",
       "words": 1390,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0068",
@@ -10039,11 +9284,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0068.xml",
       "fiscal_note_url": "",
       "words": 1176,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0069",
@@ -10073,7 +9314,7 @@
         "Water",
         "New Rulemaking Authority"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -10089,11 +9330,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0069.xml",
       "fiscal_note_url": "",
       "words": 405,
-      "sponsor_party": "D",
-      "contention": 2,
-      "likely_committees": [
-        "SSTNAE"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0070",
@@ -10126,7 +9363,7 @@
         "Expungement",
         "Sentencing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/11/2026",
       "stage": {
         "kind": "committee",
@@ -10142,11 +9379,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0070.xml",
       "fiscal_note_url": "",
       "words": 4647,
-      "sponsor_party": "D",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0071",
@@ -10171,7 +9404,7 @@
         "Public Safety",
         "Weapons"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -10187,11 +9420,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0071.xml",
       "fiscal_note_url": "",
       "words": 554,
-      "sponsor_party": "R",
-      "contention": 5,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0072",
@@ -10239,7 +9468,7 @@
         "Administrative Procedures",
         "Occupational and Professional Licensing"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/14/2026",
       "stage": {
         "kind": "committee",
@@ -10255,12 +9484,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0072.xml",
       "fiscal_note_url": "",
       "words": 25075,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTHHS",
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0073",
@@ -10313,12 +9537,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0073.xml",
       "fiscal_note_url": "",
       "words": 4929,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC",
-        "SSTBUS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0074",
@@ -10370,11 +9589,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0074.xml",
       "fiscal_note_url": "",
       "words": 5263,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0075",
@@ -10447,11 +9662,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0075.xml",
       "fiscal_note_url": "",
       "words": 4373,
-      "sponsor_party": "R",
-      "contention": 4,
-      "likely_committees": [
-        "SSTNAE"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0076",
@@ -10492,12 +9703,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0076.xml",
       "fiscal_note_url": "",
       "words": 1635,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTBUS",
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0077",
@@ -10554,12 +9760,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0077.xml",
       "fiscal_note_url": "",
       "words": 2309,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTGOP",
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0078",
@@ -10607,12 +9808,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0078.xml",
       "fiscal_note_url": "",
       "words": 3075,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTJLC",
-        "SSTTPT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0079",
@@ -10655,11 +9851,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0079.xml",
       "fiscal_note_url": "",
       "words": 498,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0080",
@@ -10702,11 +9894,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0080.xml",
       "fiscal_note_url": "",
       "words": 4661,
-      "sponsor_party": "D",
-      "contention": 1,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "D"
     },
     {
       "id": "SB0081",
@@ -10738,7 +9926,7 @@
         "School Accountability",
         "School Districts"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
         "kind": "committee",
@@ -10754,11 +9942,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0081.xml",
       "fiscal_note_url": "",
       "words": 2865,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTEDU"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0082",
@@ -10800,12 +9984,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0082.xml",
       "fiscal_note_url": "",
       "words": 1169,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTBUS",
-        "SSTHHS"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0083",
@@ -10837,7 +10016,7 @@
         "Weapons",
         "Bureau of Criminal Identification"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/15/2026",
       "stage": {
         "kind": "committee",
@@ -10853,11 +10032,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0083.xml",
       "fiscal_note_url": "",
       "words": 3483,
-      "sponsor_party": "R",
-      "contention": 5,
-      "likely_committees": [
-        "SSTJLC"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0084",
@@ -10899,11 +10074,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0084.xml",
       "fiscal_note_url": "",
       "words": 660,
-      "sponsor_party": "R",
-      "contention": 3,
-      "likely_committees": [
-        "SSTREV"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0085",
@@ -10946,11 +10117,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0085.xml",
       "fiscal_note_url": "",
       "words": 12821,
-      "sponsor_party": "R",
-      "contention": 2,
-      "likely_committees": [
-        "SSTTPT"
-      ]
+      "sponsor_party": "R"
     },
     {
       "id": "SB0086",
@@ -11013,11 +10180,104 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0086.xml",
       "fiscal_note_url": "",
       "words": 7834,
+      "sponsor_party": "R"
+    },
+    {
+      "id": "SB0087",
+      "label": "S.B. 87",
+      "title": "Master Esthetician Modifications",
+      "sponsor": "Sen. Balderree, H.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0087.html",
+      "legislature_updated": "Mon, 21 Dec 2026 14:30 -0700",
+      "description": "This bill modifies provisions related to the practice of master esthetics.",
+      "provisions": [
+        "authorizes a licensed master esthetician to perform buccal massage;",
+        "exempts a licensed master esthetician performing massage services within the scope of master esthetics from certain massage therapy licensure requirements;",
+        "allows a licensed master esthetician to advertise, offer, and charge for massage services within the scope of master esthetics;",
+        "exempts certain establishments from massage establishment registration requirements; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Business"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 3,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0087.xml",
+      "fiscal_note_url": "",
+      "words": 2119,
       "sponsor_party": "R",
+      "summary": "Master estheticians can now perform buccal massages and offer massage services without additional massage therapy licenses. Certain establishments are exempt from massage registration requirements.",
       "contention": 2,
       "likely_committees": [
-        "SSTGOP"
-      ]
+        "SSTHHS"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "1196f0c3234b10d0",
+      "summary_at": "2026-12-21T21:43:16+00:00"
+    },
+    {
+      "id": "SB0088",
+      "label": "S.B. 88",
+      "title": "Imagination Library of Utah Program",
+      "sponsor": "Sen. Balderree, H.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0088.html",
+      "legislature_updated": "Mon, 21 Dec 2026 14:34 -0700",
+      "description": "This bill creates the Imagination Library of Utah Program.",
+      "provisions": [
+        "defines terms;",
+        "creates the Imagination Library of Utah Program (program) within the state system of public education;",
+        "requires the State Board of Education (state board) to select a statewide coordinator to coordinate operation of the program, including to contract with a national nonprofit organization and establish affiliate programs throughout the state;",
+        "allows the statewide coordinator to coordinate the program with existing affiliate programs;",
+        "gives an existing affiliate program established before a certain date the option to participate in the program;",
+        "requires the state board to submit a written report each year to certain committees regarding certain criteria; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "",
+      "floor_sponsor": "",
+      "subjects": [
+        "Economic Development",
+        "Education",
+        "State Board of Education",
+        "Prekindergarten"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0088.xml",
+      "fiscal_note_url": "",
+      "words": 2296,
+      "sponsor_party": "R",
+      "summary": "The bill creates the Imagination Library of Utah Program within public education. The State Board of Education must select a coordinator to run the program and report annually to certain committees.",
+      "contention": 1,
+      "likely_committees": [
+        "SSTEDU"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "4f2a1421313b6404",
+      "summary_at": "2026-12-21T21:43:18+00:00"
     },
     {
       "id": "SCR0001",
@@ -11084,7 +10344,7 @@
         "Legislative Operations",
         "Legislative Operations"
       ],
-      "last_action": "Bill Numbered but not Distributed",
+      "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/8/2026",
       "stage": {
         "kind": "committee",
@@ -11100,11 +10360,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SR0001.xml",
       "fiscal_note_url": "",
       "words": 2014,
-      "sponsor_party": "R",
-      "contention": 1,
-      "likely_committees": [
-        "SSTGOP"
-      ]
+      "sponsor_party": "R"
     }
   ]
 }
