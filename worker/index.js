@@ -198,13 +198,30 @@ async function ask(req, env) {
   if (row.n > 10) return json({ error: "Too many questions. Try again in a minute." }, 429);
 
   const { bills, vecs } = await siteData(env);
-  const qv = (await env.AI.run(EMBED, { text: [q] })).data[0];
-  const ranked = bills
-    .filter((b) => vecs[b.id])
-    .map((b) => ({ b, s: cosine(qv, vecs[b.id]) }))
-    .sort((x, y) => y.s - x.s);
-  const top = ranked.filter((r) => r.s > 0.55).slice(0, 12);
-  const context = (top.length ? top : ranked.slice(0, 5)).slice(0, 8).map(({ b }) =>
+  let ranked, top;
+  if (Object.keys(vecs).length) {
+    const qv = (await env.AI.run(EMBED, { text: [q] })).data[0];
+    ranked = bills
+      .filter((b) => vecs[b.id])
+      .map((b) => ({ b, s: cosine(qv, vecs[b.id]) }))
+      .sort((x, y) => y.s - x.s);
+    top = ranked.filter((r) => r.s > 0.55).slice(0, 12);
+  } else {
+    // No vectors yet (embed.py hasn't run), so fall back to plain word matches.
+    const skip = /^(bill|bills|what|which|about|doing|there|their|would|does|have|that|this|with|from|utah|legislature|session|laws?)$/;
+    const words = (q.toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !skip.test(w));
+    ranked = bills
+      .map((b) => {
+        const text = [b.title, b.summary, b.description, (b.subjects || []).join(" ")].join(" ").toLowerCase();
+        const hits = words.filter((w) => text.includes(w.replace(/s$/, ""))).length;
+        return { b, s: words.length ? hits / words.length : 0 };
+      })
+      .filter((r) => r.s > 0)
+      .sort((x, y) => y.s - x.s);
+    top = ranked.filter((r) => r.s >= 0.5).slice(0, 12);
+  }
+  if (!top.length) return json({ answer: "No bill filed so far clearly covers that. Try other words, or check back as more bills are numbered.", bills: [] });
+  const context = top.slice(0, 8).map(({ b }) =>
     `${b.label} "${b.title}" (sponsor ${b.sponsor}; status: ${(b.stage || {}).status || "unknown"}): ` +
     (b.summary || b.description || "") + " Provisions: " + (b.provisions || []).join("; ")).join("\n");
 

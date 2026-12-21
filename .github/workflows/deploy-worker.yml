@@ -1,0 +1,20 @@
+name: Deploy worker
+
+on:
+  push:
+    branches: [main]
+    paths: [worker/**, wrangler.jsonc, package.json, .github/workflows/deploy-worker.yml]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
