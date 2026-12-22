@@ -1,8 +1,8 @@
 {
   "session": "2027GS",
   "source": "https://le.utah.gov/billlist.jsp?session=2027GS",
-  "scraped_at": "2026-12-21T21:43:10+00:00",
-  "count": 224,
+  "scraped_at": "2026-12-22T19:57:00+00:00",
+  "count": 227,
   "bills": [
     {
       "id": "HB0011",
@@ -6284,6 +6284,10 @@
       "sponsor": "Rep. Dailey-Provost, J.",
       "url": "https://le.utah.gov/~2027/bills/static/HB0143.html",
       "legislature_updated": "Mon, 21 Dec 2026 14:07 -0700",
+      "summary": "The Specialized Product Licensing Board can now make deals with other states to move medical cannabis products between Utah and them. This allows for interstate transfers of medical cannabis. No money is involved.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "e7f595aff3a51a1a",
+      "summary_at": "2026-12-21T21:43:12+00:00",
       "description": "This bill amends provisions related to medical cannabis.",
       "provisions": [
         "allows the Specialized Product Licensing Board to enter into an agreement with another state to allow for the transfer of medical cannabis products between Utah and the other state."
@@ -6309,16 +6313,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0143.xml",
       "fiscal_note_url": "",
       "words": 467,
-      "sponsor_party": "D",
-      "summary": "The Specialized Product Licensing Board can now make deals with other states to move medical cannabis products between Utah and them. This allows for interstate transfers of medical cannabis. No money is involved.",
-      "contention": 3,
-      "likely_committees": [
-        "HSTHHS",
-        "HSTJUD"
-      ],
-      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "e7f595aff3a51a1a",
-      "summary_at": "2026-12-21T21:43:12+00:00"
+      "sponsor_party": "D"
     },
     {
       "id": "HB0144",
@@ -6327,6 +6322,10 @@
       "sponsor": "Rep. Shipp, R.P.",
       "url": "https://le.utah.gov/~2027/bills/static/HB0144.html",
       "legislature_updated": "Mon, 21 Dec 2026 14:10 -0700",
+      "summary": "Voters in a school district can now hold a referendum on laws passed by their local school board, including tax increases. The bill sets up the process for these referendums. It defines relevant terms and makes technical changes.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "fcaa39f26c1cf032",
+      "summary_at": "2026-12-21T21:43:14+00:00",
       "description": "This bill amends provisions related to local referendums.",
       "provisions": [
         "defines terms;",
@@ -6336,7 +6335,17 @@
       "appropriations": "None",
       "floor_sponsor": "",
       "subjects": [
-        "Government Operations (State Issues)"
+        "Election Law",
+        "Voting and Voter Registration",
+        "Education",
+        "K-12 Education",
+        "Municipalities",
+        "Government Operations (State Issues)",
+        "Government Operations (State Issues)",
+        "Revenue and Taxation",
+        "Petitions",
+        "Referenda",
+        "School Districts"
       ],
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/21/2026",
@@ -6354,16 +6363,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0144.xml",
       "fiscal_note_url": "",
       "words": 35089,
-      "sponsor_party": "R",
-      "summary": "Voters in a school district can now hold a referendum on laws passed by their local school board, including tax increases. The bill sets up the process for these referendums. It defines relevant terms and makes technical changes.",
-      "contention": 4,
-      "likely_committees": [
-        "HSTEDU",
-        "HSTPOL"
-      ],
-      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "fcaa39f26c1cf032",
-      "summary_at": "2026-12-21T21:43:14+00:00"
+      "sponsor_party": "R"
     },
     {
       "id": "HCR0001",
@@ -6897,7 +6897,7 @@
         "updates the definition of \"bundled transaction\" to exclude the sale of products or services if the sales price varies, or is negotiable, on the basis of the selection by the purchaser of the products or services included in the transaction."
       ],
       "appropriations": "None",
-      "floor_sponsor": "",
+      "floor_sponsor": "Rep. Strong, Mark A.",
       "subjects": [
         "Sales and Use Tax",
         "Revenue and Taxation",
@@ -7563,7 +7563,7 @@
         "makes technical and conforming changes."
       ],
       "appropriations": "None",
-      "floor_sponsor": "",
+      "floor_sponsor": "Rep. Maloy, A. Cory",
       "subjects": [
         "Political Subdivisions (Local Issues)",
         "Property Tax",
@@ -7952,7 +7952,7 @@
         "makes conforming changes."
       ],
       "appropriations": "None",
-      "floor_sponsor": "",
+      "floor_sponsor": "Rep. Roberts, Calvin",
       "subjects": [
         "Economic Development",
         "Housing",
@@ -10097,9 +10097,15 @@
         "makes technical changes."
       ],
       "appropriations": "None",
-      "floor_sponsor": "",
+      "floor_sponsor": "Rep. Christofferson, Kay J.",
       "subjects": [
-        "Transportation"
+        "Administrative Rulemaking",
+        "Administrative Rulemaking and Procedures",
+        "Aeronautics",
+        "Unmanned Aircraft",
+        "Airports",
+        "Transportation",
+        "Department of Transportation"
       ],
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/17/2026",
@@ -10189,6 +10195,10 @@
       "sponsor": "Sen. Balderree, H.",
       "url": "https://le.utah.gov/~2027/bills/static/SB0087.html",
       "legislature_updated": "Mon, 21 Dec 2026 14:30 -0700",
+      "summary": "Master estheticians can now perform buccal massages and offer massage services without additional massage therapy licenses. Certain establishments are exempt from massage registration requirements.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "1196f0c3234b10d0",
+      "summary_at": "2026-12-21T21:43:16+00:00",
       "description": "This bill modifies provisions related to the practice of master esthetics.",
       "provisions": [
         "authorizes a licensed master esthetician to perform buccal massage;",
@@ -10218,15 +10228,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0087.xml",
       "fiscal_note_url": "",
       "words": 2119,
-      "sponsor_party": "R",
-      "summary": "Master estheticians can now perform buccal massages and offer massage services without additional massage therapy licenses. Certain establishments are exempt from massage registration requirements.",
-      "contention": 2,
-      "likely_committees": [
-        "SSTHHS"
-      ],
-      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "1196f0c3234b10d0",
-      "summary_at": "2026-12-21T21:43:16+00:00"
+      "sponsor_party": "R"
     },
     {
       "id": "SB0088",
@@ -10235,6 +10237,10 @@
       "sponsor": "Sen. Balderree, H.",
       "url": "https://le.utah.gov/~2027/bills/static/SB0088.html",
       "legislature_updated": "Mon, 21 Dec 2026 14:34 -0700",
+      "summary": "The bill creates the Imagination Library of Utah Program within public education. The State Board of Education must select a coordinator to run the program and report annually to certain committees.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "4f2a1421313b6404",
+      "summary_at": "2026-12-21T21:43:18+00:00",
       "description": "This bill creates the Imagination Library of Utah Program.",
       "provisions": [
         "defines terms;",
@@ -10269,15 +10275,144 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0088.xml",
       "fiscal_note_url": "",
       "words": 2296,
+      "sponsor_party": "R"
+    },
+    {
+      "id": "SB0089",
+      "label": "S.B. 89",
+      "title": "Higher Education System Amendments",
+      "sponsor": "Sen. Wilson, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0089.html",
+      "legislature_updated": "Mon, 21 Dec 2026 14:43 -0700",
+      "description": "This bill amends provisions and programs regarding the operation of the higher education system.",
+      "provisions": [
+        "removes the Utah Board of Higher Education from a list of bodies politic and corporate;",
+        "allows a higher education institution's presidential search committee to advance a minimum number rather than a definite number of finalists to the Utah Board of Higher Education;",
+        "amends definitions to authorize a wider range of state and federal agencies to participate in the Utah data research program;",
+        "grants rulemaking authority to the Utah Data Research Center regarding data submissions to a data research program; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Education"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 5,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0089.xml",
+      "fiscal_note_url": "",
+      "words": 2083,
       "sponsor_party": "R",
-      "summary": "The bill creates the Imagination Library of Utah Program within public education. The State Board of Education must select a coordinator to run the program and report annually to certain committees.",
+      "summary": "The Utah Board of Higher Education loses a formal designation. Presidential search committees can now advance a flexible number of finalists. More agencies can join the Utah data research program, which gains new rulemaking powers.",
+      "contention": 2,
+      "likely_committees": [
+        "SSTEDU",
+        "SSTGOP"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "2a74fbc19d7bed7c",
+      "summary_at": "2026-12-22T19:57:03+00:00"
+    },
+    {
+      "id": "SB0090",
+      "label": "S.B. 90",
+      "title": "School Visitor Management Amendments",
+      "sponsor": "Sen. Grover, K.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0090.html",
+      "legislature_updated": "Mon, 21 Dec 2026 15:05 -0700",
+      "description": "This bill modifies visitor management protocol requirements.",
+      "provisions": [
+        "modifies visitor management protocol requirements; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Education",
+        "Student Health and Safety",
+        "K-12 Education",
+        "Local Education Agencies (LEAs)",
+        "School Facilities"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/21/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-21",
+        "hearing": null
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0090.xml",
+      "fiscal_note_url": "",
+      "words": 996,
+      "sponsor_party": "R",
+      "summary": "Schools must update visitor management protocols. Technical changes to existing law are made. No money is involved.",
       "contention": 1,
       "likely_committees": [
         "SSTEDU"
       ],
       "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "4f2a1421313b6404",
-      "summary_at": "2026-12-21T21:43:18+00:00"
+      "summary_source_hash": "aa099f6201c05be1",
+      "summary_at": "2026-12-22T19:57:04+00:00"
+    },
+    {
+      "id": "SB0091",
+      "label": "S.B. 91",
+      "title": "Sentencing for Child Sexual Abuse Offenses",
+      "sponsor": "Sen. Weiler, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0091.html",
+      "legislature_updated": "Tue, 22 Dec 2026 11:58 -0700",
+      "description": "This bill addresses sentencing for certain child sexual abuse offenses.",
+      "provisions": [
+        "modifies the terms of imprisonment that a court may impose for certain attempted sexual offenses against a child and aggravated sexual abuse of a child; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Law Enforcement and Criminal Justice"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/22/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-22",
+        "hearing": null
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0091.xml",
+      "fiscal_note_url": "",
+      "words": 1410,
+      "sponsor_party": "R",
+      "summary": "Judges can now sentence attempted child sexual offenses and aggravated sexual abuse of a child to 15 years to life. This bill also makes minor technical changes to existing law.",
+      "contention": 3,
+      "likely_committees": [
+        "SSTJLC"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "47e83ae1aff1c6c9",
+      "summary_at": "2026-12-22T19:57:06+00:00"
     },
     {
       "id": "SCR0001",
