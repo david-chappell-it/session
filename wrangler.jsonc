@@ -5,6 +5,7 @@
   "name": "session",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
   "d1_databases": [{ "binding": "DB", "database_name": "session-board" }],
   "ai": { "binding": "AI" },
   "vars": {

@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "62";
+  const VERSION = "63";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -23,7 +23,7 @@
       discussionUrl: new URL("discussion.html", here).href,
       // The Cloudflare Worker in worker/. Empty means accounts, shared vote
       // counts and AI answers are off, and the page still works without them.
-      api: "https://session.damp-hat-d9f0.workers.dev",
+      api: "https://session.david-chappell-office-it.workers.dev",
     },
     window.BILL_BOARD || {}
   );
