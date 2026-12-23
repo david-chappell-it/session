@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "16";
+  const VERSION = "22";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -87,6 +87,13 @@
     const out = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(out.error || res.status), { status: res.status });
     return out;
+  }
+
+  const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
+  function partyBadge(letter) {
+    const b = make("span", `bb-badge is-${PARTY[letter] ? letter : "other"}`, letter);
+    b.title = PARTY[letter] || letter;
+    return b;
   }
 
   const chamberWord = (c) => (c === "S" ? "Senate" : "House");
@@ -221,7 +228,11 @@
     }
     const caption = make("figcaption", null, chamberWord(chamber));
     const letter = (p && p.party) || party;
-    if (text) caption.append(make("span", last.length > 10 ? "bb-mug-name is-long" : "bb-mug-name", letter ? `${last} (${letter})` : last));
+    if (text) {
+      const name = make("span", last.length > 10 ? "bb-mug-name is-long" : "bb-mug-name", last);
+      if (letter) name.append(" ", partyBadge(letter));
+      caption.append(name);
+    }
     fig.append(frame, caption);
     return fig;
   }
@@ -300,7 +311,10 @@
     const who = make("div", "bb-who");
     if (role) who.append(make("span", "bb-role", role));
     const nm = make("span", "bb-name", p.name);
-    if (p.party) nm.append(make("span", "bb-party", ` ${p.party}${p.district ? `, ${p.chamber === "S" ? "SD" : "HD"} ${p.district}` : ""}`));
+    if (p.party) {
+      nm.append(" ", partyBadge(p.party));
+      if (p.district) nm.append(make("span", "bb-party", ` ${p.chamber === "S" ? "SD" : "HD"} ${p.district}`));
+    }
     who.append(nm);
     const about = aboutBlock(p);
     if (about) who.append(about);
@@ -547,7 +561,7 @@
     const li = make("li", "bb-bill is-draft");
     const head = make("div", "bb-head");
     const text = make("div", "bb-head-text");
-    text.append(make("span", "bb-tag", "No number yet"), make("span", "bb-name-line", d.title));
+    text.append(numberRow(make("span", "bb-pill", "No number yet")), make("span", "bb-name-line", d.title));
     const mug = make("div", "bb-faces");
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
     head.append(mug, text);
@@ -654,17 +668,46 @@
 
   function sponsorLine(bill) {
     let s = bill.sponsor || "No sponsor listed";
-    if (bill.sponsor_party) s += ` (${bill.sponsor_party})`;
     if (bill.floor_sponsor) s += ` \u00b7 Floor sponsor: ${bill.floor_sponsor}`;
     if (bill.cosponsors && bill.cosponsors.length) s += ` \u00b7 Co-sponsors: ${bill.cosponsors.join(", ")}`;
-    return s;
+    const p = make("p", "bb-meta", s);
+    // The party badge sits right after the sponsor's name
+    if (bill.sponsor && bill.sponsor_party) {
+      p.textContent = bill.sponsor;
+      p.append(" ", partyBadge(bill.sponsor_party), s.slice(bill.sponsor.length));
+    }
+    return p;
   }
 
-  function statusLine(bill) {
+  // Where the bill is, in everyday words. The Legislature's own wording is
+  // still in "What's happened so far".
+  function plainStatus(st) {
+    if (st.kind === "law") return "Passed";
+    if (st.kind === "dead") return "Didn't pass";
+    if (st.kind === "governor") return "On the governor's desk";
+    if (st.hearing && upcoming(st.hearing.date)) return `Hearing ${shortDate(st.hearing.date.slice(0, 10))}`;
+    const where = chamberWord(st.chamber);
+    if (st.kind === "floor") return `Waiting for ${where} vote`;
+    return st.place.endsWith("Rules Committee") ? `Waiting for a ${where} committee` : `In ${where} committee`;
+  }
+
+  // The two chambers' sponsors belong to different parties.
+  function bipartisan(bill) {
+    const other = memberFor(bill.floor_sponsor, bill.floor_sponsor_id);
+    return !!(bill.sponsor_party && other && other.party && other.party !== bill.sponsor_party);
+  }
+
+  function statusPill(bill) {
     const st = stageOf(bill);
-    const p = make("p", "bb-status");
-    p.append(make("span", "bb-status-now", st.status), st.statusDate ? ` \u00b7 ${shortDate(st.statusDate)}` : "");
-    return p;
+    const pill = make("span", `bb-pill is-${st.kind}`, plainStatus(st));
+    if (st.statusDate) pill.title = `Since ${shortDate(st.statusDate)}`;
+    return pill;
+  }
+
+  function numberRow(...kids) {
+    const row = make("span", "bb-num-row");
+    row.append(...kids);
+    return row;
   }
 
   /* ---------- your info and account ---------- */
@@ -965,10 +1008,9 @@
       toggle.setAttribute("aria-label", `Open ${bill.label}`);
       const text = make("div", "bb-head-text");
       text.append(
-        make("span", "bb-num", bill.label),
+        numberRow(make("span", "bb-num", bill.label), statusPill(bill)),
         make("span", "bb-name-line", bill.title),
-        link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true),
-        statusLine(bill)
+        link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
       );
       head.append(faces(bill), text, toggle);
       const flip = () => {
@@ -1028,9 +1070,9 @@
 
       let shown = bills.filter((b) => {
         const st = stageOf(b);
-        const key = st.kind === "dead" ? "dead" : String(st.kind === "law" ? 7 : st.step);
+        const key = st.kind === "dead" ? "dead" : String(st.kind === "law" ? 7 : st.step || 0).replace(/^1$/, "0");
         if (fStatus && key !== fStatus) return false;
-        if (fParty && b.sponsor_party !== fParty) return false;
+        if (fParty === "both" ? !bipartisan(b) : fParty && b.sponsor_party !== fParty) return false;
         return matchesCommittee(b, fCom);
       });
 
@@ -1059,9 +1101,9 @@
     function fillFilters() {
       const fs = $("f-status");
       fs.append(new Option("Any status", ""), new Option("No number yet", "draft"));
-      ["Numbered, waiting for Rules", "In Rules", "In committee, first chamber", "On the floor, first chamber",
-        "In committee, second chamber", "On the floor, second chamber", "Governor's desk", "Passed"]
-        .forEach((t, i) => fs.append(new Option(t, String(i))));
+      ["Waiting for a committee", null, "In its first committee", "Waiting for its first vote",
+        "In the other chamber's committee", "Waiting for the other chamber's vote", "On the governor's desk", "Passed"]
+        .forEach((t, i) => t && fs.append(new Option(t, String(i))));
       fs.append(new Option("Didn't pass", "dead"));
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
@@ -1153,8 +1195,8 @@
       body.replaceChildren(
         make("h1", "bb-title", `${bill.label}: ${bill.title}`),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true),
-        make("p", "bb-meta", sponsorLine(bill)),
-        statusLine(bill),
+        sponsorLine(bill),
+        numberRow(statusPill(bill)),
         stepsBar(bill),
         make("p", "bb-next", stageOf(bill).next),
         ...[provisionsBlock(bill), historyBlock(bill), recordsBlock(bill), lawsBlock(bill),

@@ -13,7 +13,7 @@
    Everything sits under .board and resets what Squarespace adds to lists,
    buttons and headings, so the page looks the same embedded or alone. */
 .board {
-  --bg: #dcd2ab;
+  --bg: #f4f0e1;
   --card: #ebe5cc;
   --border: #c4b88a;
   --brown: #7e4f14;
@@ -146,6 +146,19 @@
 .board .bb-mug.is-empty .bb-mug-pic { background: rgba(196, 184, 138, .25); }
 .board .bb-mug figcaption { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--muted); }
 
+/* Status, next to the bill number */
+.board .bb-num-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.board .bb-pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: rgba(126, 79, 20, .12); color: var(--brown-dark); font-size: 12.5px; font-weight: 600; line-height: 1.6; }
+.board .bb-pill.is-law { background: var(--green); color: #fff; }
+.board .bb-pill.is-governor { background: var(--amber); }
+
+/* Party badges */
+.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 4px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; text-transform: none; letter-spacing: 0; vertical-align: 1px; }
+.board .bb-badge.is-R { background: #b3362c; }
+.board .bb-badge.is-D { background: #2a5fa8; }
+.board .bb-badge.is-I { background: #3f7d20; }
+.board .bb-badge.is-other { background: #6d6a63; }
+
 /* Name, address and account: a popup that closes into a strip at the top */
 .board .bb-dock {
   background: var(--card);
@@ -240,8 +253,6 @@
 .board .bb-name-line { font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
 .board .bb-billlink { font-size: 13.5px; width: fit-content; }
 .board .bb-meta { font-size: 13px; color: var(--muted); }
-.board .bb-status { font-size: 13px; color: var(--muted); margin-top: 3px; }
-.board .bb-status-now { color: var(--brown); font-weight: 600; }
 .board .bb-toggle {
   flex: none;
   width: 32px;
@@ -331,7 +342,6 @@
 .board .bb-when { font-weight: 700; color: var(--brown); }
 .board .bb-event-name { line-height: 1.3 !important; flex: 1; }
 .board a.bb-add { font-size: 12px; }
-.board .bb-tag { color: var(--brown); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .board .bb-bill.is-draft .bb-head { cursor: default; }
 .board .bb-laws { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14.5px; }
 .board .bb-about { font-size: 13px; }
