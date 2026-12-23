@@ -49,7 +49,7 @@ jobs:
             echo "::warning::No AI key set in repo secrets. Skipping summaries."
           else
             # Morning: work through the backlog. Other hours: only brand-new bills.
-            if [ "$FULL" = "true" ]; then python3 scraper/summarize.py; else python3 scraper/summarize.py --new-only --max-words 20000; fi
+            if [ "$FULL" = "true" ]; then python3 scraper/summarize.py --max-words 700000; else python3 scraper/summarize.py --new-only --max-words 20000; fi
           fi
           if [ -n "$CF_API_TOKEN" ]; then python3 scraper/embed.py; fi
 

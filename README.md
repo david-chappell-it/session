@@ -5,7 +5,7 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 ## Layout
 
 - `scraper/scrape_bills.py` reads the Legislature's [developer API](https://le.utah.gov/data/developer.htm): each bill's description, provisions, sponsors, history and votes, law sections changed, and the titles of bills still being drafted. Writes `docs/data/bills_2027GS.json`.
-- `scraper/summarize.py` reads each bill's full text and writes a briefing, a short plain-language summary, a 1 to 5 guess at how contested the bill is (used only for default order) and the likely committees while the bill sits in Rules. Only new or changed bills are sent, up to a word budget per run.
+- `scraper/summarize.py` reads each bill's full text and writes a briefing, a short plain-language summary, a 1 to 5 guess at how contested the bill is (not shown or used for sorting right now) and the likely committees while the bill sits in Rules. Only new or changed bills are sent, up to a word budget per run.
 - `.github/workflows/refresh-bills.yml` runs hourly for changed bills and fully every morning, and commits only when something changed.
 - `scraper/scrape_people.py` writes `docs/data/legislators.json`: contacts, photos, profiles, House and Senate standing committees and the upcoming schedule. `scraper/seed_2027.json` stands in until the API lists the 2027 members.
 - Both need a developer token in `LEG_API_TOKEN` (a repo secret for the workflow). The token goes in request URLs, so keep it out of the code and the page.

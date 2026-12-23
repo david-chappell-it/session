@@ -90,7 +90,7 @@
 .board input[type=text], .board input[type=search], .board input[type=password], .board textarea, .board select {
   width: 100%;
   padding: 9px 14px;
-  border-radius: 12px;
+  border-radius: 5px;
   border: 1.5px solid var(--border);
   background: var(--light);
   font: inherit;
@@ -103,7 +103,7 @@
 .board .bb-btn {
   padding: 9px 18px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 5px;
   background: var(--green);
   color: #fff;
   font-weight: 600;
@@ -124,7 +124,7 @@
 .board select { padding: 8px 10px; font-size: 14.5px; cursor: pointer; }
 
 /* Photos across the top, title over them */
-.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 400px; width: 100%; border-radius: 16px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
+.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 400px; width: 100%; border-radius: 6px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
 .board .bb-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
 .board .bb-hero img.is-on { opacity: 1; }
 /* A slow pan and zoom so the photo is always moving */
@@ -141,19 +141,20 @@
 .board .bb-faces { flex: none; display: flex; align-items: flex-start; gap: 6px; width: 150px; }
 .board .bb-mug { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 72px; text-align: center; }
 .board .bb-mug-name { display: block; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--brown-dark); overflow-wrap: anywhere; }
-.board .bb-mug-pic { position: relative; display: grid; place-items: center; width: 58px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--border); color: var(--brown-dark); font-size: 22px; font-weight: 600; }
+.board .bb-mug-pic { position: relative; display: grid; place-items: center; width: 58px; height: 72px; border-radius: 4px; overflow: hidden; background: var(--border); color: var(--brown-dark); font-size: 22px; font-weight: 600; }
 .board .bb-mug-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .board .bb-mug.is-empty .bb-mug-pic { background: rgba(196, 184, 138, .25); }
+.board .bb-mug.is-com .bb-mug-pic svg { width: 34px; height: 34px; fill: var(--brown-dark); }
 .board .bb-mug figcaption { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--muted); }
 
 /* Status, next to the bill number */
 .board .bb-num-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.board .bb-pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: rgba(126, 79, 20, .12); color: var(--brown-dark); font-size: 12.5px; font-weight: 600; line-height: 1.6; }
+.board .bb-pill { display: inline-block; padding: 1px 10px; border-radius: 4px; background: rgba(126, 79, 20, .12); color: var(--brown-dark); font-size: 12.5px; font-weight: 600; line-height: 1.6; }
 .board .bb-pill.is-law { background: var(--green); color: #fff; }
 .board .bb-pill.is-governor { background: var(--amber); }
 
 /* Party badges */
-.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 4px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; text-transform: none; letter-spacing: 0; vertical-align: 1px; }
+.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 3px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; text-transform: none; letter-spacing: 0; vertical-align: 1px; }
 .board .bb-badge.is-R { background: #b3362c; }
 .board .bb-badge.is-D { background: #2a5fa8; }
 .board .bb-badge.is-I { background: #3f7d20; }
@@ -163,7 +164,7 @@
 .board .bb-dock {
   background: var(--card);
   border: 1.5px solid var(--border);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 1rem 1.1rem;
   margin-bottom: 1.25rem;
 }
@@ -180,7 +181,7 @@
   background: var(--card);
   color: var(--brown-dark);
   border: 1.5px solid var(--border);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 1.1rem 1.2rem 1.2rem;
 }
 .board dialog.bb-you::backdrop { background: rgba(74, 46, 7, .55); transition: background .45s; }
@@ -193,7 +194,7 @@
   width: 34px;
   height: 34px;
   border: 1.5px solid var(--border);
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--light);
   color: var(--brown-dark);
   font-size: 22px !important;
@@ -211,17 +212,37 @@
 .board .bb-acct form { margin-top: .6rem; }
 
 /* Search and filters. The search form is always the full width of the list. */
-.board .bb-search { position: relative; display: block; width: 100% !important; max-width: none !important; margin-bottom: 10px; }
+.board .bb-searchbox { margin-bottom: 18px; background: #fff; border: 1.5px solid var(--border); border-radius: 6px; }
+.board .bb-searchbox:focus-within { border-color: var(--brown); }
+.board .bb-search { position: relative; display: block; width: 100% !important; max-width: none !important; }
 .board .bb-search input { display: block; width: 100% !important; max-width: none !important; padding: 11px 104px 11px 16px; }
-.board .bb-search .bb-btn { position: absolute; top: 5px; right: 5px; bottom: 5px; padding: 0 16px; border-radius: 9px; }
+.board .bb-search .bb-btn { position: absolute; top: 5px; right: 5px; bottom: 5px; padding: 0 16px; border-radius: 3px; }
+/* The box draws the only outline, so the search bar and its answer read as one */
+.board .bb-searchbox .bb-search input { border: 0 !important; box-shadow: none !important; background: transparent; }
 .board .bb-answer {
-  background: var(--light);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
+  position: relative;
+  border-top: 1.5px solid var(--border);
+  padding: 14px 16px;
+  animation: bb-unroll .45s cubic-bezier(.3, 1.4, .5, 1) both;
 }
-.board .bb-answer p + p { margin-top: .35rem; }
+.board .bb-answer p + p { margin-top: .5rem; }
+.board .bb-answer a.bb-hit { color: var(--brown-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.board .bb-hits ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 6px; }
+.board .bb-answer > * { animation: bb-deal .4s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--deal, 0) * .12s + .1s); }
+.board .bb-unreleased { margin-top: .9rem; padding-top: .8rem; }
+.board .bb-unreleased ul { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: 6px; }
+.board .bb-reading { display: flex; align-items: center; gap: 14px; }
+.board .bb-riffle { position: relative; width: 48px; height: 30px; perspective: 140px; border-bottom: 2px solid var(--brown-dark); }
+.board .bb-riffle i { position: absolute; left: 24px; bottom: 0; width: 20px; height: 26px; background: var(--light) repeating-linear-gradient(#0000 0 4px, var(--border) 4px 5.5px); border: 1.5px solid var(--brown-dark); border-radius: 0 3px 3px 0; transform-origin: left; animation: bb-turn 1.2s ease-in-out infinite; }
+.board .bb-riffle i:nth-child(2) { animation-delay: .3s; }
+.board .bb-riffle i:nth-child(3) { animation-delay: .6s; }
+.board .bb-riffle i:nth-child(4) { animation-delay: .9s; }
+.board .bb-bill.is-found { animation: bb-found 1.8s ease-out; }
+@keyframes bb-unroll { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-8px); } to { opacity: 1; clip-path: inset(0 0 -10% 0); transform: none; } }
+@keyframes bb-turn { from { transform: rotateY(0); } 70%, to { transform: rotateY(-180deg); } }
+@keyframes bb-deal { from { opacity: 0; transform: translateY(-10px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes bb-found { 0%, 40% { box-shadow: 0 0 0 4px #f2b91f; } 100% { box-shadow: 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .board .bb-answer, .board .bb-answer > *, .board .bb-riffle i, .board .bb-bill.is-found { animation: none !important; } }
 .board .bb-filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 4px; }
 .board .bb-filters label { display: block; min-width: 0; }
 .board .bb-count { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
@@ -234,7 +255,7 @@
 .board .bb-bill {
   background: var(--card);
   border: 1.5px solid var(--border);
-  border-radius: 14px;
+  border-radius: 6px;
   overflow: hidden;
 }
 /* An open bill sits flat on the page, so the boxes inside it aren't cards in a card */
@@ -262,7 +283,7 @@
   width: 32px;
   height: 32px;
   border: 1.5px solid var(--border) !important;
-  border-radius: 50%;
+  border-radius: 5px;
   background: var(--light);
   color: var(--green);
   cursor: pointer;
@@ -301,7 +322,7 @@
   text-align: center;
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
 }
-.board .bb-steps li:first-child { padding-left: 12px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
+.board .bb-steps li:first-child { padding-left: 12px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 4px 0 0 4px; }
 .board .bb-steps li:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); padding-right: 12px; }
 .board .bb-steps li.is-done { background: var(--green); color: var(--light); }
 .board .bb-steps li.is-now { background: var(--amber); color: var(--brown-dark); }
@@ -318,8 +339,10 @@
 .board details[open] summary::before { content: "\2212  "; }
 
 /* Vote */
+.board .bb-deadline { font-size: 14px; font-weight: 700; color: var(--brown); }
+.board .bb-due { margin-bottom: .8rem; }
 .board .bb-vote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-.board .bb-vote-btn { padding: 8px 12px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; transition: opacity .15s; }
+.board .bb-vote-btn { padding: 8px 12px; border: 0; border-radius: 4px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; transition: opacity .15s; }
 .board .bb-vote-btn.is-nay { background: #b3362c; }
 .board .bb-vote-btn:hover { filter: brightness(.92); }
 /* Once you've picked, yours gets a check and the other one fades */
@@ -327,10 +350,15 @@
 .board .bb-vote-btn[aria-pressed="true"]::before { content: "\2713  "; }
 .board .bb-count-line .is-nay { color: #b3362c; }
 .board .bb-vote-note { margin-top: 8px; font-size: 14px; }
-.board .bb-vote-note.is-alert { font-weight: 700; }
+.board .bb-lock { position: relative; margin-top: 12px; }
+.board .bb-lock .bb-vote-row { margin-top: 0; }
+.board .bb-lock.is-locked .bb-vote-row { filter: grayscale(1); opacity: .35; }
+.board .bb-lock.is-locked .bb-vote-btn { cursor: default; }
+.board .bb-unlock, .board a.bb-unlock { display: inline-block; min-height: 0; margin: 0 0 8px; padding: 0; border: 0; border-radius: 0; background: none; color: #b3362c !important; font-weight: 700; text-decoration: underline !important; text-underline-offset: 3px; cursor: pointer; }
+.board .bb-unlock:hover { background: none; color: #8a261e !important; }
 .board .bb-count-line { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; }
 .board .bb-count-line .is-yea { color: var(--green); }
-.board .bb-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #b3362c; margin: 6px 0; }
+.board .bb-bar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: #b3362c; margin: 6px 0; }
 .board .bb-bar-yea { display: block; background: var(--green); }
 
 /* The briefing: one green-text read */
@@ -359,7 +387,7 @@
 
 /* Who's involved: the committee in a box, sponsor and your legislator beside it */
 .board .bb-calls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
-.board .bb-committee { flex: 1 1 320px; background: var(--green-light); border: 1.5px solid var(--green-dark); border-radius: 14px; padding: 16px; }
+.board .bb-committee { flex: 1 1 320px; background: var(--green-light); border: 1.5px solid var(--green-dark); border-radius: 6px; padding: 16px; }
 .board .bb-call-intro { flex-basis: 100%; }
 .board .bb-call-intro .bb-say { margin-top: .4rem; font-size: 17px; }
 .board .bb-committee .bb-tiles { margin-top: 12px; }
@@ -373,7 +401,7 @@
 .board dialog.bb-card-pop {
   position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 24px)); height: fit-content;
   max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
-  background: var(--card); color: var(--brown-dark); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px;
+  background: var(--card); color: var(--brown-dark); border: 1.5px solid var(--border); border-radius: 6px; padding: 20px;
 }
 .board dialog.bb-card-pop::backdrop { background: rgba(74, 46, 7, .55); }
 .board .bb-card-pop .bb-x { display: block; margin-left: auto; }
@@ -398,14 +426,14 @@
   border-bottom: 1px solid rgba(196, 184, 138, .6);
 }
 .board .bb-person:last-child { border-bottom: 0; }
-.board .bb-face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--border); display: block; }
+.board .bb-face { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; background: var(--border); display: block; }
 .board .bb-role { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 .board .bb-name { font-weight: 600; }
 .board .bb-party { font-weight: 400; color: var(--muted); font-size: 13px; }
 .board .bb-act { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .board .bb-act .bb-cbtn, .board a.bb-cbtn {
   padding: 5px 12px;
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--green);
   color: #f2efe2 !important;
   font-size: 14px;
@@ -428,7 +456,7 @@
 .board .bb-disc {
   background: var(--card);
   border: 1.5px solid var(--border);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 1rem 1.2rem 1.2rem;
 }
 .board .bb-disc > * + * { margin-top: .9rem; }
@@ -448,7 +476,6 @@
 .board #bb-extras:not(:empty) { margin-bottom: 2rem; }
 .board .bb-cal-head { margin-bottom: .7rem; }
 .board .bb-events li { padding: 14px 14px; gap: 5px; }
-.board .bb-search { margin-bottom: 18px; }
 .board .bb-filters { gap: 14px; margin-bottom: 14px; }
 .board .bb-count { margin: 16px 0 14px; }
 .board .bb-list { gap: 18px; }
@@ -471,3 +498,14 @@
   .board .bb-phone { text-align: left; }
   .board .bb-steps li { min-width: 72px; flex: 1 0 auto; max-width: 88px; font-size: 11px; padding: 6px 10px 6px 16px; }
 }
+
+/* Coming up sits in from the edges, lined up with the inside of the bill cards */
+.board #bb-extras { padding-inline: clamp(14px, 4vw, 32px); }
+.board .bb-deadline.is-none { color: var(--muted); font-weight: 500; }
+.board .bb-comment-how { margin-top: 1rem; }
+.board .bb-comment-how > * + * { margin-top: .5rem; }
+.board .bb-top { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 5px; background: #fff; color: var(--brown-dark); font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 3px 10px rgba(74, 46, 7, .18); cursor: pointer; }
+.board .bb-top[hidden] { display: none; }
+.board .bb-pill.is-estimate { background: transparent; border: 1.5px dotted var(--brown); color: var(--muted); }
+.board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
+.board .bb-pill.is-estimate { display: inline-flex; align-items: center; }

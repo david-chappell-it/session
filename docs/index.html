@@ -70,11 +70,13 @@
     <div id="bb-main">
       <div id="bb-extras"></div>
 
+      <div class="bb-searchbox" id="bb-searchbox">
       <form class="bb-search" id="bb-search" role="search">
         <input id="filter" type="search" placeholder="Search bills, or ask a question like &quot;what are the bills about data centers?&quot;" aria-label="Search bills or ask a question">
         <button type="submit" class="bb-btn" id="bb-ask">Search</button>
       </form>
-      <div id="bb-answer" class="bb-answer" hidden></div>
+      <div id="bb-answer" class="bb-answer" aria-live="polite" hidden></div>
+      </div>
 
       <div class="bb-filters">
         <label><span class="bb-label">Status</span><select id="f-status"></select></label>
@@ -83,22 +85,25 @@
           <option value="">Any party</option><option value="R">Republican</option><option value="D">Democrat</option><option value="I">Independent</option><option value="both">Bipartisan</option>
         </select></label>
         <label><span class="bb-label">Sort</span><select id="f-sort">
-          <option value="debate">Most contested</option>
           <option value="number">Bill number</option>
-          <option value="votes">Most votes here</option>
+          <option value="supported">Most supported</option>
+          <option value="contested">Most contested</option>
+          <option value="high">High profile</option>
+          <option value="low">Low profile</option>
           <option value="long">Longest bill</option>
           <option value="short">Shortest bill</option>
           <option value="sections">Most laws changed</option>
           <option value="recent">Recently updated</option>
         </select></label>
       </div>
-      <p class="bb-fine">Bills marked <strong>No number yet</strong> are still being drafted, and they are at the end of the list. It is nowhere near complete: these are just the public requests, and most are protected until the sponsor releases them.</p>
+      <p class="bb-fine" id="sort-note" role="status" hidden></p>
       <p id="count" class="bb-count"></p>
       <ol id="bill-list" class="bb-list"></ol>
       <p id="status" class="bb-hint" hidden></p>
-      <p class="bb-fine">Bill status refreshes every morning from le.utah.gov. Briefings and summaries are AI-written from the bill. Vote counts are from visitors to this page, not a poll.</p>
+      <p class="bb-fine">Bill status refreshes every morning from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
+      <p class="bb-fine"><strong>AI disclosure:</strong> Search answers and plain-language briefings are written by AI. It can get things wrong, so check the bill before you act on it.</p>
     </div>
   </div>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=61"></script>
 </body>
 </html>

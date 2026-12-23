@@ -34,7 +34,7 @@ from pathlib import Path
 DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 
 # Bump when the prompt changes so every bill is redone.
-PROMPT_VERSION = "6"
+PROMPT_VERSION = "7"
 # Longest stretch of bill sent in one request. Longer bills are read in parts.
 PART_WORDS = 30000
 
@@ -52,16 +52,19 @@ SYSTEM = (
     "Never begin one with a verb: not 'Creates a fund' or 'Repeals a rule', but 'The state would create a fund'. "
     "Be concrete: who has to do what, who can no longer do what, how much money, what penalty, what date. "
     "Stay neutral. Do not guess at motives or say whether the bill is good or bad. "
-    "Only use facts in the text you are given. Reply with JSON only."
+    "Only use facts in the text you are given. Never say a bill would create or require something "
+    "that current law already does. Never repeat a point. Reply with JSON only."
 )
 PROMPT = (
     "Bill: {label}, {title}\n"
     "Official description: {description}\n"
     "Highlighted provisions:\n{provisions}\n"
     "Money appropriated: {appropriations}\n\n"
-    "{body_label}. In it, [removed: ...] is wording taken out of current law and "
-    "[added: ...] is new wording. Unmarked text in an existing section is already law, "
-    "so do not describe it as a change.\n<bill>\n{body}\n</bill>\n\n"
+    "{body_label}. For sections that change current law, you only see the passages that change, "
+    "with a little of the text around them. [removed: ...] is wording taken out of current law and "
+    "[added: ...] is new wording. Unmarked text in those sections is already law: it is there so you "
+    "understand the change, and you must never present it as new. If the bill only removes a "
+    "condition or a date, say what would be different without it.\n<bill>\n{body}\n</bill>\n\n"
     "Return a JSON object with these keys:\n"
     '  "summary": 1 or 2 sentences, under 40 words. It must start with "If passed, this bill would".\n'
     '  "briefing": a list of 4 to 6 strings. The first is one sentence starting "If passed, this bill would" with the '
@@ -131,7 +134,7 @@ def parse_reply(text):
     briefing = out.get("briefing") or []
     if isinstance(briefing, str):
         briefing = briefing.split("\n")
-    briefing = [" ".join(str(p).split()) for p in briefing if str(p).strip()]
+    briefing = list(dict.fromkeys(" ".join(str(p).split()) for p in briefing if str(p).strip()))
     if not summary or not briefing:
         raise ValueError("empty summary or briefing")
     # Hold the model to the required opening; a miss is retried on a later run
@@ -160,16 +163,46 @@ def marked_text(xml):
         return f" [{kind}: {inner}] "
 
     body = re.sub(r"<amend\b([^>]*?)(?<!/)>(.*?)</amend>", mark, body, flags=re.S)
-    body = re.sub(r"</(subsection|section|bsec|catline|secline)>", "\n", body)
+    body = re.sub(r"(?=<subsection\b)|</(subsection|section|bsec|catline|secline|repsec)>", "\n", body)
     body = html.unescape(re.sub(r"<[^>]+>", " ", body))
     return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", "\n", body)).strip()
+
+
+def changed_lines(text):
+    """From a section of current law, keep its heading and lead-in, each changed
+    line, and the line before it. Everything else is law that stays the same."""
+    lines = text.split("\n")
+    keep = {0, 1, 2}
+    for i, line in enumerate(lines):
+        if "[added:" in line or "[removed:" in line:
+            keep.update((i - 1, i))
+    out, last = [], -1
+    for i in sorted(k for k in keep if 0 <= k < len(lines)):
+        if i > last + 1:
+            out.append("...")
+        out.append(lines[i])
+        last = i
+    return "\n".join(out)
+
+
+def changes_text(xml):
+    """The bill, cut down to what it would change. New sections and repeals are kept whole."""
+    sections = re.findall(r"<bsec\b[^>]*>.*?</bsec>", xml, flags=re.S)
+    if not sections:
+        return marked_text(xml)
+    out = []
+    for sec in sections:
+        kind = re.search(r'\btype="(\w+)"', sec.split(">", 1)[0])
+        text = marked_text(sec)
+        out.append(changed_lines(text) if kind and kind[1] in ("amend", "renumamend") else text)
+    return "\n\n".join(out)
 
 
 def bill_text(bill):
     req = urllib.request.Request(bill["doc_url"].replace(" ", "%20"), headers={"User-Agent": "bill-discussion-board/0.3"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         raw = resp.read()
-    return marked_text(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace"))
+    return changes_text(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace"))
 
 
 def prompt_for(bill, body, body_label="The full bill"):
@@ -185,8 +218,8 @@ def prompt_for(bill, body, body_label="The full bill"):
     )
 
 
-def summarize(bill, ask):
-    words = bill_text(bill).split(" ")
+def summarize(bill, ask, text=None):
+    words = (text or bill_text(bill)).split(" ")
     parts = [" ".join(words[i:i + PART_WORDS]) for i in range(0, len(words), PART_WORDS)]
     if len(parts) == 1:
         text, model = ask(prompt_for(bill, parts[0]))
@@ -209,7 +242,7 @@ def source_hash(bill):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=250, help="max bills per run")
-    ap.add_argument("--max-words", type=int, default=120000, help="bill words to read per run, keeps inside the free tier")
+    ap.add_argument("--max-words", type=int, default=120000, help="words of bill changes to send per run, keeps inside the free tier")
     ap.add_argument("--new-only", action="store_true", help="new bills and new versions only, not the backlog")
     ap.add_argument("--dry-run", action="store_true", help="print the first prompt and stop")
     args = ap.parse_args()
@@ -225,7 +258,8 @@ def main():
         if bill.get("briefing") and bill.get("summary_source_hash") == source_hash(bill):
             continue
         pending.append(bill)
-    pending.sort(key=lambda b: (bool(b.get("summary")), b.get("words", 0)))
+    # Out-of-date briefings are already on the page, so they are redone before new ones
+    pending.sort(key=lambda b: (not b.get("briefing"), b.get("words", 0)))
 
     print(f"{len(pending)} bills need a briefing.")
     if args.dry_run:
@@ -243,12 +277,15 @@ def main():
     done, read = 0, 0
     valid = {c["id"] for c in json.loads(ROSTER.read_text(encoding="utf-8"))["committees"]} if ROSTER.exists() else set()
     for bill in pending[: args.limit]:
-        # The first bill always runs, so one huge bill can't get stuck forever
-        if read and read + bill.get("words", 0) > args.max_words:
-            break
-        read += bill.get("words", 0)
         try:
-            (summary, briefing, contention, coms), model = summarize(bill, ask)
+            text = bill_text(bill)
+            # The budget counts what is actually sent. The first bill always runs,
+            # so one huge bill can't get stuck forever
+            size = len(text.split())
+            if read and read + size > args.max_words:
+                break
+            read += size
+            (summary, briefing, contention, coms), model = summarize(bill, ask, text)
         except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
             print(f"  {bill['id']}: {err}", file=sys.stderr)
             if isinstance(err, urllib.error.HTTPError) and err.code == 429:

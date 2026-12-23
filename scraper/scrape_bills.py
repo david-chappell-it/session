@@ -225,6 +225,17 @@ def party_of(bill, people):
     return hits.pop() if len(hits) == 1 else ""
 
 
+# The API doesn't say which committee opened a bill file, so this is copied from the
+# state's "Committee Bill Files Opened" list (as of September 21, 2026).
+COMMITTEE_BILLS = {
+    "Large Data Center Amendments": "Economic Development",
+    "Food Recovery Amendments": "Natural Resources",
+    "Speedy Trial Amendments": "Law Enforcement",
+    "Revisor's Technical Corrections to Utah Code": "Legislative Management",
+    "Revisor's Supplemental Corrections to Utah Code": "Legislative Management",
+}
+
+
 def drafts(listed, people):
     """Bills still being drafted: a title and a sponsor, no number or text yet."""
     out = []
@@ -237,6 +248,8 @@ def drafts(listed, people):
                     "sponsor": f"{'Sen' if who[0] == 'S' else 'Rep'}. {last}, {first}" if who else "",
                     "sponsor_id": f.get("sponsor", ""), "chamber": who[0] if who else "",
                     "sponsor_party": who[2] if who else ""})
+        if not who and out[-1]["title"] in COMMITTEE_BILLS:
+            out[-1]["committee"] = COMMITTEE_BILLS[out[-1]["title"]]
     return sorted(out, key=lambda d: d["title"])
 
 
