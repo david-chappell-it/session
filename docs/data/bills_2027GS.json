@@ -1,8 +1,8 @@
 {
   "session": "2027GS",
   "source": "https://le.utah.gov/billlist.jsp?session=2027GS",
-  "scraped_at": "2026-12-22T19:57:00+00:00",
-  "count": 227,
+  "scraped_at": "2026-12-23T19:38:40+00:00",
+  "count": 232,
   "bills": [
     {
       "id": "HB0011",
@@ -6366,6 +6366,214 @@
       "sponsor_party": "R"
     },
     {
+      "id": "HB0145",
+      "label": "H.B. 145",
+      "title": "Surveillance Amendments",
+      "sponsor": "Rep. Howells, D.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0145.html",
+      "legislature_updated": "Tue, 22 Dec 2026 14:41 -0700",
+      "description": "This bill modifies provisions relating to government use of surveillance systems and surveillance data.",
+      "provisions": [
+        "defines terms;",
+        "establishes requirements and restrictions for government use of certain surveillance systems and related data;",
+        "establishes requirements for accessing, retaining, sharing, and deleting surveillance data;",
+        "establishes warrant requirements and exceptions to gain access to or share certain surveillance data;",
+        "modifies requirements relating to government acquisition and use of surveillance data from other entities;",
+        "establishes requirements for surveillance system vendors and contracts;",
+        "establishes requirements for auditing, reporting, oversight, and public disclosure regarding government use of certain surveillance systems;",
+        "creates a pilot program that allows a limited number of law enforcement agencies to retain surveillance data for an extended period;",
+        "establishes enforcement provisions, penalties, and remedies for violations;",
+        "modifies provisions relating to biometric surveillance and facial recognition;",
+        "repeals provisions relating to automatic license plate reader systems; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Recodification",
+        "Electronic Privacy",
+        "Technology",
+        "Government Records",
+        "Public Utilities and Technology",
+        "Law Enforcement and Criminal Justice",
+        "Government Operations (State Issues)",
+        "Transportation",
+        "Data and Cyber Security"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/22/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-22",
+        "hearing": null
+      },
+      "sections": 14,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0145.xml",
+      "fiscal_note_url": "",
+      "words": 18692,
+      "sponsor_party": "D",
+      "summary": "Government surveillance rules change. Agencies must follow new data access, retention, and sharing rules. Vendors and contracts face new requirements, and some license plate reader laws are repealed.",
+      "contention": 4,
+      "likely_committees": [
+        "HSTGOC",
+        "HSTJUD"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "2dbe1926925af7e6",
+      "summary_at": "2026-12-23T19:38:43+00:00"
+    },
+    {
+      "id": "HB0146",
+      "label": "H.B. 146",
+      "title": "Ballot Initiative Fiscal Disclosure Requirements",
+      "sponsor": "Rep. Shelley, T.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0146.html",
+      "legislature_updated": "Wed, 23 Dec 2026 11:27 -0700",
+      "description": "This bill provides for a consolidated fiscal impact disclosure that will, subject to an exception, appear on a ballot in relation to a statewide initiative.",
+      "provisions": [
+        "defines terms;",
+        "requires the Office of the Legislative Fiscal Analyst to prepare a consolidated fiscal impact disclosure for a statewide initiative that estimates the ongoing appropriations and total one-time appropriations that will be needed if the law proposed by the initiative passes;",
+        "establishes a process to:",
+        "update the consolidated fiscal impact disclosure; and",
+        "challenge the consolidated fiscal impact disclosure in court;",
+        "requires that the consolidated fiscal impact disclosure appear on the ballot;",
+        "provides an exception to the requirement for preparing or placing on the ballot a consolidated fiscal impact disclosure when the estimated fiscal impact is minimal; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Government Operations (State Issues)"
+      ],
+      "last_action": "",
+      "last_action_date": "",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-23",
+        "hearing": null
+      },
+      "sections": 8,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0146.xml",
+      "fiscal_note_url": "",
+      "words": 8322,
+      "sponsor_party": "R",
+      "summary": "The Office of the Legislative Fiscal Analyst must estimate and disclose the fiscal impact of statewide initiatives on the ballot. This disclosure can be challenged in court and updated. Minimal fiscal impact initiatives are exempt.",
+      "contention": 3,
+      "likely_committees": [
+        "HSTGOC",
+        "HSTJUD"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "c366438f3b4cb203",
+      "summary_at": "2026-12-23T19:38:44+00:00"
+    },
+    {
+      "id": "HB0147",
+      "label": "H.B. 147",
+      "title": "Wildfire Economic Impact Mitigation Funding",
+      "sponsor": "Rep. Albrecht, C.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0147.html",
+      "legislature_updated": "Wed, 23 Dec 2026 11:36 -0700",
+      "description": "This bill addresses economic relief for losses associated with wildfire, flooding, or related events.",
+      "provisions": [
+        "defines terms;",
+        "creates the Wildfire, Flooding, and Related Economic Relief Account;",
+        "provides for the Governor's Office of Economic Development to give grants to counties to fund grants to businesses that experience business losses, including business losses resulting from emergency restrictions;",
+        "provides for a one-time application window for certain business losses during 2026;",
+        "addresses the issuance by counties of grants to businesses that experience business losses;",
+        "provides for monitoring and reporting;",
+        "grants rulemaking authority; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Natural Resources"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/23/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-23",
+        "hearing": null
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0147.xml",
+      "fiscal_note_url": "",
+      "words": 2438,
+      "sponsor_party": "R",
+      "summary": "Creates a fund for wildfire and flood economic relief. Counties can apply for grants to help businesses recover from losses, including those from emergency restrictions. One-time application window in 2026.",
+      "contention": 2,
+      "likely_committees": [
+        "HSTEDW",
+        "HSTPOL"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "4f3651970f1de669",
+      "summary_at": "2026-12-23T19:38:46+00:00"
+    },
+    {
+      "id": "HB0148",
+      "label": "H.B. 148",
+      "title": "Self-Employed Contractor Verification Amendments",
+      "sponsor": "Rep. Matagi, O.",
+      "url": "https://le.utah.gov/~2027/bills/static/HB0148.html",
+      "legislature_updated": "Wed, 23 Dec 2026 11:43 -0700",
+      "description": "This bill concerns the verification of employment eligibility for self-employed contractors.",
+      "provisions": [
+        "defines and modifies terms;",
+        "provides that a public employer may enter into a contract with a contractor who is self-employed if the contractor provides the public employer with evidence of the contractor's employment eligibility status;",
+        "establishes that records submitted to a public employer to verify a self-employed contractor's employment eligibility are private records; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Law Enforcement and Criminal Justice"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/23/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "H",
+        "origin": "H",
+        "step": 0,
+        "place": "House Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-23",
+        "hearing": null
+      },
+      "sections": 2,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0148.xml",
+      "fiscal_note_url": "",
+      "words": 2880,
+      "sponsor_party": "D",
+      "summary": "Public employers must verify self-employed contractors' employment eligibility. Contractors must provide evidence. Verification records are private.",
+      "contention": 3,
+      "likely_committees": [
+        "HSTGOC",
+        "HSTBUS"
+      ],
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "a18601084f0bae75",
+      "summary_at": "2026-12-23T19:38:48+00:00"
+    },
+    {
       "id": "HCR0001",
       "label": "H.C.R. 1",
       "title": "Concurrent Resolution Authorizing Adult Sentencing and Supervision Length Guidelines and Juvenile Disposition Guidelines",
@@ -10284,6 +10492,10 @@
       "sponsor": "Sen. Wilson, C.",
       "url": "https://le.utah.gov/~2027/bills/static/SB0089.html",
       "legislature_updated": "Mon, 21 Dec 2026 14:43 -0700",
+      "summary": "The Utah Board of Higher Education loses a formal designation. Presidential search committees can now advance a flexible number of finalists. More agencies can join the Utah data research program, which gains new rulemaking powers.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "2a74fbc19d7bed7c",
+      "summary_at": "2026-12-22T19:57:03+00:00",
       "description": "This bill amends provisions and programs regarding the operation of the higher education system.",
       "provisions": [
         "removes the Utah Board of Higher Education from a list of bodies politic and corporate;",
@@ -10313,16 +10525,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0089.xml",
       "fiscal_note_url": "",
       "words": 2083,
-      "sponsor_party": "R",
-      "summary": "The Utah Board of Higher Education loses a formal designation. Presidential search committees can now advance a flexible number of finalists. More agencies can join the Utah data research program, which gains new rulemaking powers.",
-      "contention": 2,
-      "likely_committees": [
-        "SSTEDU",
-        "SSTGOP"
-      ],
-      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "2a74fbc19d7bed7c",
-      "summary_at": "2026-12-22T19:57:03+00:00"
+      "sponsor_party": "R"
     },
     {
       "id": "SB0090",
@@ -10331,6 +10534,10 @@
       "sponsor": "Sen. Grover, K.",
       "url": "https://le.utah.gov/~2027/bills/static/SB0090.html",
       "legislature_updated": "Mon, 21 Dec 2026 15:05 -0700",
+      "summary": "Schools must update visitor management protocols. Technical changes to existing law are made. No money is involved.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "aa099f6201c05be1",
+      "summary_at": "2026-12-22T19:57:04+00:00",
       "description": "This bill modifies visitor management protocol requirements.",
       "provisions": [
         "modifies visitor management protocol requirements; and",
@@ -10361,15 +10568,7 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0090.xml",
       "fiscal_note_url": "",
       "words": 996,
-      "sponsor_party": "R",
-      "summary": "Schools must update visitor management protocols. Technical changes to existing law are made. No money is involved.",
-      "contention": 1,
-      "likely_committees": [
-        "SSTEDU"
-      ],
-      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "aa099f6201c05be1",
-      "summary_at": "2026-12-22T19:57:04+00:00"
+      "sponsor_party": "R"
     },
     {
       "id": "SB0091",
@@ -10378,6 +10577,10 @@
       "sponsor": "Sen. Weiler, T.",
       "url": "https://le.utah.gov/~2027/bills/static/SB0091.html",
       "legislature_updated": "Tue, 22 Dec 2026 11:58 -0700",
+      "summary": "Judges can now sentence attempted child sexual offenses and aggravated sexual abuse of a child to 15 years to life. This bill also makes minor technical changes to existing law.",
+      "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "summary_source_hash": "47e83ae1aff1c6c9",
+      "summary_at": "2026-12-22T19:57:06+00:00",
       "description": "This bill addresses sentencing for certain child sexual abuse offenses.",
       "provisions": [
         "modifies the terms of imprisonment that a court may impose for certain attempted sexual offenses against a child and aggravated sexual abuse of a child; and",
@@ -10386,7 +10589,11 @@
       "appropriations": "None",
       "floor_sponsor": "",
       "subjects": [
-        "Law Enforcement and Criminal Justice"
+        "Crimes",
+        "Law Enforcement and Criminal Justice",
+        "Sexual Offenses",
+        "Punishment",
+        "Sentencing"
       ],
       "last_action": "Numbered Bill Publicly Distributed",
       "last_action_date": "12/22/2026",
@@ -10404,15 +10611,52 @@
       "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0091.xml",
       "fiscal_note_url": "",
       "words": 1410,
+      "sponsor_party": "R"
+    },
+    {
+      "id": "SB0092",
+      "label": "S.B. 92",
+      "title": "Confiscated and Unclaimed Firearms Amendments",
+      "sponsor": "Sen. Harper, W.",
+      "url": "https://le.utah.gov/~2027/bills/static/SB0092.html",
+      "legislature_updated": "Wed, 23 Dec 2026 11:48 -0700",
+      "description": "This bill amends provisions related to confiscated and unclaimed firearms.",
+      "provisions": [
+        "allows a law enforcement agency that has possession of a confiscated or unclaimed firearm to destroy the firearm if the destruction of the firearm serves the public safety interests of the law enforcement agency's jurisdiction;",
+        "provides that a law enforcement agency seeking to destroy a confiscated or unclaimed firearm is not required to use the services of a federally licensed firearms dealer to destroy the firearm;",
+        "changes the requirement that the Department of Public Safety must contract with a federally licensed firearms dealer to sell or destroy confiscated or unclaimed firearms in the state to a discretionary action; and",
+        "makes technical and conforming changes."
+      ],
+      "appropriations": "None",
+      "floor_sponsor": "",
+      "subjects": [
+        "Law Enforcement and Criminal Justice"
+      ],
+      "last_action": "Numbered Bill Publicly Distributed",
+      "last_action_date": "12/23/2026",
+      "stage": {
+        "kind": "committee",
+        "chamber": "S",
+        "origin": "S",
+        "step": 0,
+        "place": "Senate Rules Committee",
+        "status": "Numbered Bill Publicly Distributed",
+        "status_date": "2026-12-23",
+        "hearing": null
+      },
+      "sections": 1,
+      "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0092.xml",
+      "fiscal_note_url": "",
+      "words": 895,
       "sponsor_party": "R",
-      "summary": "Judges can now sentence attempted child sexual offenses and aggravated sexual abuse of a child to 15 years to life. This bill also makes minor technical changes to existing law.",
-      "contention": 3,
+      "summary": "Law enforcement agencies can now destroy confiscated or unclaimed firearms without using a federally licensed dealer. The Department of Public Safety no longer must contract with a dealer to sell or destroy these firearms.",
+      "contention": 4,
       "likely_committees": [
         "SSTJLC"
       ],
       "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "summary_source_hash": "47e83ae1aff1c6c9",
-      "summary_at": "2026-12-22T19:57:06+00:00"
+      "summary_source_hash": "742615c04cd2cfdc",
+      "summary_at": "2026-12-23T19:38:50+00:00"
     },
     {
       "id": "SCR0001",
