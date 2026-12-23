@@ -1,14 +1,17 @@
-"""Add plain-language summaries to each bill.
+"""Write a briefing and a short summary for each bill from its full text.
 
-Reads docs/data/bills_2027GS.json and writes it back. The source text is the
-Legislature's own General Description and Highlighted Provisions, written by
-nonpartisan staff. Each summary stores a hash of that text, so a bill is only
-re-summarized when the Legislature changes its description.
+Reads docs/data/bills_2027GS.json and writes it back. The source is the whole
+bill (the XML on le.utah.gov), with removed and added wording marked, plus the
+Legislature's description. A bill is redone only when its text changes.
+
+Full text costs far more than the description did, so each run has a word
+budget. Bills with nothing yet go first, then the shortest. The rest wait for a
+later run and keep their old summary until then.
 
 Providers (pick with SUMMARY_PROVIDER):
   cloudflare  Workers AI, Mistral Small 3.1 24B. Needs CF_ACCOUNT_ID and CF_API_TOKEN.
-              Free plan: 10,000 neurons a day, about 30 per bill. Cloudflare says it does not
-              train on Workers AI customer content.
+              Free plan: 10,000 neurons a day, shared with the page's AI search.
+              Cloudflare says it does not train on Workers AI customer content.
   gemini      Gemini API. Needs GEMINI_API_KEY. The free tier lets Google use
               prompts and outputs to improve its products.
 
@@ -17,6 +20,7 @@ still unverified AI output and the site labels them that way.
 """
 import argparse
 import hashlib
+import html
 import json
 import re
 import os
@@ -30,14 +34,24 @@ from pathlib import Path
 DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 
 # Bump when the prompt changes so every bill is redone.
-PROMPT_VERSION = "3"
+PROMPT_VERSION = "6"
+# Longest stretch of bill sent in one request. Longer bills are read in parts.
+PART_WORDS = 30000
 
 SYSTEM = (
-    "You explain Utah bills to busy voters. Be concrete and blunt. "
-    "Say what actually changes in the law: who must do what, who can no longer do what, "
-    "money amounts, penalties, deadlines, which agency gets power. Name the people and groups it hits. "
-    "Never pad: no 'this bill would affect', no 'in summary', no restating the title. "
-    "Stay neutral. Do not guess at anyone's motives or say whether the bill is good or bad. "
+    "You tell Utah voters what a bill would do, so they can skim it in ten seconds. "
+    "Write so a high school student understands it: everyday words, short sentences (under 20 words), "
+    "one idea per sentence, active voice. No legal or government jargon. Never write words like "
+    "amends, provisions, statute, pursuant, modifies, establishes, sunset, appropriates or entity. "
+    "Say the real thing instead, such as 'changes the law', 'ends', 'sets aside money' or 'agency'. "
+    "If a legal term cannot be avoided, explain it in the same sentence. "
+    "Nothing has passed yet, so always say 'would', never 'will' and never a headline like "
+    "'Utah ends commercial driver licenses for noncitizens'. Write it like this instead: "
+    "'If passed, this bill would let only U.S. residents get a commercial driver license in Utah.' "
+    "Every sentence and every bullet needs a subject that says who or what does the thing. "
+    "Never begin one with a verb: not 'Creates a fund' or 'Repeals a rule', but 'The state would create a fund'. "
+    "Be concrete: who has to do what, who can no longer do what, how much money, what penalty, what date. "
+    "Stay neutral. Do not guess at motives or say whether the bill is good or bad. "
     "Only use facts in the text you are given. Reply with JSON only."
 )
 PROMPT = (
@@ -45,8 +59,14 @@ PROMPT = (
     "Official description: {description}\n"
     "Highlighted provisions:\n{provisions}\n"
     "Money appropriated: {appropriations}\n\n"
+    "{body_label}. In it, [removed: ...] is wording taken out of current law and "
+    "[added: ...] is new wording. Unmarked text in an existing section is already law, "
+    "so do not describe it as a change.\n<bill>\n{body}\n</bill>\n\n"
     "Return a JSON object with these keys:\n"
-    '  "summary": 2 or 3 plain sentences, under 70 words, that tell the real story of what this bill does.\n'
+    '  "summary": 1 or 2 sentences, under 40 words. It must start with "If passed, this bill would".\n'
+    '  "briefing": a list of 4 to 6 strings. The first is one sentence starting "If passed, this bill would" with the '
+    "biggest change. Each of the others is one short bullet under 18 words that starts with a subject, never a verb: who it affects, what else changes, "
+    'money, penalties, start date. Leave out cleanup edits, cross-references and section numbers.\n'
     '  "contention": 1 to 5. How likely this is to draw organized public disagreement '
     "(1 = technical cleanup, 5 = hot-button issue like guns, abortion, LGBTQ rights, immigration, elections, taxes, public lands).\n"
     '  "committees": a list of 1 or 2 ids from this list that would most likely hear it in its first chamber:\n'
@@ -63,7 +83,7 @@ def post_json(url, body, headers):
         url, data=json.dumps(body).encode(), method="POST",
         headers={"Content-Type": "application/json", **headers},
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         return json.loads(resp.read())
 
 
@@ -72,7 +92,7 @@ def ask_cloudflare(prompt):
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}"
     out = post_json(url, {
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-        "max_tokens": 400,
+        "max_tokens": 900,
         "temperature": 0.2,
     }, {"Authorization": f"Bearer {os.environ['CF_API_TOKEN']}"})
     if not out.get("success", True):
@@ -85,7 +105,7 @@ def ask_gemini(prompt):
     out = post_json(url, {
         "systemInstruction": {"parts": [{"text": SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 400, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 900, "responseMimeType": "application/json"},
     }, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     return out["candidates"][0]["content"]["parts"][0]["text"], GEMINI_MODEL
 
@@ -106,19 +126,53 @@ def parse_reply(text):
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("no JSON in reply")
-    out = json.loads(m.group(0))
+    out = json.loads(m.group(0), strict=False)
     summary = " ".join(str(out.get("summary", "")).split())
-    if not summary:
-        raise ValueError("empty summary")
+    briefing = out.get("briefing") or []
+    if isinstance(briefing, str):
+        briefing = briefing.split("\n")
+    briefing = [" ".join(str(p).split()) for p in briefing if str(p).strip()]
+    if not summary or not briefing:
+        raise ValueError("empty summary or briefing")
+    # Hold the model to the required opening; a miss is retried on a later run
+    opening = "If passed, this bill would"
+    summary, briefing[0] = (re.sub(r"^If (this bill passes|passed),? (this bill |it )?would", opening, t, flags=re.I)
+                            for t in (summary, briefing[0]))
+    if not summary.startswith(opening) or not briefing[0].startswith(opening):
+        raise ValueError("reply did not start with the required words")
     try:
         contention = max(1, min(5, int(out.get("contention", 1))))
     except (TypeError, ValueError):
         contention = 1
     coms = [c for c in out.get("committees") or [] if isinstance(c, str)][:2]
-    return summary, contention, coms
+    return summary, briefing, contention, coms
 
 
-def source_text(bill):
+def marked_text(xml):
+    """Bill XML to plain text, keeping track of what is removed and added."""
+    body = re.sub(r"<(info|tbox|comrec)\b.*?</\1>", " ", xml, flags=re.S)
+
+    def mark(m):
+        inner = re.sub(r"<[^>]+>", "", m[2]).strip()
+        if not inner:
+            return " "
+        kind = "removed" if 'ea="erase"' in m[1] else "added"
+        return f" [{kind}: {inner}] "
+
+    body = re.sub(r"<amend\b([^>]*?)(?<!/)>(.*?)</amend>", mark, body, flags=re.S)
+    body = re.sub(r"</(subsection|section|bsec|catline|secline)>", "\n", body)
+    body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    return re.sub(r"[ \t]+", " ", re.sub(r"\s*\n\s*", "\n", body)).strip()
+
+
+def bill_text(bill):
+    req = urllib.request.Request(bill["doc_url"].replace(" ", "%20"), headers={"User-Agent": "bill-discussion-board/0.3"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        raw = resp.read()
+    return marked_text(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace"))
+
+
+def prompt_for(bill, body, body_label="The full bill"):
     return PROMPT.format(
         committees=committee_menu("S" if bill["id"].startswith("S") else "H"),
         label=bill["label"],
@@ -126,30 +180,57 @@ def source_text(bill):
         description=bill.get("description") or "(none given)",
         provisions="\n".join(f"- {p}" for p in bill.get("provisions") or []) or "(none given)",
         appropriations=bill.get("appropriations") or "None",
+        body=body,
+        body_label=body_label,
     )
+
+
+def summarize(bill, ask):
+    words = bill_text(bill).split(" ")
+    parts = [" ".join(words[i:i + PART_WORDS]) for i in range(0, len(words), PART_WORDS)]
+    if len(parts) == 1:
+        text, model = ask(prompt_for(bill, parts[0]))
+        return parse_reply(text), model
+    notes = []
+    for n, part in enumerate(parts, 1):
+        text, _ = ask(prompt_for(bill, part, f"Part {n} of {len(parts)} of the bill"))
+        notes.append(f"Part {n}: " + " ".join(parse_reply(text)[1]))
+        time.sleep(0.3)
+    text, model = ask(prompt_for(bill, "\n".join(notes), "Notes on every part of this long bill"))
+    return parse_reply(text), model
+
+
+def source_hash(bill):
+    """Changes when the bill's text does. The XML address changes with each version."""
+    source = [PROMPT_VERSION, bill.get("doc_url"), bill.get("description"), bill.get("provisions")]
+    return hashlib.sha256(json.dumps(source).encode()).hexdigest()[:16]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=250, help="max bills per run, keeps inside the free tier")
+    ap.add_argument("--limit", type=int, default=250, help="max bills per run")
+    ap.add_argument("--max-words", type=int, default=120000, help="bill words to read per run, keeps inside the free tier")
+    ap.add_argument("--new-only", action="store_true", help="new bills and new versions only, not the backlog")
     ap.add_argument("--dry-run", action="store_true", help="print the first prompt and stop")
     args = ap.parse_args()
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     pending = []
     for bill in data["bills"]:
-        if not bill.get("description"):
-            continue  # nothing to summarize from yet
-        prompt = source_text(bill)
-        digest = hashlib.sha256((PROMPT_VERSION + prompt).encode()).hexdigest()[:16]
-        if bill.get("summary") and bill.get("summary_source_hash") == digest:
+        if not bill.get("doc_url"):
+            continue  # nothing to read yet
+        # Hourly runs take new bills and new versions; the older backlog waits for the morning
+        if args.new_only and bill.get("summary") and not bill.get("briefing"):
             continue
-        pending.append((bill, prompt, digest))
+        if bill.get("briefing") and bill.get("summary_source_hash") == source_hash(bill):
+            continue
+        pending.append(bill)
+    pending.sort(key=lambda b: (bool(b.get("summary")), b.get("words", 0)))
 
-    print(f"{len(pending)} bills need a summary.")
+    print(f"{len(pending)} bills need a briefing.")
     if args.dry_run:
         if pending:
-            print(pending[0][1])
+            print(prompt_for(pending[0], bill_text(pending[0])))
         return
     if not pending:
         return
@@ -159,28 +240,32 @@ def main():
         sys.exit(f"Set SUMMARY_PROVIDER to one of: {', '.join(PROVIDERS)}. Nothing was sent.")
     ask = PROVIDERS[name]
 
-    done = 0
-    for bill, prompt, digest in pending[: args.limit]:
+    done, read = 0, 0
+    valid = {c["id"] for c in json.loads(ROSTER.read_text(encoding="utf-8"))["committees"]} if ROSTER.exists() else set()
+    for bill in pending[: args.limit]:
+        # The first bill always runs, so one huge bill can't get stuck forever
+        if read and read + bill.get("words", 0) > args.max_words:
+            break
+        read += bill.get("words", 0)
         try:
-            text, model = ask(prompt)
-            summary, contention, coms = parse_reply(text)
-        except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError) as err:
+            (summary, briefing, contention, coms), model = summarize(bill, ask)
+        except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
             print(f"  {bill['id']}: {err}", file=sys.stderr)
             if isinstance(err, urllib.error.HTTPError) and err.code == 429:
                 print("Rate limited. Stopping; the next run picks up the rest.", file=sys.stderr)
                 break
             continue
-        valid = {c["id"] for c in json.loads(ROSTER.read_text(encoding="utf-8"))["committees"]} if ROSTER.exists() else set()
         bill["summary"] = summary
+        bill["briefing"] = briefing
         bill["contention"] = contention
         bill["likely_committees"] = [c for c in coms if c in valid]
         bill["summary_model"] = model
-        bill["summary_source_hash"] = digest
+        bill["summary_source_hash"] = source_hash(bill)
         bill["summary_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         done += 1
         time.sleep(0.3)
 
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    DATA_PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Summarized {done} bills.")
 
 

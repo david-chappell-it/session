@@ -1,6 +1,8 @@
 // Bill board API. Small on purpose: accounts are a username and password,
-// no email, no 2FA. Votes are one per account, or one per browser for people
-// without an account. Nothing here is a verified count of real voters.
+// no email, no 2FA. Voting needs an address: it's checked once, and up to 8
+// voters (accounts or browsers) per address can vote on every bill. The address
+// is not stored for voting, only a keyed hash of it. Nothing here proves a voter
+// lives there, so this is not a verified count of real voters.
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -26,6 +28,12 @@ const SCHEMA = [
      minute TEXT NOT NULL,
      n INTEGER NOT NULL DEFAULT 0,
      PRIMARY KEY (ip, minute))`,
+  `CREATE TABLE IF NOT EXISTS members (
+     household TEXT NOT NULL,
+     voter TEXT NOT NULL,
+     PRIMARY KEY (household, voter))`,
+  `CREATE TABLE IF NOT EXISTS open_homes (household TEXT PRIMARY KEY)`,
+  `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
 let ready = null;
@@ -131,6 +139,96 @@ async function logout(req, env) {
   return json({ ok: true });
 }
 
+/* ---------- households ---------- */
+
+const PER_HOUSEHOLD = 8;
+
+async function sign(env, text) {
+  await env.DB.prepare("INSERT OR IGNORE INTO secrets (name, value) VALUES ('household', ?)").bind(randomHex(32)).run();
+  const { value } = await env.DB.prepare("SELECT value FROM secrets WHERE name = 'household'").first();
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(value), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
+}
+
+// So "123 North 500 West Street" and "123 n 500 w" are the same home.
+// City and ZIP are left out: the two districts pin down the area.
+function normalStreet(street) {
+  const short = { north: "n", south: "s", east: "e", west: "w" };
+  return String(street).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
+    .filter((w) => w && !/^(street|st|avenue|ave|road|rd|drive|dr|lane|ln|way|circle|cir|court|ct|boulevard|blvd|place|pl)$/.test(w))
+    .map((w) => short[w] || w).join(" ");
+}
+
+// Addresses with no household limit. Kept in the OPEN_ADDRESSES secret, not in
+// this public repo: "street, city, UT zip" entries separated by semicolons.
+function isOpenAddress(env, street, city, zip) {
+  return String(env.OPEN_ADDRESSES || "").split(/[;\n]+/).some((entry) => {
+    const [s, c, rest] = entry.split(",").map((x) => (x || "").trim());
+    if (!s || normalStreet(s) !== normalStreet(street)) return false;
+    const z = (/\d{5}/.exec(rest || "") || [])[0];
+    return (!!c && c.toLowerCase() === city.toLowerCase()) || (!!z && zip.startsWith(z));
+  });
+}
+
+// Checks the address with the state's geocoder and hands back a signed voting pass.
+async function household(req, env) {
+  const body = await req.json().catch(() => ({}));
+  const str = (v, n) => String(v || "").trim().slice(0, n);
+  const street = str(body.street, 120), city = str(body.city, 60), zip = str(body.zip, 10);
+  const unit = str(body.unit, 20).toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
+  if (!street || (!city && !zip)) return json({ error: "Add your street and your city or ZIP." }, 400);
+  if (await tooMany(env, req, "home", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+
+  const res = await fetch(env.DISTRICT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "districts", street, city, zip }),
+  });
+  const found = await res.json();
+  if (found.status === "not_found") return json({ status: "not_found" });
+  const house = Number(found.house), senate = Number(found.senate);
+  if (found.status !== "found" || !house || !senate) return json({ error: "The address lookup isn't working right now." }, 502);
+
+  const id = (await sign(env, `home|${house}|${senate}|${normalStreet(street)}|${unit}`)).slice(0, 32);
+  // Noted on the server only, so the pass looks like any other
+  await env.DB.prepare(isOpenAddress(env, street, city, zip)
+    ? "INSERT OR IGNORE INTO open_homes (household) VALUES (?)"
+    : "DELETE FROM open_homes WHERE household = ?").bind(id).run();
+  const claim = `${id}.${house}.${senate}`;
+  return json({ status: "found", house, senate, pass: `${claim}.${await sign(env, claim)}` });
+}
+
+async function readPass(env, pass) {
+  const m = /^([a-f0-9]{32})\.(\d{1,2})\.(\d{1,2})\.([a-f0-9]{64})$/.exec(String(pass || ""));
+  if (!m || (await sign(env, `${m[1]}.${m[2]}.${m[3]}`)) !== m[4]) return null;
+  return { household: m[1], house: Number(m[2]) };
+}
+
+// True if this voter has (or can take) one of the household's places.
+async function joinHousehold(env, home, voter, device) {
+  // Someone who voted before signing in keeps the same place and votes
+  if (voter.startsWith("user:") && device) {
+    const was = `dev:${device}`;
+    const moved = await env.DB.prepare("UPDATE OR IGNORE members SET voter = ? WHERE household = ? AND voter = ?").bind(voter, home, was).run();
+    if (moved.meta.changes) await env.DB.prepare("UPDATE OR IGNORE votes SET voter = ? WHERE voter = ?").bind(voter, was).run();
+  }
+  // One statement, so two people arriving together can't both take the last place
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO members (household, voter)
+     SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM members WHERE household = ?1) < ${PER_HOUSEHOLD}
+       OR EXISTS (SELECT 1 FROM open_homes WHERE household = ?1)`).bind(home, voter).run();
+  return !!(await env.DB.prepare("SELECT 1 AS ok FROM members WHERE household = ? AND voter = ?").bind(home, voter).first());
+}
+
+// Counts requests per internet address per minute.
+async function tooMany(env, req, what, limit) {
+  const ip = `${what}:${req.headers.get("CF-Connecting-IP") || "unknown"}`;
+  const row = await env.DB.prepare(
+    `INSERT INTO asks (ip, minute, n) VALUES (?, ?, 1) ON CONFLICT (ip, minute) DO UPDATE SET n = n + 1 RETURNING n`)
+    .bind(ip, new Date().toISOString().slice(0, 16)).first();
+  return row.n > limit;
+}
+
 /* ---------- votes ---------- */
 
 async function tallies(env) {
@@ -149,9 +247,13 @@ async function vote(req, env) {
   const device = String(body.device || "");
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   const voter = u ? `user:${u.id}` : `dev:${device}`;
-  const house = u ? cleanProfile(JSON.parse(u.profile)).house : cleanProfile({ house: body.house }).house;
-
   if (body.vote === "yea" || body.vote === "nay") {
+    const home = await readPass(env, body.pass);
+    if (!home) return json({ error: "Add your voting address to vote." }, 403);
+    if (!(await joinHousehold(env, home.household, voter, /^[a-f0-9]{32}$/.test(device) ? device : ""))) {
+      return json({ error: `${PER_HOUSEHOLD} people from this address are already voting. That's the limit.` }, 403);
+    }
+    const house = home.house;
     await env.DB.prepare(
       `INSERT INTO votes (bill, voter, vote, house) VALUES (?, ?, ?, ?)
        ON CONFLICT (bill, voter) DO UPDATE SET vote = excluded.vote, house = excluded.house, updated_at = datetime('now')`)
@@ -256,6 +358,7 @@ export default {
       else if (pathname === "/api/me") res = await me(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/vote" && req.method === "POST") res = await vote(req, env);
+      else if (pathname === "/api/household" && req.method === "POST") res = await household(req, env);
       else if (pathname === "/api/ask" && req.method === "POST") res = await ask(req, env);
       else if (pathname === "/") res = json({ ok: true, service: "bill board api" });
       else res = json({ error: "Not found." }, 404);

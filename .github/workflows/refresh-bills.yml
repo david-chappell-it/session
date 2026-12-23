@@ -43,11 +43,13 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '17 13 * * *' }}
         run: |
           if [ -z "$CF_API_TOKEN$GEMINI_API_KEY" ]; then
             echo "::warning::No AI key set in repo secrets. Skipping summaries."
           else
-            python3 scraper/summarize.py
+            # Morning: work through the backlog. Other hours: only brand-new bills.
+            if [ "$FULL" = "true" ]; then python3 scraper/summarize.py; else python3 scraper/summarize.py --new-only --max-words 20000; fi
           fi
           if [ -n "$CF_API_TOKEN" ]; then python3 scraper/embed.py; fi
 

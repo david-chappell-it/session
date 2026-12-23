@@ -226,6 +226,9 @@
 .board .bb-filters label { display: block; min-width: 0; }
 .board .bb-count { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
 
+/* Search and filter fields */
+.board .bb-search input, .board .bb-filters select { background: #fff; }
+
 /* Bill list */
 .board .bb-list { display: grid; gap: 10px; }
 .board .bb-bill {
@@ -234,7 +237,8 @@
   border-radius: 14px;
   overflow: hidden;
 }
-.board .bb-bill:has(.bb-toggle[aria-expanded="true"]) { border-color: var(--brown); }
+/* An open bill sits flat on the page, so the boxes inside it aren't cards in a card */
+.board .bb-bill:has(.bb-toggle[aria-expanded="true"]) { background: transparent; border-color: transparent; border-radius: 0; border-bottom-color: var(--border); }
 .board .bb-head {
   display: flex;
   gap: 14px;
@@ -283,16 +287,18 @@
 /* Where the bill is: chevrons, like a flow chart */
 .board .bb-steps { display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; }
 .board .bb-steps li {
-  flex: 1 0 auto;
-  min-width: 82px;
-  padding: 7px 14px 7px 20px;
+  flex: 1 1 0;
+  min-width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px 6px 14px;
   background: #d5cba1;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  white-space: nowrap;
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
 }
 .board .bb-steps li:first-child { padding-left: 12px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
@@ -310,29 +316,31 @@
 .board details summary::-webkit-details-marker { display: none; }
 .board details summary::before { content: "+ "; color: var(--green); font-weight: 700; }
 .board details[open] summary::before { content: "\2212  "; }
-.board .bb-plain { margin-top: .7rem; }
-.board .bb-plain > p:first-of-type { margin-top: .4rem; }
 
 /* Vote */
-.board .bb-vote .bb-row { margin-top: 6px; }
-.board .bb-vote-btn {
-  padding: 6px 20px;
-  border: 2px solid var(--border) !important;
-  border-radius: 12px;
-  background: var(--light);
-  color: var(--brown-dark);
-  font-weight: 600;
-  cursor: pointer;
-}
-.board .bb-vote-btn.is-yea[aria-pressed="true"] { background: var(--green); border-color: var(--green) !important; color: var(--light); }
-.board .bb-vote-btn.is-nay[aria-pressed="true"] { background: var(--brown); border-color: var(--brown) !important; color: var(--light); }
-.board .bb-result:not(:empty) { margin-top: 10px; }
-.board .bb-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--brown); }
+.board .bb-vote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.board .bb-vote-btn { padding: 8px 12px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; transition: opacity .15s; }
+.board .bb-vote-btn.is-nay { background: #b3362c; }
+.board .bb-vote-btn:hover { filter: brightness(.92); }
+/* Once you've picked, yours gets a check and the other one fades */
+.board .bb-vote-row:has([aria-pressed="true"]) [aria-pressed="false"] { opacity: .4; }
+.board .bb-vote-btn[aria-pressed="true"]::before { content: "\2713  "; }
+.board .bb-count-line .is-nay { color: #b3362c; }
+.board .bb-vote-note { margin-top: 8px; font-size: 14px; }
+.board .bb-vote-note.is-alert { font-weight: 700; }
+.board .bb-count-line { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; }
+.board .bb-count-line .is-yea { color: var(--green); }
+.board .bb-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #b3362c; margin: 6px 0; }
 .board .bb-bar-yea { display: block; background: var(--green); }
-.board .bb-result .bb-hint { margin-top: 4px; }
 
-/* History, law sections, schedule, legislator profiles */
-.board .bb-fold > :not(summary) { margin-top: .4rem; }
+/* The briefing: one green-text read */
+.board .bb-brief { color: #3d640f; }
+.board .bb-brief > * + * { margin-top: .7rem; }
+.board .bb-brief-title { font-family: "VS John Muir Serif", Georgia, serif; font-weight: normal; font-size: 1.4rem; color: var(--green); letter-spacing: 0; }
+.board .bb-brief .bb-fine { color: var(--muted); }
+.board .bb-lead { font-size: 1.15rem; font-weight: 600; }
+
+/* Coming up at the Capitol, and drafts */
 .board #bb-extras:not(:empty) { margin-bottom: 1.25rem; }
 .board .bb-cal-head { display: flex; align-items: center; gap: 6px; }
 .board .bb-events { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); overflow-x: auto; border-block: 1px solid var(--border); }
@@ -343,25 +351,44 @@
 .board .bb-event-name { line-height: 1.3 !important; flex: 1; }
 .board a.bb-add { font-size: 12px; }
 .board .bb-bill.is-draft .bb-head { cursor: default; }
-.board .bb-laws { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14.5px; }
+
+/* Legislator profiles */
 .board .bb-about { font-size: 13px; }
 .board .bb-person:has(.bb-about[open]) { align-items: start; }
 .board .bb-about summary { font-size: 12.5px; }
 
-/* Who to call */
-.board .bb-callstep { display: flex; align-items: center; gap: 8px; margin: .9rem 0 .2rem; font-weight: 600; }
-.board .bb-calls .bb-sub + .bb-callstep { margin-top: .3rem; }
-.board .bb-n {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--brown);
-  color: var(--light);
-  font-size: 12px;
-  font-weight: 700;
+/* Who's involved: the committee in a box, sponsor and your legislator beside it */
+.board .bb-calls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.board .bb-committee { flex: 1 1 320px; background: var(--green-light); border: 1.5px solid var(--green-dark); border-radius: 14px; padding: 16px; }
+.board .bb-call-intro { flex-basis: 100%; }
+.board .bb-call-intro .bb-say { margin-top: .4rem; font-size: 17px; }
+.board .bb-committee .bb-tiles { margin-top: 12px; }
+.board .bb-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; }
+.board .bb-side { display: flex; flex-direction: column; gap: 18px; width: 130px; padding-top: 16px; }
+.board .bb-side .bb-sub { text-align: center; }
+.board .bb-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; border: 0; background: none; color: var(--brown-dark); cursor: pointer; text-align: center; }
+.board .bb-tile:hover .bb-tile-name { text-decoration: underline; }
+.board .bb-tile-name { font-size: 12.5px; line-height: 1.3; }
+.board .bb-side .bb-linkbtn, .board .bb-side a { display: block; width: 100%; text-align: center; font-size: 13.5px; }
+.board dialog.bb-card-pop {
+  position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 24px)); height: fit-content;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
+  background: var(--card); color: var(--brown-dark); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px;
 }
+.board dialog.bb-card-pop::backdrop { background: rgba(74, 46, 7, .55); }
+.board .bb-card-pop .bb-x { display: block; margin-left: auto; }
+.board .bb-card-pop .bb-person { grid-template-columns: 40px 1fr; }
+.board .bb-card-pop .bb-act { grid-column: 1 / -1; justify-content: flex-start; }
+.board .bb-card-pop .bb-phone { text-align: left; }
+.board .bb-card-pop .bb-sub { margin-top: 16px; }
+.board .bb-say { font-size: 15px; }
+@media (max-width: 640px) {
+  .board .bb-side { flex-direction: row; width: 100%; padding-top: 0; }
+  .board .bb-side > div { flex: 1; }
+  .board .bb-committee { flex-basis: 100%; padding: 14px 10px; }
+  .board .bb-tiles { grid-template-columns: repeat(3, 1fr); }
+}
+
 .board .bb-person {
   display: grid;
   grid-template-columns: 40px 1fr auto;
@@ -387,10 +414,6 @@
 }
 .board .bb-act .bb-cbtn:hover { background: var(--green-dark); }
 .board .bb-phone { flex-basis: 100%; text-align: right; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.board .bb-com { margin-top: .3rem; }
-.board .bb-com .bb-people { margin-top: .3rem; }
-.board .bb-script { margin-top: 1rem; }
-.board .bb-script p { margin-top: .4rem; font-size: 15px; }
 
 /* Comments + links */
 .board .bb-comment { padding: .55rem 0; border-bottom: 1px solid rgba(196, 184, 138, .6); }
@@ -416,17 +439,35 @@
 .board .bb-comment-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
 .board .bb-check { display: flex; align-items: center; gap: 6px; font-size: 14.5px; }
 
+/* Breathing room */
+.board { padding: 2.25rem 1.75rem 4rem; }
+.board .bb-hero { margin-bottom: 1.75rem; }
+.board .bb-lede { margin-bottom: 2.25rem; }
+.board .bb-dock { padding: 1.4rem 1.5rem; margin-bottom: 2rem; }
+.board .bb-dock.is-bar { padding: 1.1rem 1.2rem 1.1rem 1.5rem; }
+.board #bb-extras:not(:empty) { margin-bottom: 2rem; }
+.board .bb-cal-head { margin-bottom: .7rem; }
+.board .bb-events li { padding: 14px 14px; gap: 5px; }
+.board .bb-search { margin-bottom: 18px; }
+.board .bb-filters { gap: 14px; margin-bottom: 14px; }
+.board .bb-count { margin: 16px 0 14px; }
+.board .bb-list { gap: 18px; }
+.board .bb-head { padding: 22px 24px; gap: 20px; }
+.board .bb-head-text { gap: 7px; }
+.board .bb-body { padding: 24px; }
+.board .bb-body > * + * { margin-top: 1.6rem; }
+
 @media (max-width: 640px) {
+  .board { padding: 1.5rem 1rem 3rem; }
+  .board .bb-body { padding: 18px 16px; }
   .board .bb-filters { grid-template-columns: 1fr 1fr; }
-  .board .bb-head { gap: 10px; padding: 12px; }
-  .board .bb-faces { width: 126px; gap: 4px; }
-  .board .bb-mug { width: 61px; }
-  .board .bb-mug-pic { width: 46px; height: 58px; }
-  .board .bb-mug-name { font-size: 10px; }
-  .board .bb-mug-name.is-long { font-size: 8.5px; }
-  .board .bb-mug figcaption { font-size: 9px; letter-spacing: .03em; }
+  /* Portraits and the open button on top, title and status full width below */
+  .board .bb-head { display: grid; grid-template-columns: 1fr auto; gap: 14px 12px; padding: 18px 16px; }
+  .board .bb-faces { grid-area: 1 / 1; }
+  .board .bb-toggle { grid-area: 1 / 2; }
+  .board .bb-head-text { grid-area: 2 / 1 / 3 / 3; }
   .board .bb-person { grid-template-columns: 36px 1fr; }
   .board .bb-act { grid-column: 1 / -1; justify-content: flex-start; padding-left: 48px; }
   .board .bb-phone { text-align: left; }
-  .board .bb-steps li { min-width: 0; font-size: 11px; padding: 6px 10px 6px 16px; }
+  .board .bb-steps li { min-width: 72px; flex: 1 0 auto; max-width: 88px; font-size: 11px; padding: 6px 10px 6px 16px; }
 }

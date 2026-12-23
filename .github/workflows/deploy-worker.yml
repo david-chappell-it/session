@@ -18,3 +18,10 @@ jobs:
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      # Addresses with no household limit, from a repo secret so they stay private
+      - name: Set uncapped addresses
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          OPEN_ADDRESSES: ${{ secrets.OPEN_ADDRESSES }}
+        run: |
+          if [ -n "$OPEN_ADDRESSES" ]; then printf '%s' "$OPEN_ADDRESSES" | npx wrangler secret put OPEN_ADDRESSES; fi

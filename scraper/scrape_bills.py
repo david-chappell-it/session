@@ -26,7 +26,8 @@ BASE = "https://le.utah.gov"
 USER_AGENT = legapi.USER_AGENT
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "docs" / "data" / f"bills_{SESSION}.json"
-KEEP = ("summary", "summary_model", "summary_source_hash", "summary_at")
+KEEP = ("summary", "briefing", "contention", "likely_committees",
+        "summary_model", "summary_source_hash", "summary_at")
 
 
 def fetch(url, delay=0.5):
@@ -185,7 +186,6 @@ def parse_detail(d, bill_id):
         "history": history(d),
         **records(d),
         "sections": len(active.get("sectionAffectedList") or []),
-        "code_sections": [{"no": x["secNo"], "uid": x.get("uid", "")} for x in active.get("sectionAffectedList") or []],
         "doc_url": next((BASE + x["url"] for x in docs if x.get("url", "").endswith(".xml")), ""),
         "fiscal_note_url": next((x["url"] for x in docs if x.get("fileType") == "PubFN" and x.get("url", "").endswith(".html")), ""),
     }
