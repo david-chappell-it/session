@@ -27,7 +27,8 @@ USER_AGENT = legapi.USER_AGENT
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "docs" / "data" / f"bills_{SESSION}.json"
 KEEP = ("summary", "briefing", "contention", "likely_committees",
-        "summary_model", "summary_source_hash", "summary_at")
+        "summary_model", "summary_source_hash", "summary_at",
+        "summary_text_hash", "summary_doc_url", "summary_fails", "updates")
 
 
 def fetch(url, delay=0.5):

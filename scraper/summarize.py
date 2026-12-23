@@ -19,6 +19,7 @@ Bill text is public record, so the data risk is low either way. Summaries are
 still unverified AI output and the site labels them that way.
 """
 import argparse
+import difflib
 import hashlib
 import html
 import json
@@ -28,7 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
@@ -218,6 +219,39 @@ def prompt_for(bill, body, body_label="The full bill"):
     )
 
 
+CHANGE_PROMPT = (
+    "Bill: {label}, {title}\n"
+    "The legislature replaced this bill with a new version. Below are only the lines that differ. "
+    "Lines starting with - were in the old version. Lines starting with + are in the new version. "
+    "[added: ...] and [removed: ...] show what that version would do to current law.\n"
+    "<differences>\n{diff}\n</differences>\n\n"
+    'Return a JSON object with one key, "update": 1 or 2 short sentences, under 35 words, saying what is '
+    'different for people. It must start with "The new version". If only wording or numbering '
+    'changed, say "The new version only cleans up the wording."'
+)
+
+
+def what_changed(bill, old_text, new_text, ask):
+    """One or two sentences on how a new version differs, or None if the lines are the same."""
+    diff = [l for l in difflib.unified_diff(old_text.split("\n"), new_text.split("\n"), lineterm="", n=0)
+            if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+    if not diff:
+        return None
+    words = "\n".join(diff).split(" ")[:12000]
+    reply, _ = ask(CHANGE_PROMPT.format(label=bill["label"], title=bill["title"], diff=" ".join(words)))
+    m = re.search(r"\{.*\}", reply, re.S)
+    update = " ".join(str(json.loads(m.group(0), strict=False).get("update", "")).split()) if m else ""
+    if not update.startswith("The new version"):
+        raise ValueError("no usable change note")
+    return update
+
+
+def version_name(url):
+    """".../HB0071S02.xml" is the 2nd substitute. Anything else is an amended version."""
+    m = re.search(r"S(\d\d)\.xml$", url)
+    return f"Substitute {int(m[1])}" if m and int(m[1]) else "Amended version"
+
+
 def summarize(bill, ask, text=None):
     words = (text or bill_text(bill)).split(" ")
     parts = [" ".join(words[i:i + PART_WORDS]) for i in range(0, len(words), PART_WORDS)]
@@ -239,6 +273,11 @@ def source_hash(bill):
     return hashlib.sha256(json.dumps(source).encode()).hexdigest()[:16]
 
 
+def fails_so_far(bill):
+    fails = bill.get("summary_fails") or {}
+    return fails.get("n", 0) if fails.get("hash") == source_hash(bill) else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=250, help="max bills per run")
@@ -256,6 +295,10 @@ def main():
         if args.new_only and bill.get("summary") and not bill.get("briefing"):
             continue
         if bill.get("briefing") and bill.get("summary_source_hash") == source_hash(bill):
+            continue
+        # Three bad replies for one version is enough; don't keep paying for it
+        fails = bill.get("summary_fails") or {}
+        if fails.get("hash") == source_hash(bill) and fails.get("n", 0) >= 3:
             continue
         pending.append(bill)
     # Out-of-date briefings are already on the page, so they are redone before new ones
@@ -279,18 +322,32 @@ def main():
     for bill in pending[: args.limit]:
         try:
             text = bill_text(bill)
+            text_hash = hashlib.sha256((PROMPT_VERSION + text).encode()).hexdigest()[:16]
+            # A new file address with the same words is not a new bill: no AI call
+            if bill.get("briefing") and bill.get("summary_text_hash") == text_hash:
+                bill["summary_source_hash"] = source_hash(bill)
+                bill["summary_doc_url"] = bill["doc_url"]
+                continue
             # The budget counts what is actually sent. The first bill always runs,
             # so one huge bill can't get stuck forever
             size = len(text.split())
             if read and read + size > args.max_words:
                 break
             read += size
+            update = None
+            before = bill.get("summary_doc_url")
+            if before and before != bill["doc_url"]:
+                update = what_changed(bill, bill_text({"doc_url": before}), text, ask)
             (summary, briefing, contention, coms), model = summarize(bill, ask, text)
         except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
             print(f"  {bill['id']}: {err}", file=sys.stderr)
             if isinstance(err, urllib.error.HTTPError) and err.code == 429:
-                print("Rate limited. Stopping; the next run picks up the rest.", file=sys.stderr)
+                # "::warning::" puts this on the run's summary page, not just in the log
+                print("::warning::The AI service said rate limited (429), so summaries stopped. The next run picks up the rest.")
                 break
+            if not isinstance(err, (urllib.error.URLError, TimeoutError)):
+                n = fails_so_far(bill) + 1
+                bill["summary_fails"] = {"hash": source_hash(bill), "n": n}
             continue
         bill["summary"] = summary
         bill["briefing"] = briefing
@@ -298,12 +355,19 @@ def main():
         bill["likely_committees"] = [c for c in coms if c in valid]
         bill["summary_model"] = model
         bill["summary_source_hash"] = source_hash(bill)
+        bill["summary_text_hash"] = text_hash
+        bill["summary_doc_url"] = bill["doc_url"]
+        bill.pop("summary_fails", None)
+        if update:
+            today = datetime.now(timezone(timedelta(hours=-7))).date().isoformat()
+            bill["updates"] = bill.get("updates", []) + [
+                {"date": today, "version": version_name(bill["doc_url"]), "text": update}]
         bill["summary_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         done += 1
         time.sleep(0.3)
 
     DATA_PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Summarized {done} bills.")
+    print(f"::notice::Summarized {done} of {len(pending)} bills that needed a briefing.")
 
 
 if __name__ == "__main__":

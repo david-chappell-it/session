@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "61";
+  const VERSION = "62";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -631,6 +631,12 @@
     }
     if (bill.appropriations && bill.appropriations !== "None") para(`Money appropriated: ${bill.appropriations}`);
 
+    if (bill.updates && bill.updates.length) {
+      box.append(make("h3", "bb-sub", "How it has changed"));
+      const ul = make("ul", "bb-dots");
+      bill.updates.forEach((u) => ul.append(make("li", null, `${shortDate(u.date)}, ${u.version.toLowerCase()}: ${u.text}`)));
+      box.append(ul);
+    }
     const story = storySoFar(bill);
     if (story) para(story);
     const links = sourceLinks(bill);
@@ -648,9 +654,10 @@
     const published = history.find((h) => /Publicly Distributed/i.test(h.text));
     if (published) out.push(`Made public ${shortDate(published.date)}.`);
     (bill.recommended_by || []).forEach((c) => out.push(`Recommended by the ${c}.`));
-    history.filter((h) => h.vote).forEach((h) => {
-      const [yea, nay] = h.vote.split("-");
-      out.push(`${shortDate(h.date)}: ${h.text.replace("/ ", " ")}, ${yea} to ${nay}.`);
+    // Votes, plus any substitute or amendment, in the order they happened
+    history.filter((h) => h.vote || /substitut|amend(ed|ment)/i.test(h.text)).forEach((h) => {
+      const [yea, nay] = (h.vote || "").split("-");
+      out.push(`${shortDate(h.date)}: ${h.text.replace("/ ", " ")}${h.vote ? `, ${yea} to ${nay}` : ""}.`);
     });
     (bill.hearings || []).forEach((h) => out.push(`${upcoming(h.date) ? "Hearing set" : "Heard"} ${shortDate(h.date.slice(0, 10))} in the ${h.committee}.`));
     const p = bill.passed;
