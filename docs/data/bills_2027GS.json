@@ -12,8 +12,8 @@
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "55bae54be086faa7",
-   "summary_at": "2026-12-23T23:05:04+00:00",
+   "summary_source_hash": "2063e7c5797b0bea",
+   "summary_at": "2026-12-23T23:47:52+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0011.html",
    "updated": "2026-12-03 08:29:04.607|",
    "label": "H.B. 11",
@@ -67,12 +67,14 @@
    "words": 271,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would make health care providers give patients a written report about how to file a complaint with the Division of Professional Licensing if they see bad behavior.",
-    "The state's Division of Professional Licensing would get more reports of bad behavior from patients.",
-    "Health care providers would have to give this report to patients in writing.",
-    "The law would change on May 5, 2027.",
-    "No money would change hands."
-   ]
+    "If passed, this bill would make health care providers give patients a written report on how to file a complaint with the Division of Professional Licensing if they see bad behavior.",
+    "Health care providers would have to give this report when a patient tells them about bad behavior.",
+    "The Division of Professional Licensing would get more reports of bad behavior.",
+    "The state would not set aside money for this change.",
+    "The law would change on May 5, 2027."
+   ],
+   "summary_text_hash": "a3ae0e56381fc43c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0011.xml"
   },
   {
    "id": "HB0012",
@@ -144,15 +146,15 @@
   },
   {
    "id": "HB0013",
-   "summary": "If passed, this bill would end rules for electric companies to use renewable energy. It would remove targets and reporting for both private and city-owned utilities.",
+   "summary": "If passed, this bill would end rules for electric companies to use renewable energy. It would also end rules for city-run electric companies to reduce carbon emissions.",
    "contention": 4,
    "likely_committees": [
     "HSTPUT",
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "0379cd2eb7230f9a",
-   "summary_at": "2026-12-23T23:05:43+00:00",
+   "summary_source_hash": "bec02f013ded9eb8",
+   "summary_at": "2026-12-23T23:48:38+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0013.html",
    "updated": "2026-12-03 12:26:05.487|2026-12-03 12:26:06.097",
    "label": "H.B. 13",
@@ -210,23 +212,25 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would end rules for electric companies to use renewable energy.",
-    "Electric companies no longer have to meet targets for renewable energy use.",
-    "City-owned electric utilities no longer have to meet targets for renewable energy use.",
-    "Electric companies no longer have to report plans or costs for renewable energy.",
-    "City-owned electric utilities no longer have to report plans or costs for renewable energy.",
-    "The bill takes effect on May 5, 2027."
-   ]
+    "Electric companies would no longer have to meet targets for renewable energy use.",
+    "Electric companies would no longer have to report plans or costs for renewable energy.",
+    "City-run electric companies would no longer have to reduce carbon emissions.",
+    "City-run electric companies would no longer have to report plans or costs for carbon reduction.",
+    "The bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "205e2cff8c1dad59",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0013.xml"
   },
   {
    "id": "HB0014",
-   "summary": "If passed, this bill would let the Alarm System and Security Licensing Advisory Board keep working for 10 more years. It changes when some laws end.",
+   "summary": "If passed, this bill would change the end date for a board. It would also set a start date.",
    "contention": 1,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "575269a50e0d9ada",
-   "summary_at": "2026-12-23T23:05:33+00:00",
+   "summary_source_hash": "823720c3345abcb7",
+   "summary_at": "2026-12-23T23:48:27+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0014.html",
    "updated": "2026-12-03 13:30:28.97|2026-12-03 13:30:29.557",
    "label": "H.B. 14",
@@ -284,11 +288,13 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would let the Alarm System and Security Licensing Advisory Board keep working until July 1, 2037.",
-    "The state would change the end date of some laws about health care, therapy, and other jobs.",
-    "The state would change the end date of some laws about massage therapy.",
-    "The state would change the end date of some laws about behavior analysts.",
-    "This bill would start on May 5, 2027."
-   ]
+    "The state would start this change on May 5, 2027.",
+    "This change does not affect any other boards or licenses.",
+    "The state would not set aside money for this change.",
+    "The state would not change any penalties for this change."
+   ],
+   "summary_text_hash": "8bbc4b453e0dc798",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0014.xml"
   },
   {
    "id": "HB0015",
@@ -455,8 +461,8 @@
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "96e1929029dfbe9b",
-   "summary_at": "2026-12-23T23:07:36+00:00",
+   "summary_source_hash": "4025cce6805fe74c",
+   "summary_at": "2026-12-23T23:50:41+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0017.html",
    "updated": "2026-12-14 12:18:35.443|2026-12-03 14:14:17.56",
    "label": "H.B. 17",
@@ -527,13 +533,14 @@
    "words": 729,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the state set any off-highway vehicle registration fee.",
-    "The state agency would give the off-highway vehicle advisory council more information.",
-    "The off-highway vehicle advisory council would stay active until July 1, 2037.",
-    "The state would keep collecting $1 for each off-highway vehicle registration.",
-    "The state would deposit that $1 into the Brain and Spinal Cord Injury Fund.",
+    "If passed, this bill would let the state set any fee for off-highway vehicle registration.",
+    "The state would have to share more details with the off-highway vehicle advisory council.",
+    "The off-highway vehicle advisory council would last until July 1, 2037.",
+    "The state would have to let the advisory council review big changes before putting them into effect.",
     "This bill would take effect on May 5, 2027."
-   ]
+   ],
+   "summary_text_hash": "0e5cc475ed510fdb",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0017.xml"
   },
   {
    "id": "HB0018",
@@ -850,14 +857,14 @@
   },
   {
    "id": "HB0022",
-   "summary": "If passed, this bill would delay the end of the Land Conservation Board. It also makes minor changes to other laws.",
+   "summary": "If passed, this bill would keep the Land Conservation Board around longer. It would also make some small changes to the law.",
    "contention": 2,
    "likely_committees": [
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "00e569122eca7707",
-   "summary_at": "2026-12-23T23:05:29+00:00",
+   "summary_source_hash": "6ab3d78f8ef87757",
+   "summary_at": "2026-12-23T23:48:21+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0022.html",
    "updated": "2026-12-14 12:23:17.583|2026-12-03 16:45:51.803",
    "label": "H.B. 22",
@@ -925,13 +932,14 @@
    "words": 370,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would delay the end of the Land Conservation Board until July 1, 2032.",
-    "The state would end the Agricultural Advisory Board on July 1, 2028.",
-    "The state would end the State Weed Committee on July 1, 2036.",
-    "The state would end the Utah Grazing Improvement Program Advisory Board on July 1, 2032.",
-    "The state would end the Agricultural and Wildlife Damage Prevention Board on July 1, 2034.",
-    "This bill takes effect on May 5, 2027."
-   ]
+    "If passed, this bill would let the Land Conservation Board keep working until 2032.",
+    "The state would no longer end the Land Conservation Board on July 1, 2027.",
+    "The state would no longer end some rules about the Land Conservation Board on July 1, 2027.",
+    "This bill would start on May 5, 2027.",
+    "This bill would not set aside money."
+   ],
+   "summary_text_hash": "f09bc65c4545b20b",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0022.xml"
   },
   {
    "id": "HB0023",
@@ -1029,14 +1037,15 @@
   },
   {
    "id": "HB0024",
-   "summary": "If passed, this bill would keep the Resource Development Coordinating Committee running until 2037. It also changes the end dates for other committees and programs.",
+   "summary": "If passed, this bill would keep the Resource Development Coordinating Committee running until 2037. It would change the date when the committee ends.",
    "contention": 2,
    "likely_committees": [
-    "HSTGOC"
+    "HSTGOC",
+    "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3cbeaa2c005502e7",
-   "summary_at": "2026-12-23T23:07:03+00:00",
+   "summary_source_hash": "6fda642afab77828",
+   "summary_at": "2026-12-23T23:50:06+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0024.html",
    "updated": "2026-12-03 16:56:32.417|2026-12-03 16:56:32.413",
    "label": "H.B. 24",
@@ -1092,11 +1101,13 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would let the Resource Development Coordinating Committee keep working until July 1, 2037.",
-    "The state would change the end dates for 28 other committees and programs.",
-    "The state would not set aside any extra money for this change.",
-    "The law would change on May 5, 2027.",
-    "The state would not punish anyone for this change."
-   ]
+    "The state would not let the Resource Development Coordinating Committee end in 2027.",
+    "The bill would start on May 5, 2027.",
+    "The bill would not set aside any money.",
+    "The bill would not change any penalties."
+   ],
+   "summary_text_hash": "c8ad28ab44b82eb3",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0024.xml"
   },
   {
    "id": "HB0025",
@@ -1341,14 +1352,14 @@
   },
   {
    "id": "HB0028",
-   "summary": "If passed, this bill would change how Utah spends money on water rights. It would also set a spending limit.",
+   "summary": "If passed, this bill would change how Utah uses money in the Water Rights Restricted Account. It would prioritize water rights cases.",
    "contention": 2,
    "likely_committees": [
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "7aac3acf8eb61a30",
-   "summary_at": "2026-12-23T23:06:01+00:00",
+   "summary_source_hash": "70d1103a79c77b6a",
+   "summary_at": "2026-12-23T23:48:58+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0028.html",
    "updated": "2026-12-14 12:27:07.867|2026-12-04 12:41:06.883",
    "label": "H.B. 28",
@@ -1413,12 +1424,15 @@
    "words": 454,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let Utah spend money in the Water Rights Restricted Account only on water rights cases.",
+    "If passed, this bill would let the state spend money in the Water Rights Restricted Account only on water rights cases.",
+    "The state could hire and keep technical staff for water rights cases.",
+    "The state could share the cost of stream gauges with the U.S. Geological Survey.",
+    "The state could get legal help for water rights cases.",
     "The state would prioritize spending on water rights cases.",
-    "The state would move extra money to the Water Resources Conservation and Development Fund if the account has more than $8,000,000.",
-    "The bill would take effect on May 5, 2027.",
-    "The Division of Water Rights would get more ways to spend money in the account."
-   ]
+    "This bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "ee0dafb080a9d414",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0028.xml"
   },
   {
    "id": "HB0029",
@@ -1509,14 +1523,14 @@
   },
   {
    "id": "HB0030",
-   "summary": "If passed, this bill would change local rules for selling cut flowers. It would let people sell flowers they grow at home.",
+   "summary": "If passed, this bill would change local rules for selling cut flowers. It would let people sell flowers they grow on their own property.",
    "contention": 2,
    "likely_committees": [
     "HSTPOL"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9a188aa0c2da3f80",
-   "summary_at": "2026-12-23T23:05:25+00:00",
+   "summary_source_hash": "b14416f2fd9fa97a",
+   "summary_at": "2026-12-23T23:48:18+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0030.html",
    "updated": "2026-12-04 13:06:19.54|2026-12-04 13:06:19.537",
    "label": "H.B. 30",
@@ -1575,23 +1589,25 @@
    "words": 360,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let people sell cut flowers they grow at home.",
-    "The state would define what a cut flower and a political subdivision are.",
-    "Cities and counties would have to let people sell flowers they grow at home.",
-    "Cities and counties could still require a business license to sell flowers.",
-    "This bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would let people sell cut flowers they grow on their own property, if their town or county lets them grow flowers there.",
+    "The state would define 'cut flower' and 'political subdivision' for this law.",
+    "Towns and counties could still require a business license to sell cut flowers.",
+    "The law would not change who can grow flowers on their own property.",
+    "The law would start on May 5, 2027."
+   ],
+   "summary_text_hash": "315540a1ba507ab8",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0030.xml"
   },
   {
    "id": "HB0031",
-   "summary": "If passed, this bill would change how long marriage licenses are valid. It would also add warnings for online marriages.",
-   "contention": 1,
+   "summary": "If passed, this bill would change marriage license rules in Utah. It would extend the time couples have to use their license.",
+   "contention": 2,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "1cbfe3b56abe58af",
-   "summary_at": "2026-12-23T23:06:22+00:00",
+   "summary_source_hash": "5f03c5f5dcb09cc9",
+   "summary_at": "2026-12-23T23:49:20+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0031.html",
    "updated": "2026-12-04 13:08:49.58|2026-12-04 13:08:50.167",
    "label": "H.B. 31",
@@ -1647,11 +1663,14 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would let couples use their marriage license for 60 days instead of 32.",
-    "Counties must warn couples about online marriage rules on their websites.",
-    "Couples must see this warning before their online marriage.",
-    "The warning must be in six languages: English, Spanish, Portuguese, Tagalog, French, and Mandarin Chinese.",
-    "The bill would start on May 5, 2027."
-   ]
+    "The state would change the wording of the marriage license declaration.",
+    "The law would take effect on May 5, 2027.",
+    "The bill would not change any fees or penalties.",
+    "The bill would not set aside any money.",
+    "The bill would not change who can get married."
+   ],
+   "summary_text_hash": "3fbf666c57882163",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0031.xml"
   },
   {
    "id": "HB0032",
@@ -1806,14 +1825,14 @@
   },
   {
    "id": "HB0034",
-   "summary": "If passed, this bill would keep two outdoor recreation programs going for longer. The state would delay their end dates.",
-   "contention": 1,
+   "summary": "If passed, this bill would extend two outdoor recreation programs. It would delay their end dates by five years.",
+   "contention": 2,
    "likely_committees": [
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "7282fbb02128455a",
-   "summary_at": "2026-12-23T23:05:17+00:00",
+   "summary_source_hash": "ed85aee04fcee6b7",
+   "summary_at": "2026-12-23T23:48:11+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0034.html",
    "updated": "2026-12-04 13:45:52.763|2026-12-04 13:45:53.343",
    "label": "H.B. 34",
@@ -1874,12 +1893,14 @@
    "words": 313,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the Outdoor Recreational Infrastructure Grant Program run until 2033.",
-    "The Utah Outdoor Recreation Infrastructure Advisory Committee would end on July 1, 2032.",
-    "The state would not set aside any extra money for this change.",
-    "No new penalties would be created by this bill.",
-    "This bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let Utah's outdoor recreation grant program run until 2033.",
+    "The Utah Outdoor Recreation Infrastructure Advisory Committee would end in 2032.",
+    "The state would not set aside any extra money for these changes.",
+    "This bill would not change any penalties or fees.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "fa77b640de9ce225",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0034.xml"
   },
   {
    "id": "HB0035",
@@ -2814,14 +2835,14 @@
   },
   {
    "id": "HB0047",
-   "summary": "If passed, this bill would renew all state agency rules. It sets a date for when the bill takes effect.",
+   "summary": "If passed, this bill would renew all state agency rules. It would set a date when the changes take effect.",
    "contention": 1,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "a130b26c8a281f89",
-   "summary_at": "2026-12-23T23:04:35+00:00",
+   "summary_source_hash": "1ce0e3189ccc16ba",
+   "summary_at": "2026-12-23T23:47:25+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0047.html",
    "updated": "2026-12-07 16:43:24.807|2026-12-07 16:43:25.377",
    "label": "H.B. 47",
@@ -2876,12 +2897,14 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would renew all state agency rules.",
-    "The state would renew all administrative rules.",
-    "The bill would take effect May 5, 2027.",
-    "The governor could change the start date.",
-    "The legislature could change the start date.",
-    "The bill does not set aside money."
-   ]
+    "The state would set May 5, 2027 as the start date.",
+    "The governor and lawmakers can change the start date.",
+    "The law would not end any rules on a set date.",
+    "Lawmakers can change the start date with a two-thirds vote.",
+    "The governor can sign the bill or veto it."
+   ],
+   "summary_text_hash": "ec1486b9e6b0f258",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0047.xml"
   },
   {
    "id": "HB0048",
@@ -3263,14 +3286,14 @@
   },
   {
    "id": "HB0053",
-   "summary": "If passed, this bill would add more beds at the Utah State Hospital. It would set aside money for planning the new beds.",
+   "summary": "If passed, this bill would add beds at Utah State Hospital. It sets aside money for planning.",
    "contention": 2,
    "likely_committees": [
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "70a9cf0c54157d9b",
-   "summary_at": "2026-12-23T23:07:48+00:00",
+   "summary_source_hash": "cfb395e9927cd9de",
+   "summary_at": "2026-12-23T23:50:52+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0053.html",
    "updated": "2026-12-08 10:51:06.547|2026-12-08 10:51:07.133",
    "label": "H.B. 53",
@@ -3325,23 +3348,25 @@
    "words": 774,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would order the Department of Health and Human Services to plan for more beds at the Utah State Hospital.",
-    "The state would set aside $450,000 for planning the new beds in 2028.",
-    "The state hospital includes the Utah Forensic Mental Health Facility.",
+    "If passed, this bill would make the state plan to add beds at Utah State Hospital.",
+    "The state would plan to add beds at the Utah Forensic Mental Health Facility.",
+    "The state would set aside $450,000 for planning the new beds.",
     "The bill would take effect on May 5, 2027.",
-    "The bill does not change who gets the beds or how they are used."
-   ]
+    "The state health board would still change the bed formula as needed."
+   ],
+   "summary_text_hash": "e2cefa1f02919949",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0053.xml"
   },
   {
    "id": "HB0054",
-   "summary": "If passed, this bill would delay the end of Utah's Artificial Intelligence Policy Act. It would also require a review before it ends.",
+   "summary": "If passed, this bill would change when the Artificial Intelligence Policy Act ends. It would also add a review before the end date.",
    "contention": 2,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "08f2e84cdf5f78be",
-   "summary_at": "2026-12-23T23:05:14+00:00",
+   "summary_source_hash": "52b8eb17df09d1ce",
+   "summary_at": "2026-12-23T23:48:04+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0054.html",
    "updated": "2026-12-08 10:58:14.747|2026-12-08 10:58:14.743",
    "label": "H.B. 54",
@@ -3399,12 +3424,15 @@
    "words": 286,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would delay the end of Utah's Artificial Intelligence Policy Act until July 1, 2037.",
-    "The law would require a review by the legislature before the end date.",
-    "The law would no longer end on July 1, 2027.",
-    "The bill would take effect on May 5, 2027.",
-    "The bill does not set aside money."
-   ]
+    "If passed, this bill would delay the end of the Artificial Intelligence Policy Act until 2037.",
+    "The law would now end on July 1, 2037, instead of July 1, 2027.",
+    "The law would now end on July 1, 2037, instead of July 1, 2037.",
+    "The law would now end on July 1, 2030, instead of July 1, 2030.",
+    "The law would now end on July 1, 2034, instead of July 1, 2034.",
+    "The law would now end on July 1, 2036, instead of July 1, 2036."
+   ],
+   "summary_text_hash": "389434fe665f29fb",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0054.xml"
   },
   {
    "id": "HB0055",
@@ -3561,15 +3589,14 @@
   },
   {
    "id": "HB0057",
-   "summary": "If passed, this bill would change Utah's child abuse homicide law. It would let prosecutors charge someone with child abuse homicide if a child's suicide was caused by abuse.",
+   "summary": "If passed, this bill would change how Utah handles child abuse cases where the child commits suicide. It would add new rules for charging someone with child abuse homicide.",
    "contention": 3,
    "likely_committees": [
-    "HSTJUD",
-    "HSTHHS"
+    "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "07d586550d92b1be",
-   "summary_at": "2026-12-23T23:05:21+00:00",
+   "summary_source_hash": "94784b14636467ab",
+   "summary_at": "2026-12-23T23:48:14+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0057.html",
    "updated": "2026-12-14 12:10:17.05|2026-12-08 12:22:34.92",
    "label": "H.B. 57",
@@ -3633,13 +3660,14 @@
    "words": 359,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let prosecutors charge someone with child abuse homicide if a child's suicide was caused by abuse.",
-    "A child's suicide can count as a death in a child abuse homicide case.",
-    "The law would change how prosecutors decide to charge someone with child abuse homicide.",
-    "A first degree felony is punishable by 5 years to life in prison.",
-    "A second degree felony is punishable by 1 to 15 years in prison.",
-    "The law would change on May 5, 2027."
-   ]
+    "If passed, this bill would let Utah charge someone with child abuse homicide if a child's suicide was caused by abuse.",
+    "A person could face this charge if a child's suicide was a direct result of their abuse.",
+    "The new law would take effect on May 5, 2027.",
+    "This bill would not change any penalties.",
+    "This bill would not set aside any money."
+   ],
+   "summary_text_hash": "76f83d98e5304c88",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0057.xml"
   },
   {
    "id": "HB0058",
@@ -3727,14 +3755,14 @@
   },
   {
    "id": "HB0059",
-   "summary": "If passed, this bill would set rules for how to store guns. It would punish adults who do not follow these rules.",
+   "summary": "If passed, this bill would set new rules for storing guns. It would punish adults who do not lock up guns, if a child gets them.",
    "contention": 5,
    "likely_committees": [
     "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "c8e0a20b07ae4e35",
-   "summary_at": "2026-12-23T23:06:43+00:00",
+   "summary_source_hash": "10cb984f6982e063",
+   "summary_at": "2026-12-23T23:49:41+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0059.html",
    "updated": "2026-12-14 12:07:45.51|2026-12-08 12:37:58.043",
    "label": "H.B. 59",
@@ -3797,23 +3825,26 @@
    "words": 524,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would punish adults who do not safely store guns at home.",
+    "If passed, this bill would punish adults who do not lock up guns, if a child gets them.",
     "Adults must lock up guns if a child under 16 might get them.",
     "A child under 16 cannot have a gun in public or use it in a fight.",
-    "Adults face a fine or jail if they do not lock up guns and a child gets them.",
-    "The law starts on May 5, 2027."
-   ]
+    "The penalty is a class C misdemeanor, up to 90 days in jail and a $750 fine.",
+    "The law starts on May 5, 2027.",
+    "The law does not apply if a child steals the gun or uses it in self-defense."
+   ],
+   "summary_text_hash": "640d731a6ea87e00",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0059.xml"
   },
   {
    "id": "HB0060",
-   "summary": "If passed, this bill would require schools to have a full-time certified teacher librarian. It would also set rules and dates for this change.",
+   "summary": "If passed, this bill would require Utah schools to hire a full-time certified teacher librarian. It would also set rules for their jobs.",
    "contention": 3,
    "likely_committees": [
     "HSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "79ff234dc4ac031e",
-   "summary_at": "2026-12-23T23:05:57+00:00",
+   "summary_source_hash": "0bbb120cf1b95550",
+   "summary_at": "2026-12-23T23:48:55+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0060.html",
    "updated": "2026-12-08 13:43:35.03|2026-12-08 13:43:35.027",
    "label": "H.B. 60",
@@ -3876,24 +3907,26 @@
    "words": 451,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would require every school district and regional education service agency to hire a full-time certified teacher librarian.",
-    "The state board would set rules for who can be a certified teacher librarian.",
-    "The state board would give money to schools for this librarian, if the Legislature sets aside money.",
-    "Schools must have this librarian by July 1, 2032.",
+    "If passed, this bill would make every Utah school hire a full-time certified teacher librarian.",
+    "The state board would set rules for the librarian's job and qualifications.",
+    "The state board would give money to schools for the librarian's salary.",
+    "Schools would have until July 1, 2032, to hire a certified teacher librarian.",
     "The bill would take effect on July 1, 2027.",
     "The bill would define what a certified teacher librarian does."
-   ]
+   ],
+   "summary_text_hash": "4fa8797e54a7d29c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0060.xml"
   },
   {
    "id": "HB0061",
-   "summary": "If passed, this bill would give a tax break to some volunteer first responders. It would start in 2027.",
+   "summary": "If passed, this bill would give tax breaks to some first responder volunteers. It would start in 2027.",
    "contention": 2,
    "likely_committees": [
     "HSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "db896fd553909bab",
-   "summary_at": "2026-12-23T23:06:08+00:00",
+   "summary_source_hash": "25314e35517af761",
+   "summary_at": "2026-12-23T23:49:06+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0061.html",
    "updated": "2026-12-09 20:12:49.757|2026-12-08 13:47:13.187",
    "label": "H.B. 61",
@@ -3958,24 +3991,26 @@
    "words": 466,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let volunteer first responders get a tax break.",
-    "The state would define who counts as a volunteer first responder.",
-    "Volunteers would get $250 or $500 back, based on hours worked.",
+    "If passed, this bill would give some first responder volunteers a tax break.",
+    "The state would define who counts as a first responder volunteer.",
+    "Volunteers who work at least 100 hours in a year get a $250 tax break.",
+    "Volunteers who work at least 200 hours in a year get a $500 tax break.",
     "Volunteers must get a certificate from their agency to claim the tax break.",
-    "The tax break would start on May 5, 2027.",
-    "The tax break would apply to taxes due starting January 1, 2027."
-   ]
+    "The bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "bef3424d7f9f041d",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0061.xml"
   },
   {
    "id": "HB0062",
    "summary": "If passed, this bill would lower Utah's income tax rates. It would affect both individuals and corporations.",
-   "contention": 5,
+   "contention": 4,
    "likely_committees": [
     "HSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "d5fbc2ae6b55c00c",
-   "summary_at": "2026-12-23T23:05:53+00:00",
+   "summary_source_hash": "38b960b7afd6e837",
+   "summary_at": "2026-12-23T23:48:51+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0062.html",
    "updated": "2026-12-08 13:53:03.88|2026-12-08 13:53:04.46",
    "label": "H.B. 62",
@@ -4028,24 +4063,26 @@
    "words": 441,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would lower Utah's income tax rate to 4.40% for both individuals and corporations.",
-    "Corporations would pay a minimum tax of $100 each year.",
-    "Individuals would pay a tax based on their state taxable income.",
-    "The law would change for tax years starting on or after January 1, 2027.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would lower the income tax rate for both individuals and corporations to 4.40%.",
+    "Corporations would pay less tax on their Utah income.",
+    "Individuals would pay less tax on their Utah income.",
+    "The change would start on May 5, 2027.",
+    "The change would apply to income from January 1, 2027."
+   ],
+   "summary_text_hash": "76a0f40266cb0936",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0062.xml"
   },
   {
    "id": "HB0063",
-   "summary": "If passed, this bill would let the state risk manager offer professional liability insurance to some public employees. It also defines new terms.",
+   "summary": "If passed, this bill would let Utah's risk manager offer liability insurance to some public workers. It would start in 2027.",
    "contention": 2,
    "likely_committees": [
-    "HSTGOC",
-    "HSTEDU"
+    "HSTEDU",
+    "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "5ebff4e3a38c7c36",
-   "summary_at": "2026-12-23T23:07:24+00:00",
+   "summary_source_hash": "864c4381028b28fd",
+   "summary_at": "2026-12-23T23:50:30+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0063.html",
    "updated": "2026-12-09 09:37:50.357|2026-12-09 09:37:50.353",
    "label": "H.B. 63",
@@ -4102,23 +4139,25 @@
    "words": 669,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the state risk manager offer professional liability insurance to K-12 school staff.",
-    "The state risk manager can also offer this insurance to other public employees if there is enough demand.",
-    "The risk manager must tell affected groups about new rules before they start.",
-    "The bill would change the rules for managing the Risk Management Fund.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let Utah's risk manager offer professional liability insurance to K-12 school workers.",
+    "The risk manager could also offer this insurance to other public workers if there is enough demand.",
+    "The risk manager would have to manage this new insurance.",
+    "The bill would take effect on May 5, 2027.",
+    "The bill would not change any current insurance coverage."
+   ],
+   "summary_text_hash": "6bb84f4e1170c824",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0063.xml"
   },
   {
    "id": "HB0064",
-   "summary": "If passed, this bill would let county clerks round up cash payments to the nearest five cents. It takes effect in May 2027.",
-   "contention": 2,
+   "summary": "If passed, this bill would let county clerks round up cash payments to the nearest nickel. It would start in May 2027.",
+   "contention": 1,
    "likely_committees": [
-    "HSTPOL"
+    "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "e575fc6cc49e3dc2",
-   "summary_at": "2026-12-23T23:04:29+00:00",
+   "summary_source_hash": "25c82d39bb809906",
+   "summary_at": "2026-12-23T23:47:18+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0064.html",
    "updated": "2026-12-09 09:46:44.267|2026-12-09 09:46:45.7",
    "label": "H.B. 64",
@@ -4174,12 +4213,13 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would let county clerks round up cash payments to the nearest five cents.",
-    "People paying fees with cash would see slight increases.",
-    "County clerks would have to make exact change if they round up.",
-    "The state would not set aside money for this change.",
-    "There would be no penalty for not rounding up.",
-    "This bill would start on May 5, 2027."
-   ]
+    "People paying fees with cash would see the fee rounded up.",
+    "The change would start on May 5, 2027.",
+    "No money would be set aside for this change.",
+    "This change would not affect fees paid by credit card or check."
+   ],
+   "summary_text_hash": "25253e0ceb68d97e",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0064.xml"
   },
   {
    "id": "HB0065",
@@ -5006,14 +5046,15 @@
   },
   {
    "id": "HB0076",
-   "summary": "If passed, this bill would make school districts set rules for students with head lice. It would let students stay in school if they start treatment.",
+   "summary": "If passed, this bill would change how Utah schools handle students with head lice. It would set rules for school attendance and privacy.",
    "contention": 2,
    "likely_committees": [
-    "HSTEDU"
+    "HSTEDU",
+    "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "c8d4f770cbc8e484",
-   "summary_at": "2026-12-23T23:06:19+00:00",
+   "summary_source_hash": "1d6efeeececdc721",
+   "summary_at": "2026-12-23T23:49:17+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0076.html",
    "updated": "2026-12-10 11:49:46.36|2026-12-10 11:49:46.947",
    "label": "H.B. 76",
@@ -5071,24 +5112,25 @@
    "words": 471,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would force school districts to set rules for students with head lice.",
-    "School districts must let students stay if parents show treatment started.",
-    "School districts must keep the student's lice private, like other health info.",
-    "School districts must give homebound students schoolwork, like for other illnesses.",
-    "This bill does not force school districts to check for or treat lice.",
-    "This bill starts on July 1, 2027."
-   ]
+    "If passed, this bill would make schools set a policy for students with head lice.",
+    "Schools would let students with lice stay if parents show treatment started.",
+    "Schools would keep private which students have lice.",
+    "Schools would give homebound students the same learning chances as sick students.",
+    "This bill would start on July 1, 2027."
+   ],
+   "summary_text_hash": "0be6564d777551a9",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0076.xml"
   },
   {
    "id": "HB0077",
-   "summary": "If passed, this bill would change how schools share student records when students transfer. It would set new rules for what records must be sent and when.",
+   "summary": "If passed, this bill would change how Utah schools handle student records when students transfer. It would set new rules for what records must be sent and when.",
    "contention": 2,
    "likely_committees": [
     "HSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "a8f743b376a10d38",
-   "summary_at": "2026-12-23T23:06:12+00:00",
+   "summary_source_hash": "68cddaf36679ee14",
+   "summary_at": "2026-12-23T23:49:10+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0077.html",
    "updated": "2026-12-10 13:21:29.91|2026-12-10 13:21:29.907",
    "label": "H.B. 77",
@@ -5143,23 +5185,25 @@
    "words": 467,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would make schools send only basic academic and discipline records within five days of a student transfer.",
-    "The state would define what counts as a 'specialized record' for student privacy.",
-    "Schools would have 30 days to send special education records and other specialized records.",
-    "Schools would still need to check for safety issues before enrolling a new student.",
-    "The law would start on July 1, 2027."
-   ]
+    "If passed, this bill would make schools send only basic academic and discipline records within five days when a student transfers.",
+    "The state would define 'specialized record' to include special education, Section 504, and health records.",
+    "Schools would have 30 days to send specialized records after a student transfers.",
+    "This bill would affect all Utah public schools.",
+    "This bill would take effect on July 1, 2027."
+   ],
+   "summary_text_hash": "ce6b106cd4132567",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0077.xml"
   },
   {
    "id": "HB0078",
-   "summary": "If passed, this bill would let Utah citizens sue for federal constitutional violations. It sets rules for who can sue, when, and for how much.",
-   "contention": 3,
+   "summary": "If passed, this bill would let Utah residents sue for federal constitutional violations. It sets rules for who can sue, what they can get, and when.",
+   "contention": 4,
    "likely_committees": [
     "HSTJUD"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9f96566a7d9487f5",
-   "summary_at": "2026-12-23T23:06:40+00:00",
+   "summary_source_hash": "320e1a731ed529fe",
+   "summary_at": "2026-12-23T23:49:37+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0078.html",
    "updated": "2026-12-10 13:39:30.51|2026-12-10 13:39:28.947",
    "label": "H.B. 78",
@@ -5224,12 +5268,15 @@
    "words": 514,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let Utah citizens sue for federal constitutional violations.",
-    "A Utah citizen or resident can sue an employee or agent of a government agency.",
-    "The law would not let people sue for extra damages to punish the wrongdoer.",
-    "The law would not let people sue a government agency, only the employee or agent.",
-    "The law would start on May 5, 2027."
-   ]
+    "If passed, this bill would let Utah residents sue people acting for the government who violate their federal constitutional rights.",
+    "The law would not let people sue governments or government agencies.",
+    "People could get money for their injuries, court costs, and lawyer fees.",
+    "People could not get extra money to punish the person who hurt them.",
+    "The law would start on May 5, 2027.",
+    "People could not sue if they could already sue under a different law."
+   ],
+   "summary_text_hash": "c948faf533eac50c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0078.xml"
   },
   {
    "id": "HB0079",
@@ -5394,14 +5441,14 @@
   },
   {
    "id": "HB0081",
-   "summary": "If passed, this bill would change who gets a tax credit for Social Security benefits. It would let more people qualify.",
+   "summary": "If passed, this bill would change the tax credit for Social Security benefits. It would let more people get it.",
    "contention": 2,
    "likely_committees": [
     "HSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "667773886ce4fd88",
-   "summary_at": "2026-12-23T23:07:10+00:00",
+   "summary_source_hash": "46176e39108e207d",
+   "summary_at": "2026-12-23T23:50:14+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0081.html",
    "updated": "2026-12-10 14:07:46.53|2026-12-10 14:07:46.527",
    "label": "H.B. 81",
@@ -5454,13 +5501,15 @@
    "words": 655,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let more people get a tax credit for Social Security benefits.",
-    "The state would raise the income limits for this tax credit.",
-    "People who file taxes as single, married, or head of household would see changes.",
-    "The state tax agency can make rules for this tax credit.",
-    "The bill would start on May 5, 2027.",
-    "The bill would apply to taxes starting January 1, 2027."
-   ]
+    "If passed, this bill would let more people get the tax credit for Social Security benefits.",
+    "People who file taxes as married but separate can get the credit if they make $50,000 or less.",
+    "Single people can get the credit if they make $60,000 or less.",
+    "People who file as head of household or jointly can get the credit if they make $100,000 or less.",
+    "The changes would start on May 5, 2027.",
+    "The changes would apply to taxes for the year starting January 1, 2027."
+   ],
+   "summary_text_hash": "058380ae392a4242",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0081.xml"
   },
   {
    "id": "HB0082",
@@ -5531,13 +5580,13 @@
   {
    "id": "HB0083",
    "summary": "If passed, this bill would change how Utah taxes nicotine products. It would end a tax break for some tobacco products.",
-   "contention": 2,
+   "contention": 3,
    "likely_committees": [
     "HSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "4d3480ff7a0295a3",
-   "summary_at": "2026-12-23T23:04:26+00:00",
+   "summary_source_hash": "34ccc97206c27bbd",
+   "summary_at": "2026-12-23T23:47:15+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0083.html",
    "updated": "2026-12-10 15:33:18.333|2026-12-10 15:33:07.57",
    "label": "H.B. 83",
@@ -5601,13 +5650,15 @@
    "words": 120,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would end a tax break for some tobacco products.",
-    "The state would no longer give a tax break to federally designated modified risk tobacco products.",
+    "If passed, this bill would end a tax break for federally approved low-risk tobacco products.",
+    "The state would no longer lower the tax rate for these products.",
     "The change would start on July 1, 2027.",
-    "This bill does not set aside money or change penalties.",
-    "The bill does not affect other nicotine products.",
-    "The bill does not change who can buy or sell nicotine products."
-   ]
+    "This bill would not change any other taxes or fees.",
+    "The bill would not set aside any money.",
+    "The bill would not create any new penalties."
+   ],
+   "summary_text_hash": "95f5e6642ed5f4d1",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0083.xml"
   },
   {
    "id": "HB0084",
@@ -5901,15 +5952,14 @@
   },
   {
    "id": "HB0088",
-   "summary": "If passed, this bill would make some domestic violence crimes more serious. It would add sexual offenses to the list of crimes that get harsher penalties.",
+   "summary": "If passed, this bill would toughen penalties for some domestic violence crimes. It would also add new offenses to the list.",
    "contention": 3,
    "likely_committees": [
-    "HSTJUD",
-    "HSTHHS"
+    "HSTJUD"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "c96ad2a00b4cfe51",
-   "summary_at": "2026-12-23T23:06:55+00:00",
+   "summary_source_hash": "3bfcda49a6cf5945",
+   "summary_at": "2026-12-23T23:49:59+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0088.html",
    "updated": "2026-12-10 16:28:13.827|2026-12-10 16:28:06.213",
    "label": "H.B. 88",
@@ -5972,12 +6022,14 @@
    "words": 588,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would make some domestic violence crimes more serious if a child is present.",
-    "The law would punish sexual offenses against a cohabitant more severely if a child is present.",
-    "People who commit these crimes would face a third-degree felony charge, not a misdemeanor.",
-    "The bill would not set aside any money for this change.",
-    "The new rules would start on May 5, 2027."
-   ]
+    "If passed, this bill would make some domestic violence crimes in front of a child a more serious crime.",
+    "The state would add certain sexual offenses to the list of crimes that count.",
+    "People who commit these crimes in front of a child would face a felony charge.",
+    "The law would change on May 5, 2027.",
+    "This bill would not set aside any money."
+   ],
+   "summary_text_hash": "e79025414b8c7fa2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0088.xml"
   },
   {
    "id": "HB0089",
@@ -6143,14 +6195,14 @@
   },
   {
    "id": "HB0091",
-   "summary": "If passed, this bill would change health insurance rules. It would add coverage for some sports prosthetics.",
+   "summary": "If passed, this bill would change health insurance rules for prosthetic devices. It would add coverage for some sports equipment.",
    "contention": 2,
    "likely_committees": [
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "e45ecc1234c7e7ab",
-   "summary_at": "2026-12-23T23:07:58+00:00",
+   "summary_source_hash": "3bfbf42bad4ad620",
+   "summary_at": "2026-12-23T23:51:08+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0091.html",
    "updated": "2026-12-10 16:42:47.11|2026-12-10 16:42:47.673",
    "label": "H.B. 91",
@@ -6205,13 +6257,15 @@
    "words": 842,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would require health plans to cover extra prosthetics for physical activity.",
-    "Health plans must cover sports prosthetics if a doctor says they are needed.",
-    "The new rule starts with health plans that begin or renew after January 1, 2028.",
-    "The bill would change the limit on how much insurance pays for a microprocessor in a prosthetic.",
-    "The bill would take effect on May 5, 2027.",
-    "The bill would not set aside any money."
-   ]
+    "If passed, this bill would make health plans cover more prosthetic and orthotic devices for sports.",
+    "The state would define 'orthotic device' more clearly.",
+    "Health plans would cover up to $60,000 for some prosthetic parts every three years.",
+    "People in managed care plans would keep access to needed prosthetic care.",
+    "Insurers would have to cover these new devices starting in 2028.",
+    "This bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "1b6692c3b01c8c2c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0091.xml"
   },
   {
    "id": "HB0092",
@@ -6360,14 +6414,14 @@
   },
   {
    "id": "HB0094",
-   "summary": "If passed, this bill would stop a committee from reviewing stray voltage and current research. It would end on May 5, 2027.",
+   "summary": "If passed, this bill would end a review of stray voltage and current effects on livestock. It would also set a start date of May 5, 2027.",
    "contention": 2,
    "likely_committees": [
     "HSTPUT"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "1c9852d26ab6bfbc",
-   "summary_at": "2026-12-23T23:04:32+00:00",
+   "summary_source_hash": "630e1a499e247b5d",
+   "summary_at": "2026-12-23T23:47:22+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0094.html",
    "updated": "2026-12-10 17:00:59.233|2026-12-10 17:00:59.837",
    "label": "H.B. 94",
@@ -6424,12 +6478,13 @@
    "words": 177,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would stop the Public Utilities, Energy, and Technology Interim Committee from reviewing stray voltage and current research.",
-    "The committee no longer has to look at industry standards or peer-reviewed research.",
-    "The committee no longer has to study impacts to livestock.",
+    "If passed, this bill would end the Public Utilities, Energy, and Technology Interim Committee's review of stray voltage and current effects on livestock.",
+    "The Public Utilities, Energy, and Technology Interim Committee no longer has to review industry standards and research.",
     "The bill would take effect on May 5, 2027.",
-    "The bill would not set aside any money."
-   ]
+    "No money changes hands."
+   ],
+   "summary_text_hash": "f7acaa0a39ecaa01",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0094.xml"
   },
   {
    "id": "HB0095",
@@ -6775,15 +6830,14 @@
   },
   {
    "id": "HB0100",
-   "summary": "If passed, this bill would give extra pay to some teachers. It sets up a system for local districts to give the money.",
+   "summary": "If passed, this bill would give extra pay to some teachers with special training. It sets up a system for schools to give and track the extra pay.",
    "contention": 2,
    "likely_committees": [
-    "HSTEDU",
-    "HSTEDW"
+    "HSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "acf74c8500fe9528",
-   "summary_at": "2026-12-23T23:07:40+00:00",
+   "summary_source_hash": "97f74d93131e0113",
+   "summary_at": "2026-12-23T23:50:45+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0100.html",
    "updated": "2026-12-11 11:13:52.443|2026-12-11 11:13:53.08",
    "label": "H.B. 100",
@@ -6840,24 +6894,25 @@
    "words": 729,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would pay some teachers an extra $1,000 to $2,000 a year.",
-    "The state board would run the program and decide who gets the extra pay.",
-    "Local school districts would give the extra pay to teachers who qualify.",
-    "The state would pay for extra benefits like retirement and health insurance.",
-    "Teachers must apply to the state board to get the extra pay.",
-    "The bill starts on May 5, 2027."
-   ]
+    "If passed, this bill would give extra pay to some teachers with special training.",
+    "The state board would run the program for extra pay.",
+    "Schools would give $1,000 or $2,000 extra pay to some teachers each year.",
+    "The state board would decide who gets the extra pay.",
+    "The bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "af9634f83af17557",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0100.xml"
   },
   {
    "id": "HB0101",
-   "summary": "If passed, this bill would change how Utah schools fund teaching supplies. It would also give money to speech-language pathologists.",
+   "summary": "If passed, this bill would change how Utah schools get teaching supplies. It would also let teachers and speech therapists keep unused money longer.",
    "contention": 2,
    "likely_committees": [
     "HSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "90ad0f21699df231",
-   "summary_at": "2026-12-23T23:06:04+00:00",
+   "summary_source_hash": "2b9b4df5e90c1915",
+   "summary_at": "2026-12-23T23:49:02+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0101.html",
    "updated": "2026-12-11 13:57:59.66|2026-12-11 13:58:00.507",
    "label": "H.B. 101",
@@ -6912,13 +6967,14 @@
    "words": 460,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would give Utah speech-language pathologists money for supplies.",
-    "The state would define 'speech-language pathologist' in the law.",
-    "The state would give $500 to each pre-K to 6th grade teacher.",
-    "The state would give $250 to each 7th to 12th grade teacher.",
-    "The state would give $375 to each speech-language pathologist.",
-    "Teachers and speech-language pathologists could use leftover money for 3 years."
-   ]
+    "If passed, this bill would give Utah speech therapists money for teaching supplies.",
+    "The state would define 'speech-language pathologist' in this law.",
+    "The state would give $500 to each pre-K and K-6 teacher, $250 to each 7-12 teacher, and $375 to each speech therapist.",
+    "Teachers and speech therapists could keep unused money for three years.",
+    "The changes would start on July 1, 2027."
+   ],
+   "summary_text_hash": "a35a8fbea2cd251c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0101.xml"
   },
   {
    "id": "HB0102",
@@ -6994,14 +7050,14 @@
   },
   {
    "id": "HB0103",
-   "summary": "If passed, this bill would change how much money landlords can get from tenants who break a lease. The state would remove the rule that triples damages.",
+   "summary": "If passed, this bill would change how much money landlords can win in court against tenants. It would also change some court rules.",
    "contention": 2,
    "likely_committees": [
     "HSTJUD"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "5d5156d0593dd733",
-   "summary_at": "2026-12-23T23:06:59+00:00",
+   "summary_source_hash": "d4f9494fc4d99df0",
+   "summary_at": "2026-12-23T23:50:02+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0103.html",
    "updated": "2026-12-11 14:20:39.137|2026-12-11 14:20:39.727",
    "label": "H.B. 103",
@@ -7056,13 +7112,14 @@
    "words": 590,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would remove the rule that triples damages against a tenant in a dispute with a landlord.",
-    "Landlords can no longer get three times the damages from tenants who break a lease.",
-    "The state would change when a tenant must give a new address to the court and landlord.",
-    "The state would change when a landlord can ask for more money after a tenant leaves.",
-    "The state would change when a court can enforce a judgment right away.",
-    "This bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would let landlords win only the actual damages, not triple damages, against tenants in court.",
+    "Landlords can enforce court judgments right away.",
+    "Tenants must give their address to the court and landlord within 30 days after an eviction order.",
+    "The bill would start on May 5, 2027.",
+    "The bill would not change any money or penalties."
+   ],
+   "summary_text_hash": "9d6ffaec5cfcea41",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0103.xml"
   },
   {
    "id": "HB0104",
@@ -7366,14 +7423,14 @@
   },
   {
    "id": "HB0108",
-   "summary": "If passed, this bill would let Utah's National Guard help with more community events. It also changes who can give orders for state duty.",
+   "summary": "If passed, this bill would let Utah's National Guard help with more community events. It would also change some rules about orders for state duty.",
    "contention": 1,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9095cae5de0fa30b",
-   "summary_at": "2026-12-23T23:04:42+00:00",
+   "summary_source_hash": "ac45fea8ebe15abd",
+   "summary_at": "2026-12-23T23:47:32+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0108.html",
    "updated": "2026-12-11 14:48:09.937|2026-12-11 14:48:10.52",
    "label": "H.B. 108",
@@ -7427,12 +7484,13 @@
    "sponsor_party": "D",
    "briefing": [
     "If passed, this bill would let Utah's National Guard help with more community events.",
-    "The governor or adjutant general would give written orders for state duty.",
-    "An officer or noncommissioned officer could give oral orders for state duty.",
-    "The National Guard could help with Veterans Day, Memorial Day, and Armed Forces Day events.",
-    "The National Guard could help with other community events as the governor or adjutant general decides.",
-    "The law would change on May 5, 2027."
-   ]
+    "The governor or adjutant general would decide what other events to support.",
+    "The governor or adjutant general would issue written orders for state duty.",
+    "An officer or noncommissioned officer could deliver oral orders for state duty.",
+    "This bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "d022bc14fce057ba",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0108.xml"
   },
   {
    "id": "HB0109",
@@ -7954,15 +8012,15 @@
   },
   {
    "id": "HB0116",
-   "summary": "If passed, this bill would change rules for state money to private airports. It would require airports to meet new standards to get state funding.",
+   "summary": "If passed, this bill would change rules for state money to private airports. It would set new conditions for funding after 2027.",
    "contention": 2,
    "likely_committees": [
     "HSTGOC",
-    "HSTTRA"
+    "HSTPUT"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9b4a69cc79223eda",
-   "summary_at": "2026-12-23T23:06:34+00:00",
+   "summary_source_hash": "966f66a1544d2c2f",
+   "summary_at": "2026-12-23T23:49:30+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0116.html",
    "updated": "2026-12-14 13:34:20.487|2026-12-14 13:34:20.483",
    "label": "H.B. 116",
@@ -8026,13 +8084,14 @@
    "words": 506,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would require private airports to meet new standards to get state money.",
-    "The state transportation department would decide if a private airport is significant.",
-    "Local governments would have to support the airport's public use to get state money.",
-    "The Federal Aviation Administration would have to recognize the airport as open to public use.",
-    "Airports already getting state money before July 1, 2027, would be exempt from these new rules.",
-    "This bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let the state give money only to private airports that meet new conditions after 2027.",
+    "The state would only give money to private airports that the state and the FAA say are open to the public.",
+    "The state would need local support for a private airport to get money.",
+    "Airports that already got money or promises before 2027 would not need to meet the new conditions.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "6d8241d6deece956",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0116.xml"
   },
   {
    "id": "HB0117",
@@ -8345,8 +8404,8 @@
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "f4df8b61c56e1e83",
-   "summary_at": "2026-12-23T23:04:46+00:00",
+   "summary_source_hash": "922a294171e54147",
+   "summary_at": "2026-12-23T23:47:35+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0121.html",
    "updated": "2026-12-14 15:07:21.113|2026-12-14 15:07:21.11",
    "label": "H.B. 121",
@@ -8400,12 +8459,14 @@
    "words": 224,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would require state veterans nursing homes to have at least 85 beds.",
-    "The state would run and operate state veterans nursing homes.",
-    "Private health care providers may run and manage each home.",
-    "The state would follow federal rules for design, construction, and operation.",
-    "This bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would force each state veterans nursing home to have at least 85 beds.",
+    "The state would run the homes, or hire a private company to do so.",
+    "The law would change on May 5, 2027.",
+    "The state would not set aside any money for this change.",
+    "The state would not punish anyone for this change."
+   ],
+   "summary_text_hash": "948d617b2fad0540",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0121.xml"
   },
   {
    "id": "HB0122",
@@ -8623,15 +8684,15 @@
   },
   {
    "id": "HB0125",
-   "summary": "If passed, this bill would let cities and counties use noise cameras to ticket loud vehicles. It also sets rules for how the cameras can be used.",
+   "summary": "If passed, this bill would let cities and counties use noise cameras to catch loud vehicles. It would set rules for how they can use and share the data.",
    "contention": 2,
    "likely_committees": [
     "HSTPOL",
     "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "7ed6e6f9b4ea2b60",
-   "summary_at": "2026-12-23T23:07:51+00:00",
+   "summary_source_hash": "64d06818cb4aa1de",
+   "summary_at": "2026-12-23T23:50:58+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0125.html",
    "updated": "2026-12-14 15:23:38.717|2026-12-14 15:23:38.713",
    "label": "H.B. 125",
@@ -8695,12 +8756,14 @@
    "words": 776,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let cities and counties use noise cameras to issue tickets for loud vehicles.",
+    "If passed, this bill would let cities and counties use noise cameras to catch loud vehicles.",
     "Cities and counties must post signs where they use noise cameras.",
-    "Police can issue tickets based on noise camera evidence.",
-    "Cities and counties must make noise camera data public.",
-    "The bill takes effect on May 5, 2027."
-   ]
+    "The registered owner of a loud vehicle would get a ticket.",
+    "Cities and counties must share some noise camera details with the public.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "44a05bdabf22d1cb",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0125.xml"
   },
   {
    "id": "HB0126",
@@ -8926,14 +8989,14 @@
   },
   {
    "id": "HB0129",
-   "summary": "If passed, this bill would change Utah's tax credit for Social Security benefits. It would let anyone claim the credit, no matter their income.",
-   "contention": 2,
+   "summary": "If passed, this bill would change the tax credit for Social Security benefits. It would let all recipients claim it, regardless of income.",
+   "contention": 3,
    "likely_committees": [
     "HSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3198a1a0e0ec7171",
-   "summary_at": "2026-12-23T23:07:14+00:00",
+   "summary_source_hash": "542566b801b38707",
+   "summary_at": "2026-12-23T23:50:17+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0129.html",
    "updated": "2026-12-14 15:53:45.887|2026-12-14 15:53:46.457",
    "label": "H.B. 129",
@@ -8987,24 +9050,25 @@
    "words": 659,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let anyone claim Utah's tax credit for Social Security benefits.",
-    "The state would remove income limits for the tax credit.",
-    "The state would remove definitions of filing statuses from the law.",
-    "The state would change the date when the law takes effect.",
-    "The state would make the law apply to past tax years.",
-    "The state would let the tax commission make rules for the tax credit."
-   ]
+    "If passed, this bill would let all Social Security recipients claim a tax credit.",
+    "The state would no longer reduce the tax credit based on income.",
+    "The tax change would apply to tax years starting January 1, 2027.",
+    "The state tax commission would make rules for claiming the tax credit.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "d42950ec0456d017",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0129.xml"
   },
   {
    "id": "HB0130",
-   "summary": "If passed, this bill would expand Medicaid coverage for pregnant women. It would use specific funds for this purpose.",
-   "contention": 2,
+   "summary": "If passed, this bill would expand Medicaid coverage for pregnant women. It would start in 2027 and use a special fund.",
+   "contention": 3,
    "likely_committees": [
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "263329a97d23e96c",
-   "summary_at": "2026-12-23T23:07:28+00:00",
+   "summary_source_hash": "b0e4295665ccf930",
+   "summary_at": "2026-12-23T23:50:34+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0130.html",
    "updated": "2026-12-15 11:20:58.837|2026-12-15 11:20:58.833",
    "label": "H.B. 130",
@@ -9060,13 +9124,15 @@
    "words": 677,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let pregnant women with low incomes get Medicaid coverage.",
-    "The state would use money from the Medicaid ACA Fund for this coverage.",
-    "Pregnant women with incomes up to 185% of the federal poverty level would qualify by July 1, 2027.",
-    "Pregnant women with incomes up to 200% of the federal poverty level would qualify by July 1, 2028.",
-    "The state would ask the federal government to approve this change.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let more pregnant women get Medicaid if their family makes little money.",
+    "Pregnant women with family income up to 185% of the federal poverty level would qualify by July 1, 2027.",
+    "Pregnant women with family income up to 200% of the federal poverty level would qualify by July 1, 2028.",
+    "The state would pay for this with money from the Medicaid ACA Fund.",
+    "The state health department would ask the federal government for permission to make these changes.",
+    "The bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "2b57fbd25de9a0e9",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0130.xml"
   },
   {
    "id": "HB0131",
@@ -9216,14 +9282,14 @@
   },
   {
    "id": "HB0133",
-   "summary": "If passed, this bill would change hunter education courses in Utah. It would add new topics to the required training.",
+   "summary": "If passed, this bill would change hunter education rules. It would add new topics to the course.",
    "contention": 2,
    "likely_committees": [
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "6f5400ccd0f40a7f",
-   "summary_at": "2026-12-23T23:04:39+00:00",
+   "summary_source_hash": "17d236cdebe29f71",
+   "summary_at": "2026-12-23T23:47:28+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0133.html",
    "updated": "2026-12-15 13:08:20.543|2026-12-15 13:08:21.097",
    "label": "H.B. 133",
@@ -9279,12 +9345,15 @@
    "words": 211,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would make the state add firearm suppressors to hunter education courses.",
-    "The state would keep all other current topics in the course.",
-    "The state would keep giving certificates to those who finish the course.",
-    "The law would change on May 5, 2027.",
-    "This bill would not set aside any money."
-   ]
+    "If passed, this bill would make hunter education courses teach about firearm suppressors.",
+    "The state Division of Wildlife Resources would add this to the course.",
+    "The new law would start on May 5, 2027.",
+    "No money would change hands because of this bill.",
+    "No new penalties would be added by this bill.",
+    "This bill would not change who can take the course."
+   ],
+   "summary_text_hash": "ab552e933c42ec6b",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0133.xml"
   },
   {
    "id": "HB0134",
@@ -9371,14 +9440,15 @@
   },
   {
    "id": "HB0135",
-   "summary": "If passed, this bill would change nurse staffing rules in Utah hospitals. It would require staffing committees and plans.",
+   "summary": "If passed, this bill would change nurse staffing rules in Utah hospitals. It would set up staffing committees and plans.",
    "contention": 3,
    "likely_committees": [
-    "HSTHHS"
+    "HSTHHS",
+    "HSTBUS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "19e0a1d683601aca",
-   "summary_at": "2026-12-23T23:07:07+00:00",
+   "summary_source_hash": "cdc662daefcc670f",
+   "summary_at": "2026-12-23T23:50:09+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0135.html",
    "updated": "2026-12-15 13:43:25.817|2026-12-15 13:43:26.397",
    "label": "H.B. 135",
@@ -9440,12 +9510,15 @@
    "words": 648,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would force hospitals to create a nurse staffing committee and a plan.",
-    "Hospitals must make the staffing plan public and report on compliance each year.",
-    "Hospitals must pay nurses for time spent on the staffing committee.",
-    "The state health department can fine hospitals $10,000 per day for not following the plan.",
-    "The bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would make hospitals set up a nurse staffing committee and a plan.",
+    "The state health department would set rules for corrective action plans and monitoring.",
+    "Hospitals would have to report staffing plan compliance yearly, publicly.",
+    "Hospitals would face a $10,000 daily fine for not meeting staffing plans under a corrective action plan.",
+    "Hospitals would have to pay nurses for time spent on staffing committee work.",
+    "This bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "e9977d4c6231e7c0",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0135.xml"
   },
   {
    "id": "HB0136",
@@ -9946,15 +10019,14 @@
   },
   {
    "id": "HB0143",
-   "summary": "If passed, this bill would let Utah trade medical cannabis with other states. It sets rules for safe and tracked transfers.",
-   "contention": 4,
+   "summary": "If passed, this bill would let Utah share medical cannabis with other states. It would set rules for safe and tracked transfers.",
+   "contention": 3,
    "likely_committees": [
-    "HSTHHS",
-    "HSTJUD"
+    "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "62eff89a390d4d94",
-   "summary_at": "2026-12-23T23:06:15+00:00",
+   "summary_source_hash": "a936f44ab930d2a1",
+   "summary_at": "2026-12-23T23:49:13+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0143.html",
    "updated": "2026-12-21 14:07:54.367|2026-12-21 14:07:54.363",
    "label": "H.B. 143",
@@ -10004,13 +10076,15 @@
    "words": 467,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let Utah trade medical cannabis with other states.",
-    "The Specialized Product Licensing Board would make deals with other states.",
-    "The state would set safety and tracking rules for cannabis transfers.",
-    "Utah's medical cannabis rules would apply to imports.",
-    "The state health department would make rules for this law.",
-    "This bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would let Utah share medical cannabis with other states.",
+    "The Specialized Product Licensing Board can make deals with other states.",
+    "Utah and the other state must have the same safety and tracking rules.",
+    "Medical cannabis from other states must follow Utah's rules before sale.",
+    "The Department of Health can make rules to carry out this change.",
+    "This bill takes effect on May 5, 2027."
+   ],
+   "summary_text_hash": "0d4ac58afd87c1a5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0143.xml"
   },
   {
    "id": "HB0144",
@@ -10426,21 +10500,25 @@
    "fiscal_note_url": "",
    "words": 299,
    "sponsor_party": "R",
-   "summary": "If passed, this bill would let Utah use new sentencing guidelines for adults and juveniles. It sets a start date for the new rules.",
+   "summary": "If passed, this bill would approve new guidelines for sentencing adults and handling juvenile cases. It would set a start date for these guidelines.",
    "briefing": [
-    "If passed, this bill would let Utah use new sentencing guidelines for adults and juveniles.",
-    "The sentencing commission would set the new guidelines.",
-    "Judges would follow the new guidelines for sentencing adults and juveniles.",
-    "The new guidelines would start on May 5, 2027.",
-    "The law would require the legislature to OK the new guidelines every year."
+    "If passed, this bill would approve new guidelines for sentencing adults and handling juvenile cases.",
+    "The sentencing commission would set these guidelines.",
+    "Judges would follow these guidelines when sentencing adults.",
+    "The guidelines would start on May 5, 2027.",
+    "The guidelines would give recommendations for juvenile cases.",
+    "The guidelines would give clarifications for juvenile procedures."
    ],
    "contention": 2,
    "likely_committees": [
-    "HSTJUD"
+    "HSTJUD",
+    "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9f575dbd7ae7e0bc",
-   "summary_at": "2026-12-23T23:03:44+00:00"
+   "summary_source_hash": "4710e35268cd66b5",
+   "summary_at": "2026-12-23T23:48:07+00:00",
+   "summary_text_hash": "7fe011f371ca3509",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HCR001.xml"
   },
   {
    "id": "HJR0001",
@@ -10508,14 +10586,14 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HJR001.fn.html",
    "words": 541,
    "sponsor_party": "R",
-   "summary": "If passed, this bill would support ending the U.S. Department of Education. It would urge Congress to give states control of education money.",
+   "summary": "If passed, this bill would support federal efforts to end the U.S. Department of Education. It would urge Congress to move education funding to the states.",
    "briefing": [
     "If passed, this bill would urge Congress to end the U.S. Department of Education.",
-    "The state would say the federal government has too much control over education.",
-    "The state would say local schools know students' needs better than the feds do.",
-    "The state would say it can manage education money better than the feds.",
-    "The state would say it can prove states can handle federal education dollars.",
-    "The state would say it can spend taxpayer money more wisely on education."
+    "The state would get to control federal education money.",
+    "The state would get to set education rules for Utah.",
+    "The state would get to set education policies for Utah.",
+    "The state would get to set education curriculum for Utah.",
+    "The state would get to set education priorities for Utah."
    ],
    "contention": 4,
    "likely_committees": [
@@ -10523,8 +10601,10 @@
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "aaa8611da01d9f3e",
-   "summary_at": "2026-12-23T23:03:51+00:00"
+   "summary_source_hash": "9fb56d4a542e741d",
+   "summary_at": "2026-12-23T23:49:45+00:00",
+   "summary_text_hash": "7a7383ee415cab59",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HJR001.xml"
   },
   {
    "id": "HJR0002",
@@ -10584,21 +10664,23 @@
    "fiscal_note_url": "",
    "words": 560,
    "sponsor_party": "R",
-   "summary": "If passed, this bill would encourage Utahns to enjoy the Perseid meteor shower. It would also urge people to turn off lights for one night.",
+   "summary": "If passed, this bill would celebrate Utah's dark skies and encourage viewing the Perseid meteor shower. It would ask people to turn off some lights.",
    "briefing": [
-    "If passed, this bill would ask Utahns to turn off non-essential lights for one night in August 2027.",
+    "If passed, this bill would ask Utah residents to turn off non-essential lights during the Perseid meteor shower.",
     "The state would celebrate Utah's dark skies and the Perseid meteor shower.",
-    "The state would encourage Utahns to spend time outdoors with family during the meteor shower.",
+    "The state would encourage people to spend time outdoors during the meteor shower.",
     "The state would support efforts to promote dark-sky-friendly lighting practices.",
-    "The state would encourage businesses and local governments to turn off non-essential lights during the meteor shower."
+    "The state would ask residents, businesses, and local governments to turn off non-essential lights on August 12, 2027."
    ],
    "contention": 1,
    "likely_committees": [
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "ebd7c73fa2f240de",
-   "summary_at": "2026-12-23T23:03:55+00:00"
+   "summary_source_hash": "6c1a6cdd3d3c78ff",
+   "summary_at": "2026-12-23T23:49:56+00:00",
+   "summary_text_hash": "15e3c9bf11f4572f",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HJR002.xml"
   },
   {
    "id": "HJR0003",
@@ -10655,22 +10737,23 @@
    "fiscal_note_url": "",
    "words": 390,
    "sponsor_party": "D",
-   "summary": "If passed, this bill would require lawyers to check bills for constitutional problems. The public could see these checks online.",
+   "summary": "If passed, this bill would make lawyers check bills for constitutional issues. The public could see these checks online.",
    "briefing": [
-    "If passed, this bill would make lawyers check bills for constitutional problems.",
-    "The public could see these checks on the bill's webpage.",
-    "The legislative general counsel decides if a bill has constitutional problems.",
-    "The bill would start on May 5, 2027.",
-    "The bill does not set aside money for this change.",
-    "This bill does not change any penalties."
+    "If passed, this bill would make lawyers check bills for constitutional issues.",
+    "The legislative general counsel would write a note if a bill might be unconstitutional.",
+    "The Office of Legislative Research and General Counsel would post the note online.",
+    "The note would not be part of the bill itself.",
+    "The bill would take effect on May 5, 2027."
    ],
-   "contention": 1,
+   "contention": 2,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3c250fa432364bb0",
-   "summary_at": "2026-12-23T23:03:47+00:00"
+   "summary_source_hash": "97dd235cbd9ff692",
+   "summary_at": "2026-12-23T23:48:24+00:00",
+   "summary_text_hash": "783c2afe7213b7d5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HJR003.xml"
   },
   {
    "id": "HJR0004",
@@ -10899,14 +10982,14 @@
   },
   {
    "id": "SB0011",
-   "summary": "If passed, this bill would let the Nuclear Energy Consortium stay open. It would change the end dates for some other groups.",
+   "summary": "If passed, this bill would let the Nuclear Energy Consortium keep working past 2027. It also changes some other repeal dates.",
    "contention": 2,
    "likely_committees": [
     "SSTTPT"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "67d5b1a1500504da",
-   "summary_at": "2026-12-23T23:05:08+00:00",
+   "summary_source_hash": "b389f7c3f7f917ee",
+   "summary_at": "2026-12-23T23:47:56+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0011.html",
    "updated": "2026-12-14 12:34:10.047|2026-12-03 11:21:04.13",
    "label": "S.B. 11",
@@ -10972,13 +11055,14 @@
    "words": 284,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the Nuclear Energy Consortium stay open past July 1, 2027.",
+    "If passed, this bill would let the Nuclear Energy Consortium keep working past July 1, 2027.",
     "The state would no longer end the Nuclear Energy Consortium on July 1, 2027.",
-    "The state would change the end dates for some outdoor recreation groups.",
-    "The Utah Outdoor Recreation Infrastructure Advisory Committee would end on July 1, 2027.",
-    "The Private Maintenance group would end on July 1, 2029.",
-    "The Outdoor Recreational Infrastructure Grant Program would end on January 1, 2028."
-   ]
+    "The state would end the Outdoor Recreational Infrastructure Grant Program on January 1, 2028.",
+    "The state would end the Private Maintenance program on July 1, 2029.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "04803ad1810d56e2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0011.xml"
   },
   {
    "id": "SB0012",
@@ -11068,14 +11152,14 @@
   },
   {
    "id": "SB0013",
-   "summary": "If passed, this bill would extend the life of the Workers' Compensation Advisory Council. It would also change the end date for some related rules.",
+   "summary": "If passed, this bill would keep the Workers' Compensation Advisory Council running for 10 more years. It would also change the end date for some related rules.",
    "contention": 1,
    "likely_committees": [
     "SSTBUS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "24965406372daace",
-   "summary_at": "2026-12-23T23:04:52+00:00",
+   "summary_source_hash": "f2141ca14659e9da",
+   "summary_at": "2026-12-23T23:47:42+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0013.html",
    "updated": "2026-12-03 13:00:58.127|2026-12-03 13:00:58.707",
    "label": "S.B. 13",
@@ -11134,22 +11218,25 @@
    "words": 225,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let the Workers' Compensation Advisory Council stay active until July 1, 2037.",
-    "The state would also change the end date for some rules about worker safety and coal miner certification.",
-    "The state would end a rule about donations for occupational health and safety on December 31, 2030.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let the Workers' Compensation Advisory Council keep working until 2037.",
+    "The state would no longer end the council's work in 2027.",
+    "The state would no longer end the council's appointment rules in 2027.",
+    "The bill would start on May 5, 2027.",
+    "The state would no longer end the Coal Miner Certification Panel in 2027."
+   ],
+   "summary_text_hash": "46c39395207fd21e",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0013.xml"
   },
   {
    "id": "SB0014",
-   "summary": "If passed, this bill would delay the end of the National Register Review Committee. It would change the end date to 2037.",
+   "summary": "If passed, this bill would extend the life of the National Register Review Committee. It would also change the end date of some other programs.",
    "contention": 1,
    "likely_committees": [
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "6849b90b44633858",
-   "summary_at": "2026-12-23T23:05:00+00:00",
+   "summary_source_hash": "c3f1f8e339101326",
+   "summary_at": "2026-12-23T23:47:49+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0014.html",
    "updated": "2026-12-14 12:30:13.43|2026-12-03 14:08:25.163",
    "label": "S.B. 14",
@@ -11214,23 +11301,25 @@
    "words": 268,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would delay the end of the National Register Review Committee until July 1, 2037.",
-    "The state would delay the end of the National Register Review Committee's powers and duties until July 1, 2037.",
-    "The state would delay the end of the Bears Ears Visitor Center Advisory Committee until December 31, 2028.",
-    "The state would delay the end of the Utah Commission on Service and Volunteerism Act until July 1, 2027.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let the National Register Review Committee keep working until 2037.",
+    "The One Utah Service Fellowship Program would end in 2027.",
+    "The Arts and Museums Board would end in 2029.",
+    "The bill would start on May 5, 2027.",
+    "The bill would not set aside money."
+   ],
+   "summary_text_hash": "cdbab726460865e2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0014.xml"
   },
   {
    "id": "SB0015",
-   "summary": "If passed, this bill would delay the end of two service programs. It would change the dates when some laws end.",
+   "summary": "If passed, this bill would delay the end of two service programs. It would also change the date when the law takes effect.",
    "contention": 1,
    "likely_committees": [
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "0c210bc806d0a80c",
-   "summary_at": "2026-12-23T23:05:11+00:00",
+   "summary_source_hash": "9897ca1c6f56b174",
+   "summary_at": "2026-12-23T23:48:00+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0015.html",
    "updated": "2026-12-14 12:31:06.36|2026-12-03 14:11:37.463",
    "label": "S.B. 15",
@@ -11297,12 +11386,14 @@
    "words": 284,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would delay the end of the Utah Commission on Service and Volunteerism Act until 2037.",
-    "The state would delay the end of the One Utah Service Fellowship Program reporting requirement until 2037.",
-    "The bill does not set aside money.",
-    "The bill does not create new penalties.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let two service programs run for 10 more years.",
+    "The One Utah Service Fellowship Program would no longer end in 2027.",
+    "The Utah Commission on Service and Volunteerism Act would no longer end in 2027.",
+    "The state would not set aside money for this change.",
+    "The law would change on May 5, 2027."
+   ],
+   "summary_text_hash": "49f393adec541364",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0015.xml"
   },
   {
    "id": "SB0016",
@@ -11374,14 +11465,14 @@
   },
   {
    "id": "SB0017",
-   "summary": "If passed, this bill would extend the life of the Domesticated Elk Act advisory council. It would change who picks some members.",
+   "summary": "If passed, this bill would keep the Domesticated Elk Act advisory council running until 2032. It would also change who picks some members.",
    "contention": 2,
    "likely_committees": [
     "SSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "6f86058f4486be9b",
-   "summary_at": "2026-12-23T23:07:32+00:00",
+   "summary_source_hash": "3885a6bb6cb24631",
+   "summary_at": "2026-12-23T23:50:38+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0017.html",
    "updated": "2026-12-03 16:52:11.753|2026-12-03 16:52:12.33",
    "label": "S.B. 17",
@@ -11439,13 +11530,14 @@
    "words": 696,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the Domesticated Elk Act advisory council stay until July 1, 2032.",
-    "The state agriculture department would no longer pick some members of the Domesticated Elk Act advisory council.",
-    "The state natural resources department would pick one member of the Domesticated Elk Act advisory council.",
-    "The state agriculture department would pick five members of the Domesticated Elk Act advisory council.",
-    "This bill would change when some other boards and programs end.",
-    "This bill would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let the Domesticated Elk Act advisory council keep working until July 1, 2032.",
+    "The state would change who picks some members of the Domesticated Elk Act advisory council.",
+    "The state would change who the advisory council represents.",
+    "The bill would take effect on May 5, 2027.",
+    "The bill would not set aside money."
+   ],
+   "summary_text_hash": "d5316340d5b20790",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0017.xml"
   },
   {
    "id": "SB0018",
@@ -11838,14 +11930,14 @@
   },
   {
    "id": "SB0023",
-   "summary": "If passed, this bill would let Utah property owners get tax notices by text. County auditors would send text alerts instead of mail.",
+   "summary": "If passed, this bill would let Utah property owners get tax notices by text. The full notice would be online.",
    "contention": 2,
    "likely_committees": [
     "SSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "941fad895443e99d",
-   "summary_at": "2026-12-23T23:06:37+00:00",
+   "summary_source_hash": "4f3959fb8de266b1",
+   "summary_at": "2026-12-23T23:49:33+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0023.html",
    "updated": "2026-12-04 15:17:11.19|2026-12-04 15:17:12.64",
    "label": "S.B. 23",
@@ -11905,13 +11997,15 @@
    "words": 510,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let Utah property owners get tax notices by text.",
-    "Property owners must sign up to get text alerts instead of mail.",
-    "County auditors must put the full tax notice on their website.",
-    "The text message must say where to find the full tax notice.",
-    "The full tax notice must stay online until the appeal deadline.",
-    "This bill starts on May 5, 2027."
-   ]
+    "If passed, this bill would let property owners get a text message instead of a mailed tax notice.",
+    "Property owners must sign up for the text message service.",
+    "The county auditor must put the full notice on their website.",
+    "The text message would have a link to the full notice online.",
+    "The website must have all the tax notice information.",
+    "This bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "1dc6e24349c08ffe",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0023.xml"
   },
   {
    "id": "SB0024",
@@ -11985,14 +12079,14 @@
   },
   {
    "id": "SB0025",
-   "summary": "If passed, this bill would change how Utah judges are evaluated. It would also change the makeup of the evaluation commission.",
+   "summary": "If passed, this bill would change how Utah judges are evaluated. It would also change the Judicial Performance Evaluation Commission.",
    "contention": 2,
    "likely_committees": [
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "e24f715c135151cf",
-   "summary_at": "2026-12-23T23:07:44+00:00",
+   "summary_source_hash": "c8d5bc6b7070959e",
+   "summary_at": "2026-12-23T23:50:49+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0025.html",
    "updated": "2026-12-04 15:33:40.307|2026-12-04 15:33:40.293",
    "label": "S.B. 25",
@@ -12053,13 +12147,15 @@
    "words": 747,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would change the makeup of the Judicial Performance Evaluation Commission.",
+    "If passed, this bill would change the Judicial Performance Evaluation Commission's purpose and membership.",
     "The commission would have to report yearly to the Judiciary Interim Committee.",
-    "The commission would study new ways to evaluate judges' performance.",
-    "The commission would have 13 members, with specific appointments from different groups.",
-    "No new money would be set aside for these changes.",
-    "The bill would take effect on May 5, 2027."
-   ]
+    "The commission would study new ways to evaluate judges by October 1, 2027.",
+    "The bill would change how long commission members serve and when they are appointed.",
+    "The bill would take effect on May 5, 2027.",
+    "The commission would have to report any limits on its work and suggestions for changes."
+   ],
+   "summary_text_hash": "adb8e12967ca5e71",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0025.xml"
   },
   {
    "id": "SB0026",
@@ -12216,14 +12312,14 @@
   },
   {
    "id": "SB0028",
-   "summary": "If passed, this bill would change the route of State Route 111 in Utah. It would also make minor edits to the law.",
+   "summary": "If passed, this bill would change the route of State Route 111. It would also make some technical changes.",
    "contention": 1,
    "likely_committees": [
     "SSTTPT"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "111be8b976590459",
-   "summary_at": "2026-12-23T23:05:46+00:00",
+   "summary_source_hash": "5eea84901ea9fb2d",
+   "summary_at": "2026-12-23T23:48:45+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0028.html",
    "updated": "2026-12-04 16:02:26.54|2026-12-04 16:02:27.147",
    "label": "S.B. 28",
@@ -12279,11 +12375,14 @@
    "sponsor_party": "R",
    "briefing": [
     "If passed, this bill would change the route of State Route 111.",
-    "The state would change the description of SR-111 in the highway system.",
-    "The state would change the description of SR-112 to SR-120 in the highway system.",
-    "The bill would take effect on May 5, 2027.",
-    "The state would not set aside money for this change."
-   ]
+    "The state would change the route of SR-111 in Salt Lake County.",
+    "The state would change the route of SR-111 in Tooele County.",
+    "The state would change the route of SR-112 in Tooele County.",
+    "The state would change the route of SR-113 in Wasatch County.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "36a7d044dc1d7873",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0028.xml"
   },
   {
    "id": "SB0029",
@@ -12815,14 +12914,14 @@
   },
   {
    "id": "SB0036",
-   "summary": "If passed, this bill would delay the end of three state groups. It would also change the dates when other groups end.",
+   "summary": "If passed, this bill would delay the end of three groups. It would also change when the bill starts.",
    "contention": 1,
    "likely_committees": [
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "54bcecf8b6bb4fb7",
-   "summary_at": "2026-12-23T23:08:02+00:00",
+   "summary_source_hash": "05fd1fc12b9f1536",
+   "summary_at": "2026-12-23T23:51:11+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0036.html",
    "updated": "2026-12-07 16:25:54.273|2026-12-07 16:25:54.853",
    "label": "S.B. 36",
@@ -12880,12 +12979,13 @@
    "words": 842,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let the Legislative Process Committee work until 2037.",
-    "The State Finance Review Commission would work until 2036.",
-    "The Executive Residence Commission would work until 2036.",
-    "The bill would take effect on May 5, 2027.",
-    "No new money would be spent on this bill."
-   ]
+    "If passed, this bill would let the Legislative Process Committee stay until 2037.",
+    "The State Finance Review Commission would stay until 2036.",
+    "The Executive Residence Commission would stay until 2036.",
+    "The bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "f0803c8aa18f3c95",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0036.xml"
   },
   {
    "id": "SB0037",
@@ -13160,15 +13260,15 @@
   },
   {
    "id": "SB0040",
-   "summary": "If passed, this bill would change the rules for affordable housing in Utah. It would affect how long homes must stay affordable.",
+   "summary": "If passed, this bill would change rules for affordable housing. It would also set a start date.",
    "contention": 2,
    "likely_committees": [
     "SSTGOP",
-    "SSTHHS"
+    "SSTEDW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "40919ac3fa69e0b5",
-   "summary_at": "2026-12-23T23:04:49+00:00",
+   "summary_source_hash": "93f67cec43052075",
+   "summary_at": "2026-12-23T23:47:38+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0040.html",
    "updated": "2026-12-08 10:54:48.047|2026-12-08 10:54:48.043",
    "label": "S.B. 40",
@@ -13224,12 +13324,14 @@
    "words": 224,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would require homes to stay affordable for at least five years.",
-    "The state's Affordable Housing Infrastructure Grant Board would set the price for affordable homes.",
-    "This change affects counties with over 700,000 people.",
-    "The bill would take effect on May 5, 2027.",
-    "The state would not set aside any money for this change."
-   ]
+    "If passed, this bill would make affordable housing units stay affordable for at least five years.",
+    "The state would change what counts as an affordable housing unit.",
+    "The law would start on May 5, 2027.",
+    "The state would no longer let counties decide how long a unit must stay affordable.",
+    "The state would no longer let counties decide what is affordable in their county."
+   ],
+   "summary_text_hash": "72948197a9aaeeb1",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0040.xml"
   },
   {
    "id": "SB0041",
@@ -13544,14 +13646,14 @@
   },
   {
    "id": "SB0045",
-   "summary": "If passed, this bill would let public officials' photos appear in some newsletters. It changes a rule about using public money for ads.",
+   "summary": "If passed, this bill would let public officials' photos appear in some newsletters. It changes a rule about public-funded communications.",
    "contention": 2,
    "likely_committees": [
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "e2c6e4511e48ca99",
-   "summary_at": "2026-12-23T23:05:49+00:00",
+   "summary_source_hash": "b8f75ecc06b1ecfb",
+   "summary_at": "2026-12-23T23:48:48+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0045.html",
    "updated": "2026-12-09 11:51:13.043|2026-12-09 11:51:13.04",
    "label": "S.B. 45",
@@ -13607,23 +13709,25 @@
    "sponsor_party": "D",
    "briefing": [
     "If passed, this bill would let public officials' photos appear in some newsletters.",
-    "The state would change a rule about using public money for ads.",
-    "Public officials can use public money for ads in some newsletters.",
-    "The rule change starts on May 5, 2027.",
-    "This bill does not set aside any money."
-   ]
+    "Public officials could use public funds for newsletters with candidate profiles.",
+    "The rule change would not affect newsletters sent to other officials or news media.",
+    "The new rule would start on May 5, 2027.",
+    "This bill would not set aside any money or change any penalties."
+   ],
+   "summary_text_hash": "38f3e3beff50006d",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0045.xml"
   },
   {
    "id": "SB0046",
-   "summary": "If passed, this bill would let inmates take a money management class. The Department of Corrections would offer the class.",
-   "contention": 2,
+   "summary": "If passed, this bill would let Utah inmates take a money management class. The Department of Corrections would offer it.",
+   "contention": 1,
    "likely_committees": [
     "SSTEDU",
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3c76adaa3e10944d",
-   "summary_at": "2026-12-23T23:07:55+00:00",
+   "summary_source_hash": "85f9d2d2b93d5f64",
+   "summary_at": "2026-12-23T23:51:01+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0046.html",
    "updated": "2026-12-09 12:09:25.887|2026-12-09 12:09:26.597",
    "label": "S.B. 46",
@@ -13676,13 +13780,14 @@
    "words": 801,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let inmates take a money management class.",
-    "The Department of Corrections would offer the class to inmates.",
+    "If passed, this bill would let Utah inmates take a money management class.",
+    "The Department of Corrections would offer the class.",
     "The class would teach inmates how to save and manage money.",
     "The law would change on May 5, 2027.",
-    "The Department of Corrections would keep doing other education programs.",
-    "The bill does not set aside money for the class."
-   ]
+    "The class would be optional for inmates."
+   ],
+   "summary_text_hash": "d0c5f3a35ef57005",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0046.xml"
   },
   {
    "id": "SB0047",
@@ -14063,15 +14168,14 @@
   },
   {
    "id": "SB0052",
-   "summary": "If passed, this bill would change when eviction records are automatically erased. It would also set a start date.",
+   "summary": "If passed, this bill would change when eviction records are automatically erased. It would also make minor edits to the law.",
    "contention": 3,
    "likely_committees": [
-    "SSTJLC",
-    "SSTGOP"
+    "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "0d178900592b08fc",
-   "summary_at": "2026-12-23T23:04:56+00:00",
+   "summary_source_hash": "f98e6e4837d9dcdd",
+   "summary_at": "2026-12-23T23:47:46+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0052.html",
    "updated": "2026-12-10 13:50:00.157|2026-12-10 13:50:01.577",
    "label": "S.B. 52",
@@ -14125,13 +14229,14 @@
    "words": 238,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would make courts erase eviction records one year after the case is dismissed, not three.",
-    "People with dismissed evictions would have their records erased sooner.",
-    "The law would not change for evictions filed before July 1, 2022.",
-    "The state would not set aside money for this change.",
-    "There would be no new penalties for anyone.",
-    "The law would change on May 5, 2027."
-   ]
+    "If passed, this bill would let eviction records be erased one year after the case is dismissed, instead of three years after it is filed.",
+    "The state court would erase eviction records without a petition if the case was dismissed, there is no appeal, and one year has passed.",
+    "This change would affect people who were evicted.",
+    "The state court would erase eviction records one year after the case is dismissed.",
+    "This bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "435f254db8e77ddd",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0052.xml"
   },
   {
    "id": "SB0053",
@@ -14213,14 +14318,14 @@
   },
   {
    "id": "SB0054",
-   "summary": "If passed, this bill would change how Utah school districts handle staff cuts. It would let districts move teachers between schools.",
-   "contention": 2,
+   "summary": "If passed, this bill would change how Utah school districts handle staff cuts and transfers. It would give districts more power over these decisions.",
+   "contention": 3,
    "likely_committees": [
     "SSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "2bd1f85d18e4779c",
-   "summary_at": "2026-12-23T23:05:36+00:00",
+   "summary_source_hash": "73e831a531c7a598",
+   "summary_at": "2026-12-23T23:48:31+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0054.html",
    "updated": "2026-12-10 14:04:55.147|2026-12-10 14:04:55.133",
    "label": "S.B. 54",
@@ -14276,12 +14381,14 @@
    "words": 398,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let Utah school districts cut staff by moving teachers between schools or programs.",
-    "A school district can no longer use a last-hired, first-fired policy for layoffs.",
-    "School districts decide which factors to consider when moving teachers.",
-    "School districts must have more teachers than needed in one school to move them to another.",
-    "The law would change on May 5, 2027."
-   ]
+    "If passed, this bill would let school districts cut staff by moving employees between schools or programs.",
+    "School districts would decide which factors matter most in moving employees.",
+    "School districts would no longer need a specific reason to move employees between schools.",
+    "School districts would decide how much each factor weighs in moving employees.",
+    "This bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "34864bf0d48b3244",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0054.xml"
   },
   {
    "id": "SB0055",
@@ -14441,14 +14548,15 @@
   },
   {
    "id": "SB0057",
-   "summary": "If passed, this bill would change rules for keeping a car when in debt. It would also protect some cars used for disabilities.",
+   "summary": "If passed, this bill would change how Utah protects car values from debt collectors. It would also let some people protect a car for a disabled person.",
    "contention": 2,
    "likely_committees": [
-    "SSTJLC"
+    "SSTJLC",
+    "SSTBUS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "64103edf8e2dc166",
-   "summary_at": "2026-12-23T23:07:18+00:00",
+   "summary_source_hash": "b22f3249d41579e7",
+   "summary_at": "2026-12-23T23:50:21+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0057.html",
    "updated": "2026-12-10 15:21:13.477|2026-12-10 15:21:14.08",
    "label": "S.B. 57",
@@ -14502,24 +14610,25 @@
    "words": 659,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let people keep a car worth up to $12,500 when in debt.",
-    "People with disabilities or caring for a disabled dependent can keep a car of any value if it is equipped for their needs.",
-    "The state auditor would update the car value amount each year starting in 2028.",
-    "The new rules would start on May 5, 2027.",
-    "The state auditor would publish the new car value amount each January.",
-    "The new rules would not change other property exemptions."
-   ]
+    "If passed, this bill would let people protect a car worth up to $12,500 from debt collectors.",
+    "The state auditor would set a new value for car protection every year starting in 2028.",
+    "People with disabilities or who care for a disabled person could protect a car of any value.",
+    "A car for daily use or modified for disability would count, but not recreational vehicles.",
+    "The bill takes effect on May 5, 2027."
+   ],
+   "summary_text_hash": "a04ca784477663a3",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0057.xml"
   },
   {
    "id": "SB0058",
-   "summary": "If passed, this bill would change how Utah schools collect family information. Parents would get a choice to opt out.",
+   "summary": "If passed, this bill would change how Utah schools collect family data. It would also let parents opt out.",
    "contention": 3,
    "likely_committees": [
     "SSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "0bec1afcd9103bd5",
-   "summary_at": "2026-12-23T23:06:30+00:00",
+   "summary_source_hash": "e0bc20e3f8c42d30",
+   "summary_at": "2026-12-23T23:49:27+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0058.html",
    "updated": "2026-12-10 15:24:40.94|2026-12-10 15:24:41.533",
    "label": "S.B. 58",
@@ -14575,13 +14684,15 @@
    "words": 503,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would make the State Board of Education collect family information from students during English tests.",
-    "Parents would get a notice at the start of the school year about this data collection.",
-    "Parents could choose to opt out of this data collection for their child.",
-    "The state board would keep this family information simple and shared on their website.",
-    "The state board would follow privacy rules for this family information.",
-    "This bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would make the state board collect family data through English tests.",
+    "The state board would use questions from a national test.",
+    "Parents would get a notice at the start of the school year.",
+    "Parents could opt out before the test.",
+    "The state board would keep the data simple and public.",
+    "The law would start on May 5, 2027."
+   ],
+   "summary_text_hash": "5278b12739b988ac",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0058.xml"
   },
   {
    "id": "SB0059",
@@ -14878,14 +14989,14 @@
   },
   {
    "id": "SB0063",
-   "summary": "If passed, this bill would change who sets rules for a grant program. It would also change the name of an office in the law.",
+   "summary": "If passed, this bill would change who sets rules for a grant program. It would also delay the changes until 2027.",
    "contention": 2,
    "likely_committees": [
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "d19ce671ad220b58",
-   "summary_at": "2026-12-23T23:08:05+00:00",
+   "summary_source_hash": "00758207c33fd3e7",
+   "summary_at": "2026-12-23T23:51:15+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0063.html",
    "updated": "2026-12-11 09:38:34.72|2026-12-11 09:38:35.337",
    "label": "S.B. 63",
@@ -14938,12 +15049,14 @@
    "words": 858,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would change who sets rules for a grant program.",
-    "The Office of the Legislative Fiscal Analyst and the Governor's Office of Planning and Budget would set rules.",
-    "The Office of the Legislative Auditor General would no longer set rules.",
-    "The state would spend up to 5% of grant money on evaluations.",
-    "The bill would start on May 5, 2027."
-   ]
+    "If passed, this bill would change who sets rules for the Outcome-based Investment Grant Pilot Framework.",
+    "The Office of the Legislative Auditor General would no longer set the rules.",
+    "The Office of the Legislative Fiscal Analyst and the Governor's Office of Planning and Budget would set the rules instead.",
+    "The changes would start on May 5, 2027.",
+    "The bill would not change how much money is spent."
+   ],
+   "summary_text_hash": "d02fc776435fea1d",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0063.xml"
   },
   {
    "id": "SB0064",
@@ -15110,14 +15223,14 @@
   },
   {
    "id": "SB0066",
-   "summary": "If passed, this bill would change who needs a license to do radiologic technology. It would also change some words in the law.",
+   "summary": "If passed, this bill would change who needs a license to use X-ray machines. It would let some people work without a license.",
    "contention": 2,
    "likely_committees": [
     "SSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "246fbe157f8c90ca",
-   "summary_at": "2026-12-23T23:06:48+00:00",
+   "summary_source_hash": "30fb8476f112a6e9",
+   "summary_at": "2026-12-23T23:49:48+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0066.html",
    "updated": "2026-12-11 10:42:05.597|2026-12-11 10:42:05.587",
    "label": "S.B. 66",
@@ -15173,13 +15286,14 @@
    "words": 554,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let people skip the radiologic technology license if a chiropractor supervises them and they take an approved course.",
-    "The state would change the law to use 'individual' instead of 'person' in some places.",
-    "The state would let people work as radiology practical technicians without a license for 90 days if a licensed person is not available.",
-    "The state would let people work in dental and podiatric facilities without a license if a dentist or podiatrist supervises them and they take an approved course.",
-    "The state would let people work in chiropractic facilities without a license if a chiropractor supervises them and they take an approved course.",
-    "The law would take effect on May 5, 2027."
-   ]
+    "If passed, this bill would let some people use X-ray machines without a license.",
+    "The state would let chiropractors supervise people who use X-ray machines without a license.",
+    "The state would let people use X-ray machines without a license for 90 days if no licensed person is available.",
+    "The state would let dentists and podiatrists supervise people who use X-ray machines without a license.",
+    "The changes would start on May 5, 2027."
+   ],
+   "summary_text_hash": "e1fb2907d258619c",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0066.xml"
   },
   {
    "id": "SB0067",
@@ -15336,14 +15450,14 @@
   },
   {
    "id": "SB0069",
-   "summary": "If passed, this bill would change how people protest water applications. It also lets the state engineer make new rules.",
+   "summary": "If passed, this bill would change rules for protesting water applications. It would also let the state engineer make new rules.",
    "contention": 2,
    "likely_committees": [
     "SSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "27b0cff25ad902f9",
-   "summary_at": "2026-12-23T23:05:39+00:00",
+   "summary_source_hash": "85285f107a07d96f",
+   "summary_at": "2026-12-23T23:48:34+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0069.html",
    "updated": "2026-12-11 14:17:28.947|2026-12-11 14:17:28.943",
    "label": "S.B. 69",
@@ -15401,12 +15515,14 @@
    "words": 405,
    "sponsor_party": "D",
    "briefing": [
-    "If passed, this bill would let people get their filing fee back if they protest a water application that is later withdrawn.",
-    "The state engineer must consider only certain parts of a protest.",
-    "People can get a credit for their filing fee if they protest a similar application within two years.",
-    "The state engineer can make rules for claiming the filing fee credit.",
-    "The bill starts on May 5, 2027."
-   ]
+    "If passed, this bill would let people get their money back if they protest a water application that is withdrawn.",
+    "The state engineer could make new rules about this process.",
+    "People who protest a similar water application within two years could use their credit.",
+    "The state engineer decides if the new application is similar to the old one.",
+    "This bill would start on May 5, 2027."
+   ],
+   "summary_text_hash": "417b370ea4d559da",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0069.xml"
   },
   {
    "id": "SB0070",
@@ -15480,14 +15596,14 @@
   },
   {
    "id": "SB0071",
-   "summary": "If passed, this bill would change rules for storing someone else's gun. It would protect people who store guns for others.",
+   "summary": "If passed, this bill would change rules for storing guns for others. It would protect people who store guns for others from lawsuits.",
    "contention": 4,
    "likely_committees": [
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "648638361e8b6b19",
-   "summary_at": "2026-12-23T23:06:52+00:00",
+   "summary_source_hash": "8fa9701012baa74b",
+   "summary_at": "2026-12-23T23:49:52+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0071.html",
    "updated": "2026-12-14 12:13:58.34|2026-12-14 12:13:58.337",
    "label": "S.B. 71",
@@ -15540,12 +15656,14 @@
    "words": 554,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would protect people who store guns for others from being sued.",
-    "A person who stores a gun for someone else can sell it if the owner does not return after 30 days.",
-    "People who store guns for others do not have to return the gun if the owner is not allowed to have it.",
-    "People who store guns for others are not required to store them.",
-    "The law would start on May 5, 2027."
-   ]
+    "If passed, this bill would let people store guns for others without fear of lawsuits.",
+    "People who store guns for others can sell them if the owner does not return within 30 days.",
+    "People who store guns for others cannot be sued if the gun is stolen or used to harm someone.",
+    "People who store guns for others cannot be forced to return a gun to someone who is not allowed to have it.",
+    "The bill would take effect on May 5, 2027."
+   ],
+   "summary_text_hash": "a87485b99ecb86d5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0071.xml"
   },
   {
    "id": "SB0072",
@@ -16099,14 +16217,14 @@
   },
   {
    "id": "SB0079",
-   "summary": "If passed, this bill would make it a crime to take money for construction work and not do it. It would set penalties and rules for this new crime.",
+   "summary": "If passed, this bill would make it a crime to take money for construction work and not do it. It would also set rules for refunds.",
    "contention": 2,
    "likely_committees": [
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "babe1be7e73fb3f8",
-   "summary_at": "2026-12-23T23:06:26+00:00",
+   "summary_source_hash": "fe84381798f4402a",
+   "summary_at": "2026-12-23T23:49:23+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0079.html",
    "updated": "2026-12-15 12:25:40.237|2026-12-15 12:25:40.817",
    "label": "S.B. 79",
@@ -16161,13 +16279,15 @@
    "words": 498,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would make it a crime to take money for construction work and not do it.",
+    "If passed, this bill would make it a crime to take money for construction work and then not do it.",
     "The state would punish this crime as a third degree felony.",
-    "The law would not punish disputes about the quality of work.",
-    "The law would not punish mixing the payment with other money.",
-    "The law would start on May 5, 2027.",
-    "The law would not change any other rights or remedies."
-   ]
+    "The law would not punish people who mix the money with other money they have.",
+    "The law would not punish people who have disputes only about the quality of the work.",
+    "The law would not change other rights or remedies that people have.",
+    "This law would start on May 5, 2027."
+   ],
+   "summary_text_hash": "cf0eac6b47de6869",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0079.xml"
   },
   {
    "id": "SB0080",
@@ -16444,14 +16564,14 @@
   },
   {
    "id": "SB0084",
-   "summary": "If passed, this bill would change who can get a tax credit for Social Security income. It would also change how much they can get.",
-   "contention": 2,
+   "summary": "If passed, this bill would change who can get a tax credit for Social Security benefits. It would also change when the law starts.",
+   "contention": 3,
    "likely_committees": [
     "SSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "5e82741bee474bfb",
-   "summary_at": "2026-12-23T23:07:21+00:00",
+   "summary_source_hash": "15d844bd30cbb059",
+   "summary_at": "2026-12-23T23:50:26+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0084.html",
    "updated": "2026-12-17 14:03:43.967|2026-12-17 14:03:43.953",
    "label": "S.B. 84",
@@ -16505,12 +16625,14 @@
    "words": 660,
    "sponsor_party": "R",
    "briefing": [
-    "If passed, this bill would let anyone with Social Security income get a tax credit.",
+    "If passed, this bill would let anyone who gets Social Security benefits claim a tax credit.",
     "The state would no longer reduce the tax credit based on income.",
-    "The state tax commission would make rules for the tax credit.",
-    "The bill would start on May 5, 2027.",
-    "The bill would apply to tax years starting after January 1, 2027."
-   ]
+    "The law would start on May 5, 2027.",
+    "The tax credit would apply to tax years starting January 1, 2027.",
+    "The tax commission would make rules for the tax credit."
+   ],
+   "summary_text_hash": "d42950ec0456d017",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0084.xml"
   },
   {
    "id": "SB0085",
@@ -17136,23 +17258,24 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SCR001.fn.html",
    "words": 805,
    "sponsor_party": "D",
-   "summary": "If passed, this bill would ask the U.S. government to not restart nuclear weapons tests. It also asks Utah's representatives to support this.",
+   "summary": "If passed, this bill would ask the U.S. government to not start testing nuclear weapons again. It would also ask Utah's representatives in Congress to support this.",
    "briefing": [
-    "If passed, this bill would ask the U.S. government to not restart nuclear weapons tests.",
-    "The state would ask Utah's representatives to support this.",
-    "The state would ask Utah's representatives to support two bills in Congress.",
-    "The state would send a copy of this resolution to the President and Congress.",
-    "The state would ask Utah's representatives to talk to Congress leaders about this.",
-    "The state would ask Utah's representatives to support two bills in Congress."
+    "If passed, this bill would ask the U.S. government to not start testing nuclear weapons again.",
+    "The Utah legislature would ask the U.S. government to not start testing nuclear weapons again.",
+    "The Utah legislature would ask Utah's representatives in Congress to support bills that ban nuclear testing.",
+    "The Utah legislature would send a copy of this resolution to the President and leaders in Congress.",
+    "The Utah legislature would ask Utah's representatives in Congress to tell leaders in Congress about Utah's opposition to nuclear testing."
    ],
-   "contention": 3,
+   "contention": 4,
    "likely_committees": [
     "SSTGOP",
     "SSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "aade76cb9ec0b118",
-   "summary_at": "2026-12-23T23:04:00+00:00"
+   "summary_source_hash": "1d973385bd6b5b5d",
+   "summary_at": "2026-12-23T23:51:05+00:00",
+   "summary_text_hash": "7f13fe0cb9b8ecc2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SCR001.xml"
   },
   {
    "id": "SCR0002",
