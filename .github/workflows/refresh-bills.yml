@@ -2,7 +2,8 @@ name: Refresh bills
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # daily, 6:17 AM Utah time (MST)
+    - cron: "17 13 * * *"   # 6:17 AM Utah time (MST): everything
+    - cron: "17 0-12,14-23 * * *"   # other hours: only bills that changed
   workflow_dispatch:
 
 permissions:
@@ -22,11 +23,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Scrape bill list and details
-        run: python3 scraper/scrape_bills.py
-
-      - name: Refresh legislators and committees (uses seed_2027.json until le.utah.gov lists the new term)
-        run: python3 scraper/scrape_people.py
+      - name: Fetch bills, legislators and the schedule
+        env:
+          LEG_API_TOKEN: ${{ secrets.LEG_API_TOKEN }}
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '17 13 * * *' }}
+        run: |
+          if [ "$FULL" = "true" ]; then
+            python3 scraper/scrape_bills.py --full
+            python3 scraper/scrape_people.py
+          else
+            python3 scraper/scrape_bills.py
+            # Meetings: the API asks for no more than three checks a day
+            case "$(date -u +%H)" in 19|01) python3 scraper/scrape_people.py --schedule ;; esac
+          fi
 
       - name: Summarize new or changed bills
         env:

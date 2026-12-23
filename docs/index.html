@@ -3,19 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027 Utah bills: read, vote, call</title>
+  <title>2027 General Session</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="bill-board" class="board">
-    <h1 class="bb-title">2027 General Session bills</h1>
+    <header class="bb-hero">
+      <div id="bb-slides" aria-hidden="true"></div>
+      <h1 class="bb-title">2027 General Session</h1>
+      <a id="bb-credit" class="bb-credit" target="_blank" rel="noopener" hidden></a>
+    </header>
     <p class="bb-lede">Open a bill to see what it does, where it is, and who's voting on it next. Then call. A two-minute call to <strong>your own legislator</strong> counts most.</p>
 
-    <section class="bb-you" id="bb-you" aria-labelledby="bb-you-h">
-      <h2 class="bb-step" id="bb-you-h">Start here</h2>
+    <div class="bb-dock" id="bb-dock"></div>
+
+    <dialog class="bb-you" id="bb-you" aria-labelledby="bb-you-h">
+      <div class="bb-pop-head">
+        <h2 class="bb-step" id="bb-you-h">Start here</h2>
+        <button type="button" id="bb-x" class="bb-x" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="bb-guest-box">
+        <button type="button" id="bb-guest" class="bb-btn bb-wide" autofocus>Continue as guest</button>
+        <p class="bb-or">or add your address</p>
+      </div>
 
       <div id="bb-you-form">
-        <p class="bb-hint bb-you-why">We need your address to show your own legislators first and fill in your call script.</p>
+        <p class="bb-hint bb-you-why">Your address shows your own legislators and fills in your call script.</p>
         <div class="bb-grid">
           <div>
             <label class="bb-label" for="bb-name">First name <i>(optional, for your call script)</i></label>
@@ -28,12 +42,9 @@
         </div>
         <div class="bb-row">
           <button type="button" id="bb-find" class="bb-btn">Find my legislators</button>
-          <button type="button" id="bb-skip" class="bb-linkbtn" hidden>Continue without</button>
         </div>
         <p id="bb-you-msg" class="bb-hint" role="status"></p>
       </div>
-
-      <div id="bb-you-done" hidden></div>
 
       <div id="bb-acct" class="bb-acct" hidden>
         <p id="bb-acct-line" class="bb-hint"></p>
@@ -55,9 +66,11 @@
           <p id="bb-acct-msg" class="bb-hint" role="status"></p>
         </form>
       </div>
-    </section>
+    </dialog>
 
-    <div id="bb-main" hidden>
+    <div id="bb-main">
+      <div id="bb-extras"></div>
+
       <form class="bb-search" id="bb-search" role="search">
         <input id="filter" type="search" placeholder="Search bills, or ask a question like &quot;what are the bills about data centers?&quot;" aria-label="Search bills or ask a question">
         <button type="submit" class="bb-btn" id="bb-ask">Search</button>
@@ -80,12 +93,13 @@
           <option value="recent">Recently updated</option>
         </select></label>
       </div>
+      <p class="bb-fine">Bills marked <strong>No number yet</strong> are still being drafted, and they are at the end of the list. It is nowhere near complete: these are just the public requests, and most are protected until the sponsor releases them.</p>
       <p id="count" class="bb-count"></p>
       <ol id="bill-list" class="bb-list"></ol>
       <p id="status" class="bb-hint" hidden></p>
       <p class="bb-fine">Bill status refreshes every morning from le.utah.gov. Summaries are AI-written from the Legislature's own description. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

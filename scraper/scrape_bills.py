@@ -1,16 +1,12 @@
-"""Pull the 2027 General Session bill list from le.utah.gov.
+"""Pull the 2027 General Session bills from the Legislature's developer API.
 
 Stdlib only. Writes docs/data/bills_2027GS.json, which the site reads.
 
-Two sources:
-  1. billlist.jsp, plain HTML, one <li> per bill.
-  2. /data/2027GS/<ID>.json, the same file the Legislature's own bill page loads.
-     It carries the staff-written "General Description" and "Highlighted
-     Provisions", subjects and last action. These feed the summarizer.
+The bill list says when each bill last changed, so a normal run only refetches
+those. --full refetches everything, because a new hearing does not always change
+that time. Summaries already in the output file are kept.
 
-Every run refetches each bill's JSON, because a committee referral or a new
-hearing does not always change the list date. Summaries already in the output
-file are kept.
+Needs LEG_API_TOKEN.
 """
 import argparse
 import html
@@ -23,48 +19,27 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import legapi
+
 SESSION = "2027GS"
 BASE = "https://le.utah.gov"
-LIST_URL = f"{BASE}/billlist.jsp?session={SESSION}"
-DETAIL_URL = BASE + "/data/{session}/{id}.json"
-ROW_RE = re.compile(
-    r'<LI><A HREF="(?P<url>[^"]+)" class="billlink">(?P<label>[^<]+)</A>\s*--\s*'
-    r"<B>(?P<title>[^<]+)</B>\s*<I>\((?P<sponsor>[^<]*)\)</I>"
-    r"<br><em>(?P<updated>[^<]+)</em></LI>",
-    re.IGNORECASE,
-)
-USER_AGENT = "bill-discussion-board/0.2"
-OUT_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / f"bills_{SESSION}.json"
+USER_AGENT = legapi.USER_AGENT
+ROOT = Path(__file__).resolve().parent.parent
+OUT_PATH = ROOT / "docs" / "data" / f"bills_{SESSION}.json"
 KEEP = ("summary", "summary_model", "summary_source_hash", "summary_at")
 
 
-def fetch(url, delay=0.5, binary=False):
+def fetch(url, delay=0.5):
     time.sleep(delay)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = resp.read()
-    return raw if binary else raw.decode("utf-8", errors="replace")
+        return resp.read()
 
 
-def slug_for(label):
-    # "H.B. 11 " -> "HB0011", "S.J.R. 3" -> "SJR0003"
-    prefix, number = re.match(r"([A-Z.]+)\s*(\d+)", label.strip()).groups()
-    return prefix.replace(".", "") + number.zfill(4)
-
-
-def parse_list(markup):
-    bills = []
-    for m in ROW_RE.finditer(markup):
-        label = html.unescape(m["label"]).strip()
-        bills.append({
-            "id": slug_for(label),
-            "label": label,
-            "title": html.unescape(m["title"]).strip(),
-            "sponsor": html.unescape(m["sponsor"]).strip(),
-            "url": m["url"],
-            "legislature_updated": m["updated"].strip(),
-        })
-    return bills
+def slug_for(number):
+    # "HB0011" -> "HB0011", "HCR001" -> "HCR0001" (the ids votes are stored under)
+    prefix, n = re.match(r"([A-Z]+)0*(\d+)", number).groups()
+    return prefix + n.zfill(4)
 
 
 def plain(text):
@@ -150,21 +125,69 @@ def stage_for(d, bill_id):
             "status": status or "Not yet numbered", "status_date": status_date, "hearing": hearing}
 
 
+def history(d):
+    """What has happened, oldest first, with recorded votes."""
+    out = []
+    for a in d.get("actionHistoryList") or []:
+        own = a.get("owner") or ""
+        if a.get("actionClass") == "F" or own.startswith(STAFF):
+            continue
+        item = {"date": (a.get("actionDate") or "")[:10], "text": plain(a.get("description"))}
+        yeas_nays = a.get("voteStr") or ""
+        if yeas_nays and not yeas_nays.startswith("0-0"):
+            item["vote"] = yeas_nays  # "yeas-nays-absent"
+        out.append(item)
+    return out
+
+
+def records(d):
+    """Hearings, floor recordings, recommendations and every document."""
+    hearings = [{
+        "date": (g.get("mtgDate") or "")[:16], "committee": g.get("committeeName", ""),
+        "agenda": BASE + g["agendaURL"] if g.get("agendaURL") else "",
+        "minutes": BASE + g["minutesURL"] if g.get("minutesURL") else "",
+    } for g in d.get("agendaList") or []]
+    debates = [{"date": f.get("sessionDate", ""), "chamber": f.get("house", ""),
+                "url": f"{BASE}/av/floorArchive.jsp?markerID={f['markerID']}"}
+               for f in d.get("floorDebateList") or [] if f.get("markerID")]
+    documents = []
+    for v in d.get("billVersionList") or []:
+        for x in v.get("billDocs") or []:
+            url = x.get("url", "")
+            if not url or url.endswith(".xml"):
+                continue
+            kind = url.rsplit(".", 1)[-1].upper()
+            documents.append({"name": f"{x.get('shortDesc') or x.get('fileType')} ({kind})",
+                              "url": url if url.startswith("http") else BASE + url.replace(" ", "%20")})
+    return {"hearings": hearings, "debates": debates, "documents": documents,
+            "recommended_by": [c["name"] for c in d.get("recommendingCommitteeList") or [] if c.get("name")]}
+
+
 def parse_detail(d, bill_id):
     versions = d.get("billVersionList") or []
     active = next((v for v in versions if v.get("activeVersion")), versions[-1] if versions else {})
+    docs = active.get("billDocs") or []
     return {
+        "label": d.get("billNumberShort") or bill_id,
+        "title": plain(d.get("shortTitle")),
+        "sponsor": d.get("primeSponsorName") or "",
+        "sponsor_id": d.get("primeSponsor") or "",
+        "floor_sponsor": d.get("floorSponsorName") or "",
+        "floor_sponsor_id": d.get("floorSponsor") or "",
+        "cosponsors": [c.get("name") or c.get("id") for c in active.get("coSponsorList") or []],
         "description": plain(d.get("generalProvisions")),
         "provisions": provisions(d.get("highlightedProvisions")),
         "appropriations": plain(d.get("moniesAppropriated")),
-        "floor_sponsor": d.get("floorSponsorName") or "",
         "subjects": [s["description"] for s in active.get("subjectList") or [] if s.get("description")],
         "last_action": plain(d.get("lastAction")),
         "last_action_date": d.get("lastActionDate") or "",
         "stage": stage_for(d, bill_id),
+        "history": history(d),
+        **records(d),
         "sections": len(active.get("sectionAffectedList") or []),
-        "doc_url": next((BASE + x["url"] for x in active.get("billDocs") or [] if x.get("url", "").endswith(".xml")), ""),
-        "fiscal_note_url": next((x["url"] for x in active.get("billDocs") or [] if x.get("fileType") == "PubFN" and x.get("url", "").endswith(".html")), ""),
+        "code_sections": [{"no": x["secNo"], "uid": x.get("uid", "")} for x in active.get("sectionAffectedList") or []],
+        "doc_url": next((BASE + x["url"] for x in docs if x.get("url", "").endswith(".xml")), ""),
+        "fiscal_note_url": next((x["url"] for x in docs if x.get("fileType") == "PubFN" and x.get("url", "").endswith(".html")), ""),
     }
 
 
@@ -175,88 +198,106 @@ def text_stats(bill, prev):
         return {"words": prev["words"]}
     if not bill.get("doc_url"):
         return {}
-    raw = fetch(bill["doc_url"].replace(" ", "%20"), 0.3, binary=True)
+    raw = fetch(bill["doc_url"].replace(" ", "%20"), 0.3)
     enc = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
     text = raw.decode(enc, errors="replace")
     return {"words": len(plain(text).split())}
 
 
-def add_sponsor_party(bills):
-    """'Rep. Gricius, S.' -> R/D/I, from the 2027 seed and le.utah.gov's roster."""
-    people = []
-    seed = Path(__file__).resolve().parent / "seed_2027.json"
-    if seed.exists():
-        people += [(p["chamber"], p["name"], p["party"]) for p in json.loads(seed.read_text(encoding="utf-8"))["legislators"]]
-    try:
-        people += [(p["house"], p["formatName"], p["party"]) for p in json.loads(fetch(BASE + "/data/legislators.json", 0))["legislators"]]
-    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
-        pass
-    for b in bills:
-        m = re.match(r"(Rep|Sen)\.\s+([^,]+),\s*(\S)?", b.get("sponsor", ""))
-        if not m:
+def roster():
+    """Everyone who might sponsor: {id: (chamber, name, party)}."""
+    seed = json.loads((ROOT / "scraper" / "seed_2027.json").read_text(encoding="utf-8"))["legislators"]
+    people = {p["id"]: (p["chamber"], p["name"], p["party"]) for p in seed}
+    for p in legapi.get("legislators")["legislators"]:
+        people[p["id"]] = (p["house"], p["formatName"], p["party"])
+    return people
+
+
+def party_of(bill, people):
+    if bill.get("sponsor_id") in people:
+        return people[bill["sponsor_id"]][2]
+    m = re.match(r"(Rep|Sen)\.\s+([^,]+),\s*(\S)?", bill.get("sponsor", ""))
+    if not m:
+        return ""
+    ch, lastname, init = ("S" if m[1] == "Sen" else "H"), m[2].strip().split()[-1].lower(), (m[3] or "").lower()
+    hits = {p[2] for p in people.values() if p[0] == ch and p[1].split()[-1].lower() == lastname
+            and (not init or p[1][0].lower() == init)}
+    return hits.pop() if len(hits) == 1 else ""
+
+
+def drafts(listed, people):
+    """Bills still being drafted: a title and a sponsor, no number or text yet."""
+    out = []
+    for f in legapi.get(f"bills/{SESSION}/filelist"):
+        if f.get("trackingID") in listed:
             continue
-        ch, lastname, init = ("S" if m[1] == "Sen" else "H"), m[2].strip().split()[-1].lower(), (m[3] or "").lower()
-        hits = {p[2] for p in people if p[0] == ch and p[1].split()[-1].lower() == lastname
-                and (not init or p[1][0].lower() == init)}
-        if len(hits) == 1:
-            b["sponsor_party"] = hits.pop()
+        who = people.get(f.get("sponsor"))
+        first, _, last = who[1].rpartition(" ") if who else ("", "", "")
+        out.append({"id": f.get("trackingID"), "title": plain(f.get("shortTitle")),
+                    "sponsor": f"{'Sen' if who[0] == 'S' else 'Rep'}. {last}, {first}" if who else "",
+                    "sponsor_id": f.get("sponsor", ""), "chamber": who[0] if who else "",
+                    "sponsor_party": who[2] if who else ""})
+    return sorted(out, key=lambda d: d["title"])
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", help="read list HTML from a local file instead of the network")
+    ap.add_argument("--full", action="store_true", help="refetch every bill, not just changed ones")
     ap.add_argument("--out", default=str(OUT_PATH))
-    ap.add_argument("--no-detail", action="store_true", help="skip the per-bill JSON")
-    ap.add_argument("--quick", action="store_true",
-                    help="skip bills whose list date did not change (status and hearings can go stale)")
     args = ap.parse_args()
 
-    markup = Path(args.source).read_text(encoding="utf-8") if args.source else fetch(LIST_URL, 0)
-    bills = parse_list(markup)
-    if not bills:
-        sys.exit("No bills parsed. The page layout may have changed; check ROW_RE.")
+    listed = legapi.get(f"bills/{SESSION}/billlist")
+    if not listed:
+        sys.exit("The API returned no bills; not overwriting.")
 
     out = Path(args.out)
     old = {}
     if out.exists():
         old = {b["id"]: b for b in json.loads(out.read_text(encoding="utf-8")).get("bills", [])}
 
-    fetched = 0
-    for bill in bills:
-        prev = old.get(bill["id"], {})
-        for k in KEEP:
-            if k in prev:
-                bill[k] = prev[k]
-        unchanged = prev.get("legislature_updated") == bill["legislature_updated"] and "stage" in prev
-        if args.no_detail or (unchanged and args.quick):
-            for k in ("description", "provisions", "appropriations", "floor_sponsor",
-                      "subjects", "last_action", "last_action_date", "stage",
-                      "sections", "doc_url", "fiscal_note_url", "words"):
-                if k in prev:
-                    bill[k] = prev[k]
+    people = roster()
+    bills, fetched = [], 0
+    for row in listed:
+        bill_id = slug_for(row["number"])
+        prev = old.get(bill_id, {})
+        updated = f"{row.get('updatetime', '')}|{row.get('lastActionTime', '')}"
+        bill = dict(prev)
+        if args.full or prev.get("updated") != updated or "documents" not in prev:
+            try:
+                d = legapi.get(f"bills/{SESSION}/{row['number']}")
+                bill = {"id": bill_id, **{k: prev[k] for k in KEEP if k in prev},
+                        "url": prev.get("url") or f"{BASE}/~2027/bills/static/{row['number']}.html",
+                        "updated": updated, **parse_detail(d, bill_id)}
+                bill.update(text_stats(bill, prev))
+                fetched += 1
+            except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as err:
+                print(f"  {bill_id}: fetch failed ({err}), keeping old data", file=sys.stderr)
+        if not bill:
             continue
-        try:
-            bill.update(parse_detail(json.loads(fetch(DETAIL_URL.format(session=SESSION, id=bill["id"]))), bill["id"]))
-            bill.update(text_stats(bill, prev))
-            fetched += 1
-        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as err:
-            print(f"  {bill['id']}: detail fetch failed ({err}), keeping old data", file=sys.stderr)
-            for k in ("description", "provisions", "subjects", "stage"):
-                if k in prev:
-                    bill[k] = prev[k]
+        party = party_of(bill, people)
+        if party:
+            bill["sponsor_party"] = party
+        bills.append(bill)
 
-    add_sponsor_party(bills)
+    # Passed bills: when, what the governor did, and when the law takes effect
+    passed = {slug_for(p["number"]): p for p in legapi.get(f"bills/{SESSION}/passedlist").get("passedbills", [])}
+    for bill in bills:
+        p = passed.get(bill["id"])
+        if p:
+            bill["passed"] = {"date": (p.get("datepassed") or "")[:10], "governor": p.get("govaction", ""),
+                              "governor_date": (p.get("govactiondate") or "")[:10],
+                              "effective": (p.get("effectivedate") or "")[:10]}
 
     payload = {
         "session": SESSION,
-        "source": LIST_URL,
+        "source": f"{BASE}/data/developer.htm",
         "scraped_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(bills),
-        "bills": bills,
+        "bills": sorted(bills, key=lambda b: b["id"]),
+        "drafts": drafts({r.get("trackingID") for r in listed}, people),
     }
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(bills)} bills to {out} ({fetched} detail pages fetched)")
+    wrote = legapi.write_if_changed(out, payload)
+    print(f"{len(bills)} bills, {len(payload['drafts'])} drafts, {fetched} refetched" + ("" if wrote else " (no change)"))
 
 
 if __name__ == "__main__":

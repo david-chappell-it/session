@@ -4,10 +4,11 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 
 ## Layout
 
-- `scraper/scrape_bills.py` reads the bill list from le.utah.gov, then each bill's JSON at `le.utah.gov/data/2027GS/<ID>.json` (the file the Legislature's own bill page loads). That adds the staff-written description, highlighted provisions, topics and last action. Writes `docs/data/bills_2027GS.json`.
+- `scraper/scrape_bills.py` reads the Legislature's [developer API](https://le.utah.gov/data/developer.htm): each bill's description, provisions, sponsors, history and votes, law sections changed, and the titles of bills still being drafted. Writes `docs/data/bills_2027GS.json`.
 - `scraper/summarize.py` turns the Legislature's description into a short plain-language summary, a 1 to 5 guess at how contested the bill is (used only for default order) and the likely committees while the bill sits in Rules. Only new or changed bills are sent.
-- `.github/workflows/refresh-bills.yml` runs both every morning and commits the data.
-- `scraper/scrape_people.py` writes `docs/data/legislators.json`: every legislator's phone, email and photo, plus the House and Senate standing committee rosters. It reads le.utah.gov and falls back to `scraper/seed_2027.json` until le.utah.gov lists the 2027 members.
+- `.github/workflows/refresh-bills.yml` runs hourly for changed bills and fully every morning, and commits only when something changed.
+- `scraper/scrape_people.py` writes `docs/data/legislators.json`: contacts, photos, profiles, House and Senate standing committees and the upcoming schedule. `scraper/seed_2027.json` stands in until the API lists the 2027 members.
+- Both need a developer token in `LEG_API_TOKEN` (a repo secret for the workflow). The token goes in request URLs, so keep it out of the code and the page.
 - Each bill gets a `stage`: the real last action from le.utah.gov (for example "Numbered Bill Publicly Distributed"), a step number from 0 (numbered) to 7 (law) for the chevron diagram, where it sits now, and any upcoming hearing. The page uses it to decide who to call. Bills also carry sponsor party, word count and number of code sections changed for the sorts.
 - `scraper/embed.py` writes `docs/data/embeddings_2027GS.json` (one small vector per bill) for the AI search.
 - `worker/index.js` is a Cloudflare Worker (`wrangler.jsonc`) with a D1 database: optional accounts (username + password, PBKDF2 hashed), shared yea/nay counts, and `/api/ask` for AI search answers. Workers Builds deploys it on every push to main. Put its URL in `api` in the loader (`window.BILL_BOARD = { api: "https://session.<you>.workers.dev" }`) or in `cfg.api` in `docs/app.js`.
@@ -34,7 +35,8 @@ Then run the "Refresh bills" workflow by hand from the Actions tab, or wait for 
 Locally:
 
 ```
-python3 scraper/scrape_bills.py
+LEG_API_TOKEN=... python3 scraper/scrape_bills.py --full
+LEG_API_TOKEN=... python3 scraper/scrape_people.py
 SUMMARY_PROVIDER=cloudflare CF_ACCOUNT_ID=... CF_API_TOKEN=... python3 scraper/summarize.py
 python3 scraper/summarize.py --dry-run     # shows the prompt, sends nothing
 python3 -m http.server -d docs             # then open localhost:8000

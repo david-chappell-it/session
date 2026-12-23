@@ -1,8 +1,28 @@
 {
  "source": "house.utleg.gov + senate.utah.gov 2027 assignments; contact info from le.utah.gov",
- "scraped_at": "2026-12-23T19:38:41+00:00",
+ "scraped_at": "2026-12-23T20:34:06+00:00",
  "legislators": [
   {
+   "profession": "Building Official",
+   "counties": "Box Elder, Cache",
+   "serviceStart": "September 21, 2022",
+   "education": "Ogden Weber Tech College",
+   "bio": "Thomas Peterson is a member of the Utah House of Representatives, representing the Utah House's District 1, which covers both Box Elder County and Cache County. and he assumed office in 2022. Thomas Peterson graduated from Box Elder High School in 1996. He has served as the chairman of the Uniform Building Code Commission and on the board of directors of the International Code Council. Peterson's career experience includes working as a Building Official with the State of Utah, running a small electrical contracting company and a general contracting company that builds homes for Habitat for Humanity. He and his wife Jodi have 4 children, the oldest of which is currently serving his country as a United States Marine.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PETERT&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist01.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415998"
+    }
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Public Utilities and Energy Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Legislative Water Development Commission"
+   ],
    "chamber": "H",
    "district": 1,
    "name": "Thomas W. Peterson",
@@ -15,6 +35,26 @@
    "new": false
   },
   {
+   "profession": "Instructional Designer/Consultant",
+   "counties": "Cache",
+   "serviceStart": "January 1, 2021",
+   "education": "BS Psychology (BYU); MEd Counseling Psychology (BYU); PhD Instructional Technology (USU)",
+   "bio": "Mike Petersen, State Representative for Utah House's District 2, began his legislative service in 2021. Serving the Northern end of Cache Valley, he is committed to several key issues, including the improvement of public education, reliable and affordable energy, and increased trust in election processes. His current assignments include the Higher Education Appropriations Subcommittee, House Transportation Committee, House Government Operations Committee (Vice-chair), and the Transportation Interim Committee. Mike received his Bachelor's Degree in general psychology from Brigham Young University in 1988. In 1990, he received his Master's Degree in counseling psychology, also from Brigham Young University. He furthered his education at Utah State University, earning his PhD in Instructional Design and Learning Sciences. He is the Vice President of LetterPress Software, a Utah-based instructional design and training development firm. Founded in 1997, LetterPress has been honored with the Best of State award and has created training solutions for numerous organizations, including Ernst & Young, Kaplan, Inc, and 4H. Mike and his wife Sallie moved to North Logan over 30 years ago, and their 40 years of marriage have resulted in four children and ten grandchildren.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PETERM&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist02.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415376"
+    }
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "House Government Operations Committee",
+    "House Transportation Committee",
+    "Government Operations Interim Committee",
+    "Transportation Interim Committee",
+    "Federalism Commission"
+   ],
    "chamber": "H",
    "district": 2,
    "name": "Michael J. Petersen",
@@ -51,6 +91,39 @@
    "new": true
   },
   {
+   "position": "Majority Leader",
+   "profession": "Executive Director",
+   "counties": "Cache",
+   "serviceStart": "Appointed October 15, 2018",
+   "education": "B.S., Conservation and Restoration Ecology and Law and Constitutional Studies, Utah State University; M.S., Environmental Science and Policy, Johns Hopkins University",
+   "bio": "Born and raised in Liberty, Representative Snider now resides on a farm in Paradise with his wife Kelli, and their two children- both places he proudly calls home. In addition to his roles as a husband, father, volunteer firefighter, EMT, and avid sportsman, Representative Snider holds another important title-- House Majority Leader. Since being elected in 2018 to represent District 5 of Cache Valley, he views his time in the State Legislature as another opportunity to give back. He has produced legislative solutions at every level of government, from grassroots efforts to being a staffer at the U.S. Capitol. Representative Snider has championed policies concerning the preservation of Utah's precious natural resources, specifically the future of our water supply. He's known for his willingness to engage, an emphasis on common sense policy, and providing a valuable rural perspective. Raised in agriculture, he's integrated that 'work until the job is done' attitude that the farm requires into his service with the legislature. A proud Aggie, Representative Snider earned a Bachelor of Science degree in conservation and restoration ecology, law, and constitutional studies from Utah State University and a Master of Science in environmental science and policy from Johns Hopkins University. When he's not working he's likely taking his kids on a mule ride, waterfowl hunting, or taking on a new project on the farm.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SNIDEC&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist05.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414881"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISNIDEC3.pdf",
+    "https://le.utah.gov/house2/CofI/COFISNIDEC2.pdf",
+    "https://le.utah.gov/house2/CofI/COFISNIDEC1.pdf",
+    "https://le.utah.gov/house2/CofI/COFISNIDEC.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Public Utilities and Energy Committee",
+    "Business and Labor Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Legislative Audit Subcommittee",
+    "House Legislative Expenses Oversight Committee",
+    "Legislative Management Committee",
+    "Legislative Water Development Commission",
+    "Subcommittee on Oversight"
+   ],
    "chamber": "H",
    "district": 5,
    "name": "Casey Snider",
@@ -63,6 +136,21 @@
    "new": false
   },
   {
+   "counties": "Box Elder, Weber",
+   "serviceStart": "May 6, 2026",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=BISHORW&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist06.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1424005"
+    }
+   ],
+   "committees": [
+    "Public Education Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Federalism Commission"
+   ],
    "chamber": "H",
    "district": 6,
    "name": "Rob Bishop",
@@ -75,6 +163,26 @@
    "new": false
   },
   {
+   "profession": "Community Relations",
+   "counties": "Weber",
+   "serviceStart": "Served 2008-2014, January 1, 2021",
+   "education": "Weber State University",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=WILCORD&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist07.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415472"
+    }
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "House Rules Committee",
+    "Business and Labor Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Legislative Process Committee"
+   ],
    "chamber": "H",
    "district": 7,
    "name": "Ryan D. Wilcox",
@@ -123,6 +231,26 @@
    "new": true
   },
   {
+   "profession": "Registered Nurse",
+   "counties": "Davis, Weber",
+   "serviceStart": "January 1, 2023",
+   "education": "Associates Degree, BSN",
+   "bio": "Katy began her legislative service in 2023, and has since then represented Utah's House district 11. House District 11 consists of Davis County and Weber County. Before her political career, Katy worked as a registered nurse, bringing her healthcare perspective to her legislative role. She holds a degree in nursing from the University of Wisconsin Milwaukee, which equipped her with the knowledge and skills necessary for her work as a registered nurse. Hall is passionate about outdoor activities and often spends her free time hiking, camping, and exploring the natural beauty of Utah's national parks and scenic trails. Additionally, she loves running and biking, competing regularly in Ironman races.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=HALLK&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist11.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415781"
+    }
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "Health and Human Services Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Olympic and Paralympic Winter Games Coordination Committee"
+   ],
    "chamber": "H",
    "district": 11,
    "name": "Katy Hall",
@@ -135,6 +263,38 @@
    "new": false
   },
   {
+   "position": "Speaker",
+   "profession": "Agriculture",
+   "counties": "Davis, Weber",
+   "serviceStart": "January 1, 2015",
+   "education": "Roy High School",
+   "bio": "Mike Schultz has represented Utah's 12th House District since 2015 and currently serves as Speaker of the House. He has championed policies like increasing funding for Utah students, conserving Utah's water supply, and investing in transportation infrastructure all while balancing the budget and cutting taxes. Speaker Schultz and his wife, Melissa, are the proud parents of six children and three grandchildren. When not busy with work, he can be found in the great outdoors hunting, fishing, snowmobiling, or fixing something on the ranch.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SCHULM&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist12.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412688"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISCHULM1.pdf",
+    "https://le.utah.gov/house2/CofI/COFISCHULM.pdf",
+    "http://le.utah.gov/house2/CofI/mschultz4.pdf",
+    "http://le.utah.gov/house2/CofI/mschultz3.pdf",
+    "http://le.utah.gov/house2/CofI/mschultz2.pdf",
+    "http://le.utah.gov/house2/CofI/mschultz.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "House Business, Labor, and Commerce Committee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "Business and Labor Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Legislative Audit Subcommittee",
+    "House Legislative Expenses Oversight Committee",
+    "Legislative Management Committee",
+    "Subcommittee on Oversight"
+   ],
    "chamber": "H",
    "district": 12,
    "name": "Mike Schultz",
@@ -171,6 +331,27 @@
    "new": true
   },
   {
+   "profession": "Small business owner",
+   "counties": "Davis",
+   "serviceStart": "November 15, 2023",
+   "education": "B.A., Political Science, Utah State University; M.P.A. Public Administration, Ohio University",
+   "professionalAffiliations": "Senior Legislative Aide to the Republican majority, Ohio House of Representatives",
+   "recognitionsAndHonors": "Small Business Owner, Vice President of Business Development",
+   "bio": "Ariel Defay has been a member of the Utah House of Representatives since 2023. Since then, she has represented Utah House's 15th District, which covers Davis County. She holds a Bachelor's degree in Political Science from Utah State University and a Master's in Public Administration from Ohio University. Ariel's career includes significant experience in state government, having worked as a senior legislative aide in the Ohio House of Representatives and on various political campaigns. Her work has focused on retirement policy, fiscal responsibility, and conservative values. On a personal note, Ariel Defay is deeply connected to Davis County, with three generations of her family having lived in the area. She and her husband are small business owners, and they share a strong commitment to their community. Ariel enjoys spending time with her family, including her children, and engaging in activities that support her local community.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=DEFAYA&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist15.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423332"
+    }
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "House Education Committee",
+    "House Transportation Committee",
+    "Education Interim Committee",
+    "Transportation Interim Committee"
+   ],
    "chamber": "H",
    "district": 15,
    "name": "Ariel Defay",
@@ -207,6 +388,27 @@
    "new": true
   },
   {
+   "profession": "Engineering Director",
+   "counties": "Davis",
+   "serviceStart": "January 1, 2023",
+   "education": "BS: Electrical Engineering, MBA",
+   "professionalAffiliations": "Former Centerville Mayor, Councilmember, Centerville Community Foundation, ULCT Legislative Policy Committee, Republican State Central Committee",
+   "recognitionsAndHonors": "CenterPoint Legacy Theatre Board, Youth Sports Coach",
+   "bio": "Paul Cutler began his legislative service in 2023. Since then, he has represented Utah's House District 18, which consists of Davis County. He holds a Bachelor of Science in Electrical Engineering from the University of Utah and an MBA from Brigham Young University. Professionally, Cutler has extensive experience in technology consulting and business, and currently works as an Engineering Director for a global technology company. In his personal life, Paul Cutler is married to Sherry Cutler, and they have four children and two grandchildren. He is an outdoor sports enthusiast who enjoys biking, hiking, and running. Additionally, Cutler has a passion for music and the performing arts, and serves on the board of CenterPoint Legacy Theatre.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=CUTLEP&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist18.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415798"
+    }
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Government Operations Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Government Operations Interim Committee"
+   ],
    "chamber": "H",
    "district": 18,
    "name": "Paul A. Cutler",
@@ -219,6 +421,35 @@
    "new": false
   },
   {
+   "profession": "Family Physician",
+   "counties": "Davis",
+   "serviceStart": "January 1, 2015",
+   "education": "B.S. Zoology, Brigham Young University; M.D.-PhD, University of Washington, Family Medicine Residency Grand Junction, Colorado",
+   "professionalAffiliations": "American Academy of Family Physicians; Utah Medical Association; Davis County Medical Society; Utah Academy of Family Physicians",
+   "bio": "Representative Ward began his legislative service in 2015. He represents Utah's House District 19 which consists of Bountiful and West Bountiful in South Davis County. He earned his Bachelor of Science degree from Brigham Young University and went on to complete a PhD in Pharmacology and a Doctor of Medicine from the University of Washington School of Medicine. Professionally, Ward works as a family physician at Ogden Clinic/Cope Family Medicine in Bountiful, Utah. He enjoys working with Medicare and Medicaid patients, and patients who have had difficulties with substance abuse. In his personal life, he resides in Bountiful with his wife, Beverly. They have three adult children, and a young granddaughter. He enjoys running, reading, Sudoku, Pickle Ball and Complicated Tabletop Games. He and Beverly are also active in their community helping run a Math Circle for kids who want to prepare for math competitions.",
+   "facebook": "https://www.facebook.com/raymond.ward.121?fref=ts",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=WARDR&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist19.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412633"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIWARDR1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIWARDR.pdf",
+    "http://le.utah.gov/house2/CofI/WARDR.pdf",
+    "http://le.utah.gov/house2/CofI/rward2.pdf",
+    "http://le.utah.gov/house2/CofI/rward.pdf"
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Political Subdivisions Committee",
+    "Health and Human Services Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Medical Cannabis Governance Structure Working Group"
+   ],
    "chamber": "H",
    "district": 19,
    "name": "Raymond P. Ward",
@@ -255,6 +486,39 @@
    "new": true
   },
   {
+   "position": "Minority Whip",
+   "profession": "Teaching Faculty, Researcher",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2019",
+   "education": "BS in Marketing, University of Utah; MBA, Westminster University, PhD, University of Utah",
+   "professionalAffiliations": "Baby Watch Intervention Program; Utah Opioid Task Force; Member: Utah Public Health Association and American Public Health Association; Board Member of: Advantage Services of Utah; Utah Health Care Institute; Area Health Education Centers; The Children's Center of Utah",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=DAILEJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist22.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414811"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIDAILEJ1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIDAILEJ.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Social Services Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Revenue and Taxation Committee",
+    "Health and Human Services Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "General Oversight Committee",
+    "Federalism Commission",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Legislative Management Committee",
+    "Medical Cannabis Governance Structure Working Group",
+    "Subcommittee on Oversight",
+    "Utah Behavioral Health Legislative Policy Committee"
+   ],
    "chamber": "H",
    "district": 22,
    "name": "Jennifer Dailey-Provost",
@@ -267,6 +531,29 @@
    "new": false
   },
   {
+   "profession": "Business Owner",
+   "counties": "Salt Lake, Summit",
+   "serviceStart": "January 1, 2025",
+   "education": "Master of Business Administration",
+   "professionalAffiliations": "Board Service: SLC Airport, Public Broadcasting Services (PBS), Visit Salt Lake, Midtown Business District, Geraldine King Women Resource Center, Utah Medical Cannabis Association , Urban Land Institute, Salt Lake Area Restaurant Association ",
+   "recognitionsAndHonors": "Participant in Young American Leadership Program at Harvard Business School",
+   "facebook": "Hoang Nguyen",
+   "instagram": "hoangforhouse23",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=NGUYEH&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist23.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423279"
+    }
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Revenue and Taxation Committee",
+    "Business and Labor Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Legislative Water Development Commission"
+   ],
    "chamber": "H",
    "district": 23,
    "name": "Hoang Nguyen",
@@ -279,6 +566,28 @@
    "new": false
   },
   {
+   "profession": "Public Defender",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "Snow College - AS, University of Utah - BA Speech Communication, University of Utah SJ Quinney College of Law - JD",
+   "professionalAffiliations": "Utah Business 40 Under 40, 2023 Utah Business Legal Elite, 2022 Young Lawyers Division of the Utah State Bar, President 2020-21 SJ Quinney Young Alumni Association, 2018-2024 Liberty Wells Community Council, Board Member 2021-2024 American Bar Association, Young Lawyers Division Assembly, 2020-21",
+   "twitter": "grantistheguy_",
+   "instagram": "grantistheguy",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MILLGR&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist24.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423396"
+    }
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Judiciary Committee",
+    "Government Operations Interim Committee",
+    "Judiciary Interim Committee",
+    "Retirement and Independent Entities Interim Committee"
+   ],
    "chamber": "H",
    "district": 24,
    "name": "Grant Amjad Miller",
@@ -291,6 +600,43 @@
    "new": false
   },
   {
+   "position": "Minority Leader",
+   "profession": "Program Manager",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2013",
+   "education": "B.S., Political Science and Chicano Studies, University of Utah; M.P.A., University of Utah",
+   "professionalAffiliations": "Utah Martin Luther King Jr. Human Rights Commission, former vice chair; Salt Lake Democratic Party, two term secretary; Utah Coalition of La Raza, Board of Trustees; Salt Lake People's Market, Board of Directors",
+   "recognitionsAndHonors": "Inclusion Center, Joseph Rosenblatt Humanitarian Award, 2012; Salt Lake County Democratic Party, Young Democrat Community Action Award, 2003",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ROMERAY&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist25.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411502"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIROMERAY1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIROMERAY.pdf",
+    "http://le.utah.gov/house2/CofI/ROMERAY1.pdf",
+    "http://le.utah.gov/house2/CofI/aromero2.pdf",
+    "http://le.utah.gov/house2/CofI/aromero.pdf",
+    "http://le.utah.gov/house2/CofI/ROMERAY.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Executive Appropriations Committee",
+    "House Ethics Committee",
+    "House Government Operations Committee",
+    "House Transportation Committee",
+    "Government Operations Interim Committee",
+    "Transportation Interim Committee",
+    "General Oversight Committee",
+    "Legislative Audit Subcommittee",
+    "House Legislative Expenses Oversight Committee",
+    "Legislative Management Committee",
+    "Native American Legislative Liaison Committee",
+    "Subcommittee on Oversight"
+   ],
    "chamber": "H",
    "district": 25,
    "name": "Angela Romero",
@@ -327,6 +673,26 @@
    "new": true
   },
   {
+   "profession": "School teacher Business Owner Public Speaker Author/Writer Nonprofit Executive Mother/Grandmother Therapeutic Foster Care Parent Columnist, Podcaster, YouTuber",
+   "counties": "Tooele",
+   "serviceStart": "January 1, 2025",
+   "education": "Snow College, George Wythe University",
+   "professionalAffiliations": "2009 BBC Television parenting expert, 2024 BYUtv parenting expert, World Congress of Families partner, Dental Assistant, Bank Teller, 2021-2022 Who's Who In America (Marquis), 2022 Woman of the Year (Top 100), 2022 Global Parenting Expert (Top 100), 2023 Aristotle Public Speaking Award (Top 100), 2015 Young Mother of the Year Utah Nominee (American Mothers),Empowered Families Coalition, Protect Child Health Coalition, Utah Home-Education Organizations for Parental Empowerment Coalition, Title IX Coalition.",
+   "bio": "Representative Nicholeen Peck began her legislative service on January 1, 2025. She represents House District 28, which covers Tooele and parts of Stansbury Park, Mills Junction, and Lake Point Junction. Nicholeen Peck has dedicated much of her life to education, family advocacy, and public service. Nicholeen was raised by a school teacher and a mother who taught her how to love learning, make something out of nothing, serve others, and work hard. She pursued her education at Snow College and George Wythe University. She taught school for 23 years and has become a well-known speaker at education conferences, focusing on mentoring families in relationships, behavior, and adult skill development through Teaching Self-Government. Nicholeen is also internationally recognized for her work defending faith, family, and sovereignty, particularly as President of the Worldwide Organization for Women. She has advocated for Utah values at the Utah State Capitol, fought to protect Utah's children, and served as a global advocate for families. Nicholeen and her husband, Spencer, have lived in Tooele for 27 years and have raised four children. They now have three in-law children and four grandchildren. They have also fostered many children over the years, whom they will always love. Nicholeen is passionate about gardening, sewing, fitness, and spending time with her family. She enjoys reading, studying, camping, and genealogy, and loves meeting new people. With her diverse professional and personal experiences, Nicholeen's mission is to continue serving her community, advocating for children and families, and living out her values with her loved ones.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PECKNI&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist28.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423495"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Education Committee",
+    "House Public Utilities and Energy Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Revenue and Taxation Interim Committee"
+   ],
    "chamber": "H",
    "district": 28,
    "name": "Nicholeen Peck",
@@ -351,6 +717,26 @@
    "new": true
   },
   {
+   "profession": "Community Health Program Manager",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "Master's of Public Health, Westminster University",
+   "facebook": "https://facebook.com/JakeForUT",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=FITISJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist30.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423390"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Political Subdivisions Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Health and Human Services Interim Committee",
+    "Native American Legislative Liaison Committee"
+   ],
    "chamber": "H",
    "district": 30,
    "name": "Jake Fitisemanu",
@@ -363,6 +749,24 @@
    "new": false
   },
   {
+   "profession": "Owner/Executive Director of My Choice Utah; CSagato Bakery & Cafe, Owner; Business Owner",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "Alta High School",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MAUGAV&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist31.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423270"
+    }
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Judiciary Committee",
+    "Judiciary Interim Committee",
+    "Political Subdivisions Interim Committee"
+   ],
    "chamber": "H",
    "district": 31,
    "name": "Verona Mauga",
@@ -375,6 +779,27 @@
    "new": false
   },
   {
+   "position": "Minority Assistant Whip",
+   "profession": "Grant Writer",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2023",
+   "education": "B.S., M.P.A.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=HAYESS&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist32.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415801"
+    }
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Higher Education Appropriations Subcommittee",
+    "House Education Committee",
+    "House Government Operations Committee",
+    "Education Interim Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Legislative Management Committee"
+   ],
    "chamber": "H",
    "district": 32,
    "name": "Sahara Hayes",
@@ -387,6 +812,31 @@
    "new": false
   },
   {
+   "position": "Minority Caucus Manager",
+   "profession": "Attorney",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2021",
+   "education": "U of U BA 1984; Yale Law School 1989",
+   "professionalAffiliations": "Practicing attorney; founder of Utah Outdoor Partners, a non-profit dedicated to increasing the economic value of outdoor recreation.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=OWENSDO&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist33.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415426"
+    }
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Ethics Committee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Legislative Management Committee",
+    "Native American Legislative Liaison Committee",
+    "Legislative Water Development Commission"
+   ],
    "chamber": "H",
    "district": 33,
    "name": "Doug Owens",
@@ -411,6 +861,26 @@
    "new": true
   },
   {
+   "profession": "Business Owner",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "Bachelor of Arts Degree in Film & Video Production from Brooks Institute of Photography, Santa Barbara, California; Associates Degree in Graphic Design from Salt Lake Community College",
+   "professionalAffiliations": "District 3, Murray City Councilmember; Murray City Redevelopment Agency, Chair; Murray City Council Budget, Committee Chair; Murray City Council Budget, Council Chair; Murray Chamber Representative for City Council, Board Member; Utah League of Cities & Towns, Legislative Policy Committee; 2023 Utah Business Living Color, Government Recipient; Utah Afterschool Network; Board of Trustees; Utah Coalition of La Raza, Board of Trustees; The State of Utah Hispanic Advisory Council; The University of Utah Chicano Scholarship, Board of Trustees; Junior League, Public Relations Committee-member; Native American Celebration in the Park, Coordinator; Salt Lake County Hispanic Caucus; Chair & Vice Chair; SLC Graphic Designers, Member; AIGA member of SLC & DC, Member",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=DOMINR&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist35.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423401"
+    }
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Public Utilities and Energy Committee",
+    "House Transportation Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Transportation Interim Committee",
+    "Federalism Commission"
+   ],
    "chamber": "H",
    "district": 35,
    "name": "Rosalba Dominguez",
@@ -435,6 +905,27 @@
    "new": true
   },
   {
+   "profession": "Office Manager",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2021",
+   "professionalAffiliations": "Mentor - Big Brothers Big Sisters Utah; Founding Board Member, Director of Events - The Single Parent Project 501(c)3; Volunteer, foster - Utah Animal Advocacy Foundation",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MATTHA&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist37.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415432"
+    }
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Ethics Committee",
+    "House Rules Committee",
+    "House Transportation Committee",
+    "Business and Labor Interim Committee",
+    "Transportation Interim Committee",
+    "Olympic and Paralympic Winter Games Coordination Committee"
+   ],
    "chamber": "H",
    "district": 37,
    "name": "Ashlee Matthews",
@@ -471,6 +962,30 @@
    "new": true
   },
   {
+   "profession": "City Prosecutor",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2019",
+   "education": "B.A., Psychology, University of Utah; J.D., Brigham Young University",
+   "professionalAffiliations": "Past Chair of Midvale Community Council",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=STODDA&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist40.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415014"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISTODDA.pdf"
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Ethics Committee",
+    "House Government Operations Committee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "Government Operations Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Legislative Process Committee"
+   ],
    "chamber": "H",
    "district": 40,
    "name": "Andrew Stoddard",
@@ -483,6 +998,31 @@
    "new": false
   },
   {
+   "profession": "6th Grade Teacher, Salt Lake City School District",
+   "counties": "Salt Lake",
+   "serviceStart": "December 9, 2025",
+   "education": "BA in English + Minor in History from University of Utah;  Master of Arts in Teaching from Westminster University;  Master of Education in K-6 Special Education from Westminster University",
+   "professionalAffiliations": "Board of Directors: West Ed, Spy Hop, National Board for Professional Teaching Standards, Voices for Utah Children, IncludEd United;  Leadership Team: The Teacher Fellows, Utah National Board Coalition;  Author: \"The Digital Projects Playbook: A Step-by-Step Guide to Empowering Students as Creators\"",
+   "recognitionsAndHonors": "National Board Certified Teacher, 2021 Utah Teacher of the Year, 2021 National Teacher of the Year Finalist",
+   "twitter": "https://x.com/9thEvermore",
+   "facebook": "https://www.facebook.com/p/Vote-John-Arthur-61555715998689/",
+   "instagram": "https://www.instagram.com/9thevermore/?hl=en",
+   "linkedin": "https://www.linkedin.com/in/john-arthur-nbct-162750245",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ARTHUJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist41.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423857"
+    }
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Political Subdivisions Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Political Subdivisions Interim Committee",
+    "Veterans and Military Affairs Commission"
+   ],
    "chamber": "H",
    "district": 41,
    "name": "John Arthur",
@@ -531,6 +1071,30 @@
    "new": true
   },
   {
+   "profession": "Mother, Volunteer",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "B.S. Human Resource Management, USU; Masters of Organizational Behavior, BYU",
+   "professionalAffiliations": "Board of Education - Jordan School District (2017-2024) Board of Directors - Jordan Education Foundation ",
+   "recognitionsAndHonors": "Recipient of the Utah PTA Friend of Children award Recipient of the Boy Scouts of America District Award of Merit",
+   "bio": "Representative Tracy Miller began her legislative service in the Utah House of Representatives on January 1st, 2025. She represents House District 45 which covers parts of South Jordan and Sandy in Salt Lake County. Tracy has lived in South Jordan for the past 18 years. She is a proud mother of three children and one daughter-in-law and has been married to her husband, Mike, for 28 years. She left her career in healthcare administration when her second child was born and loves being with her kids. As their kids grew older, Tracy began volunteering in schools and served on district, city, and state-level committees. She served on the school board of Jordan School District for 8 years including 4 years as President. She is currently the Director of Development for the Jordan Education Foundation. She loves Utah and is grateful for the opportunities she's had to serve and make a difference.",
+   "twitter": "@tjmiller2004",
+   "facebook": "Tracy Miller for Utah House District 45",
+   "instagram": "tracyforutah",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MILLET&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist45.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423385"
+    }
+   ],
+   "committees": [
+    "Public Education Appropriations Subcommittee",
+    "House Education Committee",
+    "House Political Subdivisions Committee",
+    "Political Subdivisions Interim Committee",
+    "Revenue and Taxation Interim Committee"
+   ],
    "chamber": "H",
    "district": 45,
    "name": "Tracy Miller",
@@ -543,6 +1107,28 @@
    "new": false
   },
   {
+   "profession": "Private Equity",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "B.A. Brigham Young University",
+   "bio": "Representative Cal Roberts was elected to the Utah House of Representatives in 2024 and represents House District 46, which covers Draper and Bluffdale. Cal and his wife, Elizabeth, live in Draper with their three children. A graduate of Brigham Young University, Cal began his career on Wall Street with Credit Suisse doing Mergers & Acquisitions before returning to Utah to raise his family and build his career in private equity and finance. Prior to serving in the Legislature, Cal served for five years on the Draper City Council.",
+   "facebook": "https://www.facebook.com/calroberts4draper/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ROBERC&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist46.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423373"
+    }
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Rules Committee",
+    "House Transportation Committee",
+    "Government Operations Interim Committee",
+    "Transportation Interim Committee",
+    "Federalism Commission"
+   ],
    "chamber": "H",
    "district": 46,
    "name": "Calvin Roberts",
@@ -555,6 +1141,28 @@
    "new": false
   },
   {
+   "profession": "Sales Representative",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2019",
+   "education": "B.A., Communications/Public Relations, Brigham Young University",
+   "bio": "Representative Mark Strong has represented the 47th House District in the Utah House of Representatives since 2019, covering parts of Bluffdale, Riverton, and Draper. Growing up in a military family, with his father serving in the Air Force, Representative Strong developed a deep appreciation for freedom. His experiences living on military bases both in the U.S. and overseas, including witnessing the contrast between communism in East Berlin and freedom in West Berlin, shaped his commitment to service and preserving freedom. Frustrations with contemporary politics, particularly at the federal level, motivated him to engage in public service through the Utah Legislature. After completing a full-time mission in Minnesota, Representative Strong pursued a degree in Communications with an emphasis in Public Relations at BYU. There, he met his wife, Cindy, who was completing her teaching degree. They have since made Utah their home and are proud parents to six children. As a family, they enjoy exploring Utah's National and State Parks, international travel, as well, and the broadening experience of learning about other people, cultures, and histories.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=STRONMA&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist47.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415024"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISTRONMA.pdf"
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "House Revenue and Taxation Committee",
+    "Government Operations Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee"
+   ],
    "chamber": "H",
    "district": 47,
    "name": "Mark A. Strong",
@@ -579,6 +1187,30 @@
    "new": true
   },
   {
+   "position": "Majority Whip",
+   "profession": "Adjunct Professor; Research Fellow",
+   "counties": "Salt Lake",
+   "serviceStart": "Appointed November 5, 2019",
+   "education": "B.S., Political Science, emphasis in American government, Utah Valley University; M.A., Public Administration, University of Utah",
+   "professionalAffiliations": "Vice President, Professional Republican Women; former Director of Community Relations for Congressman Chris Stewart; former Development Director for Sutherland Institute; Former Board Member, Utah Honor Flight.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PIERUC&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist49.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415318"
+    }
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Public Education Appropriations Subcommittee",
+    "House Education Committee",
+    "House Government Operations Committee",
+    "Education Interim Committee",
+    "Transportation Interim Committee",
+    "Legislative Process Committee",
+    "Legislative Management Committee",
+    "Veterans and Military Affairs Commission"
+   ],
    "chamber": "H",
    "district": 49,
    "name": "Candice P. Pierucci",
@@ -591,6 +1223,26 @@
    "new": false
   },
   {
+   "position": "House Majority Caucus Manager",
+   "profession": "Entrepreneur",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2023",
+   "professionalAffiliations": "Former member of the Eagle Mountain City Council",
+   "bio": "Representative Stephanie Gricius is a dedicated public servant, entrepreneur, and longtime advocate for her community. A longtime resident of Eagle Mountain, Stephanie has been deeply involved in service from a young age through roles in city government, the Republican Party, and nonprofit work. She was elected to the Eagle Mountain City Council in 2015, where she helped lead key initiatives, including attracting major employers like Facebook and Tyson Foods, supporting small businesses, and advocating for regional transportation funding. In 2023, she began her first term in the Utah House. Alongside her legislative work, Stephanie balances a busy life with her five children, a variety of pets, and a passion for helping children in foster care and women escaping domestic violence.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=GRICIS&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist50.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415765"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Judiciary Committee",
+    "Health and Human Services Interim Committee",
+    "Judiciary Interim Committee"
+   ],
    "chamber": "H",
    "district": 50,
    "name": "Stephanie Gricius",
@@ -603,6 +1255,29 @@
    "new": false
   },
   {
+   "profession": "Stay-at-Home Mum ",
+   "counties": "Utah",
+   "serviceStart": "July 29, 2025",
+   "education": "Leah attended Weber State University before prioritizing family to raise her children. For the last decade, she has actively engaged in Utah's legislative sessions and for the past 3 years she has attended all 45 days either in person or online. ",
+   "professionalAffiliations": "Own and operate a social media community page in my city, with nearly 17,000 members . ",
+   "recognitionsAndHonors": "Received award from Utah county Republican Party for service within Party. Received Congressional Recognition Award for community Involvement.",
+   "bio": "Representative Leah Hansen was appointed to the Utah House in 2025. Representative Hansen represents District 51, which encompasses Saratoga Springs and portions of Eagle Mountain and Lehi. Leah attended Weber State University before prioritizing family to raise her children. She brings a strong desire to learn, listen and collaborate with colleagues, and is eager to grow through mentorship and community engagement. For the past decade, she has been deeply involved in Utah's legislative process, attending sessions regularly and following state policy closely. For the last three years, she has attended all 45 days of each legislative session either in person or online. In addition to her public service, Leah owns and operates a community social media page that connects nearly 17,000 members across her city, fostering civic engagement and community connection. Her commitment to service has been recognized with awards from the Utah County Republican Party and a Congressional Recognition Award for community involvement.",
+   "facebook": "Leah Tonga Hansen",
+   "instagram": "@Leah.Hansen",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=LHANSEN&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist51.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423684"
+    }
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Political Subdivisions Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Political Subdivisions Interim Committee"
+   ],
    "chamber": "H",
    "district": 51,
    "name": "Leah Hansen",
@@ -615,6 +1290,36 @@
    "new": false
   },
   {
+   "profession": "Principal\\Maloy PR",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2017",
+   "education": "B.A. Communications - Brigham Young University",
+   "professionalAffiliations": "Board Member - Utah Valley Chamber of Commerce",
+   "recognitionsAndHonors": "Eagle Scout, Endorsed by the NRA",
+   "bio": "Representative Maloy began his legislative service in 2017. He currently represents the Utah House's 52nd district which consists of Utah County. Cory attended Ricks College in Idaho for an associate's degree in business, followed by Brigham Young University for a Bachelor of Arts in Communications with a public relations focus. At BYU, he excelled as a reporter and editor at the Daily Universe, winning the Columbia Scholastic Press Association Gold Circle Award for news writing. Cory has worked for more than 25 years as a public relations strategist. His experience includes collaboration with some of the best PR firms and corporations in the country. Today, he is the founder and principal of Maloy PR, located in Lehi, the heart of Silicon Slopes.",
+   "twitter": "https://twitter.com/corymaloy1",
+   "facebook": "https://www.facebook.com/RepCoryMaloy/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MALOYC&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist52.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414486"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIMALOYC1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIMALOYC.pdf",
+    "https://le.utah.gov/house2/CofI/MALOYC3.pdf",
+    "https://le.utah.gov/house2/CofI/MALOYC2.pdf",
+    "http://le.utah.gov/house2/CofI/MALOYC.pdf"
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Government Operations Committee",
+    "Business and Labor Interim Committee",
+    "Judiciary Interim Committee"
+   ],
    "chamber": "H",
    "district": 52,
    "name": "A. Cory Maloy",
@@ -627,6 +1332,41 @@
    "new": false
   },
   {
+   "profession": "Civil Engineer, Horrocks Engineers",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2013",
+   "education": "B.S., Civil Engineering, Brigham Young University",
+   "professionalAffiliations": "American Society of Civil Engineers",
+   "recognitionsAndHonors": "Eagle Scout; 2nd Miler; District Award of Merit; Woodbadge",
+   "bio": "Representative Kay Christofferson has served in the Utah State Legislature since 2013. Representative Christofferson earned his B.S., Civil Engineering, from Brigham Young University. He worked in the heavy Civil Construction Industry as a Vice President and President of several companies. He represents the family values that he grew up with in Lehi. With his wonderful wife Suzanne, they have seven children and sixteen grandchildren.",
+   "facebook": "https://www.facebook.com/kaychristofferson.fiftysix/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=CHRISKJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist53.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411621"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFICHRISKJ3.pdf",
+    "https://le.utah.gov/house2/CofI/COFICHRISKJ2.pdf",
+    "https://le.utah.gov/house2/CofI/COFICHRISKJ1.pdf",
+    "https://le.utah.gov/house2/CofI/COFICHRISKJ.pdf",
+    "http://le.utah.gov/house2/CofI/CHRISKJ2.pdf",
+    "http://le.utah.gov/house2/CofI/CHRISKJ1.pdf",
+    "http://le.utah.gov/house2/CofI/kchristoff2.pdf",
+    "http://le.utah.gov/house2/CofI/kchristoff.pdf",
+    "http://le.utah.gov/house2/CofI/CHRISKJ.pdf"
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Revenue and Taxation Committee",
+    "House Transportation Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Transportation Interim Committee",
+    "Federalism Commission"
+   ],
    "chamber": "H",
    "district": 53,
    "name": "Kay J. Christofferson",
@@ -639,6 +1379,24 @@
    "new": false
   },
   {
+   "profession": "Consumer Protection Advocate",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2025",
+   "education": "Masters Degree, English, BYU",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=CHEVRK&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist54.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423643"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Transportation Committee",
+    "Health and Human Services Interim Committee",
+    "Transportation Interim Committee"
+   ],
    "chamber": "H",
    "district": 54,
    "name": "Kristen Chevrier",
@@ -651,6 +1409,31 @@
    "new": false
   },
   {
+   "profession": "Software Sales, Workfront",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2019",
+   "education": "B.A., Communications, Brigham Young University; M.B.A., Brigham Young University",
+   "professionalAffiliations": "Pleasant Grove Planning Commission, 2016-2018; Youth Sports Coach; Boy Scout Leader",
+   "bio": "Beginning legislative service in 2019, Representative Hawkins stands as the voice for the people of Utah House District 55, serving the community of Pleasant Grove and is commitment to improving the lives of his constituents. Born and raised in Utah, Representative Hawkins attended Mountain View High School and continued his education at Brigham Young University (BYU), majoring in Public Relations. During this time, he met and married his wife, Mary Hinkley. Following graduation, the couple relocated to Washington, D.C., where Representative Hawkins initiated his career in public relations at Edelman Worldwide. During his time at Edelman, he made impactful contributions to national and international public affairs campaigns. Ultimately, Representative Hawkins and his family returned to Utah settling in Pleasant Grove. Here, he continued his professional growth and earned a Master of Business Administration degree from BYU's Marriott School of Management, then went on to obtain a Master of Public Administration degree from Southern Utah University. Currently employed by Adobe, Representative Hawkins has played a significant role through the acquisition of Workfront. Representative Hawkins's passion for serving the State of Utah and the people of Pleasant Grove and American Fork remains unwavering. Beyond his corporate and legislative endeavors, Jon cherishes his family and spends his free time supporting their dreams. With four children, he envisions a future where he can continue making a positive impact on his community through dedicated legislative service.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=HAWKIJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist55.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414969"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIHAWKIJ.pdf"
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Ethics Committee",
+    "House Judiciary Committee",
+    "Business and Labor Interim Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Revitalization Zone Committee"
+   ],
    "chamber": "H",
    "district": 55,
    "name": "Jon Hawkins",
@@ -663,6 +1446,42 @@
    "new": false
   },
   {
+   "position": "Executive Appropriations Chair",
+   "profession": "Higher Education Administration",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2011",
+   "education": "B.A., Communications/PR, Brigham Young University; M.A., Communications, Brigham Young University; M.S., Strategic Studies, United States Army War College; Ph.D., Educational Leadership, Brigham Young University",
+   "professionalAffiliations": "Utah Army National Guard; Provo Airport Board; Timpanogos Hospital Board",
+   "bio": "Beginning legislative Service in 2011, Rep. Val Peterson represents Utah House's 56th District, a part of Utah county extending from American Fork to Orem. Born in Idaho, Rep. Peterson soon found Utah to be home shortly after his LDS mission in Colombia while attending Brigham Young University. At BYU, he earned his Bachelor's and Masters in Communication and eventually earned a PhD in Education Leadership while even picking up another Master's in Strategic Studies from the United States War Army War College. His career has extended far and wide starting in the Army ROTC program, then to 32 years in the Utah National Guard, and finally to settling down in Higher Education. He eventually found himself at Utah Valley University, to which he remains their most prominent advocate. He currently serves as the Vice President of Administration and Strategic Relations. In his spare time, he enjoys devoting time to his wife, Ann, and their family. You can typically find them either skiing in the Winter or any other outdoor activity when it's warmer.",
+   "facebook": "https://www.facebook.com/Val-Peterson-122130654480343/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PETERVL&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist56.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1409531"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIPETERVL3.pdf",
+    "https://le.utah.gov/house2/CofI/COFIPETERVL2.pdf",
+    "https://le.utah.gov/house2/CofI/COFIPETERVL1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIPETERVL.pdf",
+    "http://le.utah.gov/house2/CofI/PETERVL3.pdf",
+    "http://le.utah.gov/house2/CofI/PETERVL2.pdf",
+    "http://le.utah.gov/house2/CofI/PETERVL1.pdf",
+    "http://le.utah.gov/house2/CofI/vpeterson2.pdf",
+    "http://le.utah.gov/house2/CofI/vpeterson.pdf",
+    "http://le.utah.gov/house2/CofI/PETERVL.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "House Education Committee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "Education Interim Committee",
+    "Political Subdivisions Interim Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Veterans and Military Affairs Commission"
+   ],
    "chamber": "H",
    "district": 56,
    "name": "Val L. Peterson",
@@ -675,6 +1494,25 @@
    "new": false
   },
   {
+   "profession": "Attorney",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2021",
+   "education": "B.A., M.B.A., J.D.",
+   "bio": "As an attorney, Nelson has 25+ years successfully representing businesses and individuals in legal issues. As a successful small business owner, Nelson understands the growth and infrastructure challenges facing our community, as well as the importance of conservative fiscal policy. While a BYU adjunct professor of business law (Accounting Program), Nelson taught students about the laws and accounting principles that lead to successful businesses. He has a Juris Doctor & Master of Business Administration and B.A. in Economics from BYU. As a board member of several non-profit organizations, Nelson has provided legal insight and volunteered his time to help make his community a better place. As a state delegate, a county delegate, a legislative vice chair, a legislative chair and a member of the Utah County Republican Party Constitution and Bylaws Committee, Nelson has supported the effort to have Republican ideals enacted into law. Nelson is a husband, a father of four children and a grandfather. He has lived in Orem for 30 years.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ABBOTN&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist57.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415393"
+    }
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Judiciary Committee",
+    "Health and Human Services Interim Committee",
+    "Judiciary Interim Committee"
+   ],
    "chamber": "H",
    "district": 57,
    "name": "Nelson T. Abbott",
@@ -687,6 +1525,26 @@
    "new": false
   },
   {
+   "profession": "Business Owner",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2025",
+   "education": "BYU-BS Mechanical Engineering, Willamette; Law School - Juris Doctorate",
+   "professionalAffiliations": "ww.david4utah.com",
+   "bio": "Representative David Shallenberger is a lifelong Utahn, born and raised in Utah County. He lives in Orem with his wife, Lara, and their six kids. After graduating from Orem High, he served a mission in Prague, Czech Republic. He later earned a Mechanical Engineering degree from BYU and a law degree from Willamette University. David is a licensed General and HVAC Contractor, as well as a Master Electrician. He's worked with utility companies, municipalities, state utility and energy commissions to design and implement energy programs. When he's not working, you'll probably find him outdoors paragliding, hiking, mountain biking, or skiing. He's passionate about conservative values and is dedicated to helping local businesses, neighborhoods, schools, and communities thrive.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SHALLD&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist58.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415384"
+    }
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "Business and Labor Interim Committee",
+    "Economic Development and Workforce Services Interim Committee"
+   ],
    "chamber": "H",
    "district": 58,
    "name": "David Shallenberger",
@@ -711,6 +1569,21 @@
    "new": true
   },
   {
+   "counties": "Utah",
+   "serviceStart": "May 6, 2026",
+   "education": "1984 MBA, Harvard University Graduate School of Business, Boston, MA  1977 Juris Doctor (JD), Brigham Young University School of Law, Provo, Utah 1974 BA, Brigham Young University, Provo, Utah ",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=PACEG&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist60.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1424137"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "Health and Human Services Interim Committee",
+    "Judiciary Interim Committee"
+   ],
    "chamber": "H",
    "district": 60,
    "name": "Grant Pace",
@@ -723,6 +1596,30 @@
    "new": false
   },
   {
+   "profession": "Policy Advisor",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2025",
+   "education": "Bachelor's Degree, Political Science - Emphasis Public Law, UVU *Magna Cum Laude; Minor, Constitutional Studies, UVU Associate Degree, Business Management, Emphasis Small Business Management, UVU",
+   "professionalAffiliations": "High-Performance Leadership Master Certificate, The Professional Leadership Academy Member, National Association of Parliamentarians, Judge Miss America Organization",
+   "recognitionsAndHonors": "Lady of Liberty, Iron County Republican Party",
+   "twitter": "@lisamshepherd",
+   "facebook": "LisaMShepherd",
+   "instagram": "shepherdlisa",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SHEPHL&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist61.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423363"
+    }
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "House Revenue and Taxation Committee",
+    "Government Operations Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "General Oversight Committee"
+   ],
    "chamber": "H",
    "district": 61,
    "name": "Lisa Shepherd",
@@ -747,6 +1644,27 @@
    "new": true
   },
   {
+   "profession": "VP, Rocky Mountain University of Health Professions",
+   "counties": "Utah",
+   "serviceStart": "November 9, 2021 Appointed",
+   "education": "B.A., Political Science and M.P.A, Brigham Young University",
+   "professionalAffiliations": "UVU Associate Vice President (2017-2021) and Professor of Communications (2009-2021); Board of Directors, United Way of Utah County (2019-present); Co-Chair of Utah Valley Growth & Prosperity Summit (2021); BYU Alumni Board of Directors (2013-2018); Small business owner (2007-present); Sons of Utah Pioneers; Eagle Scout;",
+   "recognitionsAndHonors": "Recipient of UVU Board of Trustees and Presidential Awards of Excellence",
+   "bio": "Representative Whyte was appointed into legislative office in 2021. He represents the Utah House's 63rd district which consists of a portion of Utah County. Stephen Whyte earned a B.A. in political science and an M.P.A. from Brigham Young University. His career experience includes working as the executive vice president of Rocky Mountain University of Health Professions and a tenured professor of communications and associate vice president at Utah Valley University. He also worked as an international affairs specialist in Washington, D.C.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=WHYTESL&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist63.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415754"
+    }
+   ],
+   "committees": [
+    "Public Education Appropriations Subcommittee",
+    "House Business, Labor, and Commerce Committee",
+    "House Law Enforcement and Criminal Justice Committee",
+    "Business and Labor Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee"
+   ],
    "chamber": "H",
    "district": 63,
    "name": "Stephen L. Whyte",
@@ -759,6 +1677,23 @@
    "new": false
   },
   {
+   "profession": "Small Business Owner and Farmer, Seven Bar Farming &  Healthcare Revenue Cycle Management,  Revere Health",
+   "counties": "Utah",
+   "serviceStart": "May 6, 2026",
+   "professionalAffiliations": "Board Member,  Utah Farm Bureau Federation - Utah County",
+   "bio": "Representative Larson is a wife, mother of two, healthcare professional, and sixth-generation farmer's wife raising the seventh generation in southern Utah County. Her family has farmed in the Leland, Spanish Fork, and Salem area for generations, and agriculture has remained a central part of her life through 4-H, rodeo, and community involvement. Today, she and her husband continue to operate Seven Bar Farming while raising their family in Spanish Fork. Jackie has more than 14 years of experience in healthcare revenue cycle management, specializing in reimbursement compliance, overpayment resolution, audits, and complex insurance issues involving patients, commercial insurers, and government healthcare programs. She also develops and implements operational and compliance policies related to healthcare reimbursement and regulatory requirements. She is deeply passionate about protecting Utah's agricultural heritage, strengthening agricultural economies, and preserving the industries that sustain communities across the state. Jackie has spent years working with farmers and ranchers, irrigation companies, water users, local governments, and public agencies on issues involving agriculture, water rights, infrastructure, land use, transportation planning, environmental review, and long-term resource management. She believes water, agriculture, and infrastructure are inseparably connected to Utah's future. Her work has focused heavily on protecting irrigation systems, agricultural land, water delivery infrastructure, and responsible growth planning to help ensure future generations can continue to farm, ranch, and live in Utah communities. Jackie currently serves in the Utah House of Representatives representing House District 64.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=LARSOJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist64.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1424255"
+    }
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Government Operations Interim Committee"
+   ],
    "chamber": "H",
    "district": 64,
    "name": "Jackie Larson",
@@ -771,6 +1706,26 @@
    "new": false
   },
   {
+   "counties": "Utah",
+   "serviceStart": "January 1, 2021",
+   "education": "Utah Valley State College - History Education, B.S.; Southern Utah University - Educational Leadership, M.S.",
+   "professionalAffiliations": "Utah Debate Coaches Association; Utah Association of Japanese Teachers; Payson Library Board; Southern Utah Valley Power Systems",
+   "recognitionsAndHonors": "2017 UHSAA Speech Educator of the Year; 2016 4A Coach of the Year; 2019 Sundance District Coach of the Year; National Speech and Debate Association Double Diamond Coach",
+   "bio": "Representative Welton has built a career centered on education, leadership, and community service. He has taught U.S. History, Japanese, debate, philosophy, and current issues. Over the years, he has served as President of both the Utah Association of Japanese Teachers and the Utah Debate Coaches Association, and has been recognized as UHSAA Speech Teacher of the Year, NFHS Outstanding Speech Coach, and NFHS Debate Coach of the Year. Beyond the classroom, Representative Welton contributes to his community through service as a member of the Payson Scottish Festival board and Mountain View Hospital Board of Trustees. Representative Welton holds a Bachelor's Degree from Utah Valley State College and a Master's Degree from Southern Utah University. Above all, he is proud to be a loving husband and father of four children.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=WELTOD&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist65.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415458"
+    }
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Education Committee",
+    "House Government Operations Committee",
+    "Education Interim Committee",
+    "Revenue and Taxation Interim Committee"
+   ],
    "chamber": "H",
    "district": 65,
    "name": "Douglas R. Welton",
@@ -783,6 +1738,24 @@
    "new": false
   },
   {
+   "profession": "Natural Resources; Marketing",
+   "counties": "Juab, Sanpete",
+   "serviceStart": "January 1, 2025",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SHELLT&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist66.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423536"
+    }
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Public Utilities and Energy Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Native American Legislative Liaison Committee"
+   ],
    "chamber": "H",
    "district": 66,
    "name": "Troy Shelley",
@@ -807,6 +1780,35 @@
    "new": true
   },
   {
+   "profession": "Rancher",
+   "counties": "Daggett, Duchesne, Summit, Uintah",
+   "serviceStart": "January 1, 2015",
+   "education": "Utah State University",
+   "professionalAffiliations": "Vernal District BLM Advisory Council; Uintah Basin Riparian Coalition, co chairman; \"Take Pride in America Campaign\", candidate; Uintah County Farm Bureau, president; Utah State Farm Bureau Federation, board member; Uintah County FSA Committee, chairman; Uintah Conservation District, supervisor/chairman; Uintah Basin Applied Resource Management, co chair; Davis and Naples Elementary School Trust Lands Committee; Agriculture, Natural and Recreation Lands Team, governor appointed; Wildlife Nominating Committee, governor appointed",
+   "bio": "Representative Chew began his legislative service in 2015. He currently represents Utah's House District 68 which consists of Duchesne, Uintah, and Daggett counties. Chew was born in the Uintah Basin area of Utah. He attended Utah State University. He is currently an Owner/Operator of Chew Ranch/Chew Livestock Family Co-op. He was appointed by the Governor to the Agriculture, Natural & Recreational Lands Team-along with the Wildlife Nominating Committee. He was a chairman of the Uintah Basin Conservation District for 5 years. Chew has been the co-chairman for the Uintah Basin Applied Resource Management for 11 years, along with being a Utah Farm Bureau Board Member for 12 years. He was also on the Farm Service Committee for 9 years.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=CHEWSH&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist68.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412742"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFICHEWSH1.pdf",
+    "https://le.utah.gov/house2/CofI/COFICHEWSH.pdf",
+    "http://le.utah.gov/house2/CofI/schew4.pdf",
+    "http://le.utah.gov/house2/CofI/schew3.pdf",
+    "http://le.utah.gov/house2/CofI/schew2.pdf",
+    "http://le.utah.gov/house2/CofI/schew.pdf"
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Public Utilities and Energy Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Legislative Water Development Commission"
+   ],
    "chamber": "H",
    "district": 68,
    "name": "Scott H. Chew",
@@ -819,6 +1821,29 @@
    "new": false
   },
   {
+   "profession": "Administrative Nurse",
+   "counties": "Emery, Garfield, Grand, Kane, San Juan, Wayne",
+   "serviceStart": "January 1, 2025",
+   "education": "Utah State University",
+   "professionalAffiliations": "Blanding City Council 2018-2021; Blanding City Mayor 2022-2024; UAMPS Board of Directors; ULCT Board of Directors; Olene walker Housing Board; School Community Council's San Juan Jr. Livestock Board",
+   "bio": "Representative Logan Monson started his term in the Utah House of Representatives in 2025. He represents the House's 69th District which includes San Juan, Garfield, Wayne, Grand Kane, and most of Emery County. Representative Monson graduated from Utah State University Blanding with a nursing degree and works as Nurse Administrator and Registered Nurse. So, although Logan is an Aggie at heart, he is a big Utes fan as well. Logan is originally from Blanding, Utah where he served on the city council. Logan also served as the Mayor of Blanding and loved having the opportunity to do so. Additionally, he has served on multiple boards including the Olene Walker Housing Board, Utah League of Cities and Towns, UAMPS Board of Directors, and the School Community Councils. Logan is married to his wife, Sara Monson, who has been an educator for over 15 years. Together they are raising their four young children. Their family has deep roots in San Juan County and livestock production. Logan's family loves outdoor recreation, raising animals, and rodeo.",
+   "facebook": "Logan Monson for Utah House District 69",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=MONSOL&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist69.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423349"
+    }
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Health and Human Services Committee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "Health and Human Services Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Native American Legislative Liaison Committee"
+   ],
    "chamber": "H",
    "district": 69,
    "name": "Logan Monson",
@@ -831,6 +1856,34 @@
    "new": false
   },
   {
+   "profession": "Retired Utility Executive/ Consultant",
+   "counties": "Sevier, Piute, Beaver, and Iron",
+   "serviceStart": "January 1, 2017",
+   "education": "B.S., Business, Souther Utah State College",
+   "professionalAffiliations": "40 year career with Garkane Energy (23 years as CEO); Rural Caucus",
+   "bio": "Representative Albrecht was elected to legislative office in 2017. He represents the Utah House's 70th District which consists of Sevier County, Piute County, Beaver County, and portions of Iron County. Representative Albrecht holds a bachelor's degree in business administration from Southern Utah State College. Albrecht worked for Garkane Energy Cooperative for 40 years, serving as the company's chief operating officer for 22 years. Albrecht has served as a Richfield City Council member, on the Sevier District schoolboard, was chairman of the Planning and Zoning Commission, worked on the Richfield Independence Day Committee, was captain of the Sevier County Jeep Posse, and was a member of the Richfield Area Chamber of Commerce. Carl is married to Gail Albrecht, a former assistant school superintendent. Together they have three children and nine grandchildren.",
+   "instagram": "https://www.instagram.com/hooky52/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ALBRECR&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist70.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414402"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIALBRECR1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIALBRECR.pdf",
+    "http://le.utah.gov/house2/CofI/ALBRECR.pdf"
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Public Utilities and Energy Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Federalism Commission",
+    "Legislative Water Development Commission"
+   ],
    "chamber": "H",
    "district": 70,
    "name": "Carl R. Albrecht",
@@ -843,6 +1896,34 @@
    "new": false
   },
   {
+   "profession": "Financial Adviser",
+   "counties": "Iron",
+   "serviceStart": "January 1, 2019",
+   "education": "B.S., Industrial Technology, Southern Utah University; CLU, ChFC, American College",
+   "professionalAffiliations": "Rotary Club Member; Cedar City Chamber of Commerce Member; National Association of Insurance and Financial Advisors (NAIFA); National Association of Health Underwriters (NAHU)",
+   "recognitionsAndHonors": "Past President of Cedar City Rotary Club",
+   "bio": "Representative Shipp was appointed into legislative office in 2019. He currently represents Utah House District 71 which consists of Iron County. Representative Shipp went to Dixie College on a baseball scholarship. He attended there for one year, before leaving in October 1975 on an LDS mission to Rome, Italy. After returning, He moved to Cedar City to attend SUSC (now known as SUU). He and his wife Stacia have 7 children. He is a retired financial advisor who helped guide clients in the decisions of life and health insurance. He has also been involved in investment work for the citizens of Southern Utah. He is a member of many associations in this industry, including NAIFA (National Association of Insurance and Financial Advisors) and NAHU (National Association of Health Underwriters.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=SHIPPRP&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist71.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414994"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISHIPPRP2.pdf",
+    "https://le.utah.gov/house2/CofI/COFISHIPPRP1.pdf",
+    "https://le.utah.gov/house2/CofI/COFISHIPPRP.pdf"
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Public Utilities and Energy Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Native American Legislative Liaison Committee"
+   ],
    "chamber": "H",
    "district": 71,
    "name": "Rex Shipp",
@@ -855,6 +1936,26 @@
    "new": false
   },
   {
+   "profession": "Investment Advisory Rep.",
+   "counties": "Washington",
+   "serviceStart": "January 1, 2023",
+   "bio": "Representative Elison Began legislative Service in 2023. Since then, he has represented the Utah House's 72nd District which includes Washington County. Representative Elison is 1 of 10 awarded the \"Friend of the Taxpayer\" award in 2023 and 2024. He has 27 years of Ecclesiastical Leadership positions and 27 years of Boy Scouts of America leadership, in which he was a recipient of the Silver Beaver Award. Joseph is a past President of the Hurricane Valley Rotary Club. He has also been a business owner for 30 years.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=ELISOJ&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist72.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415785"
+    }
+   ],
+   "committees": [
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "House Education Committee",
+    "House Ethics Committee",
+    "House Revenue and Taxation Committee",
+    "Education Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Retirement and Independent Entities Interim Committee"
+   ],
    "chamber": "H",
    "district": 72,
    "name": "Joseph Elison",
@@ -867,6 +1968,25 @@
    "new": false
   },
   {
+   "profession": "Electrical Engineer",
+   "counties": "Washington",
+   "serviceStart": "July, 2022",
+   "education": "B.S.",
+   "bio": "Representative Jack was appointed into legislative office in 2022. He represents Utah's House District 73 which covers a part of Washington County. After serving a mission for the Church of Jesus Christ of Latter-day Saints in Santiago, Chile, he studied at BYU and graduated as an Electrical Engineer. He and his wife have three children. He worked for 30 years as an engineering consultant for the National Rural Electric Cooperative Association International Program in 30 developing countries all over the world. He is a Lifetime Member of the NRA and a First Family member and Graduate of Front Sight. In his free time, he loves to travel with my family, do Family History, and he has run four St. George Marathons.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=JACKC&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist73.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415758"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Public Utilities and Energy Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee"
+   ],
    "chamber": "H",
    "district": 73,
    "name": "Colin W. Jack",
@@ -879,6 +1999,26 @@
    "new": false
   },
   {
+   "profession": "Real Estate",
+   "counties": "Washington",
+   "serviceStart": "January 1, 2023",
+   "professionalAffiliations": "CFA Institute",
+   "bio": "Representative Walter began his legislative service in 2023. Since then, he has represented Utah's House District 74 which includes the western portion of Washington County. He is a graduate of Dixie High School and Dixie College in St. George. He spent 9 years as faculty at Dixie State University teaching Economics and Finance adjunct. He has degrees in Finance for Brigham Young University and Carnegie Mellon University. In addition, he is a Chartered Financial Analyst charter holder. He is CEO and partner in their real estate brokerage operations that transact over $2 billion in real estate sales and leasing annually and manage more than $1 billion in real estate assets for clients.",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=WALTER&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist74.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415768"
+    }
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "House Education Committee",
+    "House Political Subdivisions Committee",
+    "Education Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "General Oversight Committee"
+   ],
    "chamber": "H",
    "district": 74,
    "name": "R. Neil Walter",
@@ -891,6 +2031,40 @@
    "new": false
   },
   {
+   "position": "Executive Appropriations Vice Chair",
+   "profession": "Business owner",
+   "counties": "Washington",
+   "serviceStart": "Appointed September 21, 2016",
+   "education": "B.S., Business Administration, Dixie State University",
+   "professionalAffiliations": "BSA Adult Volunteer, C.E.R.T/CAT Team Member, NRA Member, Youth Sports Volunteer",
+   "bio": "Representative Brooks began his legislative service in 2016. He represents Utah's House District 75 in Washington County. He and his wife Jennifer met while attending Dixie College. They married a few years later while attending SUU then made their home in St. George. They have 5 children. He received his B.S. from Dixie State University in Business Administration. He has been an owner and operator of small businesses, the Director of Sales for an electronics manufacturer and currently is the Managing Member of RxTrax, a small software company.",
+   "twitter": "https://twitter.com/waltbrooks435",
+   "facebook": "https://www.facebook.com/WaltBrooksStateRep/",
+   "instagram": "https://www.instagram.com/walt.brooks/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=BROOKW&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist75.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414382"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIBROOKW1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIBROOKW.pdf",
+    "https://le.utah.gov/house2/CofI/BROOKW1.pdf",
+    "https://le.utah.gov/house2/CofI/BROOKW.pdf",
+    "http://le.utah.gov/house2/CofI/wbrooks.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Public Education Appropriations Subcommittee",
+    "House Natural Resources, Agriculture, and Environment Committee",
+    "House Public Utilities and Energy Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Medical Cannabis Governance Structure Working Group"
+   ],
    "chamber": "H",
    "district": 75,
    "name": "Walt Brooks",
@@ -903,6 +2077,47 @@
    "new": false
   },
   {
+   "position": "Executive Appropriations Vice Chair",
+   "profession": "Farm and Ranch",
+   "counties": "Box Elder, Cache, Tooele",
+   "serviceStart": "2015-2018 Utah House of Representatives; 2019 Senate",
+   "education": "B.S. Brigham Young University",
+   "professionalAffiliations": "Past Box Elder County Farm Bureau President, Utah State Farm Bureau board member Bear River High School Community Council Scout Leader",
+   "recognitionsAndHonors": "Graduated Magna Cum Laude Brigham Young University NESA Outstanding Eagle Scout Award",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=SANDASD&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist01.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412644"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFISANDASD.pdf",
+    "https://le.utah.gov/house2/CofI/COFISANDASD1.pdf",
+    "https://le.utah.gov/house2/CofI/COFISANDASD.pdf",
+    "http://le.utah.gov/house2/CofI/SANDASD1.pdf",
+    "http://le.utah.gov/house2/CofI/SANDASD.pdf",
+    "http://le.utah.gov/house2/CofI/ssandall2.pdf",
+    "http://le.utah.gov/house2/CofI/ssandall.pdf"
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "Executive Appropriations Committee",
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "Business and Labor Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Senate Business and Labor Confirmation Committee",
+    "Senate Government Operations Confirmation Committee",
+    "Legislative Process Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Senate Political Subdivisions Confirmation Committee",
+    "Senate Business and Labor Committee",
+    "Senate Ethics Committee",
+    "Senate Government Operations and Political Subdivisions Committee",
+    "Senate Natural Resources, Agriculture, and Environment Committee"
+   ],
    "chamber": "S",
    "district": 1,
    "name": "Scott Sandall",
@@ -915,6 +2130,38 @@
    "new": false
   },
   {
+   "position": "Majority Whip",
+   "profession": "Business Owner",
+   "counties": "Cache, Rich",
+   "serviceStart": "January 1, 2021",
+   "education": "Bachelor, Business Administration, Finance Emphasis, Utah State University",
+   "professionalAffiliations": "Ford Advertising Board of Directors",
+   "recognitionsAndHonors": "USU Alumni Hall of Honor: USU Old Main Society, Toll Fellow, 2025",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=WILSOCH&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist02.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415396"
+    }
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Higher Education Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Political Subdivisions Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Senate Education Confirmation Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Legislative Management Committee",
+    "Senate Revenue and Taxation Confirmation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Education Committee",
+    "Senate Revenue and Taxation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+    "Utah Behavioral Health Legislative Policy Committee"
+   ],
    "chamber": "S",
    "district": 2,
    "name": "Chris H. Wilson",
@@ -927,6 +2174,30 @@
    "new": false
   },
   {
+   "profession": "Professor",
+   "counties": "Morgan, Summit, Weber",
+   "serviceStart": "January 1, 2021",
+   "education": "Ph.D.",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=JOHNSJD&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist03.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415473"
+    }
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "Public Education Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "General Oversight Committee",
+    "Child Welfare Legislative Oversight Panel",
+    "Senate Education Confirmation Committee",
+    "Senate Economic Development and Workforce Services Confirmation Committee",
+    "Senate Education Committee",
+    "Senate Economic Development and Workforce Services Committee"
+   ],
    "chamber": "S",
    "district": 3,
    "name": "John D. Johnson",
@@ -939,6 +2210,34 @@
    "new": false
   },
   {
+   "profession": "Real Estate Sales",
+   "counties": "Davis, Weber",
+   "serviceStart": "January 1, 2019",
+   "education": "Associates of Science",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=MUSSECR&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist04.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415056"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIMUSSECR1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIMUSSECR.pdf"
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "Government Operations Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Political Subdivisions Interim Committee",
+    "Senate Business and Labor Confirmation Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Senate Political Subdivisions Confirmation Committee",
+    "Senate Business and Labor Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee"
+   ],
    "chamber": "S",
    "district": 4,
    "name": "Cal Musselman",
@@ -987,6 +2286,38 @@
    "new": true
   },
   {
+   "position": "Senate Parliamentarian",
+   "profession": "Attorney",
+   "counties": "Davis, Salt Lake",
+   "serviceStart": "January 13, 2012",
+   "education": "J.D., J. Reuben Clark Law School; B.S., Brigham Young University",
+   "professionalAffiliations": "United Way of Salt Lake Board Member, Discovery Gateway Children's Museum Board Member and CSG West Chair-Elect. ",
+   "recognitionsAndHonors": "Toll Fellow, 2019 ",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=WEILET&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist08.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411361"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIWEILET.pdf"
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "Social Services Appropriations Subcommittee",
+    "Business and Labor Interim Committee",
+    "Judiciary Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Senate Health and Human Services Confirmation Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Senate Judicial Confirmation Committee",
+    "Veterans and Military Affairs Commission",
+    "Senate Business and Labor Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+    "Senate Rules Committee"
+   ],
    "chamber": "S",
    "district": 8,
    "name": "Todd Weiler",
@@ -999,6 +2330,45 @@
    "new": false
   },
   {
+   "position": "Minority Assistant Whip",
+   "profession": "Physician",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2023",
+   "education": "B.S. UCLA; MPH University of Utah; MD University of Utah",
+   "professionalAffiliations": "Utah Naloxone Founder/ Medical Director - Overdose Death Prevention; University of Utah and Primary Children's Hospital Pediatric Emergency Medicine Professor; FDA Pediatric Advisory Committee; American Academy of Pediatrics - Substance Use Prevention; Girl Scouts; Spy Hop Youth Need",
+   "recognitionsAndHonors": "2018 Governor's Award; 2019 University of Utah School of Medicine Humanitarian of the Year; ",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=PLUMBJ&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist09.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415858"
+    }
+   ],
+   "CofI": [
+    "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415858"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "General Government Appropriations Subcommittee",
+    "Social Services Appropriations Subcommittee",
+    "Government Operations Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Senate Government Operations Confirmation Committee",
+    "Senate Health and Human Services Confirmation Committee",
+    "Legislative Management Committee",
+    "Native American Legislative Liaison Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Senate Political Subdivisions Confirmation Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Revenue and Taxation Confirmation Committee",
+    "Legislative Water Development Commission",
+    "Senate Ethics Committee",
+    "Senate Government Operations and Political Subdivisions Committee",
+    "Senate Health and Human Services Committee"
+   ],
    "chamber": "S",
    "district": 9,
    "name": "Jennifer Plumb",
@@ -1011,6 +2381,57 @@
    "new": false
   },
   {
+   "position": "Minority Leader",
+   "profession": "Banker, Business Consultant",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2009",
+   "education": "B.S., Business Marketing, University of Utah; M.P.A., University of Utah",
+   "professionalAffiliations": "University of Utah College of Social and Behavioral Science (board member); Regence Caring Foundation (board member); Utah Health Policy Project (board member); Autism Council of Utah (board member); National Association of Latino Elected and Appointed Officials; National Women's Law Center Leadership Cohort",
+   "recognitionsAndHonors": "Pete Suazo Memorial Award",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=ESCAML&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist10.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1875"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIESCAML1.pdf",
+    "https://le.utah.gov/senate/CofI/COFIESCAML.pdf",
+    "https://le.utah.gov/senate/CofI/COFIESCAML2.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Public Education Appropriations Subcommittee",
+    "Social Services Appropriations Subcommittee",
+    "Health and Human Services Interim Committee",
+    "Judiciary Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "General Oversight Committee",
+    "Legislative Audit Subcommittee",
+    "Senate Business and Labor Confirmation Committee",
+    "Child Welfare Legislative Oversight Panel",
+    "Senate Education Confirmation Committee",
+    "Senate Health and Human Services Confirmation Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Legislative Process Committee",
+    "Legislative Management Committee",
+    "Medical Cannabis Governance Structure Working Group",
+    "Native American Legislative Liaison Committee",
+    "Olympic and Paralympic Winter Games Coordination Committee",
+    "Senate Revenue and Taxation Confirmation Committee",
+    "Senate Legislative Expenses Oversight Committee",
+    "Veterans and Military Affairs Commission",
+    "Senate Ethics Committee",
+    "Senate Health and Human Services Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+    "Senate Revenue and Taxation Committee",
+    "Senate Rules Committee",
+    "Subcommittee on Oversight",
+    "Utah Behavioral Health Legislative Policy Committee"
+   ],
    "chamber": "S",
    "district": 10,
    "name": "Luz Escamilla",
@@ -1035,6 +2456,45 @@
    "new": true
   },
   {
+   "position": "Minority Whip",
+   "profession": "Associate Professor",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2017",
+   "education": "B.A. Psychology and M.A. Clinical Psychology - Pepperdine University; Ed.D. Educational Leadership and Policy - University of Utah Psychology",
+   "professionalAffiliations": "OCA, Asian Pacific American Advocates - Utah Chapter past chairperson; Rocky Mountain Psychological Association",
+   "recognitionsAndHonors": "2014 SLCC Distinguished Faculty Lecturer",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=KWANK&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist12.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1412727"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIKWANK1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIKWANK.pdf",
+    "https://le.utah.gov/house2/CofI/KWANK1.pdf",
+    "http://le.utah.gov/house2/CofI/KWANK.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "Higher Education Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "General Oversight Committee",
+    "Senate Economic Development and Workforce Services Confirmation Committee",
+    "Federalism Commission",
+    "Legislative Management Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Judicial Confirmation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Economic Development and Workforce Services Committee",
+    "Senate Ethics Committee",
+    "Senate Rules Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+    "Subcommittee on Oversight"
+   ],
    "chamber": "S",
    "district": 12,
    "name": "Karen Kwan",
@@ -1059,6 +2519,30 @@
    "new": true
   },
   {
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2019",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=PITCHS&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist14.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414982"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIPITCHS.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Economic and Community Development Appropriations Subcommittee",
+    "Business and Labor Interim Committee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Senate Business and Labor Confirmation Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Senate Judicial Confirmation Committee",
+    "Senate Business and Labor Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee"
+   ],
    "chamber": "S",
    "district": 14,
    "name": "Stephanie Pitcher",
@@ -1071,6 +2555,34 @@
    "new": false
   },
   {
+   "profession": "Educational Technology Teacher",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2019",
+   "education": "B.S., Elementary Education and Sociology, Hofstra University; M. Ed. & Education Administration Endorsement, Utah State University; Educational Technology Endorsement, Southern Utah State University",
+   "professionalAffiliations": "Honorary Commander of The National Guard; Utah State School Board Finance Committee Vice Chair; Vice President Granite Education Association; Red Butte Garden Board",
+   "recognitionsAndHonors": "2023, 2022, 2020 Legislative Business Champion, Utah Business Leaders Salt Lake Chamber 2023 The Legislative Advocate for Children Award 2019, 2023 Friends of Education Granite School District  2022 Outstanding Service to Children and Families 2022 Cultural Champion Award 2020, 2019 Arts & Culture Legislative Champion",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=RIEBEK&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist15.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414459"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/RIEBEK.pdf"
+   ],
+   "committees": [
+    "Higher Education Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Transportation Interim Committee",
+    "Senate Education Confirmation Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Education Committee",
+    "Senate Ethics Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee"
+   ],
    "chamber": "S",
    "district": 15,
    "name": "Kathleen Riebe",
@@ -1083,6 +2595,34 @@
    "new": false
   },
   {
+   "position": "President Pro Tempore",
+   "profession": "Taylorsville City; Business and Economic Development Consulting",
+   "counties": "Salt Lake",
+   "serviceStart": "House of Representatives January 1, 1997 - December 31, 2012; Senate January 1, 2013",
+   "education": "B.A., M.S., History, Brigham Young University",
+   "professionalAffiliations": "Streamline Sales Tax Governing Board, President; Utah State Historical Records Advisory Board; Utah State Capitol Preservation Board; Utah Alliance for Economic Development; Conference of Inter-Mountain Archivists; International Economic Development Council; International Council of Shopping Centers; West Jordan City Council, past member",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=HARPEWA&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist16.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1070"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/HARPEWA.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Political Subdivisions Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Transportation Interim Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Revenue and Taxation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee"
+   ],
    "chamber": "S",
    "district": 16,
    "name": "Wayne Harper",
@@ -1095,6 +2635,38 @@
    "new": false
   },
   {
+   "position": "Senate Rules Chair",
+   "profession": "Small Business Owner",
+   "counties": "Salt Lake",
+   "serviceStart": "Appointed January 5, 2016",
+   "education": "B.S., Mass Communication, University of Utah",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=FILLML&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist17.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1413349"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIFILLML.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Public Education Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Revenue and Taxation Interim Committee",
+    "Retirement and Independent Entities Interim Committee",
+    "Senate Economic Development and Workforce Services Confirmation Committee",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Legislative Process Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Revenue and Taxation Confirmation Committee",
+    "Senate Education Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+    "Senate Revenue and Taxation Committee",
+    "Senate Rules Committee"
+   ],
    "chamber": "S",
    "district": 17,
    "name": "Lincoln Fillmore",
@@ -1107,6 +2679,29 @@
    "new": false
   },
   {
+   "profession": "Technology",
+   "counties": "Salt Lake",
+   "serviceStart": "January 1, 2025",
+   "education": "Rice University: Master of Business Administration (MBA); Utah State University: BS Business Administration; Utah State University: BS Marketing",
+   "professionalAffiliations": "Board Member, Utah State University Foundation; Founder, Raise the Tide",
+   "recognitionsAndHonors": "Co-Chair, NCSL Task Force on Artificial Intelligence, Cybersecurity and Privacy Co-Chair, National Task Force on State AI Policy, Future Caucus CSG 20 Under 40 Leadership Award",
+   "bio": "Doug Fiefia represents Utah's House District 48, which consists of Herriman and Riverton. Doug is a first generation American, whose parents came from Tonga to the US in the late 70s to achieve the American Dream. He grew up in South Jordan, Utah where he led the Bingham High School football team to the first state championship in over 60 years. He went on to graduate from Utah State University with two Bachelor's degrees in Marketing and Business Administration. After spending several years working, Doug later went on to get a Master of Business Administration degree from Rice University. Doug has had a career in technology sales where he's led teams for some of the most successful tech companies in the world, including Workday and Google. Doug also started a non-profit, Raise The Tide, where quarterly events are organized to help under-represented minority groups uplevel their careers, businesses, and personal lives. Doug also continues to stay involved with Utah State University where he serves on the university's Foundation Board. In addition to Doug's employment in tech, Doug is a small business owner of a construction company, named SOJO Construction that specializes in finishing basements and remodels. In his spare time, Doug enjoys traveling, playing golf, jamming on his guitar, and spending time with his wife Jocelyn and four kids: Melolini, Tomenika, Elenoa, and Douglas Jr. Doug and his family currently live in Herriman.",
+   "twitter": "@DougFiefia",
+   "instagram": "@doug_fiefia",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=&rep=FIEFID&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/House_Dist48.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423338"
+    }
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "House Economic Development and Workforce Services Committee",
+    "House Government Operations Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Government Operations Interim Committee"
+   ],
    "chamber": "S",
    "district": 18,
    "name": "Doug Fiefia",
@@ -1131,6 +2726,36 @@
    "new": true
   },
   {
+   "profession": "Professional Service consultant ",
+   "counties": "Daggett, Duchesne, Summit, Uintah, Wasatch",
+   "serviceStart": "January 1, 2019",
+   "education": "High School, Technical college",
+   "professionalAffiliations": "Former Transportation CEO , County Commissioner, Tri County Health Board, Uintah Basin Association of Government Board, Permanent Cummunity Impact Board,",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=WINTER&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist20.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414932"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIWINTER.pdf"
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Government Operations Interim Committee",
+    "Transportation Interim Committee",
+    "Federalism Commission",
+    "Senate Government Operations Confirmation Committee",
+    "Native American Legislative Liaison Committee",
+    "Senate Political Subdivisions Confirmation Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Government Operations and Political Subdivisions Committee",
+    "Senate Rules Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee"
+   ],
    "chamber": "S",
    "district": 20,
    "name": "Ronald Winterton",
@@ -1143,6 +2768,35 @@
    "new": false
   },
   {
+   "profession": "Attorney",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2019",
+   "education": "B.A., Brigham Young University; J.D. Brigham Young University; M.P.A, Brigham Young University",
+   "professionalAffiliations": "Utah State Bar; Highland Planning Commission(Past Member); INNS of Court; Republican delegate",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=BRAMMB&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist21.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1415048"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIBRAMMB.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "General Government Appropriations Subcommittee",
+    "Government Operations Interim Committee",
+    "Judiciary Interim Committee",
+    "General Oversight Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Senate Revenue and Taxation Confirmation Committee",
+    "Senate Judicial Confirmation Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+    "Senate Revenue and Taxation Committee"
+   ],
    "chamber": "S",
    "district": 21,
    "name": "Brady Brammer",
@@ -1155,6 +2809,31 @@
    "new": false
   },
   {
+   "counties": "Salt Lake, Utah",
+   "serviceStart": "October 17, 2023",
+   "education": "Masters of Human Resource Mgmt (Keller Graduate School of Management), Bachelor Degree in Anthropology (BYU)",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=BALDEH&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist22.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423318"
+    }
+   ],
+   "CofI": [
+    "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1423318"
+   ],
+   "committees": [
+    "Public Education Appropriations Subcommittee",
+    "Social Services Appropriations Subcommittee",
+    "Education Interim Committee",
+    "Judiciary Interim Committee",
+    "General Oversight Committee",
+    "Senate Education Confirmation Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Education Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee"
+   ],
    "chamber": "S",
    "district": 22,
    "name": "Heidi Balderree",
@@ -1167,6 +2846,40 @@
    "new": false
   },
   {
+   "position": "Senate Rules Vice Chair",
+   "profession": "Administrator",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2007",
+   "education": "B.S., Brigham Young University; M.Ed., University of Utah; Ed.D., University of Utah/Walden University",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=GROVEK&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist23.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1913"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/GROVEK.pdf",
+    "https://le.utah.gov/house2/CofI/COFIGROVEK.pdf",
+    "https://le.utah.gov/house2/CofI/GROVEK1.pdf",
+    "https://le.utah.gov/house2/CofI/kgrover2.pdf",
+    "https://le.utah.gov/house2/CofI/kgrover.pdf",
+    "https://le.utah.gov/house2/CofI/GROVEK.pdf"
+   ],
+   "committees": [
+    "Economic and Community Development Appropriations Subcommittee",
+    "Higher Education Appropriations Subcommittee",
+    "Health and Human Services Interim Committee",
+    "Transportation Interim Committee",
+    "Senate Health and Human Services Confirmation Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Senate Retirement and Independent Entities Confirmation Committee",
+    "Senate Ethics Committee",
+    "Senate Health and Human Services Committee",
+    "Senate Natural Resources, Agriculture, and Environment Committee",
+    "Senate Rules Committee"
+   ],
    "chamber": "S",
    "district": 23,
    "name": "Keith Grover",
@@ -1179,6 +2892,46 @@
    "new": false
   },
   {
+   "profession": "Attorney, Businessman, Farmer",
+   "counties": "Utah, Wasatch",
+   "serviceStart": "Appointed May 8, 2012",
+   "education": "B.S., Finance, Brigham Young University; J.D., J. Reuben Clark Law School, Brigham Young University",
+   "professionalAffiliations": "Past  chair and board member, Provo/Orem Chamber of Commerce;    Past advisory board member, Utah Consumer Protection Agency;  Freedom Festival Committee member;  Past Chair and board member, Healthy Utah Valley;  Past member, Business Advisory Council for the National Republican Congressional Committee;  Past Chair, Kids on the Move",
+   "recognitionsAndHonors": "Outstanding Businessman of the Year, Utah State Chamber of Commerce; Outstanding Citizen of the Year, Senator Arthur V. Watkins; Outstanding Citizen Contributor for Orem High Alumni; Alpine School District Foundation Chair and board member",
+   "bio": "True",
+   "twitter": "https://twitter.com/KevenStratton",
+   "facebook": "https://www.facebook.com/KevenJStratton/",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=STRATKJ&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist24.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1413031"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFISTRATKJ2.pdf",
+    "https://le.utah.gov/house2/CofI/COFISTRATKJ1.pdf",
+    "https://le.utah.gov/house2/CofI/COFISTRATKJ.pdf",
+    "http://le.utah.gov/house2/CofI/kstratton3.pdf",
+    "http://le.utah.gov/house2/CofI/kstratton2.pdf",
+    "http://le.utah.gov/house2/CofI/kstratton.pdf",
+    "http://le.utah.gov/house2/CofI/STRATKJ.pdf"
+   ],
+   "committees": [
+    "Social Services Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Health and Human Services Interim Committee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Federalism Commission",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Senate Government Operations Confirmation Committee",
+    "Senate Health and Human Services Confirmation Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Legislative Water Development Commission",
+    "Senate Health and Human Services Committee",
+    "Senate Natural Resources, Agriculture, and Environment Committee",
+    "Senate Rules Committee"
+   ],
    "chamber": "S",
    "district": 24,
    "name": "Keven Stratton",
@@ -1191,6 +2944,47 @@
    "new": false
   },
   {
+   "position": "Majority Assistant Whip",
+   "profession": "Attorney; Title Officer",
+   "counties": "Utah",
+   "serviceStart": "January 1, 2013",
+   "education": "B.A., Southern Utah University; J.D., University of Idaho",
+   "professionalAffiliations": "Adjunct Professor, Utah Valley University; Spanish Fork Chamber of Commerce, board member; Spanish Fork Kiwanis, board member; Utah Association for Justice; Central Utah Bar Association; A. Sherman Christensen Inn of Court",
+   "recognitionsAndHonors": "Utah's Legal Elite, Top Lawyers of 2011, 2012; Super Lawyers, Rising Stars 2012",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=MCKELMK&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist25.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1411332"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIMCKELMK2.pdf",
+    "https://le.utah.gov/house2/CofI/COFIMCKELMK1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIMCKELMK.pdf",
+    "http://le.utah.gov/house2/CofI/MCKELMK1.pdf",
+    "http://le.utah.gov/house2/CofI/mmckell2.pdf",
+    "http://le.utah.gov/house2/CofI/mmckell.pdf",
+    "http://le.utah.gov/house2/CofI/MCKELMK.pdf"
+   ],
+   "committees": [
+    "Executive Appropriations Committee",
+    "General Government Appropriations Subcommittee",
+    "Higher Education Appropriations Subcommittee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Government Operations Interim Committee",
+    "Senate Education Confirmation Committee",
+    "Senate Judiciary Confirmation Committee",
+    "Legislative Management Committee",
+    "Olympic and Paralympic Winter Games Coordination Committee",
+    "Legislative Water Development Commission",
+    "Utah Commission on Uniform State Laws",
+    "Senate Education Committee",
+    "Senate Ethics Committee",
+    "Senate Government Operations and Political Subdivisions Committee",
+    "Senate Judiciary, Law Enforcement, and Criminal Justice Committee"
+   ],
    "chamber": "S",
    "district": 25,
    "name": "Mike McKell",
@@ -1203,6 +2997,33 @@
    "new": false
   },
   {
+   "profession": "Electrician",
+   "counties": "Carbon, Emery, Garfield, Grand, Kane, San Juan, Utah, Wasatch, Wayne",
+   "serviceStart": "January 1, 2009",
+   "education": "Emery County High School, Utah Technical College at Provo Associate Degree",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=HINKIDP&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist26.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2095"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIHINKIDP.pdf"
+   ],
+   "committees": [
+    "Natural Resources, Agriculture, and Environmental Quality Appropriations Subcommittee",
+    "Public Education Appropriations Subcommittee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Federalism Commission",
+    "Native American Legislative Liaison Committee",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Legislative Water Development Commission",
+    "Senate Education Committee",
+    "Senate Natural Resources, Agriculture, and Environment Committee"
+   ],
    "chamber": "S",
    "district": 26,
    "name": "David Hinkins",
@@ -1215,6 +3036,42 @@
    "new": false
   },
   {
+   "profession": "Executive Director, Economic Development",
+   "counties": "Garfield, Juab, Kane, Millard, Piute, Sanpete, Sevier, Utah, Washington, Wayne",
+   "serviceStart": "2015",
+   "education": "Ma. Ed.",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=OWENSD&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist27.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/1414375"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/house2/CofI/COFIOWENSD4.pdf",
+    "https://le.utah.gov/house2/CofI/COFIOWENSD3.pdf",
+    "https://le.utah.gov/house2/CofI/COFIOWENSD2.pdf",
+    "https://le.utah.gov/house2/CofI/COFIOWENSD1.pdf",
+    "https://le.utah.gov/house2/CofI/COFIOWENSD.pdf",
+    "https://le.utah.gov/house2/CofI/OWENSD1.pdf",
+    "https://le.utah.gov/house2/CofI/OWENSD.pdf",
+    "http://le.utah.gov/house2/CofI/dowens2.pdf",
+    "http://le.utah.gov/house2/CofI/dowens.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Economic and Community Development Appropriations Subcommittee",
+    "Natural Resources, Agriculture, and Environment Interim Committee",
+    "Public Utilities, Energy, and Technology Interim Committee",
+    "Senate Economic Development and Workforce Services Confirmation Committee",
+    "Federalism Commission",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Medical Cannabis Governance Structure Working Group",
+    "Senate Natural Resources, Agriculture, and Environment Confirmation Committee",
+    "Senate Economic Development and Workforce Services Committee",
+    "Senate Natural Resources, Agriculture, and Environment Committee"
+   ],
    "chamber": "S",
    "district": 27,
    "name": "Derrin Owens",
@@ -1227,6 +3084,37 @@
    "new": false
   },
   {
+   "profession": "Pharmacist/Business Owner",
+   "counties": "Beaver, Iron, Juab, Millard, Washington",
+   "serviceStart": "Utah House of Representatives 2009-2012",
+   "education": "Beaver High School; B.S., Pharmacy, University of Utah",
+   "professionalAffiliations": "Cedar City Council, 1987-99; Utah Pharmacists Association, Board of Directors, 2005-07; American Associated Pharmacies Board of Directors, 2001-12; Iron Mission Foundation Board of Directors, Cedar City Hospital Board of Directors, Cedar City Downtown Parking Authority, Cedar City Downtown Economic Development Committee, ",
+   "recognitionsAndHonors": "Utah Pharmacists Association Legislator of the Year, 2009, Utah Medical Association Legislator of the Year, 2012, National Federation of Independent Businesses Utah Small Business Champion of the Year 2014, Utah Shakespeare Festival Support Honor 2019, Salt Lake Chamber 2020 Business Champion",
+   "bio": "Ture",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=VICKEEJ&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist28.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2085"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIVICKEEJ.pdf"
+   ],
+   "committees": [
+    "General Government Appropriations Subcommittee",
+    "Higher Education Appropriations Subcommittee",
+    "Business and Labor Interim Committee",
+    "Economic Development and Workforce Services Interim Committee",
+    "Senate Business and Labor Confirmation Committee",
+    "Federal Funds Legislative Oversight Committee - Rural Health Transformation Grant",
+    "Senate Government Operations Confirmation Committee",
+    "Medical Cannabis Governance Structure Working Group",
+    "Senate Political Subdivisions Confirmation Committee",
+    "Senate Business and Labor Committee",
+    "Senate Government Operations and Political Subdivisions Committee",
+    "Utah Behavioral Health Legislative Policy Committee"
+   ],
    "chamber": "S",
    "district": 28,
    "name": "Evan Vickers",
@@ -1239,6 +3127,39 @@
    "new": false
   },
   {
+   "profession": "Businessman",
+   "counties": "Washington",
+   "serviceStart": "January 1, 2009",
+   "education": "Panguitch High School; Degree in Accounting and Business Administration,  LDS Business College",
+   "professionalAffiliations": "Southern Utah Trucking Association (past president); Utah Trucking Association (past president); Dixie ATC (director and past chair); Utah College of Applied Technology (past chair); UDOT Motor Carrier Advisory Board (chairman); UHP Honorary Colonels (past chair)",
+   "bio": "True",
+   "legislation": "https://le.utah.gov/bills/billSearch.jsp?sess=2026GS&disp=all&sen=IPSONDL&rep=&sub=&comm=",
+   "demographic": "https://le.utah.gov/Documents/demographic/profiles/2022/Senate_Dist29.pdf",
+   "FinanceReport": [
+    {
+     "url": "https://disclosures.utah.gov/Search/PublicSearch/FolderDetails/2052"
+    }
+   ],
+   "CofI": [
+    "https://le.utah.gov/senate/CofI/COFIIPSONDL2.pdf",
+    "http://le.utah.gov/house2/CofI/dipson3.pdf",
+    "http://le.utah.gov/house2/CofI/dipson2.pdf",
+    "http://le.utah.gov/house2/CofI/dipson.pdf",
+    "http://le.utah.gov/house2/CofI/IPSONDL.pdf"
+   ],
+   "committees": [
+    "Criminal Justice Appropriations Subcommittee",
+    "Transportation and Infrastructure Appropriations Subcommittee",
+    "Law Enforcement and Criminal Justice Interim Committee",
+    "Political Subdivisions Interim Committee",
+    "Senate Law Enforcement and Criminal Justice Confirmation Committee",
+    "Senate Judicial Confirmation Committee",
+    "Legislative Water Development Commission",
+    "Senate Transportation, Public Utilities, Energy, and Technology Confirmation Committee",
+    "Senate Business and Labor Committee",
+    "Senate Rules Committee",
+    "Senate Transportation, Public Utilities, Energy, and Technology Committee"
+   ],
    "chamber": "S",
    "district": 29,
    "name": "Don Ipson",
@@ -2392,6 +4313,824 @@
     }
    ],
    "id": "SSTRUL"
+  }
+ ],
+ "schedule": [
+  {
+   "name": "Legislative Audit Subcommittee",
+   "time": "2027-01-13T13:30",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SPEAUD"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-19T10:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-19T10:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-19T14:45",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-19T14:50",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-20T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-20T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-20T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-20T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Government Operations Committee",
+   "time": "2027-01-20T14:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTGOC"
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "time": "2027-01-20T14:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPUT"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "time": "2027-01-20T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTBUS"
+  },
+  {
+   "name": "Senate Education Committee",
+   "time": "2027-01-20T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDU"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "time": "2027-01-20T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTHHS"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "time": "2027-01-20T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPOL"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "time": "2027-01-20T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTREV"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-21T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-21T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Business, Labor, and Commerce Committee",
+   "time": "2027-01-21T14:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTBUS"
+  },
+  {
+   "name": "House Education Committee",
+   "time": "2027-01-21T14:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDU"
+  },
+  {
+   "name": "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+   "time": "2027-01-21T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTJLC"
+  },
+  {
+   "name": "Senate Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-01-21T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTNAE"
+  },
+  {
+   "name": "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+   "time": "2027-01-21T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTTPT"
+  },
+  {
+   "name": "House Economic Development and Workforce Services Committee",
+   "time": "2027-01-21T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDW"
+  },
+  {
+   "name": "House Health and Human Services Committee",
+   "time": "2027-01-21T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTHHS"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-22T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-22T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-22T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-22T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Judiciary Committee",
+   "time": "2027-01-22T14:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTJUD"
+  },
+  {
+   "name": "House Law Enforcement and Criminal Justice Committee",
+   "time": "2027-01-22T14:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTLAW"
+  },
+  {
+   "name": "Senate Economic Development and Workforce Services Committee",
+   "time": "2027-01-22T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDW"
+  },
+  {
+   "name": "Senate Government Operations and Political Subdivisions Committee",
+   "time": "2027-01-22T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTGOP"
+  },
+  {
+   "name": "Senate Revenue and Taxation Committee",
+   "time": "2027-01-22T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTREV"
+  },
+  {
+   "name": "House Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-01-22T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTNAE"
+  },
+  {
+   "name": "House Transportation Committee",
+   "time": "2027-01-22T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTTRA"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-25T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-25T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "time": "2027-01-25T14:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPUT"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "time": "2027-01-25T14:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTREV"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "time": "2027-01-25T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTBUS"
+  },
+  {
+   "name": "Senate Education Committee",
+   "time": "2027-01-25T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDU"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "time": "2027-01-25T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTHHS"
+  },
+  {
+   "name": "House Government Operations Committee",
+   "time": "2027-01-25T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTGOC"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "time": "2027-01-25T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPOL"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-26T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-26T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Business, Labor, and Commerce Committee",
+   "time": "2027-01-26T14:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTBUS"
+  },
+  {
+   "name": "House Health and Human Services Committee",
+   "time": "2027-01-26T14:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTHHS"
+  },
+  {
+   "name": "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+   "time": "2027-01-26T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTJLC"
+  },
+  {
+   "name": "Senate Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-01-26T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTNAE"
+  },
+  {
+   "name": "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+   "time": "2027-01-26T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTTPT"
+  },
+  {
+   "name": "House Economic Development and Workforce Services Committee",
+   "time": "2027-01-26T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDW"
+  },
+  {
+   "name": "House Education Committee",
+   "time": "2027-01-26T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDU"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-27T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-27T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Judiciary Committee",
+   "time": "2027-01-27T14:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTJUD"
+  },
+  {
+   "name": "House Transportation Committee",
+   "time": "2027-01-27T14:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTTRA"
+  },
+  {
+   "name": "Senate Economic Development and Workforce Services Committee",
+   "time": "2027-01-27T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDW"
+  },
+  {
+   "name": "Senate Government Operations and Political Subdivisions Committee",
+   "time": "2027-01-27T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTGOP"
+  },
+  {
+   "name": "Senate Revenue and Taxation Committee",
+   "time": "2027-01-27T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTREV"
+  },
+  {
+   "name": "House Law Enforcement and Criminal Justice Committee",
+   "time": "2027-01-27T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTLAW"
+  },
+  {
+   "name": "House Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-01-27T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTNAE"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-28T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-28T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Government Operations Committee",
+   "time": "2027-01-28T14:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTGOC"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "time": "2027-01-28T14:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTREV"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "time": "2027-01-28T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTBUS"
+  },
+  {
+   "name": "Senate Education Committee",
+   "time": "2027-01-28T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDU"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "time": "2027-01-28T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTHHS"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "time": "2027-01-28T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPOL"
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "time": "2027-01-28T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPUT"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-01-29T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-01-29T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Education Committee",
+   "time": "2027-01-29T14:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDU"
+  },
+  {
+   "name": "House Health and Human Services Committee",
+   "time": "2027-01-29T14:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTHHS"
+  },
+  {
+   "name": "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+   "time": "2027-01-29T14:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTJLC"
+  },
+  {
+   "name": "Senate Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-01-29T14:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTNAE"
+  },
+  {
+   "name": "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+   "time": "2027-01-29T14:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTTPT"
+  },
+  {
+   "name": "House Business, Labor, and Commerce Committee",
+   "time": "2027-01-29T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTBUS"
+  },
+  {
+   "name": "House Economic Development and Workforce Services Committee",
+   "time": "2027-01-29T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDW"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-01T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-01T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-01T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-01T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Law Enforcement and Criminal Justice Committee",
+   "time": "2027-02-01T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTLAW"
+  },
+  {
+   "name": "House Transportation Committee",
+   "time": "2027-02-01T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTTRA"
+  },
+  {
+   "name": "Senate Economic Development and Workforce Services Committee",
+   "time": "2027-02-01T15:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDW"
+  },
+  {
+   "name": "Senate Government Operations and Political Subdivisions Committee",
+   "time": "2027-02-01T15:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTGOP"
+  },
+  {
+   "name": "Senate Revenue and Taxation Committee",
+   "time": "2027-02-01T15:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTREV"
+  },
+  {
+   "name": "House Judiciary Committee",
+   "time": "2027-02-01T16:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTJUD"
+  },
+  {
+   "name": "House Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-02-01T16:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTNAE"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-02T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-02T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-02T14:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-02T14:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Government Operations Committee",
+   "time": "2027-02-02T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTGOC"
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "time": "2027-02-02T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPUT"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "time": "2027-02-02T15:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTBUS"
+  },
+  {
+   "name": "Senate Education Committee",
+   "time": "2027-02-02T15:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDU"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "time": "2027-02-02T15:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTHHS"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "time": "2027-02-02T16:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPOL"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "time": "2027-02-02T16:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTREV"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-03T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-03T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-03T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-03T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Business, Labor, and Commerce Committee",
+   "time": "2027-02-03T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTBUS"
+  },
+  {
+   "name": "House Education Committee",
+   "time": "2027-02-03T15:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDU"
+  },
+  {
+   "name": "Senate Judiciary, Law Enforcement, and Criminal Justice Committee",
+   "time": "2027-02-03T15:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTJLC"
+  },
+  {
+   "name": "Senate Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-02-03T15:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTNAE"
+  },
+  {
+   "name": "Senate Transportation, Public Utilities, Energy, and Technology Committee",
+   "time": "2027-02-03T15:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTTPT"
+  },
+  {
+   "name": "House Economic Development and Workforce Services Committee",
+   "time": "2027-02-03T16:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTEDW"
+  },
+  {
+   "name": "House Health and Human Services Committee",
+   "time": "2027-02-03T16:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTHHS"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-04T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-04T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-04T14:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-04T14:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Judiciary Committee",
+   "time": "2027-02-04T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTJUD"
+  },
+  {
+   "name": "House Law Enforcement and Criminal Justice Committee",
+   "time": "2027-02-04T15:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTLAW"
+  },
+  {
+   "name": "Senate Economic Development and Workforce Services Committee",
+   "time": "2027-02-04T15:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDW"
+  },
+  {
+   "name": "Senate Government Operations and Political Subdivisions Committee",
+   "time": "2027-02-04T15:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTGOP"
+  },
+  {
+   "name": "Senate Revenue and Taxation Committee",
+   "time": "2027-02-04T15:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTREV"
+  },
+  {
+   "name": "House Natural Resources, Agriculture, and Environment Committee",
+   "time": "2027-02-04T16:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTNAE"
+  },
+  {
+   "name": "House Transportation Committee",
+   "time": "2027-02-04T16:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTTRA"
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-05T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-05T11:00",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House floor time",
+   "time": "2027-02-05T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "Senate floor time",
+   "time": "2027-02-05T13:30",
+   "place": "",
+   "link": ""
+  },
+  {
+   "name": "House Public Utilities and Energy Committee",
+   "time": "2027-02-05T15:00",
+   "place": "110 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPUT"
+  },
+  {
+   "name": "House Revenue and Taxation Committee",
+   "time": "2027-02-05T15:00",
+   "place": "445 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTREV"
+  },
+  {
+   "name": "Senate Business and Labor Committee",
+   "time": "2027-02-05T15:00",
+   "place": "220 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTBUS"
+  },
+  {
+   "name": "Senate Education Committee",
+   "time": "2027-02-05T15:00",
+   "place": "210 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTEDU"
+  },
+  {
+   "name": "Senate Health and Human Services Committee",
+   "time": "2027-02-05T15:00",
+   "place": "215 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=SSTHHS"
+  },
+  {
+   "name": "House Government Operations Committee",
+   "time": "2027-02-05T16:00",
+   "place": "30 House Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTGOC"
+  },
+  {
+   "name": "House Political Subdivisions Committee",
+   "time": "2027-02-05T16:00",
+   "place": "120 Senate Building",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=HSTPOL"
   }
  ]
 }
