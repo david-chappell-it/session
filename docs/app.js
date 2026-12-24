@@ -1852,7 +1852,9 @@
         // With nothing from the AI, only a sponsor's name is a sure enough match to list.
         const theirs = out.bills.length ? [] : bySponsor(q);
         const answer = out.bills.length ? out.answer : theirs.length ? "" : found.length ? "No numbered bill clearly covers that yet." : out.answer;
-        showAnswer(answer, false, [hitList(theirs), draftNote(found)]);
+        // Credit the model under anything it wrote (the fallback covers a server that doesn't name it yet)
+        const by = out.bills.length && answer ? make("p", "bb-answer-by", `by ${modelName(out.model || "mistral-small-3.1")}`) : null;
+        showAnswer(answer, false, [by, hitList(theirs), draftNote(found)]);
       } catch (err) {
         showAnswer(err.status === 429 ? err.message : "", false, [topHits(), draftNote(matchDrafts(q))]);
       }

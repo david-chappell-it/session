@@ -643,3 +643,4 @@
 .board .bb-dock:not(.is-bar):not(#_):not(#_) { padding-bottom: .6rem !important; }
 /* "Note from your rep": the brand yellow, let through halfway so it sits back */
 .board .bb-status.is-pinned:not(#_):not(#_) { background: rgba(255, 173, 0, .5) !important; color: var(--brown) !important; }
+.board .bb-answer p.bb-answer-by { margin: 2px 0 0 !important; font-size: 13px !important; font-style: italic !important; line-height: 1.3 !important; color: var(--muted) !important; }

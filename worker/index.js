@@ -476,7 +476,7 @@ async function ask(req, env) {
     max_tokens: 220,
     temperature: 0.2,
   });
-  return json({ answer: String(out.response || "").trim(), bills: top.map(({ b, s }) => ({ id: b.id, score: Math.round(s * 100) / 100 })) });
+  return json({ answer: String(out.response || "").trim(), model: MODEL, bills: top.map(({ b, s }) => ({ id: b.id, score: Math.round(s * 100) / 100 })) });
 }
 
 /* ---------- router ---------- */
