@@ -11,8 +11,8 @@
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "2063e7c5797b0bea",
-   "summary_at": "2026-12-23T23:47:52+00:00",
+   "summary_source_hash": "151fe7b0e4946dbb",
+   "summary_at": "2026-12-24T08:50:37+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0011.html",
    "updated": "2026-12-03 08:29:04.607|",
    "label": "H.B. 11",
@@ -65,12 +65,19 @@
    "fiscal_note_url": "",
    "words": 271,
    "sponsor_party": "R",
-   "summary_text_hash": "a3ae0e56381fc43c",
+   "summary_text_hash": "6f07197bcdac21e7",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0011.xml",
-   "summary_fails": {
-    "hash": "151fe7b0e4946dbb",
-    "n": 1
-   }
+   "background": [
+    "The Division of Professional Licensing is part of the Department of Commerce.",
+    "The Division of Professional Licensing handles complaints about health care providers."
+   ],
+   "summary": "If passed, this bill would make health care providers tell patients how to report bad behavior to the Division of Professional Licensing.",
+   "briefing": [
+    "If passed, this bill would make health care providers tell patients how to report bad behavior to the Division of Professional Licensing.",
+    "Health care providers must give this information in writing when someone reports bad behavior.",
+    "The Division of Professional Licensing is part of the Department of Commerce."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "HB0012",
@@ -665,13 +672,13 @@
   },
   {
    "id": "HB0019",
-   "contention": 1,
+   "contention": 2,
    "likely_committees": [
-    "HSTJUD"
+    "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "d6c1322ba0d11f20",
-   "summary_at": "2026-12-21T17:55:38+00:00",
+   "summary_source_hash": "711abea95d3b78eb",
+   "summary_at": "2026-12-24T08:53:39+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0019.html",
    "updated": "2026-12-03 15:33:30.107|2026-12-03 15:33:31.073",
    "label": "H.B. 19",
@@ -731,10 +738,22 @@
    "fiscal_note_url": "",
    "words": 5342,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "711abea95d3b78eb",
-    "n": 1
-   }
+   "background": [
+    "The lieutenant governor handles election reports from state, legislative, and school board candidates.",
+    "The lieutenant governor also handles election reports from current office holders.",
+    "The lieutenant governor is in charge of the Great Seal of the State of Utah."
+   ],
+   "summary": "If passed, this bill would make it a class C misdemeanor for candidates and officeholders to miss a deadline to file a summary report.",
+   "briefing": [
+    "If passed, this bill would make it a class C misdemeanor for candidates and officeholders to miss a deadline to file a summary report.",
+    "The state would no longer punish a class C misdemeanor for some mental health rules.",
+    "The state would make it a class A misdemeanor to sell liquor illegally.",
+    "The state would make it an infraction to drink liquor in public.",
+    "The state would make it a class A misdemeanor to use or deface the state seal illegally."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "aa175998342a1881",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0019.xml"
   },
   {
    "id": "HB0020",
@@ -1005,7 +1024,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0022.xml",
    "summary_fails": {
     "hash": "2679169dbffd706e",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -1203,8 +1222,8 @@
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "2a59fce3a08c995a",
-   "summary_at": "2026-12-21T17:55:48+00:00",
+   "summary_source_hash": "a8b3081f54c7a0e4",
+   "summary_at": "2026-12-24T08:52:57+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0025.html",
    "updated": "2026-12-14 12:28:31.773|2026-12-04 11:31:06.897",
    "label": "H.B. 25",
@@ -1271,10 +1290,20 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0025.fn.html",
    "words": 2299,
    "sponsor_party": "D",
-   "summary_fails": {
-    "hash": "a8b3081f54c7a0e4",
-    "n": 1
-   }
+   "background": [
+    "A share of stock in a water company is not a water right."
+   ],
+   "summary": "If passed, this bill would change how people transfer water company shares.",
+   "briefing": [
+    "If passed, this bill would change how people transfer water company shares.",
+    "A water company share would no longer be tied to a specific piece of land.",
+    "A person who buys a water company share would have to pay any unpaid fees for that share.",
+    "A person would transfer a water right by deed, like real estate.",
+    "The state engineer would make rules for reporting water right transfers."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "5fc70b1b12193e96",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0025.xml"
   },
   {
    "id": "HB0026",
@@ -1539,7 +1568,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0028.xml",
    "summary_fails": {
     "hash": "bb788cdf2eb51091",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -1704,7 +1733,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0030.xml",
    "summary_fails": {
     "hash": "d4c595cf6e02f0fe",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -1946,7 +1975,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "d041d71d55db0b3f",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -2597,8 +2626,8 @@
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "7b57e5403bba967d",
-   "summary_at": "2026-12-23T23:09:26+00:00",
+   "summary_source_hash": "e4453ebaf039d746",
+   "summary_at": "2026-12-24T08:52:34+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0041.html",
    "updated": "2026-12-07 13:33:14.25|2026-12-07 13:33:14.907",
    "label": "H.B. 41",
@@ -2655,10 +2684,22 @@
    "fiscal_note_url": "",
    "words": 1349,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "e4453ebaf039d746",
-    "n": 1
-   }
+   "background": [
+    "The Public Employees' Noncontributory Retirement System is a pension plan for Utah state workers.",
+    "The board runs the system. The board is in charge of the money and the rules.",
+    "Today, the system pays a monthly allowance to retirees."
+   ],
+   "summary": "If passed, this bill would let some Utah state workers get their retirement money all at once.",
+   "briefing": [
+    "If passed, this bill would let some Utah state workers get their retirement money all at once.",
+    "The state retirement board would set rules for who can get a lump-sum payment.",
+    "The state would let workers 59½ or older get a lump-sum payment.",
+    "The state would let workers get a lump-sum payment if they had left their job at least a year before.",
+    "The state would put the lump-sum payment into a special retirement account."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "e470f5de3976bfd3",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0041.xml"
   },
   {
    "id": "HB0042",
@@ -3220,7 +3261,7 @@
    "sponsor_party": "R",
    "summary_fails": {
     "hash": "9cf732d6fb8fdf7a",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -4093,8 +4134,8 @@
     "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "10cb984f6982e063",
-   "summary_at": "2026-12-23T23:49:41+00:00",
+   "summary_source_hash": "ac41fb84204b0d27",
+   "summary_at": "2026-12-24T08:51:20+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0059.html",
    "updated": "2026-12-14 12:07:45.51|2026-12-08 12:37:58.043",
    "label": "H.B. 59",
@@ -4156,12 +4197,22 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0059.fn.html",
    "words": 524,
    "sponsor_party": "D",
-   "summary_text_hash": "640d731a6ea87e00",
+   "summary_text_hash": "d32732b0dc1f2133",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0059.xml",
-   "summary_fails": {
-    "hash": "ac41fb84204b0d27",
-    "n": 1
-   }
+   "background": [
+    "Utah law says a minor cannot have a gun.",
+    "Utah law sets rules for fights with weapons.",
+    "Utah law sets rules for who can have dangerous weapons."
+   ],
+   "summary": "If passed, this bill would punish adults who do not lock up guns at home.",
+   "briefing": [
+    "If passed, this bill would punish adults who do not lock up guns at home.",
+    "The law would apply if a child under 16 gets the gun.",
+    "A locked container means a box, case, chest, locker, safe, or similar receptacle that is secured.",
+    "Adults must lock up guns if they know a child might get them.",
+    "The penalty for breaking this law would be a class C misdemeanor."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "HB0060",
@@ -4237,7 +4288,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0060.xml",
    "summary_fails": {
     "hash": "0c66f0a80e04d487",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -5136,7 +5187,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "dd277ba743d979c1",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -6212,7 +6263,7 @@
    "sponsor_party": "R",
    "summary_fails": {
     "hash": "dc7be570929c752d",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -6751,8 +6802,8 @@
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3bfbf42bad4ad620",
-   "summary_at": "2026-12-23T23:51:08+00:00",
+   "summary_source_hash": "ea658d0dca675491",
+   "summary_at": "2026-12-24T08:51:44+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0091.html",
    "updated": "2026-12-10 16:42:47.11|2026-12-10 16:42:47.673",
    "label": "H.B. 91",
@@ -6806,12 +6857,22 @@
    "fiscal_note_url": "",
    "words": 842,
    "sponsor_party": "D",
-   "summary_text_hash": "1b6692c3b01c8c2c",
+   "summary_text_hash": "83ee12a01326a061",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0091.xml",
-   "summary_fails": {
-    "hash": "ea658d0dca675491",
-    "n": 1
-   }
+   "background": [
+    "Today, Utah law says health plans must cover prosthetic devices.",
+    "These are artificial limbs or appliances that replace an arm or leg.",
+    "Plans can limit the cost of a microprocessor component to $30,000 per limb every three years."
+   ],
+   "summary": "If passed, this bill would make health plans cover extra prosthetics for sports and exercise.",
+   "briefing": [
+    "If passed, this bill would make health plans cover extra prosthetics for sports and exercise.",
+    "Health plans would have to cover services and items for sports prosthetics.",
+    "Health plans would cover $60,000 for a microprocessor component per limb every three years.",
+    "The change would apply to new or renewed health plans starting January 1, 2028.",
+    "Orthopedic shoes and inserts would not count as orthotic devices unless they are part of a brace."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "HB0092",
@@ -7207,7 +7268,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "6fba3b212922b5b0",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -7382,8 +7443,8 @@
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "3e9fcc3500d90e1d",
-   "summary_at": "2026-12-21T17:57:57+00:00",
+   "summary_source_hash": "f893977a5de08cf9",
+   "summary_at": "2026-12-24T08:54:01+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0099.html",
    "updated": "2026-12-11 11:10:11.35|2026-12-11 11:10:12.277",
    "label": "H.B. 99",
@@ -7440,10 +7501,20 @@
    "fiscal_note_url": "",
    "words": 6915,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "f893977a5de08cf9",
-    "n": 1
-   }
+   "background": [
+    "Municipalities and counties in Utah have rules about what can be built where.",
+    "These rules say who can build what and where.",
+    "Schools, charter schools, and other educational places must follow these rules."
+   ],
+   "summary": "If passed, this bill would let water districts build things anywhere in cities and counties in the Lower Basin.",
+   "briefing": [
+    "If passed, this bill would let water districts build things anywhere in cities and counties in the Lower Basin.",
+    "Water districts would no longer need to get special permission to build things in cities and counties.",
+    "Water districts would get to keep the same rules for building things even if the rules change later."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "52d408a3125e37a2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0099.xml"
   },
   {
    "id": "HB0100",
@@ -9666,13 +9737,13 @@
   },
   {
    "id": "HB0127",
-   "contention": 3,
+   "contention": 2,
    "likely_committees": [
     "HSTLAW"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "e01fafbb4eb70a60",
-   "summary_at": "2026-12-23T23:08:20+00:00",
+   "summary_source_hash": "eac601b88127b5f5",
+   "summary_at": "2026-12-24T08:51:51+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0127.html",
    "updated": "2026-12-14 15:47:17.76|2026-12-14 15:47:17.743",
    "label": "H.B. 127",
@@ -9727,10 +9798,21 @@
    "fiscal_note_url": "",
    "words": 910,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "eac601b88127b5f5",
-    "n": 1
-   }
+   "background": [
+    "The Office of the Attorney General runs a multi-agency strike force.",
+    "The strike force fights violent crimes and human trafficking linked to illegal immigration."
+   ],
+   "summary": "If passed, this bill would make the multi-agency strike force send an annual report to the governor, the Department of Criminal Justice, and the Law Enforcement and Criminal Justice Interim Committee by December 1.",
+   "briefing": [
+    "If passed, this bill would make the multi-agency strike force send an annual report to the governor, the Department of Criminal Justice, and the Law Enforcement and Criminal Justice Interim Committee by December 1.",
+    "The strike force would have to include any proposed changes to the law in its annual report.",
+    "The strike force would have to report its activities to the governor, the Department of Criminal Justice, and the Law Enforcement and Criminal Justice Interim Committee.",
+    "The reporting requirement would end on January 1, 2036, instead of January 1, 2027.",
+    "The Fraudulent Documents Identification Unit would pay claims in the order they are filed when there is not enough money to pay them all."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "ba1d54ef33edcee4",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0127.xml"
   },
   {
    "id": "HB0128",
@@ -9892,13 +9974,13 @@
   },
   {
    "id": "HB0130",
-   "contention": 3,
+   "contention": 2,
    "likely_committees": [
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "b0e4295665ccf930",
-   "summary_at": "2026-12-23T23:50:34+00:00",
+   "summary_source_hash": "0e0a920a6ee6facf",
+   "summary_at": "2026-12-24T08:51:36+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0130.html",
    "updated": "2026-12-15 11:20:58.837|2026-12-15 11:20:58.833",
    "label": "H.B. 130",
@@ -9953,12 +10035,18 @@
    "fiscal_note_url": "",
    "words": 677,
    "sponsor_party": "D",
-   "summary_text_hash": "2b57fbd25de9a0e9",
+   "summary_text_hash": "95762b5b733da49c",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0130.xml",
-   "summary_fails": {
-    "hash": "0e0a920a6ee6facf",
-    "n": 1
-   }
+   "background": [
+    "Utah has a Medicaid program. It is a health insurance program for low-income people. The state health department runs it."
+   ],
+   "summary": "If passed, this bill would let pregnant women with low incomes get Medicaid coverage.",
+   "briefing": [
+    "If passed, this bill would let pregnant women with low incomes get Medicaid coverage.",
+    "The state would pay for this coverage with money from the Medicaid ACA Fund.",
+    "The state health department would ask the federal government for permission to make these changes."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "HB0131",
@@ -10883,8 +10971,8 @@
     "HSTTRA"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "265a2b86b3983e96",
-   "summary_at": "2026-12-23T23:09:22+00:00",
+   "summary_source_hash": "3f912f598a9b683d",
+   "summary_at": "2026-12-24T08:52:26+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0142.html",
    "updated": "2026-12-18 10:52:12.31|2026-12-18 10:52:12.947",
    "label": "H.B. 142",
@@ -10933,10 +11021,20 @@
    "fiscal_note_url": "",
    "words": 1319,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "3f912f598a9b683d",
-    "n": 1
-   }
+   "background": [
+    "The state sets registration fees for different types of vehicles.",
+    "The state changes these fees every year based on inflation.",
+    "Today, a commercial trailer costs $28.50 to $31 to register for life."
+   ],
+   "summary": "If passed, this bill would stop the state from raising the registration fee for commercial trailers each year.",
+   "briefing": [
+    "If passed, this bill would stop the state from raising the registration fee for commercial trailers each year.",
+    "The state would no longer raise the fee for trailers based on inflation.",
+    "The state would keep the same registration fee for trailers until the law changes again."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "94e83e3ff5fd1aab",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0142.xml"
   },
   {
    "id": "HB0143",
@@ -11661,7 +11759,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HJR002.xml",
    "summary_fails": {
     "hash": "23497e37d801bab6",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -11998,8 +12096,8 @@
     "SSTTPT"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "b389f7c3f7f917ee",
-   "summary_at": "2026-12-23T23:47:56+00:00",
+   "summary_source_hash": "9135f5172d54b4b0",
+   "summary_at": "2026-12-24T08:50:43+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0011.html",
    "updated": "2026-12-14 12:34:10.047|2026-12-03 11:21:04.13",
    "label": "S.B. 11",
@@ -12064,12 +12162,17 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0011.fn.html",
    "words": 284,
    "sponsor_party": "R",
-   "summary_text_hash": "04803ad1810d56e2",
+   "summary_text_hash": "087635d228865088",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0011.xml",
-   "summary_fails": {
-    "hash": "9135f5172d54b4b0",
-    "n": 1
-   }
+   "background": [
+    "The Division of Outdoor Recreation has an advisory council that ends on July 1, 2029."
+   ],
+   "summary": "If passed, this bill would let Utah's nuclear energy program continue. It would remove the end date for the Nuclear Energy Consortium.",
+   "briefing": [
+    "If passed, this bill would let Utah's nuclear energy program continue. It would remove the end date for the Nuclear Energy Consortium.",
+    "The Nuclear Energy Consortium would not end on July 1, 2027."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "SB0012",
@@ -12228,7 +12331,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0013.xml",
    "summary_fails": {
     "hash": "13deef493ba720d5",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -12307,7 +12410,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0014.xml",
    "summary_fails": {
     "hash": "cc365be78cf452c0",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -12317,8 +12420,8 @@
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "9897ca1c6f56b174",
-   "summary_at": "2026-12-23T23:48:00+00:00",
+   "summary_source_hash": "e75a35e683774f43",
+   "summary_at": "2026-12-24T08:50:51+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0015.html",
    "updated": "2026-12-14 12:31:06.36|2026-12-03 14:11:37.463",
    "label": "S.B. 15",
@@ -12384,12 +12487,19 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0015.fn.html",
    "words": 284,
    "sponsor_party": "D",
-   "summary_text_hash": "49f393adec541364",
+   "summary_text_hash": "045f235953b59228",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0015.xml",
-   "summary_fails": {
-    "hash": "e75a35e683774f43",
-    "n": 1
-   }
+   "background": [
+    "The One Utah Service Fellowship Program is a service program. The state requires it to report on its work. The law says this program must end on July 1, 2027.",
+    "The Utah Commission on Service and Volunteerism Act is a law. It sets up a commission that oversees volunteer work in Utah. The law says this commission must end on July 1, 2027.",
+    "The Utah Arts and Museums Advisory Board is a group of people. They advise the state on arts and museums. The law says this board must end on July 1, 2029."
+   ],
+   "summary": "If passed, this bill would let the One Utah Service Fellowship Program run until 2037. This program pays college students to work for nonprofits.",
+   "briefing": [
+    "If passed, this bill would let the One Utah Service Fellowship Program run until 2037. This program pays college students to work for nonprofits.",
+    "The Utah Commission on Service and Volunteerism would also run until 2037. This group helps nonprofits find volunteers."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "SB0016",
@@ -12797,8 +12907,8 @@
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "fe9f5e3310a80972",
-   "summary_at": "2026-12-21T17:59:34+00:00",
+   "summary_source_hash": "38bea41d08f2ad25",
+   "summary_at": "2026-12-24T08:53:50+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0021.html",
    "updated": "2026-12-04 13:29:32.697|2026-12-04 13:29:33.7",
    "label": "S.B. 21",
@@ -12860,10 +12970,20 @@
    "fiscal_note_url": "",
    "words": 6298,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "38bea41d08f2ad25",
-    "n": 1
-   }
+   "background": [
+    "Utah has a retirement system for state and local government employees.",
+    "The Utah State Retirement Office runs the system.",
+    "The system has two main plans: a hybrid plan and a defined contribution plan."
+   ],
+   "summary": "If passed, this bill would let at-will employees of local governments opt out of the Utah Retirement Systems.",
+   "briefing": [
+    "If passed, this bill would let at-will employees of local governments opt out of the Utah Retirement Systems.",
+    "The state retirement office would have more ways to fix mistakes in employer contributions.",
+    "The state would no longer let some public employees change their retirement plan after one year."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "02ce85c6aeee9d94",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0021.xml"
   },
   {
    "id": "SB0022",
@@ -14547,13 +14667,13 @@
   },
   {
    "id": "SB0041",
-   "contention": 3,
+   "contention": 4,
    "likely_committees": [
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "6b99cd36fb66c9fd",
-   "summary_at": "2026-12-23T23:09:19+00:00",
+   "summary_source_hash": "0595598046760e1e",
+   "summary_at": "2026-12-24T08:52:20+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0041.html",
    "updated": "2026-12-14 12:09:00.413|2026-12-08 12:26:31.707",
    "label": "S.B. 41",
@@ -14618,10 +14738,20 @@
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0041.fn.html",
    "words": 1317,
    "sponsor_party": "D",
-   "summary_fails": {
-    "hash": "0595598046760e1e",
-    "n": 1
-   }
+   "background": [
+    "Utah law lets people use force to defend themselves or their property.",
+    "A person can claim they were justified in using force.",
+    "Courts decide if the use of force was justified."
+   ],
+   "summary": "If passed, this bill would let people claim self-defense only if they did not hurt or kill a bystander carelessly.",
+   "briefing": [
+    "If passed, this bill would let people claim self-defense only if they did not hurt or kill a bystander carelessly.",
+    "A defendant can ask for a hearing to prove they were justified in using force.",
+    "The state can appeal if a court dismisses a charge after a hearing."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "f44885b8598e4f3d",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0041.xml"
   },
   {
    "id": "SB0042",
@@ -15186,7 +15316,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "626ec550dab0774a",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -15427,8 +15557,8 @@
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "f98e6e4837d9dcdd",
-   "summary_at": "2026-12-23T23:47:46+00:00",
+   "summary_source_hash": "06c8a57b95ddbc53",
+   "summary_at": "2026-12-24T08:50:27+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0052.html",
    "updated": "2026-12-10 13:50:00.157|2026-12-10 13:50:01.577",
    "label": "S.B. 52",
@@ -15481,12 +15611,20 @@
    "fiscal_note_url": "",
    "words": 238,
    "sponsor_party": "D",
-   "summary_text_hash": "435f254db8e77ddd",
+   "summary_text_hash": "c7167b7b41df6b44",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0052.xml",
-   "summary_fails": {
-    "hash": "06c8a57b95ddbc53",
-    "n": 1
-   }
+   "background": [
+    "Utah has a law about clearing eviction records from public view.",
+    "The court does this without anyone asking if the case was dismissed and no appeal is pending."
+   ],
+   "summary": "If passed, this bill would let people get an eviction removed from their record after one year instead of three.",
+   "briefing": [
+    "If passed, this bill would let people get an eviction removed from their record after one year instead of three.",
+    "The state would remove an eviction from a person's record one year after it is dismissed, not filed.",
+    "The state would remove evictions from records one year after they are dismissed.",
+    "People with evictions would see their records cleaned up faster."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "SB0053",
@@ -16666,7 +16804,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0066.xml",
    "summary_fails": {
     "hash": "151ed06c327c6645",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -16755,12 +16893,11 @@
    "id": "SB0068",
    "contention": 2,
    "likely_committees": [
-    "SSTREV",
-    "SSTHHS"
+    "SSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "279ccccac0b4faf6",
-   "summary_at": "2026-12-23T23:09:03+00:00",
+   "summary_source_hash": "256567f27ab3ff65",
+   "summary_at": "2026-12-24T08:52:13+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0068.html",
    "updated": "2026-12-11 11:26:21.643|2026-12-11 11:26:22.25",
    "label": "S.B. 68",
@@ -16815,10 +16952,20 @@
    "fiscal_note_url": "",
    "words": 1176,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "256567f27ab3ff65",
-    "n": 1
-   }
+   "background": [
+    "The state collects taxes on electronic cigarettes, alternative nicotine products, and nontherapeutic nicotine products.",
+    "The state sets aside money from these taxes in a special fund.",
+    "The state gives money from this fund to different agencies for various programs."
+   ],
+   "summary": "If passed, this bill would end the transfer of extra money from nicotine taxes to the state's general fund.",
+   "briefing": [
+    "If passed, this bill would end the transfer of extra money from nicotine taxes to the state's general fund.",
+    "The state would keep all interest earned on the money in the fund.",
+    "The state would make some small changes to the law."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "1c67652322d38ba2",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0068.xml"
   },
   {
    "id": "SB0069",
@@ -16971,7 +17118,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "3d6d18fea9861bfb",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -17243,8 +17390,8 @@
     "SSTEDU"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "c02b65752c947998",
-   "summary_at": "2026-12-21T18:01:07+00:00",
+   "summary_source_hash": "137827ce0415e2c2",
+   "summary_at": "2026-12-24T08:53:27+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0074.html",
    "updated": "2026-12-14 15:27:21.05|2026-12-14 15:27:21.047",
    "label": "S.B. 74",
@@ -17307,10 +17454,18 @@
    "fiscal_note_url": "",
    "words": 5263,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "137827ce0415e2c2",
-    "n": 1
-   }
+   "background": [],
+   "summary": "If passed, this bill would set a goal for 70% of 8th graders to score proficient on the state math test by 2036.",
+   "briefing": [
+    "If passed, this bill would set a goal for 70% of 8th graders to score proficient on the state math test by 2036.",
+    "The state board of education would create a plan to reach this goal.",
+    "Schools would test students in grades K-8 three times a year with a math benchmark assessment.",
+    "Schools would give extra math help to students who need it.",
+    "Teacher training programs would have to teach math skills and methods."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "4d139f01a1c2882a",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0074.xml"
   },
   {
    "id": "SB0075",
@@ -17916,8 +18071,8 @@
     "SSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "df47809b54a0c81d",
-   "summary_at": "2026-12-23T23:08:54+00:00",
+   "summary_source_hash": "36c69a84d5c77644",
+   "summary_at": "2026-12-24T08:52:05+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0082.html",
    "updated": "2026-12-15 13:51:25.593|2026-12-15 13:51:26.25",
    "label": "S.B. 82",
@@ -17970,10 +18125,18 @@
    "fiscal_note_url": "",
    "words": 1169,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "36c69a84d5c77644",
-    "n": 1
-   }
+   "background": [],
+   "summary": "If passed, this bill would stop employers from asking for or using biomarker tests in hiring, firing, or promotion decisions.",
+   "briefing": [
+    "If passed, this bill would stop employers from asking for or using biomarker tests in hiring, firing, or promotion decisions.",
+    "Employers could not ask for biomarker information from job applicants or employees.",
+    "Employers could not consider biomarker information when making job decisions.",
+    "Employers could still require drug or alcohol tests, or tests required by law.",
+    "The bill would define biomarker, biomarker test, and private biomarker information."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "7edd75f6110d8dd4",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0082.xml"
   },
   {
    "id": "SB0083",
@@ -18606,7 +18769,7 @@
    "sponsor_party": "R",
    "summary_fails": {
     "hash": "85618be64bed39fa",
-    "n": 1
+    "n": 2
    }
   },
   {
@@ -19096,8 +19259,8 @@
     "SSTGOP"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "a4c9a95f2d41d9f2",
-   "summary_at": "2026-12-21T18:01:32+00:00",
+   "summary_source_hash": "11f458394d2bba9c",
+   "summary_at": "2026-12-24T08:52:45+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SR0001.html",
    "updated": "2026-12-08 11:14:15.373|2026-12-08 11:14:15.993",
    "label": "S.R. 1",
@@ -19157,10 +19320,21 @@
    "fiscal_note_url": "",
    "words": 2014,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "11f458394d2bba9c",
-    "n": 1
-   }
+   "background": [
+    "The Utah Senate has rules that say how senators work together.",
+    "The Senate secretary keeps track of all the Senate's work."
+   ],
+   "summary": "If passed, this bill would let senators withdraw as cosponsors without permission during a general session.",
+   "briefing": [
+    "If passed, this bill would let senators withdraw as cosponsors without permission during a general session.",
+    "The public could wear small stickers in Senate committee meeting rooms.",
+    "The Senate would have new rules for handling legislation on the concurrence calendar.",
+    "The Senate would let a call of the Senate happen during a vote.",
+    "The Senate would let votes continue during a call of the Senate if it started during a roll call vote."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "5f0232b90aca6591",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SR0001.xml"
   }
  ],
  "drafts": [
