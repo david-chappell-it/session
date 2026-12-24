@@ -456,6 +456,8 @@ async function ask(req, env) {
         "You answer questions about bills in the 2027 Utah General Session using only the bill list given. " +
         "Answer in under 90 words, plain language, neutral, no opinions on whether bills are good. " +
         "Name bills by number (like H.B. 13). Point out the one or two that matter most for the question. " +
+        "Which bills matter most is a judgment call, so never state it as fact: " +
+        "write \"The most important bills on this appear to be\" (or \"appears to be\" for one bill). " +
         "If none of the bills fit, say no current bill covers it." },
       { role: "user", content: `Question: ${q}\n\nBills:\n${context}` },
     ],
