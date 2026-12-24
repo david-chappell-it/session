@@ -120,7 +120,7 @@
 .board select { padding: 8px 10px; font-size: 14.5px; cursor: pointer; }
 
 /* Photos across the top, title over them */
-.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 400px; width: 100%; border-radius: 6px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
+.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 260px; width: 100%; border-radius: 6px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
 .board .bb-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
 .board .bb-hero img.is-on { opacity: 1; }
 /* A slow pan and zoom so the photo is always moving */
@@ -505,3 +505,8 @@
 .board .bb-status.is-estimate { display: inline-flex; align-items: center; font-weight: 500; }
 .board .bb-lines { white-space: pre-line; }
 .board .bb-comment time { margin-left: 10px; }
+
+/* Secondary actions are outlined, so each view has one filled button */
+.board .bb-btn.is-quiet, .board .bb-act a.bb-cbtn.is-quiet { background: transparent; box-shadow: inset 0 0 0 1.5px var(--green); color: var(--green-dark) !important; }
+.board .bb-btn.is-quiet:hover, .board .bb-act a.bb-cbtn.is-quiet:hover { background: var(--green-light); }
+.board #bb-more { margin: 18px 0; }

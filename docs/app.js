@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "66";
+  const VERSION = "67";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -295,8 +295,8 @@
     const act = make("div", "bb-act");
     const phone = p.phone || (p.chamber && MAIN_LINE[p.chamber]) || "";
     const digits = phone.replace(/[^\d+]/g, "");
-    if (p.phone && p.can_text) act.append(link("Text", `sms:${digits}`, "bb-cbtn"));
-    if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn"));
+    if (p.phone && p.can_text) act.append(link("Text", `sms:${digits}`, "bb-cbtn is-quiet"));
+    if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn is-quiet"));
     if (phone) act.append(link("Call", `tel:${digits}`, "bb-cbtn"));
     if (p.url) act.append(link("Contact page", p.url, "bb-cbtn", true));
     if (phone) act.append(make("span", "bb-phone", p.phone ? phone : `${phone} (${chamberWord(p.chamber)} main line)`));
@@ -1213,6 +1213,33 @@
     let bills = [];
     let drafts = [];
     let aiRank = null; // { q, ids } from the last AI search
+    const PAGE = 25;
+    let limit = PAGE;
+    let matched = []; // numbered bills that pass the search and filters
+    let order = []; // every id in list order, shown or not
+    const URL_KEYS = { q: "filter", status: "f-status", com: "f-com", party: "f-party", sort: "f-sort" };
+
+    // Search and filters live in the address bar, so a view can be shared or reloaded
+    function saveView() {
+      const u = new URL(location.href);
+      Object.entries(URL_KEYS).forEach(([k, id]) => {
+        const v = $(id).value.trim();
+        if (v && !(k === "sort" && v === "number")) u.searchParams.set(k, v);
+        else u.searchParams.delete(k);
+      });
+      history.replaceState(history.state, "", u);
+    }
+
+    function readView() {
+      const params = new URLSearchParams(location.search);
+      Object.entries(URL_KEYS).forEach(([k, id]) => {
+        const v = params.get(k);
+        if (v === null) return;
+        const field = $(id);
+        if (field.options && ![...field.options].some((o) => o.value === v)) return;
+        field.value = v;
+      });
+    }
 
     function panel(bill) {
       const p = make("div", "bb-body");
@@ -1315,8 +1342,8 @@
         return matchesCommittee(b, fCom);
       });
 
-      const order = new Map(bills.map((b, i) => [b.id, i]));
-      const by = (a, b) => sorters[sort](a, b) || order.get(a.id) - order.get(b.id);
+      const number = new Map(bills.map((b, i) => [b.id, i]));
+      const by = (a, b) => sorters[sort](a, b) || number.get(a.id) - number.get(b.id);
       if (q) {
         const ai = aiRank && aiRank.q === q ? new Map(aiRank.ids.map((id, i) => [id, aiRank.ids.length - i])) : null;
         shown = shown
@@ -1333,7 +1360,9 @@
         (!fParty || d.sponsor_party === fParty) && (!q || keywordScore(d, q) > 0 || found.includes(d.id)));
       early.sort((x, y) => found.includes(y.id) - found.includes(x.id));
       const opened = [...list.querySelectorAll('.bb-toggle[aria-expanded="true"]')].map((t) => t.closest("li").id);
-      list.replaceChildren(...shown.map((b) => {
+      matched = shown;
+      order = [...shown, ...early].map((x) => x.id);
+      list.replaceChildren(...shown.slice(0, limit).map((b) => {
         const li = card(b);
         const com = committees.find((c) => c.id === fCom);
         const pill = com && estimatePill(b, com);
@@ -1343,7 +1372,8 @@
           row.append(pill);
         }
         return li;
-      }), ...early.map(draftCard));
+      }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
+      $("bb-more").hidden = order.length <= limit;
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
       $("sort-note").hidden = !unranked;
@@ -1355,6 +1385,7 @@
         hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join("\n");
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
+      saveView();
     }
 
     function fillFilters() {
@@ -1367,14 +1398,18 @@
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
-      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", render));
+      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
     }
 
     // Opens a bill from a search result, clearing the filters if they're hiding it.
     function openBill(id) {
-      if (!$(`bill-${id}`)) {
+      if (!order.includes(id)) {
         ["filter", "f-status", "f-com", "f-party"].forEach((f) => { $(f).value = ""; });
         $("f-sort").value = "number";
+        render();
+      }
+      if (order.indexOf(id) >= limit) {
+        limit = order.indexOf(id) + 1;
         render();
       }
       const li = $(`bill-${id}`);
@@ -1474,8 +1509,7 @@
 
     // The top matches in the list, for searches that don't get a written answer.
     function topHits() {
-      const ids = [...list.querySelectorAll("li.bb-bill:not(.is-draft)")].map((li) => li.id.slice(5));
-      return hitList(ids.slice(0, 5).map((id) => bills.find((b) => b.id === id)), ids.length);
+      return hitList(matched.slice(0, 5), matched.length);
     }
 
     // The drawer that hangs off the search bar. Bill pages flip while we read,
@@ -1506,6 +1540,7 @@
     $("filter").addEventListener("input", () => {
       clearTimeout(typing);
       typing = setTimeout(() => {
+        limit = PAGE;
         if (!$("filter").value.trim()) { aiRank = null; showAnswer(""); }
         render();
       }, 150);
@@ -1513,6 +1548,7 @@
     $("bb-search").addEventListener("submit", async (e) => {
       e.preventDefault();
       const q = $("filter").value.trim();
+      limit = PAGE;
       render();
       if (!cfg.api || q.split(/\s+/).length < 2) return showAnswer("", false, q ? [topHits(), draftNote(matchDrafts(q))] : []);
       showAnswer("Reading the bills\u2026", true);
@@ -1533,17 +1569,15 @@
     load((data) => {
       bills = data.bills;
       fillFilters();
+      readView();
+      $("bb-more").addEventListener("click", () => { limit += PAGE; render(); });
       comingUp();
       drafts = data.drafts || [];
       initYou(render);
       render();
       if (cfg.api) api("/api/tallies").then((t) => { tallies = t; talliesLoaded = true; render(); }).catch(() => {});
       const want = decodeURIComponent(location.hash.slice(1));
-      const target = want && document.getElementById(`bill-${want}`);
-      if (target) {
-        target.querySelector(".bb-toggle").click();
-        target.scrollIntoView({ block: "start" });
-      }
+      if (want) openBill(want);
     }, status);
   }
 
