@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "73";
+  const VERSION = "74";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -193,6 +193,41 @@
     return hits.length === 1 ? hits[0] : null;
   }
 
+  // Legislators are shown by last name. Two in the same chamber with the same one keep an initial.
+  function surname(full) {
+    const w = full.trim().split(/\s+/);
+    const particle = w.length > 2 && /^(van|von|de|del|la|st\.?)$/i.test(w[w.length - 2]);
+    return w.slice(particle ? -2 : -1).join(" ");
+  }
+  function shortName(p) {
+    if (!p.chamber) return p.name; // the governor
+    const last = surname(p.name);
+    const twin = people.some((o) => o.chamber === p.chamber && o.name !== p.name && surname(o.name) === last);
+    return twin ? `${p.name[0]}. ${last}` : last;
+  }
+  // "Sen. Weiler, Todd" -> "Sen. Weiler"
+  function shortSponsor(text, id) {
+    const m = /^(Rep|Sen)\. ([^,]+),/.exec(text || "");
+    if (!m) return text;
+    const p = memberFor(text, id);
+    return `${m[1]}. ${p ? shortName(p) : m[2]}`;
+  }
+
+  // What hovering a district number says: roughly where it is
+  function districtPlace(chamber, n) {
+    const name = `${chamber === "S" ? "Senate" : "House"} District ${n}`;
+    const p = people.find((x) => x.chamber === chamber && String(x.district) === String(n) && x.counties);
+    if (!p) return `${name}: area not listed yet`;
+    const list = p.counties.split(",").map((c) => c.trim()).filter(Boolean);
+    return `${name}: ${list.length > 1 ? `parts of ${list.join(", ")} counties` : `in ${list[0]} County`}`;
+  }
+  // A district number with that hover note
+  function districtTag(cls, text, chamber, n) {
+    const tag = make("span", `${cls} bb-hasplace`, text);
+    tag.title = districtPlace(chamber, n);
+    return tag;
+  }
+
   /* ---------- faces on each bill ---------- */
 
   // Chief sponsor on top, the other chamber's floor sponsor below.
@@ -212,7 +247,7 @@
     const frame = make("span", "bb-mug-pic");
     // "Sen. Escamilla, Luz" -> "Escamilla"
     const last = (text || "").replace(/^(Rep|Sen)\.\s+/, "").split(",")[0].trim();
-    const label = text ? `${role}: ${p ? p.name : text}` : `No ${chamberWord(chamber)} sponsor yet`;
+    const label = text ? `${role}: ${p ? shortName(p) : shortSponsor(text, id)}` : `No ${chamberWord(chamber)} sponsor yet`;
     fig.title = label;
     frame.setAttribute("role", "img");
     frame.setAttribute("aria-label", label);
@@ -244,20 +279,15 @@
 
   /* ---------- photos across the top ---------- */
 
-  // Shown in this order. "by" is the credit printed on the photo.
+  // Shown in a random order. "by" is the credit printed on the photo.
   const PHOTOS = [
     { src: "img/capitol-dome.jpg" },
     { src: "img/house-chamber.jpg" },
     { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Utah_State_Capitol_dome_interior.jpg/1280px-Utah_State_Capitol_dome_interior.jpg", by: "Curtis Fry, CC BY 2.0", at: "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol_dome_interior.jpg" },
-    { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg/1280px-Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg", by: "Don Ramey Logan, CC BY 4.0", at: "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg" },
     { src: "https://www.nagelphotography.com/img/s/v-10/p1262228203-6.jpg", by: "Nagel Photography", at: "https://www.nagelphotography.com/" },
     { src: "https://www.sltrib.com/resizer/v2/GRXTVS6NGZAP5AXIHXOITTW5OU.jpg?auth=1a720b230754ede4b89115521bf01c1f63b85fce5281cef670ad0eb95c2301e3&width=1024&quality=88", by: "The Salt Lake Tribune", at: "https://www.sltrib.com/news/politics/2025/03/05/beehive-development-agency-top/" },
-    { src: "https://ctfassets.ksldigital.com/0wjmk6wgfops/1anDQ79gNT1igYd4f4mT1j/a1dca1bfcf968c540f44152a0926bb2a/c8af8a8692_30550fab-d951-4690-bc95-45335aba9079.jpg?w=1280&h=800&fit=fill&f=center&q=80", by: "KSL", at: "https://www.ksl.com/" },
-    { src: "https://images.trvl-media.com/place/6068205/bffc6594-ec6f-4680-ba1a-40b63cc303bb.jpg", by: "Expedia", at: "https://www.expedia.com/" },
-    { src: "https://angiemcmonigal.com/wp-content/uploads/2022/06/Salt-Lake-City-2022-05021.jpg", by: "Angie McMonigal", at: "https://angiemcmonigal.com/" },
-    { src: "https://images.prismic.io/vcbo/ah24kweQX7-eWgBT_21400_00_N6.jpg?auto=format,compress&w=1400", by: "VCBO Architecture", at: "https://www.vcbo.com/projects/utah-north-capitol-building" },
+    { src: "https://images.trvl-media.com/place/6068205/bffc6594-ec6f-4680-ba1a-40b63cc303bb.jpg", by: "Expedia", at: "https://www.expedia.com/", pos: "center 85%" },
     { src: "https://images.squarespace-cdn.com/content/v1/5708611d1d07c0eea2025133/1651792050502-0I07HQ9QDAYEQOAYPOWX/State+Capitol+Building+2022-24.jpg?format=1500w", by: "Drew Armstrong", at: "http://www.drewarmstrong.com/utah-state-capitol-building-2022" },
-    { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkJGkKJ6W486DudgsVRfDsBcGCw2ftN_hpTdey4o6gYw&s=10" },
   ];
 
   // Fades to the next photo every 6 seconds. A photo that won't load is skipped.
@@ -266,14 +296,25 @@
     if (!box) return;
     const credit = $("bb-credit");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = -1, fails = 0;
+    // A new order on every visit
+    for (let n = PHOTOS.length - 1; n > 0; n--) {
+      const k = Math.floor(Math.random() * (n + 1));
+      [PHOTOS[n], PHOTOS[k]] = [PHOTOS[k], PHOTOS[n]];
+    }
+    let i = -1, fails = 0, shown = 0;
     function next() {
       i = (i + 1) % PHOTOS.length;
       const photo = PHOTOS[i];
       const img = new Image();
       img.alt = "";
-      img.onload = () => {
+      if (photo.pos) {
+        img.style.objectPosition = photo.pos; // which part shows when cropped
+        img.style.transformOrigin = "center 85%"; // so the slow zoom doesn't trim the bottom off again
+      }
+      const show = () => {
         fails = 0;
+        // Each photo keeps its own drift direction. Going by position made it jump when an old one was removed.
+        if (shown++ % 2) img.className = "is-back";
         box.append(img);
         requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add("is-on")));
         credit.hidden = !photo.by;
@@ -282,6 +323,8 @@
         while (box.children.length > 2) box.firstChild.remove();
         if (!still) setTimeout(next, 6000);
       };
+      // Decode first, so the fade doesn't stutter on a large photo
+      img.onload = () => img.decode().then(show, show);
       img.onerror = () => { if (++fails < PHOTOS.length) next(); };
       img.src = new URL(photo.src, here).href;
     }
@@ -298,7 +341,6 @@
     if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn is-quiet"));
     if (phone) act.append(link("Call", `tel:${digits}`, "bb-cbtn"));
     if (p.url) act.append(link("Contact page", p.url, "bb-cbtn", true));
-    if (phone) act.append(make("span", "bb-phone", p.phone ? phone : `${phone} (${chamberWord(p.chamber)} main line)`));
     return act;
   }
 
@@ -315,10 +357,10 @@
     }
     const who = make("div", "bb-who");
     if (role) who.append(make("span", "bb-role", role));
-    const nm = make("span", "bb-name", p.name);
+    const nm = make("span", "bb-name", shortName(p));
     if (p.party) {
       nm.append(" ", partyBadge(p.party));
-      if (p.district) nm.append(make("span", "bb-party", ` ${p.chamber === "S" ? "SD" : "HD"} ${p.district}`));
+      if (p.district) nm.append(" ", districtTag("bb-party", `${p.chamber === "S" ? "SD" : "HD"} ${p.district}`, p.chamber, p.district));
     }
     who.append(nm);
     const about = aboutBlock(p);
@@ -331,19 +373,45 @@
   const SOCIAL_BASE = { twitter: "https://x.com/", facebook: "https://facebook.com/", instagram: "https://instagram.com/", linkedin: "https://linkedin.com/in/" };
 
   // Profile details from the Legislature, folded away under the name.
+  const SHORT = [
+    [/Brigham Young University/gi, "BYU"], [/University of Utah/gi, "U of U"], [/Utah State University/gi, "USU"],
+    [/Utah Valley University/gi, "UVU"], [/Weber State University/gi, "Weber State"], [/Southern Utah University/gi, "SUU"],
+    [/Bachelor of Science/gi, "BS"], [/Bachelor of Arts/gi, "BA"], [/Master of Science/gi, "MS"], [/Master of Arts/gi, "MA"],
+    [/Master of Business Administration/gi, "MBA"], [/Master of Public Administration/gi, "MPA"], [/Juris Doctor(ate)?/gi, "JD"],
+    [/University/g, "Univ."], [/Appropriations Subcommittee/gi, "Budget"], [/Appropriations/gi, "Budget"],
+    [/ (Interim |Standing )?Committee\b/gi, ""], [/ and /g, " & "],
+  ];
+  const abbrev = (text) => SHORT.reduce((t, [from, to]) => t.replace(from, to), String(text)).trim();
+  // Cut at a word, with an ellipsis
+  const clip = (text, max) => text.length <= max ? text : `${text.slice(0, max).replace(/[\s,;:.]+\S*$/, "")}\u2026`;
+  // The first few of a list, then how many more
+  const few = (list, n, joiner = ", ") => list.slice(0, n).join(joiner) + (list.length > n ? ` +${list.length - n} more` : "");
+  const items = (text, by = /\s*;\s*/) => String(text || "").split(by).map((x) => x.trim()).filter(Boolean);
+
   function aboutBlock(p) {
-    const facts = [p.position, p.profession, p.counties && `Represents part of ${p.counties}`,
-      p.serviceStart && `Serving since ${p.serviceStart}`, p.education && `Education: ${p.education}`,
-      p.professionalAffiliations && `Affiliations: ${p.professionalAffiliations}`,
-      p.recognitionsAndHonors && `Honors: ${p.recognitionsAndHonors}`,
-      p.committees && `Committees: ${p.committees.join("; ")}`, p.bio].filter(Boolean);
+    const since = String(p.serviceStart || "").match(/\d{4}(?!.*\d{4})/);
+    const facts = [
+      ["Role", p.position && abbrev(p.position)],
+      ["Work", p.profession && clip(p.profession, 60)],
+      ["Area", p.counties && few(items(p.counties, /\s*,\s*/), 3)],
+      ["Since", since && since[0]],
+      ["School", p.education && clip(abbrev(p.education), 70)],
+      ["Member", p.professionalAffiliations && few(items(p.professionalAffiliations).map((x) => clip(abbrev(x), 40)), 2, "; ")],
+      ["Honors", p.recognitionsAndHonors && few(items(p.recognitionsAndHonors).map((x) => clip(abbrev(x), 40)), 2, "; ")],
+      ["Panels", p.committees && p.committees.length && few(p.committees.map(abbrev), 3, "; ")],
+    ].filter((f) => f[1]);
+    if (p.bio) facts.push(["Bio", clip(p.bio, 140)]);
     const socials = Object.keys(SOCIAL).filter((k) => p[k]);
-    const records = [["Bills they've sponsored", p.legislation], ["Campaign finance", p.FinanceReport],
-      ["Conflict of interest form", p.CofI && p.CofI[0]], ["District profile", p.demographic]].filter((r) => r[1]);
+    const records = [["Their bills", p.legislation],
+      ["Conflicts", p.CofI && p.CofI[0]], ["District", p.demographic]].filter((r) => r[1]);
     if (!facts.length && !socials.length && !records.length) return null;
     const d = make("details", "bb-about");
     d.append(make("summary", null, "About"));
-    facts.forEach((f) => d.append(make("p", "bb-hint", f)));
+    if (facts.length) {
+      const dl = make("dl", "bb-facts");
+      facts.forEach(([k, v]) => dl.append(make("dt", null, k), make("dd", null, v)));
+      d.append(dl);
+    }
     if (socials.length) {
       const row = make("p", "bb-links");
       socials.forEach((k) => {
@@ -417,10 +485,11 @@
       img.addEventListener("error", () => img.remove());
       pic.append(img);
     }
-    const name = make("span", "bb-tile-name", p.name);
+    const name = make("span", "bb-tile-name", shortName(p));
     if (p.party) name.append(" ", partyBadge(p.party));
     b.append(pic, name);
-    if (role) b.append(make("span", "bb-role", role));
+    // the chair and vice chair wear a star on their photo
+    if (role) b.append(make("span", `bb-star${role === "Chair" ? "" : " is-vice"}`, role));
     b.addEventListener("click", () => openPerson(p, role, bill));
     return b;
   }
@@ -448,7 +517,7 @@
         if (next.committee) due.append(commentSteps(bill, next));
         intro.append(due);
       }
-      intro.append(make("p", "bb-hint", "Tap a face for their number. Here's what to say:"), say);
+      intro.append(make("p", "bb-hint", "Tap a face to contact them. Here's what to say:"), say);
       box.append(intro);
     }
 
@@ -480,8 +549,10 @@
     const sp = sponsorOf(bill);
     if (sp) group("Sponsor", tile(sp, "", bill));
     const mine = myLegislator(st.chamber);
+    // "Your representative" doesn't fit this narrow column on one line
+    const yours = memberTitle(st.chamber) === "Representative" ? "Your Rep." : "Your senator";
     if (mine) {
-      group(`Your ${memberTitle(st.chamber).toLowerCase()}`, tile(mine, "", bill));
+      group(yours, tile(mine, "", bill));
     } else {
       // The address popup lives on the board, so the discussion page links there
       const add = $("bb-dock") ? make("button", "bb-linkbtn", "Add your voting address") : link("Add your voting address", cfg.boardUrl);
@@ -489,7 +560,7 @@
         add.type = "button";
         add.addEventListener("click", () => $("bb-dock").querySelector("button").click());
       }
-      group(`Your ${memberTitle(st.chamber).toLowerCase()}`, add);
+      group(yours, add);
     }
     box.append(side);
     return box;
@@ -562,8 +633,8 @@
     frame.setAttribute("role", "img");
     frame.setAttribute("aria-label", fig.title);
     frame.innerHTML = COMMITTEE_ICON;
-    const caption = make("figcaption", null, "Committee");
-    caption.append(make("span", "bb-mug-name", name));
+    const caption = make("figcaption");
+    caption.append(make("span", "bb-mug-name", `${name} Committee`));
     fig.append(frame, caption);
     return fig;
   }
@@ -618,7 +689,7 @@
     const box = make("div", "bb-brief");
     box.append(make("h2", "bb-brief-title", "Your briefing"));
     box.append(make("p", "bb-written", bill.briefing_checked
-      ? `Written using ${modelName(bill.summary_model)}`
+      ? `by ${modelName(bill.summary_model)}`
       : "No AI used. This is the Legislature's wording."));
     const para = (text) => box.append(make("p", null, text));
 
@@ -691,7 +762,6 @@
 
   function voteBlock(bill) {
     const wrap = make("div", "bb-vote");
-    wrap.append(make("h2", "bb-step", "Should this pass?"));
     const row = make("div", "bb-vote-row");
     const result = make("div", "bb-result");
     const note = make("p", "bb-vote-note");
@@ -699,19 +769,14 @@
     const needsAddress = () => !!cfg.api && !me.get({}).pass;
     // Without an address the buttons are greyed out, with the way in just above them
     const lock = make("div", "bb-lock");
-    const askAddress = () => {
-      const locked = needsAddress();
-      lock.classList.toggle("is-locked", locked);
-      btns.forEach((b) => { b.disabled = locked; });
-      lock.querySelectorAll(".bb-unlock").forEach((n) => n.remove());
-      if (!locked) return;
+    const addressLink = () => {
       const onBoard = !!$("bb-dock"); // the discussion page has no popup, so it links to the board
       const add = onBoard ? make("button", "bb-unlock", "Add your address to vote") : link("Add your address to vote", cfg.boardUrl, "bb-unlock");
       if (onBoard) {
         add.type = "button";
         add.addEventListener("click", () => $("bb-dock").querySelector("button").click());
       }
-      lock.prepend(add);
+      return add;
     };
     const btns = ["yea", "nay"].map((v) => {
       const b = make("button", `bb-vote-btn is-${v}`, v === "yea" ? "Yes, pass it" : "No, stop it");
@@ -719,32 +784,42 @@
       b.dataset.v = v;
       return b;
     });
-    // The count shows before anyone votes
+    // The count shows before anyone votes. It is always three rows (count, bar, note),
+    // so nothing below moves when the first vote lands or an address is added.
     const showResult = () => {
       const mineV = votes.get({})[bill.id];
-      btns.forEach((b) => b.setAttribute("aria-pressed", String(mineV === b.dataset.v)));
+      const locked = needsAddress();
+      lock.classList.toggle("is-locked", locked);
+      btns.forEach((b) => {
+        b.disabled = locked;
+        b.setAttribute("aria-pressed", String(mineV === b.dataset.v));
+      });
       result.replaceChildren();
-      if (!cfg.api || !talliesLoaded) {
-        result.replaceChildren();
+      if (!cfg.api) {
         if (mineV) result.append(make("p", "bb-hint", "Your vote is saved in this browser."));
         return;
       }
       const t = tallies[bill.id] || {};
       const yea = t.yea || 0, nay = t.nay || 0, total = yea + nay;
-      if (!total) {
-        result.append(make("p", "bb-count-line", "No votes yet. Be the first."));
-        return;
-      }
-      const pct = Math.round((yea / total) * 100);
-      const bar = make("div", "bb-bar");
-      const y = make("span", "bb-bar-yea");
-      y.style.width = `${pct}%`;
-      bar.append(y);
       const line = make("p", "bb-count-line");
-      line.append(make("strong", "is-yea", `${pct}% yes (${yea})`), make("strong", "is-nay", `${100 - pct}% no (${nay})`));
-      const more = `${total} vote${total === 1 ? "" : "s"}${t.hd62 ? `, ${t.hd62} from House District 62` : ""}. ` +
-        (mineV ? "Tap the other button to change yours." : "Add yours.");
-      result.append(line, bar, make("p", "bb-hint", more));
+      const bar = make("div", total ? "bb-bar" : "bb-bar is-empty");
+      const foot = make("p", "bb-hint bb-vote-foot");
+      if (!talliesLoaded) {
+        line.textContent = mineV ? "Your vote is saved in this browser." : "\u00a0";
+      } else if (!total) {
+        line.textContent = "No votes yet. Be the first.";
+      } else {
+        const pct = Math.round((yea / total) * 100);
+        const y = make("span", "bb-bar-yea");
+        y.style.width = `${pct}%`;
+        bar.append(y);
+        line.append(make("strong", "is-yea", `${pct}% yes (${yea})`), make("strong", "is-nay", `${100 - pct}% no (${nay})`));
+        foot.textContent = `${total} vote${total === 1 ? "" : "s"}${t.hd62 ? `, ${t.hd62} from House District 62` : ""}. ` +
+          (locked ? "" : mineV ? "Tap the other button to change yours." : "Add yours.");
+      }
+      if (t.hd62) foot.title = districtPlace("H", 62);
+      if (locked) foot.append(addressLink());
+      result.append(line, bar, foot);
     };
     const keep = (value) => {
       const all = votes.get({});
@@ -757,7 +832,7 @@
     btns.forEach((b) => b.addEventListener("click", async () => {
       const was = votes.get({})[bill.id] || null;
       const next = was === b.dataset.v ? null : b.dataset.v;
-      if (next && needsAddress()) { askAddress(); return; }
+      if (next && needsAddress()) { showResult(); return; }
       note.textContent = "";
       keep(next);
       if (!cfg.api) return;
@@ -773,20 +848,22 @@
     row.append(...btns);
     lock.append(row);
     wrap.append(result, lock, note);
-    askAddress();
     wrap.refresh = showResult;
     showResult();
     return wrap;
   }
 
   const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
-  const REP_NAME = "Rep. David Chappell";
+  const REP_NAME = "Representative Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
   let may = { rep: false, mod: false }; // what the server says this account can do
+  let canReply = false; // an older server would post a reply as a new comment
+  let replyTo = null; // the comment whose reply box is open
 
   function takeComments(r) {
     talk = r.comments || {};
     may = { rep: !!r.rep, mod: !!r.mod };
+    canReply = !!r.replies;
   }
 
   function loadComments(done) {
@@ -820,8 +897,10 @@
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
     who.append(make("strong", null, c.rep ? REP_NAME : c.name));
-    if (c.house) who.append(make("span", "bb-district", `HD ${c.house}`));
-    if (c.senate) who.append(make("span", "bb-district", `SD ${c.senate}`));
+    // the representative's comments always show House District 62, and no Senate district
+    const house = c.rep ? 62 : c.house;
+    if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
+    if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
@@ -847,7 +926,77 @@
       act("Delete", "delete", "Delete this comment for good?");
       li.append(tools);
     }
+    if (!c.parent) li.append(...replyParts(c, bill));
     return li;
+  }
+
+  // Under a top-level comment: its replies, oldest first, then the way to add one.
+  function replyParts(c, bill) {
+    const parts = [];
+    const kids = (talk[bill.id] || []).filter((r) => r.parent === c.id).sort((a, b) => a.id - b.id);
+    if (kids.length) {
+      const ul = make("ul", "bb-replies");
+      ul.append(...kids.map((r) => commentItem(r, bill)));
+      parts.push(ul);
+    }
+    if (!canReply || c.hidden || (!may.rep && !me.get({}).pass)) return parts;
+    if (replyTo !== c.id) {
+      const open = make("button", "bb-linkbtn bb-reply", "Reply");
+      open.type = "button";
+      open.addEventListener("click", () => {
+        replyTo = c.id;
+        redrawComments(bill.id);
+        const box = document.querySelector(`[data-reply="${c.id}"]`);
+        if (box) box.focus();
+      });
+      parts.push(open);
+      return parts;
+    }
+    const form = make("form", "bb-compose bb-reply-form");
+    const text = make("textarea");
+    text.rows = 2;
+    text.maxLength = 2000;
+    text.placeholder = "Write a reply";
+    text.setAttribute("aria-label", "Your reply");
+    text.dataset.reply = c.id;
+    text.value = unsent[`r${c.id}`] || "";
+    text.addEventListener("input", () => { unsent[`r${c.id}`] = text.value; });
+    const row = make("div", "bb-compose-row");
+    const check = make("label", "bb-check");
+    const tick = make("input");
+    tick.type = "checkbox";
+    tick.checked = !may.rep && !me.get({}).name;
+    check.append(tick, " Post anonymously");
+    check.hidden = may.rep; // the representative always posts by name
+    const cancel = make("button", "bb-linkbtn", "Cancel");
+    cancel.type = "button";
+    cancel.addEventListener("click", () => { replyTo = null; redrawComments(bill.id); });
+    const post = make("button", "bb-btn", "Reply");
+    post.type = "submit";
+    row.append(check, cancel, post);
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    form.append(text, row, problem);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = text.value.trim();
+      if (!value) return;
+      post.disabled = true;
+      try {
+        takeComments(await api("/api/comments", { method: "POST", body: {
+          bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
+          name: tick.checked ? "" : me.get({}).name,
+        } }));
+        unsent[`r${c.id}`] = "";
+        replyTo = null;
+        redrawComments(bill.id);
+      } catch (err) {
+        problem.textContent = `That didn't post: ${err.message}`;
+        post.disabled = false;
+      }
+    });
+    parts.push(form);
+    return parts;
   }
 
   // Pinned notes sit at the top of the open bill
@@ -855,7 +1004,7 @@
     const list = make("ul", "bb-comments bb-pins");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned).map((c) => commentItem(c, bill)));
+      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned && !c.parent).map((c) => commentItem(c, bill)));
       list.hidden = !list.children.length;
     };
     list.draw();
@@ -863,14 +1012,15 @@
   }
 
   function sponsorLine(bill) {
-    let s = bill.sponsor || "No sponsor listed";
-    if (bill.floor_sponsor) s += `\nFloor sponsor: ${bill.floor_sponsor}`;
-    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.join(", ")}`;
+    const chief = shortSponsor(bill.sponsor, bill.sponsor_id);
+    let s = chief || "No sponsor listed";
+    if (bill.floor_sponsor) s += `\nFloor sponsor: ${shortSponsor(bill.floor_sponsor, bill.floor_sponsor_id)}`;
+    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.map((c) => shortSponsor(c)).join(", ")}`;
     const p = make("p", "bb-meta bb-lines", s);
     // The party badge sits right after the sponsor's name
     if (bill.sponsor && bill.sponsor_party) {
-      p.textContent = bill.sponsor;
-      p.append(" ", partyBadge(bill.sponsor_party), s.slice(bill.sponsor.length));
+      p.textContent = chief;
+      p.append(" ", partyBadge(bill.sponsor_party), s.slice(chief.length));
     }
     return p;
   }
@@ -899,7 +1049,7 @@
     // For the representative this pins; for everyone else it leaves their name off
     tick.checked = !isRep && !me.get({}).name;
     tick.disabled = locked;
-    check.append(tick, isRep ? " Pin to the top" : " Leave my name off");
+    check.append(tick, isRep ? " Pin to the top" : " Post anonymously");
     const post = make("button", "bb-btn", "Post");
     post.type = "submit";
     post.disabled = locked;
@@ -911,7 +1061,7 @@
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      const items = (talk[bill.id] || []).filter((c) => !c.pinned).map((c) => commentItem(c, bill));
+      const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
     };
@@ -942,7 +1092,7 @@
       post.disabled = false;
     });
     box.append(form, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, with your House and Senate districts."));
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment and what districts you live in."));
     box.append(list);
     return box;
   }
@@ -1104,15 +1254,18 @@
       }
       const ul = make("ul", "bb-people");
       reps.forEach((p) => ul.append(personRow(p, `Your ${memberTitle(p.chamber)}`)));
-      open.textContent = "change";
+      // the popup it opens is also where you sign out
+      open.textContent = auth.get({}).token ? "change address or log out" : "change address";
       dock.replaceChildren(make("h2", "bb-step", "Your legislators"), open, ul);
     }
 
     function show() {
       const m = me.get({});
       const has = !!(m.house || m.senate);
-      $("bb-you-h").textContent = has ? "Your info" : "Start here";
-      $("bb-guest-box").hidden = has || !!auth.get({}).token;
+      // The top button is also the only way to close the popup, so it always shows
+      const known = has || !!auth.get({}).token;
+      $("bb-guest").textContent = known ? "Done" : "Continue as guest";
+      $("bb-or").hidden = known;
       if (m.name) $("bb-name").value = m.name;
       showDock();
       showAccount();
@@ -1154,7 +1307,6 @@
       closing = false;
     }
 
-    $("bb-x").addEventListener("click", dismiss);
     $("bb-guest").addEventListener("click", dismiss);
     pop.addEventListener("cancel", (e) => { e.preventDefault(); dismiss(); }); // Esc key
 
@@ -1229,6 +1381,7 @@
       const line = $("bb-acct-line");
       const a = auth.get({});
       line.replaceChildren();
+      line.className = a.token ? "bb-hint" : "bb-join";
       if (a.token) {
         const out = make("button", "bb-linkbtn", "Sign out");
         out.type = "button";
@@ -1240,12 +1393,14 @@
         line.append(`Signed in as ${a.username}. Your info is saved. `, out);
         return;
       }
-      const signIn = make("button", "bb-linkbtn", "Sign in");
-      const create = make("button", "bb-linkbtn", "make a free account");
+      const signIn = make("button", "bb-btn is-quiet", "Sign in");
+      const create = make("button", "bb-btn", "Make an account");
       signIn.type = create.type = "button";
       signIn.addEventListener("click", () => openForm("signin"));
       create.addEventListener("click", () => openForm("signup"));
-      line.append("Optional: ", signIn, " or ", create, " to save your name and address for next time. No email needed.");
+      const buttons = make("span", "bb-join-btns");
+      buttons.append(signIn, create);
+      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "No email needed."), buttons);
     }
     function openForm(m) {
       mode = m;
@@ -1511,7 +1666,7 @@
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
       count.textContent = [`${shown.length} of ${bills.length} numbered bills`, `${early.length} unprotected bills with no number yet`,
-        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join("\n");
+        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join(" \u2738 ");
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
       saveView();
@@ -1549,7 +1704,9 @@
       void li.offsetWidth; // restarts the highlight
       li.classList.add("is-found");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      // Middle of the screen, unless the open bill is too tall to fit
+      const block = li.offsetHeight < window.innerHeight * 0.75 ? "center" : "start";
+      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
     }
 
     function billAnchor(id, label) {
@@ -1604,15 +1761,21 @@
       const box = make("div", "bb-unreleased");
       box.append(make("h3", "bb-sub", "Not released yet"));
       const ul = make("ul");
-      found.slice(0, 5).forEach((d) => {
-        const m = /^(Rep|Sen)\. ([^,]+), (.+)$/.exec(d.sponsor || "");
-        const who = m ? `${m[1]}. ${m[3]} ${m[2]}` : d.sponsor || (d.committee && `The ${d.committee} Committee`);
+      const add = (d) => {
+        const who = shortSponsor(d.sponsor, d.sponsor_id) || (d.committee && `The ${d.committee} Committee`);
         const li = make("li");
         li.append(who ? `${who} has a bill called ` : "No sponsor listed yet: ", billAnchor(d.id, d.title));
         ul.append(li);
-      });
-      box.append(ul, make("p", "bb-hint", `Keep an eye out for when ${found.length > 1 ? "these are" : "it is"} released.` +
-        (found.length > 5 ? ` ${found.length - 5} more are in the list below.` : "")));
+      };
+      found.slice(0, 5).forEach(add);
+      const note = make("p", "bb-hint", `Keep an eye out for when ${found.length > 1 ? "these are" : "it is"} released.`);
+      box.append(ul, note);
+      if (found.length > 5) {
+        const more = make("button", "bb-linkbtn", `Show ${found.length - 5} more`);
+        more.type = "button";
+        more.addEventListener("click", () => { found.slice(5).forEach(add); more.remove(); });
+        note.append(" ", more);
+      }
       return box;
     }
 
@@ -1689,7 +1852,9 @@
         // With nothing from the AI, only a sponsor's name is a sure enough match to list.
         const theirs = out.bills.length ? [] : bySponsor(q);
         const answer = out.bills.length ? out.answer : theirs.length ? "" : found.length ? "No numbered bill clearly covers that yet." : out.answer;
-        showAnswer(answer, false, [hitList(theirs), draftNote(found)]);
+        // Credit the model under anything it wrote (the fallback covers a server that doesn't name it yet)
+        const by = out.bills.length && answer ? make("p", "bb-answer-by", `by ${modelName(out.model || "mistral-small-3.1")}`) : null;
+        showAnswer(answer, false, [by, hitList(theirs), draftNote(found)]);
       } catch (err) {
         showAnswer(err.status === 429 ? err.message : "", false, [topHits(), draftNote(matchDrafts(q))]);
       }
@@ -1726,6 +1891,12 @@
     Promise.all([get("bills_2027GS.json"), get("legislators.json").catch(() => null)])
       .then(([bills, roster]) => {
         if (roster) { people = roster.legislators; committees = roster.committees; schedule = roster.schedule || []; }
+        // Stands in until the Legislature posts an official portrait
+        const rep = people.find((p) => p.chamber === "H" && p.name === "David Chappell");
+        if (rep && !rep.image) rep.image = new URL("img/chappell.jpg", here).href;
+        // Contact details from davidforutah.com/contact, unless the roster has its own
+        if (rep && !rep.phone) Object.assign(rep, { phone: "801-960-2217", can_text: true });
+        if (rep && !rep.email) rep.email = "info@davidforutah.com";
         done(bills);
       })
       .catch(() => {
