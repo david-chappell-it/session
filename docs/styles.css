@@ -125,7 +125,7 @@
 .board .bb-hero img.is-on { opacity: 1; }
 /* A slow pan and zoom so the photo is always moving */
 .board .bb-hero img { animation: bb-drift 16s ease-in-out infinite alternate; }
-.board .bb-hero img:nth-of-type(even) { animation-name: bb-drift-back; }
+.board .bb-hero img.is-back { animation-name: bb-drift-back; }
 @keyframes bb-drift { from { transform: scale(1.06) translate(-2%, -1%); } to { transform: scale(1.18) translate(3%, 2%); } }
 @keyframes bb-drift-back { from { transform: scale(1.18) translate(-3%, 2%); } to { transform: scale(1.06) translate(2%, -1%); } }
 @media (prefers-reduced-motion: reduce) { .board .bb-hero img { animation: none !important; } }

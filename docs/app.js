@@ -268,14 +268,16 @@
       const k = Math.floor(Math.random() * (n + 1));
       [PHOTOS[n], PHOTOS[k]] = [PHOTOS[k], PHOTOS[n]];
     }
-    let i = -1, fails = 0;
+    let i = -1, fails = 0, shown = 0;
     function next() {
       i = (i + 1) % PHOTOS.length;
       const photo = PHOTOS[i];
       const img = new Image();
       img.alt = "";
-      img.onload = () => {
+      const show = () => {
         fails = 0;
+        // Each photo keeps its own drift direction. Going by position made it jump when an old one was removed.
+        if (shown++ % 2) img.className = "is-back";
         box.append(img);
         requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add("is-on")));
         credit.hidden = !photo.by;
@@ -284,6 +286,8 @@
         while (box.children.length > 2) box.firstChild.remove();
         if (!still) setTimeout(next, 6000);
       };
+      // Decode first, so the fade doesn't stutter on a large photo
+      img.onload = () => img.decode().then(show, show);
       img.onerror = () => { if (++fails < PHOTOS.length) next(); };
       img.src = new URL(photo.src, here).href;
     }
