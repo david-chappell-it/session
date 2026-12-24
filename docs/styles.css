@@ -208,7 +208,7 @@
 .board .bb-search:not(#_):not(#_) { width: 100% !important; max-width: none !important; }
 .board .bb-search input { display: block !important; padding: 11px 104px 11px 16px !important; }
 .board .bb-search input:not(#_):not(#_) { width: 100% !important; max-width: none !important; }
-.board .bb-search .bb-btn { position: absolute !important; top: 5px !important; right: 5px !important; bottom: 5px !important; padding: 0 16px !important; border-radius: 3px !important; }
+.board .bb-search .bb-btn { position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; padding: 0 20px !important; border-radius: 0 4px 4px 0 !important; }
 /* The box draws the only outline, so the search bar and its answer read as one */
 .board .bb-searchbox .bb-search input { background: transparent !important; }
 .board .bb-searchbox .bb-search input:not(#_):not(#_) { border: 0 !important; box-shadow: none !important; }
