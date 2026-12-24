@@ -447,7 +447,8 @@
     const name = make("span", "bb-tile-name", shortName(p));
     if (p.party) name.append(" ", partyBadge(p.party));
     b.append(pic, name);
-    if (role) b.append(make("span", "bb-role", role));
+    // the chair and vice chair wear a star on their photo
+    if (role) b.append(make("span", `bb-star${role === "Chair" ? "" : " is-vice"}`, role));
     b.addEventListener("click", () => openPerson(p, role, bill));
     return b;
   }
