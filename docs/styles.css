@@ -641,5 +641,5 @@
 .board .bb-dock:not(.is-bar) > .bb-linkbtn { margin: 0 !important; }
 .board .bb-dock:not(.is-bar) .bb-people { margin-top: 4px !important; }
 .board .bb-dock:not(.is-bar):not(#_):not(#_) { padding-bottom: .6rem !important; }
-/* "Note from your rep": softer than the solid amber, in the brand cream */
-.board .bb-status.is-pinned:not(#_):not(#_) { background: #eadbb0 !important; color: var(--brown) !important; }
+/* "Note from your rep": the brand yellow, let through halfway so it sits back */
+.board .bb-status.is-pinned:not(#_):not(#_) { background: rgba(255, 173, 0, .5) !important; color: var(--brown) !important; }
