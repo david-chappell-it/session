@@ -570,8 +570,8 @@
     frame.setAttribute("role", "img");
     frame.setAttribute("aria-label", fig.title);
     frame.innerHTML = COMMITTEE_ICON;
-    const caption = make("figcaption", null, "Committee");
-    caption.append(make("span", "bb-mug-name", name));
+    const caption = make("figcaption");
+    caption.append(make("span", "bb-mug-name", `${name} Committee`));
     fig.append(frame, caption);
     return fig;
   }
@@ -1561,7 +1561,9 @@
       void li.offsetWidth; // restarts the highlight
       li.classList.add("is-found");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      // Middle of the screen, unless the open bill is too tall to fit
+      const block = li.offsetHeight < window.innerHeight * 0.75 ? "center" : "start";
+      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
     }
 
     function billAnchor(id, label) {
