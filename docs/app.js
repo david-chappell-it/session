@@ -1891,6 +1891,9 @@
         // Stands in until the Legislature posts an official portrait
         const rep = people.find((p) => p.chamber === "H" && p.name === "David Chappell");
         if (rep && !rep.image) rep.image = new URL("img/chappell.jpg", here).href;
+        // Contact details from davidforutah.com/contact, unless the roster has its own
+        if (rep && !rep.phone) Object.assign(rep, { phone: "801-960-2217", can_text: true });
+        if (rep && !rep.email) rep.email = "info@davidforutah.com";
         done(bills);
       })
       .catch(() => {
