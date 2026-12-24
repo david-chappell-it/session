@@ -699,7 +699,6 @@
 
   function voteBlock(bill) {
     const wrap = make("div", "bb-vote");
-    wrap.append(make("h2", "bb-step", "Should this pass?"));
     const row = make("div", "bb-vote-row");
     const result = make("div", "bb-result");
     const note = make("p", "bb-vote-note");
