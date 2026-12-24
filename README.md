@@ -15,7 +15,7 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 - `docs/index.html` is the whole board. Each bill is a row that expands to show the briefing, your vote, who to call and the discussion.
 - Comments are stored by the Worker and shown to everyone. Commenting needs a verified address and shows the person's House and Senate districts. The `david` account posts as the representative and can pin. `david` and `volunteer` can hide or delete comments. Those names and `d4u` can't be newly signed up.
 - `docs/squarespace-loader.html` goes in a Code block on the Squarespace bills page. `docs/discussion.html` and its loader only redirect old links to the bill on the board.
-- `api/README.md` has the older plan. Accounts and votes now live in the Worker.
+- `api/README.md` lists the Worker's endpoints, settings and limits.
 
 ## Address lookup
 

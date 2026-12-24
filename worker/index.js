@@ -68,33 +68,10 @@ const together = (env, list) => {
 // Holds other requests off until this transaction ends
 const lock = (name) => ["SELECT pg_advisory_xact_lock(hashtext($1))", [name]];
 
-// The data used to be in Cloudflare D1. Copy it over once, before anything else
-// is written. Delete this, and the DB binding, once the copy is confirmed.
-async function copyFromD1(env) {
-  if (!env.DB || (await first(env, "SELECT 1 AS ok FROM secrets WHERE name = 'd1_copied'"))) return;
-  const tables = ["users", "sessions", "votes", "members", "open_homes", "comments", "secrets"];
-  const there = (await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((r) => r.name);
-  const list = [lock("copy")];
-  for (const t of tables.filter((t) => there.includes(t))) {
-    const { results } = await env.DB.prepare(`SELECT * FROM ${t}`).all();
-    if (!results.length) continue;
-    const cols = Object.keys(results[0]).join(", ");
-    list.push([`INSERT INTO ${t} (${cols}) SELECT ${cols} FROM jsonb_populate_recordset(NULL::${t}, $1::jsonb) ON CONFLICT DO NOTHING`,
-      [JSON.stringify(results)]]);
-  }
-  // New ids carry on after the copied ones
-  for (const t of ["users", "comments"]) {
-    list.push([`SELECT setval(pg_get_serial_sequence('${t}', 'id'), COALESCE(MAX(id), 0) + 1, false) FROM ${t}`]);
-  }
-  list.push(["INSERT INTO secrets (name, value) VALUES ('d1_copied', '1') ON CONFLICT DO NOTHING"]);
-  await together(env, list);
-}
-
 let ready = null;
 function setup(env) {
   if (!ready) {
     ready = together(env, [lock("schema"), ...SCHEMA.map((s) => [s])])
-      .then(() => copyFromD1(env))
       .catch((e) => { ready = null; throw e; });
   }
   return ready;
@@ -152,7 +129,11 @@ async function newSession(env, userId) {
 
 /* ---------- accounts ---------- */
 
+// Sign-ins and signups each allowed per minute from one internet address
+const SIGN_IN_TRIES = 10;
+
 async function signup(req, env) {
+  if (await tooMany(env, req, "signup", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
@@ -173,6 +154,7 @@ async function signup(req, env) {
 }
 
 async function login(req, env) {
+  if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
   const u = await first(env, "SELECT id, username, pass_hash, salt, profile FROM users WHERE lower(username) = lower($1)",
     [String(body.username || "").trim()]);

@@ -1,17 +1,35 @@
-# Planned API (not built)
+# API
 
-The starter has no server. Comments and votes stay in the browser's localStorage so the layout can be tested.
+The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings in [wrangler.jsonc](../wrangler.jsonc)) at `https://session.david-chappell-office-it.workers.dev`. Data is in Neon Postgres (project `session-board`). The Worker creates its tables if they're missing. The site itself is static files in `docs/`, served by GitHub Pages.
 
-Planned endpoints when this moves to a real backend:
+## Endpoints
 
-- `POST /accounts` with username and passcode. No email, no 2FA. Sessions stay logged in.
-- `POST /bills/:id/votes` with `yea` or `nay`. Anyone can vote. Each vote gets a district tag when the address is in District 62.
-- `POST /bills/:id/comments` and `DELETE /comments/:id`. Authors can edit and delete their own. Volunteers with the mod role can delete any comment.
-- `GET /bills/:id/export.csv` for the CSV export.
-- Private messages to the representative go in a separate table. Not public.
+| Endpoint | What it does |
+| --- | --- |
+| `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
+| `GET`, `PUT /api/me` | Read or change your profile |
+| `POST /api/household` | Check an address and return a signed pass |
+| `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
+| `GET`, `POST /api/comments` | Comments on bills |
+| `POST /api/moderate` | Hide, show, delete, pin or unpin a comment |
+| `POST /api/ask` | AI search answers |
 
-Open questions before building:
+## Roles
 
-- Who hosts the backend, and is there a free tier that fits the traffic?
-- Does the site store addresses? The gethelp form already decided against a privacy promise, so keep this aligned.
-- Moderation policy for spam and abusive comments.
+`david` posts as the representative and can pin. `david` and `volunteer` can hide or delete comments, but only `david` can change the representative's. The names are set at the top of the comments section in the Worker.
+
+## Limits, per internet address per minute
+
+Sign-in 10, signup 10, address checks 10, AI questions 10, comments 5 (no limit for `david`). Up to 8 voters per household, except addresses in `OPEN_ADDRESSES`.
+
+## Settings
+
+- `DATABASE_URL`: Worker secret holding the Neon connection string. Deploys fail without it.
+- `OPEN_ADDRESSES`: GitHub repo secret, copied to the Worker by the deploy workflow.
+- `DISTRICT_URL`, `SITE_DATA`, `ALLOWED_ORIGINS`: in `wrangler.jsonc`.
+
+Every push to `main` deploys.
+
+## Not built
+
+Password reset, account deletion, CSV export and private messages.
