@@ -854,7 +854,7 @@
   }
 
   const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
-  const REP_NAME = "Rep. Chappell";
+  const REP_NAME = "Representative Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
   let may = { rep: false, mod: false }; // what the server says this account can do
   let canReply = false; // an older server would post a reply as a new comment
@@ -897,8 +897,10 @@
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
     who.append(make("strong", null, c.rep ? REP_NAME : c.name));
-    if (c.house) who.append(districtTag("bb-district", `HD ${c.house}`, "H", c.house));
-    if (c.senate) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
+    // the representative's comments always show House District 62, and no Senate district
+    const house = c.rep ? 62 : c.house;
+    if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
+    if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
