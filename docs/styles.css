@@ -505,7 +505,7 @@
 .board .bb-top { position: fixed !important; right: 16px !important; bottom: 16px !important; z-index: 20 !important; padding: 10px 14px !important; border: 1.5px solid var(--border) !important; border-radius: 5px !important; background: #fff !important; color: var(--brown-dark) !important; font: inherit !important; font-size: 14px !important; font-weight: 700 !important; box-shadow: 0 3px 10px rgba(74, 46, 7, .18) !important; cursor: pointer !important; }
 .board .bb-top[hidden] { display: none !important; }
 .board .bb-q { display: inline-grid !important; place-items: center !important; width: 1.35em !important; height: 1.35em !important; margin-right: 4px !important; vertical-align: -2px !important; border: 1.5px solid currentColor !important; border-radius: 50% !important; font-size: .9em !important; font-weight: 700 !important; line-height: 1 !important; flex: none !important; }
-.board .bb-status.is-estimate { display: inline-block !important; padding: 2px 8px !important; border: 1.5px dotted var(--brown) !important; border-radius: 5px !important; }
+.board .bb-status.is-estimate { display: inline-flex !important; align-items: center !important; gap: 6px !important; padding: 2px 8px !important; border: 0 !important; border-radius: 5px !important; }
 .board .bb-lines { white-space: pre-line !important; }
 
 /* Secondary actions are outlined, so each view has one filled button */
@@ -579,3 +579,6 @@
 
 /* room for the site's header when jumping to a bill too tall to center */
 .board .bb-bill { scroll-margin-top: 100px !important; }
+.board .bb-status.is-estimate .bb-q { margin: 0 !important; }
+/* a drawn dotted outline, so the dots can sit further apart than a CSS border allows */
+.board .bb-status.is-estimate { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='5' fill='none' stroke='%237e4f14' stroke-width='3' stroke-dasharray='0.1 6' stroke-linecap='round'/%3E%3C/svg%3E") !important; padding: 3.5px 10px !important; }
