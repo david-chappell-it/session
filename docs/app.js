@@ -1523,7 +1523,7 @@
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
       count.textContent = [`${shown.length} of ${bills.length} numbered bills`, `${early.length} unprotected bills with no number yet`,
-        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join("\n");
+        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join(" \u2738 ");
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
       saveView();
@@ -1618,15 +1618,22 @@
       const box = make("div", "bb-unreleased");
       box.append(make("h3", "bb-sub", "Not released yet"));
       const ul = make("ul");
-      found.slice(0, 5).forEach((d) => {
+      const add = (d) => {
         const m = /^(Rep|Sen)\. ([^,]+), (.+)$/.exec(d.sponsor || "");
         const who = m ? `${m[1]}. ${m[3]} ${m[2]}` : d.sponsor || (d.committee && `The ${d.committee} Committee`);
         const li = make("li");
         li.append(who ? `${who} has a bill called ` : "No sponsor listed yet: ", billAnchor(d.id, d.title));
         ul.append(li);
-      });
-      box.append(ul, make("p", "bb-hint", `Keep an eye out for when ${found.length > 1 ? "these are" : "it is"} released.` +
-        (found.length > 5 ? ` ${found.length - 5} more are in the list below.` : "")));
+      };
+      found.slice(0, 5).forEach(add);
+      const note = make("p", "bb-hint", `Keep an eye out for when ${found.length > 1 ? "these are" : "it is"} released.`);
+      box.append(ul, note);
+      if (found.length > 5) {
+        const more = make("button", "bb-linkbtn", `Show ${found.length - 5} more`);
+        more.type = "button";
+        more.addEventListener("click", () => { found.slice(5).forEach(add); more.remove(); });
+        note.append(" ", more);
+      }
       return box;
     }
 
