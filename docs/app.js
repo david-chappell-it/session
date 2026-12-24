@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "68";
+  const VERSION = "69";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -92,7 +92,7 @@
 
   const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
   function partyBadge(letter) {
-    const b = make("span", `bb-party-letter is-${PARTY[letter] ? letter : "other"}`, letter);
+    const b = make("span", `bb-badge is-${PARTY[letter] ? letter : "other"}`, letter);
     b.title = PARTY[letter] || letter;
     return b;
   }
@@ -890,25 +890,20 @@
     return best && best.n ? best.c : null;
   }
 
-  // Dotted with a circled question mark, so it doesn't read as official. Gone once the bill is out of Rules.
-  function estimatePill(bill, chosen) {
-    const st = stageOf(bill);
-    const com = inRules(st) && (chosen || estimatedCommittee(bill, st));
-    if (!com) return null;
-    const name = com.name.replace(/^(House|Senate) | Committee$/g, "");
-    const pill = make("span", "bb-status is-estimate");
-    const mark = make("span", "bb-q", "?");
-    mark.setAttribute("role", "img");
-    mark.setAttribute("aria-label", "Estimated:");
-    pill.append(mark, `${name} Committee`);
-    pill.title = `Our guess at the committee. It's not official until the bill gets out of Rules.`;
-    return pill;
-  }
-
-  function statusPill(bill) {
+  // One element for where the bill is. While it sits in Rules, our committee guess
+  // goes in the same box, marked with a ? so it doesn't read as official.
+  function statusPill(bill, chosen) {
     const st = stageOf(bill);
     const pill = make("span", `bb-status is-${st.kind}`, plainStatus(st));
     if (st.statusDate) pill.title = `Since ${shortDate(st.statusDate)}`;
+    const com = inRules(st) && (chosen || estimatedCommittee(bill, st));
+    if (!com) return pill;
+    const mark = make("span", "bb-q", "?");
+    mark.setAttribute("role", "img");
+    mark.setAttribute("aria-label", "our guess:");
+    pill.classList.add("is-estimate");
+    pill.append(", ", mark, `likely ${com.name.replace(/^(House|Senate) | Committee$/g, "")}`);
+    pill.title = `The committee is our guess. It's not official until the bill gets out of Rules.`;
     return pill;
   }
 
@@ -1269,7 +1264,7 @@
       toggle.setAttribute("aria-label", `Open ${bill.label}`);
       const text = make("div", "bb-head-text");
       text.append(
-        numberRow(...[make("span", "bb-num", bill.label), statusPill(bill), estimatePill(bill)].filter(Boolean)),
+        numberRow(make("span", "bb-num", bill.label), statusPill(bill)),
         make("span", "bb-name-line", bill.title),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
       );
@@ -1365,12 +1360,7 @@
       list.replaceChildren(...shown.slice(0, limit).map((b) => {
         const li = card(b);
         const com = committees.find((c) => c.id === fCom);
-        const pill = com && estimatePill(b, com);
-        if (pill) {
-          const row = li.querySelector(".bb-num-row");
-          row.querySelector(".is-estimate")?.remove();
-          row.append(pill);
-        }
+        if (com) li.querySelector(".bb-num-row .bb-status").replaceWith(statusPill(b, com));
         return li;
       }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
       $("bb-more").hidden = order.length <= limit;
@@ -1617,7 +1607,7 @@
         make("h1", "bb-title", `${bill.label}: ${bill.title}`),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true),
         sponsorLine(bill),
-        numberRow(...[statusPill(bill), estimatePill(bill)].filter(Boolean)),
+        numberRow(statusPill(bill)),
         stepsBar(bill),
         briefingBlock(bill),
         voteBlock(bill),

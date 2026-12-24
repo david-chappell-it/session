@@ -148,12 +148,12 @@
 .board .bb-status { color: var(--muted); font-size: 13.5px; font-weight: 600; }
 .board .bb-status.is-law { color: var(--green); }
 
-/* Party letter, colored */
-.board .bb-party-letter { font-weight: 700; }
-.board .bb-party-letter.is-R { color: #b3362c; }
-.board .bb-party-letter.is-D { color: #2a5fa8; }
-.board .bb-party-letter.is-I { color: #3f7d20; }
-.board .bb-party-letter.is-other { color: #6d6a63; }
+/* Party badge */
+.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 3px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; vertical-align: 1px; }
+.board .bb-badge.is-R { background: #b3362c; }
+.board .bb-badge.is-D { background: #2a5fa8; }
+.board .bb-badge.is-I { background: #3f7d20; }
+.board .bb-badge.is-other { background: #6d6a63; }
 
 /* Name, address and account: a popup that closes into a strip at the top */
 .board .bb-dock {
@@ -501,8 +501,8 @@
 .board .bb-comment-how > * + * { margin-top: .5rem; }
 .board .bb-top { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 5px; background: #fff; color: var(--brown-dark); font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 3px 10px rgba(74, 46, 7, .18); cursor: pointer; }
 .board .bb-top[hidden] { display: none; }
-.board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
-.board .bb-status.is-estimate { display: inline-flex; align-items: center; font-weight: 500; }
+.board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 4px; vertical-align: -2px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
+.board .bb-status.is-estimate { display: inline-block; padding: 2px 8px; border: 1.5px dotted var(--brown); border-radius: 5px; }
 .board .bb-lines { white-space: pre-line; }
 .board .bb-comment time { margin-left: 10px; }
 
