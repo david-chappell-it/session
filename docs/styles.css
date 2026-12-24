@@ -632,3 +632,4 @@
 .board .bb-reply { font-size: 13px !important; margin-top: 4px !important; }
 .board .bb-reply-form { margin: 8px 0 4px !important; }
 .board .bb-reply-form .bb-check[hidden] { display: none !important; }
+.board .bb-hasplace { cursor: help !important; }

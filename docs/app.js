@@ -213,6 +213,21 @@
     return `${m[1]}. ${p ? shortName(p) : m[2]}`;
   }
 
+  // What hovering a district number says: roughly where it is
+  function districtPlace(chamber, n) {
+    const name = `${chamber === "S" ? "Senate" : "House"} District ${n}`;
+    const p = people.find((x) => x.chamber === chamber && String(x.district) === String(n) && x.counties);
+    if (!p) return `${name}: area not listed yet`;
+    const list = p.counties.split(",").map((c) => c.trim()).filter(Boolean);
+    return `${name}: ${list.length > 1 ? `parts of ${list.join(", ")} counties` : `in ${list[0]} County`}`;
+  }
+  // A district number with that hover note
+  function districtTag(cls, text, chamber, n) {
+    const tag = make("span", `${cls} bb-hasplace`, text);
+    tag.title = districtPlace(chamber, n);
+    return tag;
+  }
+
   /* ---------- faces on each bill ---------- */
 
   // Chief sponsor on top, the other chamber's floor sponsor below.
@@ -345,7 +360,7 @@
     const nm = make("span", "bb-name", shortName(p));
     if (p.party) {
       nm.append(" ", partyBadge(p.party));
-      if (p.district) nm.append(make("span", "bb-party", ` ${p.chamber === "S" ? "SD" : "HD"} ${p.district}`));
+      if (p.district) nm.append(" ", districtTag("bb-party", `${p.chamber === "S" ? "SD" : "HD"} ${p.district}`, p.chamber, p.district));
     }
     who.append(nm);
     const about = aboutBlock(p);
@@ -802,6 +817,7 @@
         foot.textContent = `${total} vote${total === 1 ? "" : "s"}${t.hd62 ? `, ${t.hd62} from House District 62` : ""}. ` +
           (locked ? "" : mineV ? "Tap the other button to change yours." : "Add yours.");
       }
+      if (t.hd62) foot.title = districtPlace("H", 62);
       if (locked) foot.append(addressLink());
       result.append(line, bar, foot);
     };
@@ -881,8 +897,8 @@
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
     who.append(make("strong", null, c.rep ? REP_NAME : c.name));
-    if (c.house) who.append(make("span", "bb-district", `HD ${c.house}`));
-    if (c.senate) who.append(make("span", "bb-district", `SD ${c.senate}`));
+    if (c.house) who.append(districtTag("bb-district", `HD ${c.house}`, "H", c.house));
+    if (c.senate) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
