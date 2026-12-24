@@ -958,7 +958,7 @@
     // For the representative this pins; for everyone else it leaves their name off
     tick.checked = !isRep && !me.get({}).name;
     tick.disabled = locked;
-    check.append(tick, isRep ? " Pin to the top" : " Leave my name off");
+    check.append(tick, isRep ? " Pin to the top" : " Post anonymously");
     const post = make("button", "bb-btn", "Post");
     post.type = "submit";
     post.disabled = locked;
