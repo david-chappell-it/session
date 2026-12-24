@@ -273,7 +273,10 @@
       const photo = PHOTOS[i];
       const img = new Image();
       img.alt = "";
-      if (photo.pos) img.style.objectPosition = photo.pos; // which part shows when cropped
+      if (photo.pos) {
+        img.style.objectPosition = photo.pos; // which part shows when cropped
+        img.style.transformOrigin = "center 85%"; // so the slow zoom doesn't trim the bottom off again
+      }
       const show = () => {
         fails = 0;
         // Each photo keeps its own drift direction. Going by position made it jump when an old one was removed.
