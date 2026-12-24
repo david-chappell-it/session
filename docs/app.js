@@ -252,7 +252,6 @@
     { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg/1280px-Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg", by: "Don Ramey Logan, CC BY 4.0", at: "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol_at_Night_by_Don_Ramey_Logan.jpg" },
     { src: "https://www.nagelphotography.com/img/s/v-10/p1262228203-6.jpg", by: "Nagel Photography", at: "https://www.nagelphotography.com/" },
     { src: "https://www.sltrib.com/resizer/v2/GRXTVS6NGZAP5AXIHXOITTW5OU.jpg?auth=1a720b230754ede4b89115521bf01c1f63b85fce5281cef670ad0eb95c2301e3&width=1024&quality=88", by: "The Salt Lake Tribune", at: "https://www.sltrib.com/news/politics/2025/03/05/beehive-development-agency-top/" },
-    { src: "https://ctfassets.ksldigital.com/0wjmk6wgfops/1anDQ79gNT1igYd4f4mT1j/a1dca1bfcf968c540f44152a0926bb2a/c8af8a8692_30550fab-d951-4690-bc95-45335aba9079.jpg?w=1280&h=800&fit=fill&f=center&q=80", by: "KSL", at: "https://www.ksl.com/" },
     { src: "https://images.trvl-media.com/place/6068205/bffc6594-ec6f-4680-ba1a-40b63cc303bb.jpg", by: "Expedia", at: "https://www.expedia.com/" },
     { src: "https://images.squarespace-cdn.com/content/v1/5708611d1d07c0eea2025133/1651792050502-0I07HQ9QDAYEQOAYPOWX/State+Capitol+Building+2022-24.jpg?format=1500w", by: "Drew Armstrong", at: "http://www.drewarmstrong.com/utah-state-capitol-building-2022" },
   ];
