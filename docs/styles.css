@@ -633,3 +633,6 @@
 .board .bb-reply-form { margin: 8px 0 4px !important; }
 .board .bb-reply-form .bb-check[hidden] { display: none !important; }
 .board .bb-hasplace { cursor: help !important; }
+/* the representative's comments are black all through, name and district too */
+.board .bb-comment.is-rep > .bb-say-who:not(#_):not(#_), .board .bb-comment.is-rep > .bb-say-who :is(strong, span, time):not(#_):not(#_) { color: #000 !important; }
+.board .bb-comment.is-rep > .bb-say-who .bb-district { border-color: #000 !important; }
