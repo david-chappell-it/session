@@ -68,22 +68,18 @@
   margin-bottom: .7rem;
 }
 .board .bb-sub {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
   color: var(--brown);
   margin-bottom: .35rem;
 }
 .board .bb-label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
   margin-bottom: 5px;
 }
-.board .bb-label i { font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.board .bb-label i { font-style: normal; font-weight: 500; color: var(--muted); }
 .board .bb-hint { font-size: 13.5px; color: var(--muted); }
 .board .bb-fine { font-size: 12.5px; color: var(--muted); margin-top: .4rem; }
 
@@ -145,20 +141,19 @@
 .board .bb-mug-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .board .bb-mug.is-empty .bb-mug-pic { background: rgba(196, 184, 138, .25); }
 .board .bb-mug.is-com .bb-mug-pic svg { width: 34px; height: 34px; fill: var(--brown-dark); }
-.board .bb-mug figcaption { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--muted); }
+.board .bb-mug figcaption { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--muted); }
 
 /* Status, next to the bill number */
-.board .bb-num-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.board .bb-pill { display: inline-block; padding: 1px 10px; border-radius: 4px; background: rgba(126, 79, 20, .12); color: var(--brown-dark); font-size: 12.5px; font-weight: 600; line-height: 1.6; }
-.board .bb-pill.is-law { background: var(--green); color: #fff; }
-.board .bb-pill.is-governor { background: var(--amber); }
+.board .bb-num-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.board .bb-status { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.board .bb-status.is-law { color: var(--green); }
 
-/* Party badges */
-.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 3px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; text-transform: none; letter-spacing: 0; vertical-align: 1px; }
-.board .bb-badge.is-R { background: #b3362c; }
-.board .bb-badge.is-D { background: #2a5fa8; }
-.board .bb-badge.is-I { background: #3f7d20; }
-.board .bb-badge.is-other { background: #6d6a63; }
+/* Party letter, colored */
+.board .bb-party-letter { font-weight: 700; }
+.board .bb-party-letter.is-R { color: #b3362c; }
+.board .bb-party-letter.is-D { color: #2a5fa8; }
+.board .bb-party-letter.is-I { color: #3f7d20; }
+.board .bb-party-letter.is-other { color: #6d6a63; }
 
 /* Name, address and account: a popup that closes into a strip at the top */
 .board .bb-dock {
@@ -427,7 +422,7 @@
 }
 .board .bb-person:last-child { border-bottom: 0; }
 .board .bb-face { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; background: var(--border); display: block; }
-.board .bb-role { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.board .bb-role { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .board .bb-name { font-weight: 600; }
 .board .bb-party { font-weight: 400; color: var(--muted); font-size: 13px; }
 .board .bb-act { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -506,6 +501,7 @@
 .board .bb-comment-how > * + * { margin-top: .5rem; }
 .board .bb-top { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 5px; background: #fff; color: var(--brown-dark); font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 3px 10px rgba(74, 46, 7, .18); cursor: pointer; }
 .board .bb-top[hidden] { display: none; }
-.board .bb-pill.is-estimate { background: transparent; border: 1.5px dotted var(--brown); color: var(--muted); }
 .board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
-.board .bb-pill.is-estimate { display: inline-flex; align-items: center; }
+.board .bb-status.is-estimate { display: inline-flex; align-items: center; font-weight: 500; }
+.board .bb-lines { white-space: pre-line; }
+.board .bb-comment time { margin-left: 10px; }

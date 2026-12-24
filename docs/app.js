@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "65";
+  const VERSION = "66";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -92,7 +92,7 @@
 
   const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
   function partyBadge(letter) {
-    const b = make("span", `bb-badge is-${PARTY[letter] ? letter : "other"}`, letter);
+    const b = make("span", `bb-party-letter is-${PARTY[letter] ? letter : "other"}`, letter);
     b.title = PARTY[letter] || letter;
     return b;
   }
@@ -574,7 +574,7 @@
     li.id = `bill-${d.id}`;
     const head = make("div", "bb-head");
     const text = make("div", "bb-head-text");
-    text.append(numberRow(make("span", "bb-pill", "No number yet")), make("span", "bb-name-line", d.title));
+    text.append(numberRow(make("span", "bb-status", "No number yet")), make("span", "bb-name-line", d.title));
     if (!d.sponsor && !d.committee) text.append(make("span", "bb-deadline", "No sponsor listed yet"));
     const mug = make("div", "bb-faces");
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
@@ -611,7 +611,7 @@
   // Everything about the bill in one read: what it does, then where it's been.
   function briefingBlock(bill) {
     const box = make("div", "bb-brief");
-    box.append(make("h2", "bb-brief-title", "Your briefing"));
+    box.append(make("h2", "bb-brief-title", "About this bill"));
     const para = (text) => box.append(make("p", null, text));
 
     if (bill.briefing_checked && bill.briefing && bill.briefing.length) {
@@ -777,7 +777,11 @@
   function commentItem(c) {
     const li = make("li", "bb-comment");
     const when = new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    li.append(make("span", "bb-hint", `${c.author} \u00b7 ${when}`), make("p", null, c.text));
+    const date = make("time", null, when);
+    date.dateTime = c.at;
+    const by = make("span", "bb-hint", c.author);
+    by.append(date);
+    li.append(by, make("p", null, c.text));
     return li;
   }
 
@@ -789,9 +793,9 @@
 
   function sponsorLine(bill) {
     let s = bill.sponsor || "No sponsor listed";
-    if (bill.floor_sponsor) s += ` \u00b7 Floor sponsor: ${bill.floor_sponsor}`;
-    if (bill.cosponsors && bill.cosponsors.length) s += ` \u00b7 Co-sponsors: ${bill.cosponsors.join(", ")}`;
-    const p = make("p", "bb-meta", s);
+    if (bill.floor_sponsor) s += `\nFloor sponsor: ${bill.floor_sponsor}`;
+    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.join(", ")}`;
+    const p = make("p", "bb-meta bb-lines", s);
     // The party badge sits right after the sponsor's name
     if (bill.sponsor && bill.sponsor_party) {
       p.textContent = bill.sponsor;
@@ -843,7 +847,7 @@
   function commentSteps(bill, next) {
     const box = make("div", "bb-comment-how");
     box.append(make("h3", "bb-sub", "Or speak at the meeting"),
-      make("p", null, [next.committee, niceDate(next.time), next.place].filter(Boolean).join(" \u00b7 ")));
+      make("p", null, [next.committee, niceDate(next.time), next.place].filter(Boolean).join(", ")));
     const ul = make("ul", "bb-dots");
     const person = make("li", null, `In person: go to ${next.place || "the meeting room"} and ask to speak when the chair calls for public comment on ${bill.label}.`);
     const online = make("li", null, "Online: ");
@@ -892,7 +896,7 @@
     const com = inRules(st) && (chosen || estimatedCommittee(bill, st));
     if (!com) return null;
     const name = com.name.replace(/^(House|Senate) | Committee$/g, "");
-    const pill = make("span", "bb-pill is-estimate");
+    const pill = make("span", "bb-status is-estimate");
     const mark = make("span", "bb-q", "?");
     mark.setAttribute("role", "img");
     mark.setAttribute("aria-label", "Estimated:");
@@ -903,7 +907,7 @@
 
   function statusPill(bill) {
     const st = stageOf(bill);
-    const pill = make("span", `bb-pill is-${st.kind}`, plainStatus(st));
+    const pill = make("span", `bb-status is-${st.kind}`, plainStatus(st));
     if (st.statusDate) pill.title = `Since ${shortDate(st.statusDate)}`;
     return pill;
   }
@@ -1243,7 +1247,8 @@
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
       );
       const next = nextMeeting(bill);
-      if (next) text.append(make("span", next.none ? "bb-deadline is-none" : "bb-deadline",
+      // "No meeting set" already shows under Who to call, so the card skips it
+      if (next && !next.none) text.append(make("span", "bb-deadline",
         next.committee ? `${next.text}, or comment at the meeting` : next.text));
       head.append(faces(bill), text, toggle);
       const flip = () => {
@@ -1347,7 +1352,7 @@
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
       count.textContent = [`${shown.length} of ${bills.length} numbered bills`, `${early.length} unprotected bills with no number yet`,
-        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join(" \u00b7 ");
+        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join("\n");
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
     }
