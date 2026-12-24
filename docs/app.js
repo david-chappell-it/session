@@ -1120,8 +1120,10 @@
     function show() {
       const m = me.get({});
       const has = !!(m.house || m.senate);
-      $("bb-you-h").textContent = has ? "Your info" : "Start here";
-      $("bb-guest-box").hidden = has || !!auth.get({}).token;
+      // The top button is also the only way to close the popup, so it always shows
+      const known = has || !!auth.get({}).token;
+      $("bb-guest").textContent = known ? "Done" : "Continue as guest";
+      $("bb-or").hidden = known;
       if (m.name) $("bb-name").value = m.name;
       showDock();
       showAccount();
@@ -1163,7 +1165,6 @@
       closing = false;
     }
 
-    $("bb-x").addEventListener("click", dismiss);
     $("bb-guest").addEventListener("click", dismiss);
     pop.addEventListener("cancel", (e) => { e.preventDefault(); dismiss(); }); // Esc key
 
@@ -1238,6 +1239,7 @@
       const line = $("bb-acct-line");
       const a = auth.get({});
       line.replaceChildren();
+      line.className = a.token ? "bb-hint" : "bb-join";
       if (a.token) {
         const out = make("button", "bb-linkbtn", "Sign out");
         out.type = "button";
@@ -1249,12 +1251,14 @@
         line.append(`Signed in as ${a.username}. Your info is saved. `, out);
         return;
       }
-      const signIn = make("button", "bb-linkbtn", "Sign in");
-      const create = make("button", "bb-linkbtn", "make an account");
+      const signIn = make("button", "bb-btn is-quiet", "Sign in");
+      const create = make("button", "bb-btn", "Make an account");
       signIn.type = create.type = "button";
       signIn.addEventListener("click", () => openForm("signin"));
       create.addEventListener("click", () => openForm("signup"));
-      line.append(signIn, " or ", create, " to save your details for next time. No email needed.");
+      const buttons = make("span", "bb-join-btns");
+      buttons.append(signIn, create);
+      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "No email needed."), buttons);
     }
     function openForm(m) {
       mode = m;

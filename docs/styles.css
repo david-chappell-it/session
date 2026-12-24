@@ -184,21 +184,6 @@
 .board dialog.bb-you::backdrop { background: rgba(74, 46, 7, .55) !important; transition: background .45s !important; }
 .board dialog.bb-you.is-closing { overflow: hidden !important; }
 .board dialog.bb-you.is-closing::backdrop { background: transparent !important; }
-.board .bb-pop-head { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; margin-bottom: .7rem !important; }
-.board .bb-pop-head .bb-step { margin: 0 !important; }
-.board .bb-x {
-  flex: none !important;
-  width: 34px !important;
-  height: 34px !important;
-  border: 1.5px solid var(--border) !important;
-  border-radius: 5px !important;
-  background: var(--light) !important;
-  color: var(--brown-dark) !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-}
-.board .bb-x:not(#_):not(#_) {
-  font-size: 22px !important; }
 .board .bb-wide { display: block !important; width: 100% !important; padding: 12px 18px !important; }
 .board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: 1.6rem 0 1.4rem !important; font-size: 13px !important; color: var(--muted) !important; }
 .board .bb-or::before, .board .bb-or::after { content: "" !important; flex: 1 !important; border-top: 1px solid var(--border) !important; }
@@ -208,6 +193,11 @@
 .board .bb-you .bb-hint[role=status]:not(:empty) { margin-top: 8px !important; }
 .board .bb-acct { margin-top: 1rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
 .board .bb-acct form { margin-top: .6rem !important; }
+.board .bb-join { text-align: center !important; }
+.board .bb-join strong { display: block !important; font-size: 17px !important; line-height: 1.4 !important; }
+.board .bb-join .bb-hint { display: block !important; margin-top: 2px !important; }
+.board .bb-join-btns { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-top: 12px !important; }
+.board .bb-join-btns .bb-btn { width: 100% !important; padding: 12px 10px !important; }
 
 /* Search and filters. The search form is always the full width of the list. */
 .board .bb-searchbox { margin-bottom: 18px !important; background: #fff !important; border: 1.5px solid var(--border) !important; border-radius: 6px !important; }
