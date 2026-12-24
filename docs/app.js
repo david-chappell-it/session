@@ -534,8 +534,10 @@
     const sp = sponsorOf(bill);
     if (sp) group("Sponsor", tile(sp, "", bill));
     const mine = myLegislator(st.chamber);
+    // "Your representative" doesn't fit this narrow column on one line
+    const yours = memberTitle(st.chamber) === "Representative" ? "Your Rep." : "Your senator";
     if (mine) {
-      group(`Your ${memberTitle(st.chamber).toLowerCase()}`, tile(mine, "", bill));
+      group(yours, tile(mine, "", bill));
     } else {
       // The address popup lives on the board, so the discussion page links there
       const add = $("bb-dock") ? make("button", "bb-linkbtn", "Add your voting address") : link("Add your voting address", cfg.boardUrl);
@@ -543,7 +545,7 @@
         add.type = "button";
         add.addEventListener("click", () => $("bb-dock").querySelector("button").click());
       }
-      group(`Your ${memberTitle(st.chamber).toLowerCase()}`, add);
+      group(yours, add);
     }
     box.append(side);
     return box;
