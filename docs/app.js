@@ -1254,7 +1254,8 @@
       }
       const ul = make("ul", "bb-people");
       reps.forEach((p) => ul.append(personRow(p, `Your ${memberTitle(p.chamber)}`)));
-      open.textContent = "change";
+      // the popup it opens is also where you sign out
+      open.textContent = auth.get({}).token ? "change address or log out" : "change address";
       dock.replaceChildren(make("h2", "bb-step", "Your legislators"), open, ul);
     }
 

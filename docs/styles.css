@@ -636,3 +636,8 @@
 /* the representative's comments are black all through, name and district too */
 .board .bb-comment.is-rep > .bb-say-who:not(#_):not(#_), .board .bb-comment.is-rep > .bb-say-who :is(strong, span, time):not(#_):not(#_) { color: #000 !important; }
 .board .bb-comment.is-rep > .bb-say-who .bb-district { border-color: #000 !important; }
+/* keep "Your legislators" close to what's under it */
+.board .bb-dock:not(.is-bar) > h2.bb-step:not(#_):not(#_) { margin-bottom: 2px !important; }
+.board .bb-dock:not(.is-bar) > .bb-linkbtn { margin: 0 !important; }
+.board .bb-dock:not(.is-bar) .bb-people { margin-top: 4px !important; }
+.board .bb-dock:not(.is-bar):not(#_):not(#_) { padding-bottom: .6rem !important; }
