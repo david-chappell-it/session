@@ -841,10 +841,13 @@
   const REP_NAME = "Rep. Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
   let may = { rep: false, mod: false }; // what the server says this account can do
+  let canReply = false; // an older server would post a reply as a new comment
+  let replyTo = null; // the comment whose reply box is open
 
   function takeComments(r) {
     talk = r.comments || {};
     may = { rep: !!r.rep, mod: !!r.mod };
+    canReply = !!r.replies;
   }
 
   function loadComments(done) {
@@ -905,7 +908,77 @@
       act("Delete", "delete", "Delete this comment for good?");
       li.append(tools);
     }
+    if (!c.parent) li.append(...replyParts(c, bill));
     return li;
+  }
+
+  // Under a top-level comment: its replies, oldest first, then the way to add one.
+  function replyParts(c, bill) {
+    const parts = [];
+    const kids = (talk[bill.id] || []).filter((r) => r.parent === c.id).sort((a, b) => a.id - b.id);
+    if (kids.length) {
+      const ul = make("ul", "bb-replies");
+      ul.append(...kids.map((r) => commentItem(r, bill)));
+      parts.push(ul);
+    }
+    if (!canReply || c.hidden || (!may.rep && !me.get({}).pass)) return parts;
+    if (replyTo !== c.id) {
+      const open = make("button", "bb-linkbtn bb-reply", "Reply");
+      open.type = "button";
+      open.addEventListener("click", () => {
+        replyTo = c.id;
+        redrawComments(bill.id);
+        const box = document.querySelector(`[data-reply="${c.id}"]`);
+        if (box) box.focus();
+      });
+      parts.push(open);
+      return parts;
+    }
+    const form = make("form", "bb-compose bb-reply-form");
+    const text = make("textarea");
+    text.rows = 2;
+    text.maxLength = 2000;
+    text.placeholder = "Write a reply";
+    text.setAttribute("aria-label", "Your reply");
+    text.dataset.reply = c.id;
+    text.value = unsent[`r${c.id}`] || "";
+    text.addEventListener("input", () => { unsent[`r${c.id}`] = text.value; });
+    const row = make("div", "bb-compose-row");
+    const check = make("label", "bb-check");
+    const tick = make("input");
+    tick.type = "checkbox";
+    tick.checked = !may.rep && !me.get({}).name;
+    check.append(tick, " Post anonymously");
+    check.hidden = may.rep; // the representative always posts by name
+    const cancel = make("button", "bb-linkbtn", "Cancel");
+    cancel.type = "button";
+    cancel.addEventListener("click", () => { replyTo = null; redrawComments(bill.id); });
+    const post = make("button", "bb-btn", "Reply");
+    post.type = "submit";
+    row.append(check, cancel, post);
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    form.append(text, row, problem);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = text.value.trim();
+      if (!value) return;
+      post.disabled = true;
+      try {
+        takeComments(await api("/api/comments", { method: "POST", body: {
+          bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
+          name: tick.checked ? "" : me.get({}).name,
+        } }));
+        unsent[`r${c.id}`] = "";
+        replyTo = null;
+        redrawComments(bill.id);
+      } catch (err) {
+        problem.textContent = `That didn't post: ${err.message}`;
+        post.disabled = false;
+      }
+    });
+    parts.push(form);
+    return parts;
   }
 
   // Pinned notes sit at the top of the open bill
@@ -913,7 +986,7 @@
     const list = make("ul", "bb-comments bb-pins");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned).map((c) => commentItem(c, bill)));
+      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned && !c.parent).map((c) => commentItem(c, bill)));
       list.hidden = !list.children.length;
     };
     list.draw();
@@ -970,7 +1043,7 @@
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      const items = (talk[bill.id] || []).filter((c) => !c.pinned).map((c) => commentItem(c, bill));
+      const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
     };
