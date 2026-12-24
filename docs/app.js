@@ -193,6 +193,26 @@
     return hits.length === 1 ? hits[0] : null;
   }
 
+  // Legislators are shown by last name. Two in the same chamber with the same one keep an initial.
+  function surname(full) {
+    const w = full.trim().split(/\s+/);
+    const particle = w.length > 2 && /^(van|von|de|del|la|st\.?)$/i.test(w[w.length - 2]);
+    return w.slice(particle ? -2 : -1).join(" ");
+  }
+  function shortName(p) {
+    if (!p.chamber) return p.name; // the governor
+    const last = surname(p.name);
+    const twin = people.some((o) => o.chamber === p.chamber && o.name !== p.name && surname(o.name) === last);
+    return twin ? `${p.name[0]}. ${last}` : last;
+  }
+  // "Sen. Weiler, Todd" -> "Sen. Weiler"
+  function shortSponsor(text, id) {
+    const m = /^(Rep|Sen)\. ([^,]+),/.exec(text || "");
+    if (!m) return text;
+    const p = memberFor(text, id);
+    return `${m[1]}. ${p ? shortName(p) : m[2]}`;
+  }
+
   /* ---------- faces on each bill ---------- */
 
   // Chief sponsor on top, the other chamber's floor sponsor below.
@@ -212,7 +232,7 @@
     const frame = make("span", "bb-mug-pic");
     // "Sen. Escamilla, Luz" -> "Escamilla"
     const last = (text || "").replace(/^(Rep|Sen)\.\s+/, "").split(",")[0].trim();
-    const label = text ? `${role}: ${p ? p.name : text}` : `No ${chamberWord(chamber)} sponsor yet`;
+    const label = text ? `${role}: ${p ? shortName(p) : shortSponsor(text, id)}` : `No ${chamberWord(chamber)} sponsor yet`;
     fig.title = label;
     frame.setAttribute("role", "img");
     frame.setAttribute("aria-label", label);
@@ -322,7 +342,7 @@
     }
     const who = make("div", "bb-who");
     if (role) who.append(make("span", "bb-role", role));
-    const nm = make("span", "bb-name", p.name);
+    const nm = make("span", "bb-name", shortName(p));
     if (p.party) {
       nm.append(" ", partyBadge(p.party));
       if (p.district) nm.append(make("span", "bb-party", ` ${p.chamber === "S" ? "SD" : "HD"} ${p.district}`));
@@ -424,7 +444,7 @@
       img.addEventListener("error", () => img.remove());
       pic.append(img);
     }
-    const name = make("span", "bb-tile-name", p.name);
+    const name = make("span", "bb-tile-name", shortName(p));
     if (p.party) name.append(" ", partyBadge(p.party));
     b.append(pic, name);
     if (role) b.append(make("span", "bb-role", role));
@@ -789,7 +809,7 @@
   }
 
   const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
-  const REP_NAME = "Rep. David Chappell";
+  const REP_NAME = "Rep. Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
   let may = { rep: false, mod: false }; // what the server says this account can do
 
@@ -872,14 +892,15 @@
   }
 
   function sponsorLine(bill) {
-    let s = bill.sponsor || "No sponsor listed";
-    if (bill.floor_sponsor) s += `\nFloor sponsor: ${bill.floor_sponsor}`;
-    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.join(", ")}`;
+    const chief = shortSponsor(bill.sponsor, bill.sponsor_id);
+    let s = chief || "No sponsor listed";
+    if (bill.floor_sponsor) s += `\nFloor sponsor: ${shortSponsor(bill.floor_sponsor, bill.floor_sponsor_id)}`;
+    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.map((c) => shortSponsor(c)).join(", ")}`;
     const p = make("p", "bb-meta bb-lines", s);
     // The party badge sits right after the sponsor's name
     if (bill.sponsor && bill.sponsor_party) {
-      p.textContent = bill.sponsor;
-      p.append(" ", partyBadge(bill.sponsor_party), s.slice(bill.sponsor.length));
+      p.textContent = chief;
+      p.append(" ", partyBadge(bill.sponsor_party), s.slice(chief.length));
     }
     return p;
   }
@@ -1620,8 +1641,7 @@
       box.append(make("h3", "bb-sub", "Not released yet"));
       const ul = make("ul");
       const add = (d) => {
-        const m = /^(Rep|Sen)\. ([^,]+), (.+)$/.exec(d.sponsor || "");
-        const who = m ? `${m[1]}. ${m[3]} ${m[2]}` : d.sponsor || (d.committee && `The ${d.committee} Committee`);
+        const who = shortSponsor(d.sponsor, d.sponsor_id) || (d.committee && `The ${d.committee} Committee`);
         const li = make("li");
         li.append(who ? `${who} has a bill called ` : "No sponsor listed yet: ", billAnchor(d.id, d.title));
         ul.append(li);
