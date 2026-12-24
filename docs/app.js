@@ -306,7 +306,6 @@
     if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn is-quiet"));
     if (phone) act.append(link("Call", `tel:${digits}`, "bb-cbtn"));
     if (p.url) act.append(link("Contact page", p.url, "bb-cbtn", true));
-    if (phone) act.append(make("span", "bb-phone", p.phone ? phone : `${phone} (${chamberWord(p.chamber)} main line)`));
     return act;
   }
 
