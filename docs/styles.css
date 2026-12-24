@@ -360,8 +360,11 @@
 .board .bb-brief { color: #3d640f; }
 .board .bb-brief > * + * { margin-top: .7rem; }
 .board .bb-brief-title { font-family: "VS John Muir Serif", Georgia, serif; font-weight: normal; font-size: 1.4rem; color: var(--green); letter-spacing: 0; }
-.board .bb-brief .bb-fine { color: var(--muted); }
-.board .bb-lead { font-size: 1.15rem; font-weight: 600; }
+/* two heading sizes, one text size */
+.board .bb-brief p, .board .bb-brief li, .board .bb-brief a { font-size: 1rem; line-height: 1.55; }
+.board .bb-brief h3.bb-sub { font-family: "VS John Muir Serif", Georgia, serif; font-weight: normal; font-size: 1.15rem; color: var(--brown); margin: 1.4rem 0 0; }
+.board .bb-brief .bb-written { margin-top: .25rem; color: var(--muted); }
+.board .bb-lead { font-weight: 700; }
 
 /* Coming up at the Capitol, and drafts */
 .board #bb-extras:not(:empty) { margin-bottom: 1.25rem; }

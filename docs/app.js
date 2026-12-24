@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "69";
+  const VERSION = "70";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -609,9 +609,18 @@
   }
 
   // Everything about the bill in one read: what it does, then where it's been.
+  // "@cf/mistralai/mistral-small-3.1-24b-instruct" reads as "Mistral Small 3.1"
+  function modelName(id) {
+    const words = String(id || "").split("/").pop().replace(/-(\d+b|instruct|it|fp8|fast)(?=-|$)/g, "").split("-");
+    return words.filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") || "AI";
+  }
+
   function briefingBlock(bill) {
     const box = make("div", "bb-brief");
-    box.append(make("h2", "bb-brief-title", "About this bill"));
+    box.append(make("h2", "bb-brief-title", "Your briefing"));
+    box.append(make("p", "bb-written", bill.briefing_checked
+      ? `Written using ${modelName(bill.summary_model)}`
+      : "No AI used. This is the Legislature's wording."));
     const para = (text) => box.append(make("p", null, text));
 
     if (bill.briefing_checked && bill.briefing && bill.briefing.length) {
@@ -619,8 +628,8 @@
       if (bill.background && bill.background.length) {
         box.append(make("h3", "bb-sub", "How it works today"));
         para(bill.background.join(" "));
-        box.append(make("h3", "bb-sub", "What would change"));
       }
+      box.append(make("h3", "bb-sub", "What would change"));
       box.append(make("p", "bb-lead", lead));
       const ul = make("ul", "bb-dots");
       points.forEach((t) => ul.append(make("li", null, t)));
@@ -646,9 +655,6 @@
     if (story) para(story);
     const links = sourceLinks(bill);
     if (links.children.length) box.append(links);
-    box.append(make("p", "bb-fine", bill.briefing_checked
-      ? "AI disclosure: written by AI and checked against the bill by a second AI. It can still be wrong, so check the bill."
-      : "AI disclosure: no AI was used here. These points are the Legislature's own wording."));
     return box;
   }
 
