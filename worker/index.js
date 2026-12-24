@@ -159,7 +159,7 @@ async function signup(req, env) {
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
   // Nobody can newly claim the representative or moderator names
-  if (MODERATORS.includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  if ([...MODERATORS, "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   try {
@@ -203,7 +203,7 @@ async function logout(req, env) {
 
 // The representative posts, pins and moderates. Moderators can hide or delete
 // other people's comments, but not the representative's.
-const REP_ACCOUNT = "d4u";
+const REP_ACCOUNT = "david";
 const MODERATORS = [REP_ACCOUNT, "volunteer"];
 const role = (u) => ({
   rep: !!u && u.username.toLowerCase() === REP_ACCOUNT,
