@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "63";
+  const VERSION = "64";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -614,7 +614,7 @@
     box.append(make("h2", "bb-brief-title", "Your briefing"));
     const para = (text) => box.append(make("p", null, text));
 
-    if (bill.briefing && bill.briefing.length) {
+    if (bill.briefing_checked && bill.briefing && bill.briefing.length) {
       const [lead, ...points] = bill.briefing;
       box.append(make("p", "bb-lead", lead));
       const ul = make("ul", "bb-dots");
@@ -641,9 +641,9 @@
     if (story) para(story);
     const links = sourceLinks(bill);
     if (links.children.length) box.append(links);
-    box.append(make("p", "bb-fine", bill.briefing
-      ? "AI disclosure: written by AI from the full bill text. It can get things wrong, so check the bill."
-      : "AI disclosure: no AI was used here. These points are the Legislature's own wording. A plain-language briefing is coming."));
+    box.append(make("p", "bb-fine", bill.briefing_checked
+      ? "AI disclosure: written by AI and checked against the bill by a second AI. It can still be wrong, so check the bill."
+      : "AI disclosure: no AI was used here. These points are the Legislature's own wording."));
     return box;
   }
 

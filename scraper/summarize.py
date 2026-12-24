@@ -35,7 +35,7 @@ from pathlib import Path
 DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 
 # Bump when the prompt changes so every bill is redone.
-PROMPT_VERSION = "7"
+PROMPT_VERSION = "8"
 # Longest stretch of bill sent in one request. Longer bills are read in parts.
 PART_WORDS = 30000
 
@@ -160,6 +160,9 @@ def marked_text(xml):
         inner = re.sub(r"<[^>]+>", "", m[2]).strip()
         if not inner:
             return " "
+        # A renumbered list item or a moved comma is not a change to the law
+        if re.fullmatch(r"(\([0-9A-Za-z]{1,4}\)\s*)+|[\W_]+", inner):
+            return " " if 'ea="erase"' in m[1] else f" {inner} "
         kind = "removed" if 'ea="erase"' in m[1] else "added"
         return f" [{kind}: {inner}] "
 
@@ -246,6 +249,69 @@ def what_changed(bill, old_text, new_text, ask):
     return update
 
 
+CHECK_MODEL = os.environ.get("CF_CHECK_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+CHECK_SYSTEM = "You fact-check summaries of legislative bills. You are strict. Reply with JSON only."
+CHECK_PROMPT = (
+    "Bill: {label}, {title}\n"
+    "Official description: {description}\n"
+    "Official list of changes:\n{provisions}\n\n"
+    "Bill text. Only [added: ...] and [removed: ...] mark changes; unmarked text in a section of current law is already law.\n"
+    "<bill>\n{body}\n</bill>\n\n"
+    "Statements about the bill:\n{statements}\n\n"
+    "A statement passes only if the text or official list shows the bill itself would make that change, "
+    "and every detail in it is right. It fails if it describes something that is already law, adds a detail "
+    "that isn't there, gets who or what wrong, or says the opposite. If unsure, fail it.\n"
+    'Return {{"pass": [numbers of the statements that pass]}}.'
+)
+
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers(text):
+    return {n.replace(",", "").rstrip(".") for n in NUMBER.findall(text)}
+
+
+def changed_numbers(bill, text):
+    """Numbers the bill actually changes, or that its official description uses."""
+    official = [bill.get("title"), bill.get("description"), bill.get("appropriations"), *(bill.get("provisions") or [])]
+    marked = re.findall(r"\[(?:added|removed): ([^\]]*)\]", text)
+    return numbers(" ".join([str(x) for x in official if x] + marked))
+
+
+def verify(bill, text, briefing, check):
+    """Keep only the statements that hold up. None if the main one doesn't, or too little is left."""
+    allowed = changed_numbers(bill, text)
+    words = text.split(" ")
+    reply, _ = check(CHECK_PROMPT.format(
+        label=bill["label"], title=bill["title"], description=bill.get("description") or "(none)",
+        provisions="\n".join(f"- {p}" for p in bill.get("provisions") or []) or "(none)",
+        body=" ".join(words[:12000]),
+        statements="\n".join(f"{i}. {s}" for i, s in enumerate(briefing, 1))))
+    m = re.search(r"\{.*\}", reply, re.S)
+    passed = {int(n) for n in json.loads(m.group(0)).get("pass", [])} if m else set()
+    # A number the bill doesn't change means current law is being passed off as new
+    kept = [s for i, s in enumerate(briefing, 1) if i in passed and numbers(s) <= allowed]
+    if not kept or kept[0] != briefing[0] or (len(briefing) > 2 and len(kept) < 2):
+        return None
+    return kept
+
+
+def check_cloudflare(prompt):
+    account = os.environ["CF_ACCOUNT_ID"]
+    out = post_json(f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CHECK_MODEL}", {
+        "messages": [{"role": "system", "content": CHECK_SYSTEM}, {"role": "user", "content": prompt}],
+        "max_tokens": 200,
+        "temperature": 0,
+    }, {"Authorization": f"Bearer {os.environ['CF_API_TOKEN']}"})
+    if not out.get("success", True):
+        raise RuntimeError(out.get("errors"))
+    reply = out["result"]["response"]
+    return reply if isinstance(reply, str) else json.dumps(reply), CHECK_MODEL
+
+
+CHECKERS = {"cloudflare": check_cloudflare, "gemini": ask_gemini}
+
+
 def version_name(url):
     """".../HB0071S02.xml" is the 2nd substitute. Anything else is an amended version."""
     m = re.search(r"S(\d\d)\.xml$", url)
@@ -294,7 +360,7 @@ def main():
         # Hourly runs take new bills and new versions; the older backlog waits for the morning
         if args.new_only and bill.get("summary") and not bill.get("briefing"):
             continue
-        if bill.get("briefing") and bill.get("summary_source_hash") == source_hash(bill):
+        if bill.get("briefing_checked") and bill.get("summary_source_hash") == source_hash(bill):
             continue
         # Three bad replies for one version is enough; don't keep paying for it
         fails = bill.get("summary_fails") or {}
@@ -317,14 +383,20 @@ def main():
         sys.exit(f"Set SUMMARY_PROVIDER to one of: {', '.join(PROVIDERS)}. Nothing was sent.")
     ask = PROVIDERS[name]
 
-    done, read = 0, 0
+    done, read, rejected, errors = 0, 0, 0, []
+    check = CHECKERS[name]
+    # Anything written before the fact check is taken down until it passes
+    for bill in pending:
+        if not bill.get("briefing_checked"):
+            for key in ("summary", "briefing"):
+                bill.pop(key, None)
     valid = {c["id"] for c in json.loads(ROSTER.read_text(encoding="utf-8"))["committees"]} if ROSTER.exists() else set()
     for bill in pending[: args.limit]:
         try:
             text = bill_text(bill)
             text_hash = hashlib.sha256((PROMPT_VERSION + text).encode()).hexdigest()[:16]
             # A new file address with the same words is not a new bill: no AI call
-            if bill.get("briefing") and bill.get("summary_text_hash") == text_hash:
+            if bill.get("briefing_checked") and bill.get("summary_text_hash") == text_hash:
                 bill["summary_source_hash"] = source_hash(bill)
                 bill["summary_doc_url"] = bill["doc_url"]
                 continue
@@ -338,9 +410,20 @@ def main():
             before = bill.get("summary_doc_url")
             if before and before != bill["doc_url"]:
                 update = what_changed(bill, bill_text({"doc_url": before}), text, ask)
+            if update and not numbers(update) <= changed_numbers(bill, text):
+                update = None
             (summary, briefing, contention, coms), model = summarize(bill, ask, text)
+            briefing = verify(bill, text, briefing, check)
+            if not briefing:
+                # Better the Legislature's own wording than something we can't stand behind
+                rejected += 1
+                bill["summary_fails"] = {"hash": source_hash(bill), "n": fails_so_far(bill) + 1}
+                for key in ("summary", "briefing", "briefing_checked"):
+                    bill.pop(key, None)
+                continue
         except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
             print(f"  {bill['id']}: {err}", file=sys.stderr)
+            errors.append(f"{bill['id']} {type(err).__name__} {err}"[:120])
             if isinstance(err, urllib.error.HTTPError) and err.code == 429:
                 # "::warning::" puts this on the run's summary page, not just in the log
                 print("::warning::The AI service said rate limited (429), so summaries stopped. The next run picks up the rest.")
@@ -349,8 +432,10 @@ def main():
                 n = fails_so_far(bill) + 1
                 bill["summary_fails"] = {"hash": source_hash(bill), "n": n}
             continue
-        bill["summary"] = summary
+        # The one-line summary is the checked lead sentence, never unchecked text
+        bill["summary"] = briefing[0]
         bill["briefing"] = briefing
+        bill["briefing_checked"] = True
         bill["contention"] = contention
         bill["likely_committees"] = [c for c in coms if c in valid]
         bill["summary_model"] = model
@@ -367,7 +452,9 @@ def main():
         time.sleep(0.3)
 
     DATA_PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"::notice::Summarized {done} of {len(pending)} bills that needed a briefing.")
+    print(f"::notice::Summarized {done} of {len(pending)} bills that needed a briefing. {rejected} failed the fact check, {len(errors)} had errors.")
+    if errors:
+        print(f"::warning::First errors: {'; '.join(errors[:5])}")
 
 
 if __name__ == "__main__":
