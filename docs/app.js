@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "73";
+  const VERSION = "74";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -244,7 +244,7 @@
 
   /* ---------- photos across the top ---------- */
 
-  // Shown in this order. "by" is the credit printed on the photo.
+  // Shown in a random order. "by" is the credit printed on the photo.
   const PHOTOS = [
     { src: "img/capitol-dome.jpg" },
     { src: "img/house-chamber.jpg" },
@@ -254,10 +254,7 @@
     { src: "https://www.sltrib.com/resizer/v2/GRXTVS6NGZAP5AXIHXOITTW5OU.jpg?auth=1a720b230754ede4b89115521bf01c1f63b85fce5281cef670ad0eb95c2301e3&width=1024&quality=88", by: "The Salt Lake Tribune", at: "https://www.sltrib.com/news/politics/2025/03/05/beehive-development-agency-top/" },
     { src: "https://ctfassets.ksldigital.com/0wjmk6wgfops/1anDQ79gNT1igYd4f4mT1j/a1dca1bfcf968c540f44152a0926bb2a/c8af8a8692_30550fab-d951-4690-bc95-45335aba9079.jpg?w=1280&h=800&fit=fill&f=center&q=80", by: "KSL", at: "https://www.ksl.com/" },
     { src: "https://images.trvl-media.com/place/6068205/bffc6594-ec6f-4680-ba1a-40b63cc303bb.jpg", by: "Expedia", at: "https://www.expedia.com/" },
-    { src: "https://angiemcmonigal.com/wp-content/uploads/2022/06/Salt-Lake-City-2022-05021.jpg", by: "Angie McMonigal", at: "https://angiemcmonigal.com/" },
-    { src: "https://images.prismic.io/vcbo/ah24kweQX7-eWgBT_21400_00_N6.jpg?auto=format,compress&w=1400", by: "VCBO Architecture", at: "https://www.vcbo.com/projects/utah-north-capitol-building" },
     { src: "https://images.squarespace-cdn.com/content/v1/5708611d1d07c0eea2025133/1651792050502-0I07HQ9QDAYEQOAYPOWX/State+Capitol+Building+2022-24.jpg?format=1500w", by: "Drew Armstrong", at: "http://www.drewarmstrong.com/utah-state-capitol-building-2022" },
-    { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkJGkKJ6W486DudgsVRfDsBcGCw2ftN_hpTdey4o6gYw&s=10" },
   ];
 
   // Fades to the next photo every 6 seconds. A photo that won't load is skipped.
@@ -266,6 +263,11 @@
     if (!box) return;
     const credit = $("bb-credit");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A new order on every visit
+    for (let n = PHOTOS.length - 1; n > 0; n--) {
+      const k = Math.floor(Math.random() * (n + 1));
+      [PHOTOS[n], PHOTOS[k]] = [PHOTOS[k], PHOTOS[n]];
+    }
     let i = -1, fails = 0;
     function next() {
       i = (i + 1) % PHOTOS.length;
