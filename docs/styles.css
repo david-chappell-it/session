@@ -570,5 +570,6 @@
 .board #bb-you #bb-acct :is(p, span, strong, label, i, .bb-linkbtn) { color: var(--brown) !important; }
 .board #bb-you #bb-acct .bb-join strong { font-size: 14.5px !important; font-weight: 600 !important; }
 .board #bb-you #bb-acct .bb-btn,
-.board #bb-you #bb-acct .bb-btn.is-quiet { background: #ffad00 !important; box-shadow: none !important; color: var(--brown-dark) !important; }
-.board #bb-you #bb-acct .bb-btn:hover { background: #ffad00 !important; filter: brightness(1.06) !important; }
+.board #bb-you #bb-acct .bb-btn.is-quiet { background: rgba(255, 173, 0, .4) !important; transition: background .2s !important; box-shadow: none !important; color: var(--brown-dark) !important; }
+.board #bb-you #bb-acct .bb-btn:hover,
+.board #bb-you #bb-acct .bb-btn:focus-visible { background: #ffad00 !important; }
