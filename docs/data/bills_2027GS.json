@@ -11268,7 +11268,7 @@
    "summary_at": "2026-12-23T19:38:43+00:00",
    "summary_fails": {
     "hash": "3d965fb6f98a38d0",
-    "n": 2
+    "n": 3
    },
    "url": "https://le.utah.gov/~2027/bills/static/HB0145.html",
    "updated": "2026-12-22 14:41:37.747|2026-12-22 14:41:39.46",
@@ -12824,7 +12824,7 @@
    "summary_at": "2026-12-21T17:59:31+00:00",
    "summary_fails": {
     "hash": "3db54a074d4618dc",
-    "n": 2
+    "n": 3
    },
    "url": "https://le.utah.gov/~2027/bills/static/SB0019.html",
    "updated": "2026-12-04 12:46:28.727|2026-12-04 12:46:29.76",
@@ -14034,17 +14034,13 @@
   },
   {
    "id": "SB0033",
-   "contention": 1,
+   "contention": 2,
    "likely_committees": [
     "SSTREV"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "bf727d3e01e1517d",
-   "summary_at": "2026-12-21T17:59:55+00:00",
-   "summary_fails": {
-    "hash": "9a40ff7f22f416c9",
-    "n": 2
-   },
+   "summary_source_hash": "9a40ff7f22f416c9",
+   "summary_at": "2026-12-24T21:59:13+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0033.html",
    "updated": "2026-12-07 13:08:53.773|2026-12-07 13:08:54.78",
    "label": "S.B. 33",
@@ -14097,7 +14093,22 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml",
    "fiscal_note_url": "",
    "words": 12609,
-   "sponsor_party": "R"
+   "sponsor_party": "R",
+   "background": [
+    "Utah counties, cities, and towns can raise money with property taxes."
+   ],
+   "summary": "If passed, this bill would change how Utah describes property tax rates in state law.",
+   "briefing": [
+    "If passed, this bill would change how Utah describes property tax rates in state law.",
+    "Counties would describe property tax rates as a rate instead of a tax per dollar.",
+    "Towns would describe property tax rates as a rate instead of a tax per dollar.",
+    "Cities would describe property tax rates as a rate instead of a tax per dollar.",
+    "School districts would describe property tax rates as a rate instead of a tax per dollar.",
+    "The state would describe property tax rates as a rate instead of a tax per dollar."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "7549d830d1cb00cd",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml"
   },
   {
    "id": "SB0034",
