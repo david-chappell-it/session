@@ -573,3 +573,6 @@
 .board #bb-you #bb-acct .bb-btn.is-quiet { background: rgba(255, 173, 0, .4) !important; transition: background .2s !important; box-shadow: none !important; color: var(--brown-dark) !important; }
 .board #bb-you #bb-acct .bb-btn:hover,
 .board #bb-you #bb-acct .bb-btn:focus-visible { background: #ffad00 !important; }
+
+/* "Not released yet" above unnumbered bills in the search answer */
+.board .bb-unreleased h3.bb-sub:not(#_):not(#_) { font-size: 24px !important; line-height: 1.3 !important; }
