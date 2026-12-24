@@ -68,22 +68,18 @@
   margin-bottom: .7rem;
 }
 .board .bb-sub {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
   color: var(--brown);
   margin-bottom: .35rem;
 }
 .board .bb-label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .08em;
   margin-bottom: 5px;
 }
-.board .bb-label i { font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.board .bb-label i { font-style: normal; font-weight: 500; color: var(--muted); }
 .board .bb-hint { font-size: 13.5px; color: var(--muted); }
 .board .bb-fine { font-size: 12.5px; color: var(--muted); margin-top: .4rem; }
 
@@ -124,7 +120,7 @@
 .board select { padding: 8px 10px; font-size: 14.5px; cursor: pointer; }
 
 /* Photos across the top, title over them */
-.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 400px; width: 100%; border-radius: 6px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
+.board .bb-hero { position: relative; aspect-ratio: 16 / 9; max-height: 260px; width: 100%; border-radius: 6px; overflow: hidden; background: var(--brown-dark); margin-bottom: 1.1rem; }
 .board .bb-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
 .board .bb-hero img.is-on { opacity: 1; }
 /* A slow pan and zoom so the photo is always moving */
@@ -145,16 +141,15 @@
 .board .bb-mug-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .board .bb-mug.is-empty .bb-mug-pic { background: rgba(196, 184, 138, .25); }
 .board .bb-mug.is-com .bb-mug-pic svg { width: 34px; height: 34px; fill: var(--brown-dark); }
-.board .bb-mug figcaption { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--muted); }
+.board .bb-mug figcaption { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--muted); }
 
 /* Status, next to the bill number */
-.board .bb-num-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.board .bb-pill { display: inline-block; padding: 1px 10px; border-radius: 4px; background: rgba(126, 79, 20, .12); color: var(--brown-dark); font-size: 12.5px; font-weight: 600; line-height: 1.6; }
-.board .bb-pill.is-law { background: var(--green); color: #fff; }
-.board .bb-pill.is-governor { background: var(--amber); }
+.board .bb-num-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.board .bb-status { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.board .bb-status.is-law { color: var(--green); }
 
-/* Party badges */
-.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 3px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; text-transform: none; letter-spacing: 0; vertical-align: 1px; }
+/* Party badge */
+.board .bb-badge { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-size: .85em; font-weight: 700; line-height: 1; vertical-align: middle; flex: none; }
 .board .bb-badge.is-R { background: #b3362c; }
 .board .bb-badge.is-D { background: #2a5fa8; }
 .board .bb-badge.is-I { background: #3f7d20; }
@@ -365,8 +360,11 @@
 .board .bb-brief { color: #3d640f; }
 .board .bb-brief > * + * { margin-top: .7rem; }
 .board .bb-brief-title { font-family: "VS John Muir Serif", Georgia, serif; font-weight: normal; font-size: 1.4rem; color: var(--green); letter-spacing: 0; }
-.board .bb-brief .bb-fine { color: var(--muted); }
-.board .bb-lead { font-size: 1.15rem; font-weight: 600; }
+/* two heading sizes, one text size */
+.board .bb-brief p, .board .bb-brief li, .board .bb-brief a { font-size: 1rem; line-height: 1.55; }
+.board .bb-brief h3.bb-sub { font-family: "VS John Muir Serif", Georgia, serif; font-weight: normal; font-size: 1.15rem; color: var(--brown); margin: 1.4rem 0 0; }
+.board .bb-brief .bb-written { margin-top: .25rem; color: var(--muted); }
+.board .bb-lead { font-weight: 700; }
 
 /* Coming up at the Capitol, and drafts */
 .board #bb-extras:not(:empty) { margin-bottom: 1.25rem; }
@@ -427,7 +425,7 @@
 }
 .board .bb-person:last-child { border-bottom: 0; }
 .board .bb-face { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; background: var(--border); display: block; }
-.board .bb-role { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.board .bb-role { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .board .bb-name { font-weight: 600; }
 .board .bb-party { font-weight: 400; color: var(--muted); font-size: 13px; }
 .board .bb-act { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -506,6 +504,12 @@
 .board .bb-comment-how > * + * { margin-top: .5rem; }
 .board .bb-top { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 5px; background: #fff; color: var(--brown-dark); font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 3px 10px rgba(74, 46, 7, .18); cursor: pointer; }
 .board .bb-top[hidden] { display: none; }
-.board .bb-pill.is-estimate { background: transparent; border: 1.5px dotted var(--brown); color: var(--muted); }
-.board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
-.board .bb-pill.is-estimate { display: inline-flex; align-items: center; }
+.board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 4px; vertical-align: -2px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
+.board .bb-status.is-estimate { display: inline-block; padding: 2px 8px; border: 1.5px dotted var(--brown); border-radius: 5px; }
+.board .bb-lines { white-space: pre-line; }
+.board .bb-comment time { margin-left: 10px; }
+
+/* Secondary actions are outlined, so each view has one filled button */
+.board .bb-btn.is-quiet, .board .bb-act a.bb-cbtn.is-quiet { background: transparent; box-shadow: inset 0 0 0 1.5px var(--green); color: var(--green-dark) !important; }
+.board .bb-btn.is-quiet:hover, .board .bb-act a.bb-cbtn.is-quiet:hover { background: var(--green-light); }
+.board #bb-more { margin: 18px 0; }

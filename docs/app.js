@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "65";
+  const VERSION = "72";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -295,8 +295,8 @@
     const act = make("div", "bb-act");
     const phone = p.phone || (p.chamber && MAIN_LINE[p.chamber]) || "";
     const digits = phone.replace(/[^\d+]/g, "");
-    if (p.phone && p.can_text) act.append(link("Text", `sms:${digits}`, "bb-cbtn"));
-    if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn"));
+    if (p.phone && p.can_text) act.append(link("Text", `sms:${digits}`, "bb-cbtn is-quiet"));
+    if (p.email) act.append(link("Email", `mailto:${p.email}`, "bb-cbtn is-quiet"));
     if (phone) act.append(link("Call", `tel:${digits}`, "bb-cbtn"));
     if (p.url) act.append(link("Contact page", p.url, "bb-cbtn", true));
     if (phone) act.append(make("span", "bb-phone", p.phone ? phone : `${phone} (${chamberWord(p.chamber)} main line)`));
@@ -574,7 +574,7 @@
     li.id = `bill-${d.id}`;
     const head = make("div", "bb-head");
     const text = make("div", "bb-head-text");
-    text.append(numberRow(make("span", "bb-pill", "No number yet")), make("span", "bb-name-line", d.title));
+    text.append(numberRow(make("span", "bb-status", "No number yet")), make("span", "bb-name-line", d.title));
     if (!d.sponsor && !d.committee) text.append(make("span", "bb-deadline", "No sponsor listed yet"));
     const mug = make("div", "bb-faces");
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
@@ -609,9 +609,18 @@
   }
 
   // Everything about the bill in one read: what it does, then where it's been.
+  // "@cf/mistralai/mistral-small-3.1-24b-instruct" reads as "Mistral Small 3.1"
+  function modelName(id) {
+    const words = String(id || "").split("/").pop().replace(/-(\d+b|instruct|it|fp8|fast)(?=-|$)/g, "").split("-");
+    return words.filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") || "AI";
+  }
+
   function briefingBlock(bill) {
     const box = make("div", "bb-brief");
     box.append(make("h2", "bb-brief-title", "Your briefing"));
+    box.append(make("p", "bb-written", bill.briefing_checked
+      ? `Written using ${modelName(bill.summary_model)}`
+      : "No AI used. This is the Legislature's wording."));
     const para = (text) => box.append(make("p", null, text));
 
     if (bill.briefing_checked && bill.briefing && bill.briefing.length) {
@@ -619,8 +628,8 @@
       if (bill.background && bill.background.length) {
         box.append(make("h3", "bb-sub", "How it works today"));
         para(bill.background.join(" "));
-        box.append(make("h3", "bb-sub", "What would change"));
       }
+      box.append(make("h3", "bb-sub", "What would change"));
       box.append(make("p", "bb-lead", lead));
       const ul = make("ul", "bb-dots");
       points.forEach((t) => ul.append(make("li", null, t)));
@@ -646,9 +655,6 @@
     if (story) para(story);
     const links = sourceLinks(bill);
     if (links.children.length) box.append(links);
-    box.append(make("p", "bb-fine", bill.briefing_checked
-      ? "AI disclosure: written by AI and checked against the bill by a second AI. It can still be wrong, so check the bill."
-      : "AI disclosure: no AI was used here. These points are the Legislature's own wording."));
     return box;
   }
 
@@ -777,7 +783,11 @@
   function commentItem(c) {
     const li = make("li", "bb-comment");
     const when = new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    li.append(make("span", "bb-hint", `${c.author} \u00b7 ${when}`), make("p", null, c.text));
+    const date = make("time", null, when);
+    date.dateTime = c.at;
+    const by = make("span", "bb-hint", c.author);
+    by.append(date);
+    li.append(by, make("p", null, c.text));
     return li;
   }
 
@@ -789,9 +799,9 @@
 
   function sponsorLine(bill) {
     let s = bill.sponsor || "No sponsor listed";
-    if (bill.floor_sponsor) s += ` \u00b7 Floor sponsor: ${bill.floor_sponsor}`;
-    if (bill.cosponsors && bill.cosponsors.length) s += ` \u00b7 Co-sponsors: ${bill.cosponsors.join(", ")}`;
-    const p = make("p", "bb-meta", s);
+    if (bill.floor_sponsor) s += `\nFloor sponsor: ${bill.floor_sponsor}`;
+    if (bill.cosponsors && bill.cosponsors.length) s += `\nCo-sponsors: ${bill.cosponsors.join(", ")}`;
+    const p = make("p", "bb-meta bb-lines", s);
     // The party badge sits right after the sponsor's name
     if (bill.sponsor && bill.sponsor_party) {
       p.textContent = bill.sponsor;
@@ -843,7 +853,7 @@
   function commentSteps(bill, next) {
     const box = make("div", "bb-comment-how");
     box.append(make("h3", "bb-sub", "Or speak at the meeting"),
-      make("p", null, [next.committee, niceDate(next.time), next.place].filter(Boolean).join(" \u00b7 ")));
+      make("p", null, [next.committee, niceDate(next.time), next.place].filter(Boolean).join(", ")));
     const ul = make("ul", "bb-dots");
     const person = make("li", null, `In person: go to ${next.place || "the meeting room"} and ask to speak when the chair calls for public comment on ${bill.label}.`);
     const online = make("li", null, "Online: ");
@@ -886,25 +896,21 @@
     return best && best.n ? best.c : null;
   }
 
-  // Dotted with a circled question mark, so it doesn't read as official. Gone once the bill is out of Rules.
-  function estimatePill(bill, chosen) {
+  // One element for where the bill is. While it sits in Rules, our committee guess
+  // goes in the same box, marked with a ? so it doesn't read as official.
+  function statusPill(bill, chosen) {
     const st = stageOf(bill);
+    const pill = make("span", `bb-status is-${st.kind}`, plainStatus(st));
+    if (st.statusDate) pill.title = `Since ${shortDate(st.statusDate)}`;
     const com = inRules(st) && (chosen || estimatedCommittee(bill, st));
-    if (!com) return null;
-    const name = com.name.replace(/^(House|Senate) | Committee$/g, "");
-    const pill = make("span", "bb-pill is-estimate");
+    if (!com) return pill;
     const mark = make("span", "bb-q", "?");
     mark.setAttribute("role", "img");
-    mark.setAttribute("aria-label", "Estimated:");
-    pill.append(mark, `${name} Committee`);
-    pill.title = `Our guess at the committee. It's not official until the bill gets out of Rules.`;
-    return pill;
-  }
-
-  function statusPill(bill) {
-    const st = stageOf(bill);
-    const pill = make("span", `bb-pill is-${st.kind}`, plainStatus(st));
-    if (st.statusDate) pill.title = `Since ${shortDate(st.statusDate)}`;
+    mark.setAttribute("aria-label", "Includes our guess:");
+    pill.classList.add("is-estimate");
+    pill.prepend(mark);
+    pill.append(`, likely ${com.name.replace(/^(House|Senate) | Committee$/g, "")}`);
+    pill.title = `The committee is our guess. It's not official until the bill gets out of Rules.`;
     return pill;
   }
 
@@ -1209,6 +1215,33 @@
     let bills = [];
     let drafts = [];
     let aiRank = null; // { q, ids } from the last AI search
+    const PAGE = 25;
+    let limit = PAGE;
+    let matched = []; // numbered bills that pass the search and filters
+    let order = []; // every id in list order, shown or not
+    const URL_KEYS = { q: "filter", status: "f-status", com: "f-com", party: "f-party", sort: "f-sort" };
+
+    // Search and filters live in the address bar, so a view can be shared or reloaded
+    function saveView() {
+      const u = new URL(location.href);
+      Object.entries(URL_KEYS).forEach(([k, id]) => {
+        const v = $(id).value.trim();
+        if (v && !(k === "sort" && v === "number")) u.searchParams.set(k, v);
+        else u.searchParams.delete(k);
+      });
+      history.replaceState(history.state, "", u);
+    }
+
+    function readView() {
+      const params = new URLSearchParams(location.search);
+      Object.entries(URL_KEYS).forEach(([k, id]) => {
+        const v = params.get(k);
+        if (v === null) return;
+        const field = $(id);
+        if (field.options && ![...field.options].some((o) => o.value === v)) return;
+        field.value = v;
+      });
+    }
 
     function panel(bill) {
       const p = make("div", "bb-body");
@@ -1238,12 +1271,13 @@
       toggle.setAttribute("aria-label", `Open ${bill.label}`);
       const text = make("div", "bb-head-text");
       text.append(
-        numberRow(...[make("span", "bb-num", bill.label), statusPill(bill), estimatePill(bill)].filter(Boolean)),
+        numberRow(make("span", "bb-num", bill.label), statusPill(bill)),
         make("span", "bb-name-line", bill.title),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
       );
       const next = nextMeeting(bill);
-      if (next) text.append(make("span", next.none ? "bb-deadline is-none" : "bb-deadline",
+      // "No meeting set" already shows under Who to call, so the card skips it
+      if (next && !next.none) text.append(make("span", "bb-deadline",
         next.committee ? `${next.text}, or comment at the meeting` : next.text));
       head.append(faces(bill), text, toggle);
       const flip = () => {
@@ -1310,8 +1344,8 @@
         return matchesCommittee(b, fCom);
       });
 
-      const order = new Map(bills.map((b, i) => [b.id, i]));
-      const by = (a, b) => sorters[sort](a, b) || order.get(a.id) - order.get(b.id);
+      const number = new Map(bills.map((b, i) => [b.id, i]));
+      const by = (a, b) => sorters[sort](a, b) || number.get(a.id) - number.get(b.id);
       if (q) {
         const ai = aiRank && aiRank.q === q ? new Map(aiRank.ids.map((id, i) => [id, aiRank.ids.length - i])) : null;
         shown = shown
@@ -1328,17 +1362,15 @@
         (!fParty || d.sponsor_party === fParty) && (!q || keywordScore(d, q) > 0 || found.includes(d.id)));
       early.sort((x, y) => found.includes(y.id) - found.includes(x.id));
       const opened = [...list.querySelectorAll('.bb-toggle[aria-expanded="true"]')].map((t) => t.closest("li").id);
-      list.replaceChildren(...shown.map((b) => {
+      matched = shown;
+      order = [...shown, ...early].map((x) => x.id);
+      list.replaceChildren(...shown.slice(0, limit).map((b) => {
         const li = card(b);
         const com = committees.find((c) => c.id === fCom);
-        const pill = com && estimatePill(b, com);
-        if (pill) {
-          const row = li.querySelector(".bb-num-row");
-          row.querySelector(".is-estimate")?.remove();
-          row.append(pill);
-        }
+        if (com) li.querySelector(".bb-num-row .bb-status").replaceWith(statusPill(b, com));
         return li;
-      }), ...early.map(draftCard));
+      }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
+      $("bb-more").hidden = order.length <= limit;
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
       $("sort-note").hidden = !unranked;
@@ -1347,9 +1379,10 @@
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
       count.textContent = [`${shown.length} of ${bills.length} numbered bills`, `${early.length} unprotected bills with no number yet`,
-        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join(" \u00b7 ");
+        hidden && `Approximately ${hidden} protected bills with no number yet`].filter(Boolean).join("\n");
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
+      saveView();
     }
 
     function fillFilters() {
@@ -1362,14 +1395,18 @@
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
-      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", render));
+      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
     }
 
     // Opens a bill from a search result, clearing the filters if they're hiding it.
     function openBill(id) {
-      if (!$(`bill-${id}`)) {
+      if (!order.includes(id)) {
         ["filter", "f-status", "f-com", "f-party"].forEach((f) => { $(f).value = ""; });
         $("f-sort").value = "number";
+        render();
+      }
+      if (order.indexOf(id) >= limit) {
+        limit = order.indexOf(id) + 1;
         render();
       }
       const li = $(`bill-${id}`);
@@ -1469,8 +1506,7 @@
 
     // The top matches in the list, for searches that don't get a written answer.
     function topHits() {
-      const ids = [...list.querySelectorAll("li.bb-bill:not(.is-draft)")].map((li) => li.id.slice(5));
-      return hitList(ids.slice(0, 5).map((id) => bills.find((b) => b.id === id)), ids.length);
+      return hitList(matched.slice(0, 5), matched.length);
     }
 
     // The drawer that hangs off the search bar. Bill pages flip while we read,
@@ -1501,6 +1537,7 @@
     $("filter").addEventListener("input", () => {
       clearTimeout(typing);
       typing = setTimeout(() => {
+        limit = PAGE;
         if (!$("filter").value.trim()) { aiRank = null; showAnswer(""); }
         render();
       }, 150);
@@ -1508,6 +1545,7 @@
     $("bb-search").addEventListener("submit", async (e) => {
       e.preventDefault();
       const q = $("filter").value.trim();
+      limit = PAGE;
       render();
       if (!cfg.api || q.split(/\s+/).length < 2) return showAnswer("", false, q ? [topHits(), draftNote(matchDrafts(q))] : []);
       showAnswer("Reading the bills\u2026", true);
@@ -1528,17 +1566,15 @@
     load((data) => {
       bills = data.bills;
       fillFilters();
+      readView();
+      $("bb-more").addEventListener("click", () => { limit += PAGE; render(); });
       comingUp();
       drafts = data.drafts || [];
       initYou(render);
       render();
       if (cfg.api) api("/api/tallies").then((t) => { tallies = t; talliesLoaded = true; render(); }).catch(() => {});
       const want = decodeURIComponent(location.hash.slice(1));
-      const target = want && document.getElementById(`bill-${want}`);
-      if (target) {
-        target.querySelector(".bb-toggle").click();
-        target.scrollIntoView({ block: "start" });
-      }
+      if (want) openBill(want);
     }, status);
   }
 
@@ -1578,7 +1614,7 @@
         make("h1", "bb-title", `${bill.label}: ${bill.title}`),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true),
         sponsorLine(bill),
-        numberRow(...[statusPill(bill), estimatePill(bill)].filter(Boolean)),
+        numberRow(statusPill(bill)),
         stepsBar(bill),
         briefingBlock(bill),
         voteBlock(bill),
