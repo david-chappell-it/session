@@ -358,19 +358,45 @@
   const SOCIAL_BASE = { twitter: "https://x.com/", facebook: "https://facebook.com/", instagram: "https://instagram.com/", linkedin: "https://linkedin.com/in/" };
 
   // Profile details from the Legislature, folded away under the name.
+  const SHORT = [
+    [/Brigham Young University/gi, "BYU"], [/University of Utah/gi, "U of U"], [/Utah State University/gi, "USU"],
+    [/Utah Valley University/gi, "UVU"], [/Weber State University/gi, "Weber State"], [/Southern Utah University/gi, "SUU"],
+    [/Bachelor of Science/gi, "BS"], [/Bachelor of Arts/gi, "BA"], [/Master of Science/gi, "MS"], [/Master of Arts/gi, "MA"],
+    [/Master of Business Administration/gi, "MBA"], [/Master of Public Administration/gi, "MPA"], [/Juris Doctor(ate)?/gi, "JD"],
+    [/University/g, "Univ."], [/Appropriations Subcommittee/gi, "Budget"], [/Appropriations/gi, "Budget"],
+    [/ (Interim |Standing )?Committee\b/gi, ""], [/ and /g, " & "],
+  ];
+  const abbrev = (text) => SHORT.reduce((t, [from, to]) => t.replace(from, to), String(text)).trim();
+  // Cut at a word, with an ellipsis
+  const clip = (text, max) => text.length <= max ? text : `${text.slice(0, max).replace(/[\s,;:.]+\S*$/, "")}\u2026`;
+  // The first few of a list, then how many more
+  const few = (list, n, joiner = ", ") => list.slice(0, n).join(joiner) + (list.length > n ? ` +${list.length - n} more` : "");
+  const items = (text, by = /\s*;\s*/) => String(text || "").split(by).map((x) => x.trim()).filter(Boolean);
+
   function aboutBlock(p) {
-    const facts = [p.position, p.profession, p.counties && `Represents part of ${p.counties}`,
-      p.serviceStart && `Serving since ${p.serviceStart}`, p.education && `Education: ${p.education}`,
-      p.professionalAffiliations && `Affiliations: ${p.professionalAffiliations}`,
-      p.recognitionsAndHonors && `Honors: ${p.recognitionsAndHonors}`,
-      p.committees && `Committees: ${p.committees.join("; ")}`, p.bio].filter(Boolean);
+    const since = String(p.serviceStart || "").match(/\d{4}(?!.*\d{4})/);
+    const facts = [
+      ["Role", p.position && abbrev(p.position)],
+      ["Work", p.profession && clip(p.profession, 60)],
+      ["Area", p.counties && few(items(p.counties, /\s*,\s*/), 3)],
+      ["Since", since && since[0]],
+      ["School", p.education && clip(abbrev(p.education), 70)],
+      ["Member", p.professionalAffiliations && few(items(p.professionalAffiliations).map((x) => clip(abbrev(x), 40)), 2, "; ")],
+      ["Honors", p.recognitionsAndHonors && few(items(p.recognitionsAndHonors).map((x) => clip(abbrev(x), 40)), 2, "; ")],
+      ["Panels", p.committees && p.committees.length && few(p.committees.map(abbrev), 3, "; ")],
+    ].filter((f) => f[1]);
+    if (p.bio) facts.push(["Bio", clip(p.bio, 140)]);
     const socials = Object.keys(SOCIAL).filter((k) => p[k]);
-    const records = [["Bills they've sponsored", p.legislation],
-      ["Conflict of interest form", p.CofI && p.CofI[0]], ["District profile", p.demographic]].filter((r) => r[1]);
+    const records = [["Their bills", p.legislation],
+      ["Conflicts", p.CofI && p.CofI[0]], ["District", p.demographic]].filter((r) => r[1]);
     if (!facts.length && !socials.length && !records.length) return null;
     const d = make("details", "bb-about");
     d.append(make("summary", null, "About"));
-    facts.forEach((f) => d.append(make("p", "bb-hint", f)));
+    if (facts.length) {
+      const dl = make("dl", "bb-facts");
+      facts.forEach(([k, v]) => dl.append(make("dt", null, k), make("dd", null, v)));
+      d.append(dl);
+    }
     if (socials.length) {
       const row = make("p", "bb-links");
       socials.forEach((k) => {
