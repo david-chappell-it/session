@@ -565,9 +565,10 @@
 .board .bb-pins .bb-comment { margin: 0 0 8px !important; font-size: 17px !important; }
 .board .bb-status.is-pinned { padding: 1px 8px !important; border-radius: 4px !important; background: var(--amber) !important; color: var(--brown-dark) !important; }
 
-/* the account part of the popup: a dark brown band across the bottom, with yellow buttons */
-.board #bb-you #bb-acct { margin: 1.2rem -1.2rem -1.2rem !important; padding: 1.2rem !important; border: 0 !important; background: var(--brown-dark) !important; color: #fff !important; }
-.board #bb-you #bb-acct :is(p, span, strong, label, i, .bb-linkbtn) { color: #fff !important; }
+/* the account part of the popup: soft browns and yellows, so it sits back from the rest */
+.board #bb-you #bb-acct { margin: 1.2rem -1.2rem -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; border: 0 !important; background: #e3d6ae !important; color: var(--brown) !important; }
+.board #bb-you #bb-acct :is(p, span, strong, label, i, .bb-linkbtn) { color: var(--brown) !important; }
+.board #bb-you #bb-acct .bb-join strong { font-size: 14.5px !important; font-weight: 600 !important; }
 .board #bb-you #bb-acct .bb-btn,
-.board #bb-you #bb-acct .bb-btn.is-quiet { background: #ffa71b !important; box-shadow: none !important; color: var(--brown-dark) !important; }
-.board #bb-you #bb-acct .bb-btn:hover { background: #ffbb4d !important; }
+.board #bb-you #bb-acct .bb-btn.is-quiet { background: #efdc9c !important; box-shadow: none !important; color: var(--brown) !important; }
+.board #bb-you #bb-acct .bb-btn:hover { background: #f4e5b2 !important; }
