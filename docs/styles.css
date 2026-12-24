@@ -584,3 +584,6 @@
 .board .bb-status.is-estimate { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='5' fill='none' stroke='%237e4f14' stroke-width='3' stroke-dasharray='0.1 6' stroke-linecap='round'/%3E%3C/svg%3E") !important; padding: 3.5px 10px !important; }
 /* "middle" sits low beside names in this font, so lift the party badge a touch */
 .board .bb-badge { position: relative !important; top: -.14em !important; }
+/* let the arrows nest, so only a thin gap shows between steps */
+.board .bb-steps li + li { margin-left: -9px !important; }
+@media (max-width: 640px) { .board .bb-steps li:nth-child(8) { margin-left: 0 !important; } }
