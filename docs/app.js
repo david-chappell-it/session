@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "70";
+  const VERSION = "71";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -906,9 +906,10 @@
     if (!com) return pill;
     const mark = make("span", "bb-q", "?");
     mark.setAttribute("role", "img");
-    mark.setAttribute("aria-label", "our guess:");
+    mark.setAttribute("aria-label", "Includes our guess:");
     pill.classList.add("is-estimate");
-    pill.append(", ", mark, `likely ${com.name.replace(/^(House|Senate) | Committee$/g, "")}`);
+    pill.prepend(mark);
+    pill.append(`, likely ${com.name.replace(/^(House|Senate) | Committee$/g, "")}`);
     pill.title = `The committee is our guess. It's not official until the bill gets out of Rules.`;
     return pill;
   }
