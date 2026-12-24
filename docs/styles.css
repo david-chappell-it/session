@@ -622,3 +622,7 @@
 .board .bb-call-intro h2.bb-step:not(#_):not(#_) { margin-top: 14px !important; }
 /* beside the committee box, sponsor and your legislator sit centered against it */
 @media (min-width: 641px) { .board .bb-side { align-self: center !important; padding-top: 0 !important; } }
+/* who said it in green, what they said in black */
+.board .bb-comment .bb-say-who:not(#_):not(#_), .board .bb-comment .bb-say-who :is(strong, span, time):not(#_):not(#_) { color: var(--green) !important; }
+.board .bb-comment .bb-say-who .bb-district { border-color: var(--green) !important; }
+.board .bb-comment > p:not(#_):not(#_) { color: #000 !important; }
