@@ -347,7 +347,7 @@
       p.recognitionsAndHonors && `Honors: ${p.recognitionsAndHonors}`,
       p.committees && `Committees: ${p.committees.join("; ")}`, p.bio].filter(Boolean);
     const socials = Object.keys(SOCIAL).filter((k) => p[k]);
-    const records = [["Bills they've sponsored", p.legislation], ["Campaign finance", p.FinanceReport],
+    const records = [["Bills they've sponsored", p.legislation],
       ["Conflict of interest form", p.CofI && p.CofI[0]], ["District profile", p.demographic]].filter((r) => r[1]);
     if (!facts.length && !socials.length && !records.length) return null;
     const d = make("details", "bb-about");
