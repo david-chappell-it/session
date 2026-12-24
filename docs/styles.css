@@ -585,8 +585,9 @@
 /* room for the site's header when jumping to a bill too tall to center */
 .board .bb-bill { scroll-margin-top: 100px !important; }
 .board .bb-status.is-estimate .bb-q { margin: 0 !important; }
-/* a drawn dotted outline, so the dots can sit further apart than a CSS border allows */
-.board .bb-status.is-estimate { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='5' fill='none' stroke='%237e4f14' stroke-width='3' stroke-dasharray='0.1 6' stroke-linecap='round'/%3E%3C/svg%3E") !important; padding: 3.5px 10px !important; }
+/* dots further apart than a CSS dotted border, one per corner, never cut off.
+   "round" stretches the spacing so only whole dots fit. */
+.board .bb-status.is-estimate { border: 0 solid transparent !important; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%237e4f14'%3E%3Ccircle cx='4' cy='4' r='1.4'/%3E%3Ccircle cx='4' cy='12' r='1.4'/%3E%3Ccircle cx='4' cy='20' r='1.4'/%3E%3Ccircle cx='12' cy='4' r='1.4'/%3E%3Ccircle cx='12' cy='20' r='1.4'/%3E%3Ccircle cx='20' cy='4' r='1.4'/%3E%3Ccircle cx='20' cy='12' r='1.4'/%3E%3Ccircle cx='20' cy='20' r='1.4'/%3E%3C/svg%3E") 8 round !important; border-image-width: 8px !important; border-radius: 0 !important; padding: 7px 13px !important; }
 /* "middle" sits low beside names in this font, so lift the party badge a touch */
 .board .bb-badge { position: relative !important; top: -.14em !important; }
 /* let the arrows nest, so only a thin gap shows between steps */
@@ -598,3 +599,5 @@
 .board .bb-vote .bb-vote-foot { min-height: 1.5em !important; margin: 0 !important; line-height: 1.5 !important; }
 .board .bb-vote .bb-vote-foot .bb-unlock { margin: 0 !important; line-height: 1.5 !important; }
 @media (max-width: 640px) { .board .bb-vote .bb-vote-foot { min-height: 3em !important; } }
+/* HOUSE and SENATE above the sponsor's name (the name keeps its own casing) */
+.board .bb-mug figcaption { text-transform: uppercase !important; }
