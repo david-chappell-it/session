@@ -1250,11 +1250,11 @@
         return;
       }
       const signIn = make("button", "bb-linkbtn", "Sign in");
-      const create = make("button", "bb-linkbtn", "make a free account");
+      const create = make("button", "bb-linkbtn", "make an account");
       signIn.type = create.type = "button";
       signIn.addEventListener("click", () => openForm("signin"));
       create.addEventListener("click", () => openForm("signup"));
-      line.append("Optional: ", signIn, " or ", create, " to save your name and address for next time. No email needed.");
+      line.append(signIn, " or ", create, " to save your details for next time. No email needed.");
     }
     function openForm(m) {
       mode = m;

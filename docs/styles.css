@@ -200,7 +200,7 @@
 .board .bb-x:not(#_):not(#_) {
   font-size: 22px !important; }
 .board .bb-wide { display: block !important; width: 100% !important; padding: 12px 18px !important; }
-.board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: .9rem 0 .7rem !important; font-size: 13px !important; color: var(--muted) !important; }
+.board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: 1.6rem 0 1.4rem !important; font-size: 13px !important; color: var(--muted) !important; }
 .board .bb-or::before, .board .bb-or::after { content: "" !important; flex: 1 !important; border-top: 1px solid var(--border) !important; }
 .board .bb-you-why { margin-bottom: .8rem !important; }
 .board .bb-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px 12px !important; }
