@@ -81,13 +81,13 @@
   },
   {
    "id": "HB0012",
-   "contention": 1,
+   "contention": 2,
    "likely_committees": [
     "HSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "d00456f7b8b41f37",
-   "summary_at": "2026-12-21T17:55:24+00:00",
+   "summary_source_hash": "acaa6a64fc53888d",
+   "summary_at": "2026-12-24T16:31:38+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0012.html",
    "updated": "2026-12-03 11:31:39.887|2026-12-03 11:31:40.82",
    "label": "H.B. 12",
@@ -145,10 +145,18 @@
    "fiscal_note_url": "",
    "words": 8635,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "acaa6a64fc53888d",
-    "n": 1
-   }
+   "background": [],
+   "summary": "If passed, this bill would let respiratory therapists work in other states with a single license.",
+   "briefing": [
+    "If passed, this bill would let respiratory therapists work in other states with a single license.",
+    "The state would create the Respiratory Care Interstate Compact Commission.",
+    "The commission would set and collect fees from therapists and states.",
+    "The commission would share information about therapists' licenses and disciplinary actions.",
+    "The commission would have the power to fine or suspend states that do not follow the rules."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "14948f319bd45663",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0012.xml"
   },
   {
    "id": "HB0013",
@@ -1024,7 +1032,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0022.xml",
    "summary_fails": {
     "hash": "2679169dbffd706e",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -1568,7 +1576,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0028.xml",
    "summary_fails": {
     "hash": "bb788cdf2eb51091",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -1670,8 +1678,8 @@
     "HSTPOL"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "b14416f2fd9fa97a",
-   "summary_at": "2026-12-23T23:48:18+00:00",
+   "summary_source_hash": "d4c595cf6e02f0fe",
+   "summary_at": "2026-12-24T16:29:40+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0030.html",
    "updated": "2026-12-04 13:06:19.54|2026-12-04 13:06:19.537",
    "label": "H.B. 30",
@@ -1729,12 +1737,17 @@
    "fiscal_note_url": "",
    "words": 360,
    "sponsor_party": "D",
-   "summary_text_hash": "315540a1ba507ab8",
+   "summary_text_hash": "592c9eff9a179808",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0030.xml",
-   "summary_fails": {
-    "hash": "d4c595cf6e02f0fe",
-    "n": 2
-   }
+   "background": [],
+   "summary": "If passed, this bill would let people sell cut flowers they grow at home.",
+   "briefing": [
+    "If passed, this bill would let people sell cut flowers they grow at home.",
+    "Cities and counties can no longer ban selling cut flowers grown at home.",
+    "Cities and counties can require a business license to sell cut flowers.",
+    "Cities and counties cannot deny a business license just for selling cut flowers."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "HB0031",
@@ -1906,8 +1919,8 @@
     "HSTNAE"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "04c3dffe0bd42f35",
-   "summary_at": "2026-12-21T17:56:02+00:00",
+   "summary_source_hash": "d041d71d55db0b3f",
+   "summary_at": "2026-12-24T16:30:57+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0033.html",
    "updated": "2026-12-04 13:39:11.957|2026-12-04 13:39:12.647",
    "label": "H.B. 33",
@@ -1973,10 +1986,19 @@
    "fiscal_note_url": "",
    "words": 3411,
    "sponsor_party": "D",
-   "summary_fails": {
-    "hash": "d041d71d55db0b3f",
-    "n": 2
-   }
+   "background": [
+    "The council advises the governor, the state's water department, and the Department of Environmental Quality."
+   ],
+   "summary": "If passed, this bill would change the Great Salt Lake Advisory Council into the Great Salt Lake local watershed council.",
+   "briefing": [
+    "If passed, this bill would change the Great Salt Lake Advisory Council into the Great Salt Lake local watershed council.",
+    "The Great Salt Lake Advisory Council would have 19 members instead of 11.",
+    "The council would no longer face criminal penalties for conflict of interest disclosures.",
+    "The council would be able to invite state and federal agencies to name representatives as nonvoting liaisons."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "7b5e276727a69682",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0033.xml"
   },
   {
    "id": "HB0034",
@@ -3204,8 +3226,8 @@
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "a9e615ad55ddc611",
-   "summary_at": "2026-12-21T17:56:29+00:00",
+   "summary_source_hash": "9cf732d6fb8fdf7a",
+   "summary_at": "2026-12-24T16:30:34+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0048.html",
    "updated": "2026-12-07 16:46:21.923|2026-12-07 16:46:21.92",
    "label": "H.B. 48",
@@ -3259,10 +3281,20 @@
    "fiscal_note_url": "",
    "words": 2248,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "9cf732d6fb8fdf7a",
-    "n": 2
-   }
+   "background": [
+    "The department sets rules for how doctors can get this extra money.",
+    "The department sends a yearly report to a group of lawmakers about the program."
+   ],
+   "summary": "If passed, this bill would stop agencies from filing rules that cost the state $2,000,000 or more over five years.",
+   "briefing": [
+    "If passed, this bill would stop agencies from filing rules that cost the state $2,000,000 or more over five years.",
+    "The General Oversight Committee would review rules made by the State Board of Education.",
+    "The General Oversight Committee would delay or remove delays on rules made by the State Board of Education.",
+    "The General Oversight Committee would tell the State Board of Education and the office about delays."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "d24f3f2877d1bb60",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0048.xml"
   },
   {
    "id": "HB0049",
@@ -4288,7 +4320,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0060.xml",
    "summary_fails": {
     "hash": "0c66f0a80e04d487",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -5187,7 +5219,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "dd277ba743d979c1",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -6199,12 +6231,11 @@
    "id": "HB0084",
    "contention": 2,
    "likely_committees": [
-    "HSTJUD",
-    "HSTLAW"
+    "HSTJUD"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "439dbe9f12a1b359",
-   "summary_at": "2026-12-21T17:57:31+00:00",
+   "summary_source_hash": "dc7be570929c752d",
+   "summary_at": "2026-12-24T16:30:43+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0084.html",
    "updated": "2026-12-10 15:38:47.063|2026-12-10 15:38:47.67",
    "label": "H.B. 84",
@@ -6261,10 +6292,19 @@
    "fiscal_note_url": "",
    "words": 2413,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "dc7be570929c752d",
-    "n": 2
-   }
+   "background": [
+    "Utah has rules about drugs in prisons and jails.",
+    "The state decides how to punish people who break these rules.",
+    "The state decides how to punish people who have drugs in prisons and jails."
+   ],
+   "summary": "If passed, this bill would make it a crime to sell drugs in or on the grounds of a prison.",
+   "briefing": [
+    "If passed, this bill would make it a crime to sell drugs in or on the grounds of a prison.",
+    "The penalty for having drugs in a prison, jail, or other lockup would go from a class B misdemeanor to a class A misdemeanor."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "42ec69a4ab00bb2b",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0084.xml"
   },
   {
    "id": "HB0085",
@@ -7268,7 +7308,7 @@
    "sponsor_party": "D",
    "summary_fails": {
     "hash": "6fba3b212922b5b0",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -8747,13 +8787,13 @@
   },
   {
    "id": "HB0115",
-   "contention": 1,
+   "contention": 2,
    "likely_committees": [
     "HSTGOC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "41c83bf5a7693e6e",
-   "summary_at": "2026-12-21T17:58:26+00:00",
+   "summary_source_hash": "039d7fe5763d1dd2",
+   "summary_at": "2026-12-24T16:31:20+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/HB0115.html",
    "updated": "2026-12-14 13:26:03.167|2026-12-14 13:26:04.02",
    "label": "H.B. 115",
@@ -8807,10 +8847,23 @@
    "fiscal_note_url": "",
    "words": 7566,
    "sponsor_party": "R",
-   "summary_fails": {
-    "hash": "039d7fe5763d1dd2",
-    "n": 1
-   }
+   "background": [
+    "The State Fire Code Act is Utah's set of rules for fire safety in buildings.",
+    "The Utah Fire Prevention Board makes rules for fire safety in buildings.",
+    "The International Fire Code is a set of rules that Utah uses for fire safety."
+   ],
+   "summary": "If passed, this bill would change how fire code officials handle emergency orders.",
+   "briefing": [
+    "If passed, this bill would change how fire code officials handle emergency orders.",
+    "The state fire marshal would approve other keys for elevator key boxes.",
+    "The state would add rules for fire protection and life safety systems.",
+    "The state would change rules for fire department access to construction sites.",
+    "The state would change rules for emergency responder communication coverage in schools.",
+    "The state would change rules for temporary roads at construction sites."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "2e62cfa5190fe1a8",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0115.xml"
   },
   {
    "id": "HB0116",
@@ -11759,7 +11812,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HJR002.xml",
    "summary_fails": {
     "hash": "23497e37d801bab6",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -12331,7 +12384,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0013.xml",
    "summary_fails": {
     "hash": "13deef493ba720d5",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -12410,7 +12463,7 @@
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0014.xml",
    "summary_fails": {
     "hash": "cc365be78cf452c0",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -15250,11 +15303,12 @@
    "id": "SB0048",
    "contention": 2,
    "likely_committees": [
-    "SSTTPT"
+    "SSTTPT",
+    "SSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "850ac5be532d7fb8",
-   "summary_at": "2026-12-23T23:10:29+00:00",
+   "summary_source_hash": "626ec550dab0774a",
+   "summary_at": "2026-12-24T16:30:26+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0048.html",
    "updated": "2026-12-09 12:44:11.333|2026-12-09 12:44:11.33",
    "label": "S.B. 48",
@@ -15314,10 +15368,20 @@
    "fiscal_note_url": "",
    "words": 1642,
    "sponsor_party": "D",
-   "summary_fails": {
-    "hash": "626ec550dab0774a",
-    "n": 2
-   }
+   "background": [
+    "Utah charges fees for driver licenses and ID cards.",
+    "The state sets these fees.",
+    "Some fees are $52, some are as low as $9."
+   ],
+   "summary": "If passed, this bill would let homeless people get a driver license without paying the fee.",
+   "briefing": [
+    "If passed, this bill would let homeless people get a driver license without paying the fee.",
+    "Homeless people would show proof from a shelter, housing program, the Department of Workforce Services, a homeless service provider or a school liaison.",
+    "The Department of Workforce Services would verify homeless service providers."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "4ca3133254a69a01",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0048.xml"
   },
   {
    "id": "SB0049",
@@ -16744,8 +16808,8 @@
     "SSTHHS"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "30fb8476f112a6e9",
-   "summary_at": "2026-12-23T23:49:48+00:00",
+   "summary_source_hash": "151ed06c327c6645",
+   "summary_at": "2026-12-24T16:30:01+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0066.html",
    "updated": "2026-12-11 10:42:05.597|2026-12-11 10:42:05.587",
    "label": "S.B. 66",
@@ -16800,12 +16864,19 @@
    "fiscal_note_url": "",
    "words": 554,
    "sponsor_party": "R",
-   "summary_text_hash": "e1fb2907d258619c",
+   "summary_text_hash": "8cc01b4bc9d1938c",
    "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0066.xml",
-   "summary_fails": {
-    "hash": "151ed06c327c6645",
-    "n": 2
-   }
+   "background": [
+    "The state of Utah has a law about who can use X-rays and other radiation.",
+    "The law says people who use radiation must have a license, except in some cases."
+   ],
+   "summary": "If passed, this bill would let people work with X-rays without a license if a licensed chiropractor supervises them.",
+   "briefing": [
+    "If passed, this bill would let people work with X-rays without a license if a licensed chiropractor supervises them.",
+    "People working with X-rays in dental offices must finish a course approved by the Dentists and Dental Hygienists Board.",
+    "People working with X-rays in podiatry offices must finish a course approved by the Podiatric Physician Board."
+   ],
+   "briefing_checked": true
   },
   {
    "id": "SB0067",
@@ -17055,8 +17126,8 @@
     "SSTJLC"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "0e22f83548dc0876",
-   "summary_at": "2026-12-21T18:01:00+00:00",
+   "summary_source_hash": "3d6d18fea9861bfb",
+   "summary_at": "2026-12-24T16:31:07+00:00",
    "url": "https://le.utah.gov/~2027/bills/static/SB0070.html",
    "updated": "2026-12-11 14:44:35.647|2026-12-11 14:44:36.437",
    "label": "S.B. 70",
@@ -17116,10 +17187,19 @@
    "fiscal_note_url": "",
    "words": 4647,
    "sponsor_party": "D",
-   "summary_fails": {
-    "hash": "3d6d18fea9861bfb",
-    "n": 2
-   }
+   "background": [
+    "Utah law lets judges lower a person's conviction to a less serious crime.",
+    "The Bureau of Criminal Identification decides who can erase their criminal record."
+   ],
+   "summary": "If passed, this bill would let judges reduce convictions by two degrees, instead of one.",
+   "briefing": [
+    "If passed, this bill would let judges reduce convictions by two degrees, instead of one.",
+    "The state would no longer count civil protective orders issued before July 1, 2020 against expungement.",
+    "The state would no longer count certain drug offenses and minor regulatory offenses against expungement."
+   ],
+   "briefing_checked": true,
+   "summary_text_hash": "0b2d8473476c2d6d",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0070.xml"
   },
   {
    "id": "SB0071",
@@ -18769,7 +18849,7 @@
    "sponsor_party": "R",
    "summary_fails": {
     "hash": "85618be64bed39fa",
-    "n": 2
+    "n": 3
    }
   },
   {
