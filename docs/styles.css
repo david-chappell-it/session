@@ -364,7 +364,7 @@
 /* two heading sizes, one text size */
 .board .bb-brief p, .board .bb-brief li, .board .bb-brief a { font-size: 1rem !important; line-height: 1.55 !important; }
 .board .bb-brief h3.bb-sub { font-family: "VS John Muir Serif", Georgia, serif !important; font-weight: normal !important; font-size: 1.15rem !important; color: var(--brown) !important; margin: 1.4rem 0 0 !important; }
-.board .bb-brief .bb-written { margin-top: .25rem !important; color: var(--muted) !important; }
+.board .bb-brief p.bb-written { margin-top: -.35rem !important; font-size: 13px !important; font-style: italic !important; line-height: 1.3 !important; color: var(--muted) !important; }
 .board .bb-lead { font-weight: 700 !important; }
 
 /* Coming up at the Capitol, and drafts */

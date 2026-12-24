@@ -626,7 +626,7 @@
     const box = make("div", "bb-brief");
     box.append(make("h2", "bb-brief-title", "Your briefing"));
     box.append(make("p", "bb-written", bill.briefing_checked
-      ? `Written using ${modelName(bill.summary_model)}`
+      ? `by ${modelName(bill.summary_model)}`
       : "No AI used. This is the Legislature's wording."));
     const para = (text) => box.append(make("p", null, text));
 
