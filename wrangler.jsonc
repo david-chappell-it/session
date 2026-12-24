@@ -1,6 +1,7 @@
 // Cloudflare Worker for the bill board: optional accounts, shared yea/nay
 // counts and the AI search box. Workers Builds deploys it on every push to main.
-// The D1 database has no id on purpose: wrangler 4.45+ creates it on first deploy.
+// The data is in Neon Postgres: add the DATABASE_URL secret before deploying.
+// D1 is only kept so the Worker can copy the old data across once.
 {
   "name": "session",
   "main": "worker/index.js",
@@ -8,6 +9,8 @@
   "workers_dev": true,
   "d1_databases": [{ "binding": "DB", "database_name": "session-board" }],
   "ai": { "binding": "AI" },
+  // Deploys fail until this secret exists, so the running Worker stays up
+  "secrets": { "required": ["DATABASE_URL"] },
   "vars": {
     "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
     "SITE_DATA": "https://david-chappell-it.github.io/session/data/",

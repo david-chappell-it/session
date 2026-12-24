@@ -11,11 +11,11 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 - Both need a developer token in `LEG_API_TOKEN` (a repo secret for the workflow). The token goes in request URLs, so keep it out of the code and the page.
 - Each bill gets a `stage`: the real last action from le.utah.gov (for example "Numbered Bill Publicly Distributed"), a step number from 0 (numbered) to 7 (law) for the chevron diagram, where it sits now, and any upcoming hearing. The page uses it to decide who to call. Bills also carry sponsor party, word count and number of code sections changed for the sorts.
 - `scraper/embed.py` writes `docs/data/embeddings_2027GS.json` (one small vector per bill) for the AI search.
-- `worker/index.js` is a Cloudflare Worker (`wrangler.jsonc`) with a D1 database: optional accounts (username + password, PBKDF2 hashed), shared yea/nay counts, and `/api/ask` for AI search answers. Voting needs an address: `/api/household` checks it and returns a signed pass, and up to 8 voters per household can vote. The `OPEN_ADDRESSES` repo secret lists exceptions. Workers Builds deploys it on every push to main. Put its URL in `api` in the loader (`window.BILL_BOARD = { api: "https://session.<you>.workers.dev" }`) or in `cfg.api` in `docs/app.js`.
-- `docs/index.html` is the one-page board. Each bill is a row that expands to show the summary, your vote, the latest comments and a link to its full discussion.
-- `docs/discussion.html?bill=HB0011` is the full discussion page for one bill.
-- `docs/squarespace-loader.html` goes in a Code block on the Squarespace bills page. `docs/squarespace-loader-discussion.html` goes on a second Squarespace page for the full discussion. Both set the page paths at the top (`/bills` and `/bill-discussion` by default).
-- `api/README.md` has the older plan. Accounts and votes now live in the Worker. Comments are still in the browser only.
+- `worker/index.js` is a Cloudflare Worker (`wrangler.jsonc`) with a Neon Postgres database (project `session-board`; the `DATABASE_URL` Worker secret holds its connection string): optional accounts (username + password, PBKDF2 hashed), shared yea/nay counts, and `/api/ask` for AI search answers. Voting needs an address: `/api/household` checks it and returns a signed pass, and up to 8 voters per household can vote. The `OPEN_ADDRESSES` repo secret lists exceptions. Workers Builds deploys it on every push to main. Put its URL in `api` in the loader (`window.BILL_BOARD = { api: "https://session.<you>.workers.dev" }`) or in `cfg.api` in `docs/app.js`.
+- `docs/index.html` is the whole board. Each bill is a row that expands to show the briefing, your vote, who to call and the discussion.
+- Comments are stored by the Worker and shown to everyone. Commenting needs a verified address and shows the person's House and Senate districts. The `d4u` account posts as the representative and can pin. `d4u` and `volunteer` can hide or delete comments. Neither name can be newly signed up.
+- `docs/squarespace-loader.html` goes in a Code block on the Squarespace bills page. `docs/discussion.html` and its loader only redirect old links to the bill on the board.
+- `api/README.md` has the older plan. Accounts and votes now live in the Worker.
 
 ## Address lookup
 
@@ -46,5 +46,4 @@ python3 -m http.server -d docs             # then open localhost:8000
 
 - Concurrent resolutions (SCR, SJR) have no JSON file on le.utah.gov right now, so they show without a description.
 - Summaries are unverified AI output. The page labels them and links the bill text. Bills without one show the Legislature's own description.
-- Comments are still localStorage only.
 - Fiscal-note sort waits on 2027 fiscal notes, which aren't posted yet.

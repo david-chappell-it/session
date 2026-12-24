@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "72";
+  const VERSION = "73";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -44,7 +44,6 @@
       set(v) { localStorage.setItem(key, JSON.stringify(v)); },
     };
   }
-  const comments = store("bill-comments-v0");
   const votes = store("bill-votes-v0");
   const me = store("bill-board-me-v2"); // { name, city, house, senate, pass, skipped }
   const auth = store("bill-board-auth-v1"); // { token, username }
@@ -780,21 +779,87 @@
     return wrap;
   }
 
-  function commentItem(c) {
+  const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
+  const REP_NAME = "Rep. David Chappell";
+  let talk = {}; // bill id -> comments, shared with everyone
+  let may = { rep: false, mod: false }; // what the server says this account can do
+
+  function takeComments(r) {
+    talk = r.comments || {};
+    may = { rep: !!r.rep, mod: !!r.mod };
+  }
+
+  function loadComments(done) {
+    if (cfg.api) api("/api/comments").then((r) => { takeComments(r); done(); }).catch(() => {});
+  }
+
+  const hasPin = (id) => (talk[id] || []).some((c) => c.pinned && !c.hidden);
+
+  function redrawComments(id) {
+    document.querySelectorAll(`[data-comments="${id}"]`).forEach((n) => n.draw());
+  }
+
+  // The official portrait once the Legislature has one; blank until then.
+  function repPicture() {
+    const pic = make("span", "bb-say-pic");
+    const rep = people.find((p) => p.chamber === "H" && p.name === "David Chappell");
+    if (rep && rep.image) {
+      const img = make("img");
+      img.src = rep.image;
+      img.alt = "";
+      img.addEventListener("error", () => img.remove());
+      pic.append(img);
+    }
+    return pic;
+  }
+
+  function commentItem(c, bill) {
     const li = make("li", "bb-comment");
-    const when = new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    const date = make("time", null, when);
+    if (c.rep) li.classList.add("is-rep");
+    if (c.hidden) li.classList.add("is-hidden");
+    const who = make("div", "bb-say-who");
+    if (c.rep) who.append(repPicture());
+    who.append(make("strong", null, c.rep ? REP_NAME : c.name));
+    if (c.house) who.append(make("span", "bb-district", `HD ${c.house}`));
+    if (c.senate) who.append(make("span", "bb-district", `SD ${c.senate}`));
+    const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
-    const by = make("span", "bb-hint", c.author);
-    by.append(date);
-    li.append(by, make("p", null, c.text));
+    who.append(date);
+    if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
+    if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
+    li.append(who, make("p", null, c.text));
+    if (may.mod && (may.rep || !c.rep)) {
+      const tools = make("div", "bb-mod");
+      const act = (label, action, ask) => {
+        const b = make("button", "bb-linkbtn", label);
+        b.type = "button";
+        b.addEventListener("click", async () => {
+          if (ask && !window.confirm(ask)) return;
+          try {
+            takeComments(await api("/api/moderate", { method: "POST", body: { id: c.id, action } }));
+            redrawComments(bill.id);
+          } catch (err) { window.alert(err.message); }
+        });
+        tools.append(b);
+      };
+      if (may.rep && c.rep) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
+      act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
+      act("Delete", "delete", "Delete this comment for good?");
+      li.append(tools);
+    }
     return li;
   }
 
-  function discussionHref(id) {
-    const u = new URL(cfg.discussionUrl, location.href);
-    u.searchParams.set("bill", id);
-    return u.href;
+  // Pinned notes sit at the top of the open bill
+  function pinBlock(bill) {
+    const list = make("ul", "bb-comments bb-pins");
+    list.dataset.comments = bill.id;
+    list.draw = () => {
+      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned).map((c) => commentItem(c, bill)));
+      list.hidden = !list.children.length;
+    };
+    list.draw();
+    return list;
   }
 
   function sponsorLine(bill) {
@@ -808,6 +873,78 @@
       p.append(" ", partyBadge(bill.sponsor_party), s.slice(bill.sponsor.length));
     }
     return p;
+  }
+
+  function discussionBlock(bill) {
+    const box = make("div", "bb-thread");
+    box.append(make("h2", "bb-step", "Discussion"));
+    if (!cfg.api) return box;
+    const isRep = may.rep;
+    const home = me.get({}).pass;
+    const locked = !isRep && !home;
+
+    const form = make("form", "bb-compose");
+    const text = make("textarea");
+    text.rows = 2;
+    text.maxLength = 2000;
+    text.placeholder = "What do you think?";
+    text.setAttribute("aria-label", "Your comment");
+    text.value = unsent[bill.id] || "";
+    text.disabled = locked;
+    text.addEventListener("input", () => { unsent[bill.id] = text.value; });
+    const row = make("div", "bb-compose-row");
+    const check = make("label", "bb-check");
+    const tick = make("input");
+    tick.type = "checkbox";
+    // For the representative this pins; for everyone else it leaves their name off
+    tick.checked = !isRep && !me.get({}).name;
+    tick.disabled = locked;
+    check.append(tick, isRep ? " Pin to the top" : " Leave my name off");
+    const post = make("button", "bb-btn", "Post");
+    post.type = "submit";
+    post.disabled = locked;
+    row.append(check, post);
+    form.append(text, row);
+
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    const list = make("ul", "bb-comments");
+    list.dataset.comments = bill.id;
+    list.draw = () => {
+      const items = (talk[bill.id] || []).filter((c) => !c.pinned).map((c) => commentItem(c, bill));
+      list.replaceChildren(...items);
+      if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
+    };
+    list.draw();
+
+    if (locked) {
+      const add = make("button", "bb-unlock", "Add your address to comment");
+      add.type = "button";
+      add.addEventListener("click", () => $("bb-dock").querySelector("button").click());
+      box.append(add);
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = text.value.trim();
+      if (!value) return;
+      problem.textContent = "";
+      post.disabled = true;
+      try {
+        takeComments(await api("/api/comments", { method: "POST", body: {
+          bill: bill.id, text: value, device, pass: me.get({}).pass,
+          name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && tick.checked,
+        } }));
+        text.value = unsent[bill.id] = "";
+        redrawComments(bill.id);
+      } catch (err) {
+        problem.textContent = `That didn't post: ${err.message}`;
+      }
+      post.disabled = false;
+    });
+    box.append(form, problem);
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, with your House and Senate districts."));
+    box.append(list);
+    return box;
   }
 
   // Where the bill is, in everyday words. The Legislature's own wording is
@@ -1209,6 +1346,8 @@
   function initBoard() {
     initPhotos();
     topButton();
+    // The long example doesn't fit on a phone
+    if (window.matchMedia("(max-width: 640px)").matches) $("filter").placeholder = "Search or ask about bills";
     const list = $("bill-list");
     const status = $("status");
     const count = $("count");
@@ -1246,18 +1385,11 @@
     function panel(bill) {
       const p = make("div", "bb-body");
       p.append(stepsBar(bill));
+      p.append(pinBlock(bill));
       p.append(briefingBlock(bill));
       p.append(voteBlock(bill));
       p.append(callBlock(bill));
-      const thread = comments.get({})[bill.id] || [];
-      if (thread.length) {
-        const ul = make("ul", "bb-comments is-compact");
-        thread.slice(-2).reverse().forEach((c) => ul.append(commentItem(c)));
-        p.append(ul);
-      }
-      const links = make("div", "bb-links");
-      links.append(link(thread.length ? `See full discussion (${thread.length})` : "Start the discussion", discussionHref(bill.id), "bb-go"));
-      p.append(links);
+      p.append(discussionBlock(bill));
       return p;
     }
 
@@ -1271,7 +1403,7 @@
       toggle.setAttribute("aria-label", `Open ${bill.label}`);
       const text = make("div", "bb-head-text");
       text.append(
-        numberRow(make("span", "bb-num", bill.label), statusPill(bill)),
+        numberRow(...[make("span", "bb-num", bill.label), statusPill(bill), hasPin(bill.id) && make("span", "bb-status is-pinned", "\u{1F4CC} Note from your rep")].filter(Boolean)),
         make("span", "bb-name-line", bill.title),
         link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
       );
@@ -1572,71 +1704,21 @@
       drafts = data.drafts || [];
       initYou(render);
       render();
+      loadComments(render);
       if (cfg.api) api("/api/tallies").then((t) => { tallies = t; talliesLoaded = true; render(); }).catch(() => {});
       const want = decodeURIComponent(location.hash.slice(1));
       if (want) openBill(want);
     }, status);
   }
 
-  /* ---------- discussion page ---------- */
+  /* ---------- old discussion page ---------- */
 
+  // Comments moved into each bill on the board, so old links go there.
   function initDiscussion() {
-    const status = $("status");
-    const body = $("bill-body");
-    const list = $("comment-list");
-    const form = $("comment-form");
     const id = new URLSearchParams(location.search).get("bill") || decodeURIComponent(location.hash.slice(1));
-
-    function renderComments() {
-      const items = (comments.get({})[id] || []).slice().reverse().map(commentItem);
-      list.replaceChildren(...items);
-      if (!items.length) list.append(make("li", "bb-comment bb-hint", "No comments yet. Be the first."));
-    }
-
-    load((data) => {
-      const bill = data.bills.find((b) => b.id === id);
-      if (!bill) {
-        status.hidden = false;
-        status.textContent = "We couldn't find that bill.";
-        form.hidden = true;
-        return;
-      }
-      const u = new URL(cfg.boardUrl, location.href);
-      u.hash = bill.id;
-      $("back").href = u.href;
-      document.title = `${bill.label}: ${bill.title}`;
-      if (cfg.api) api("/api/tallies").then((t) => {
-        tallies = t;
-        talliesLoaded = true;
-        document.querySelectorAll(".bb-vote").forEach((w) => w.refresh && w.refresh());
-      }).catch(() => {});
-      body.replaceChildren(
-        make("h1", "bb-title", `${bill.label}: ${bill.title}`),
-        link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true),
-        sponsorLine(bill),
-        numberRow(statusPill(bill)),
-        stepsBar(bill),
-        briefingBlock(bill),
-        voteBlock(bill),
-        callBlock(bill)
-      );
-      renderComments();
-    }, status);
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = $("comment-text").value.trim();
-      if (!id || !text) return;
-      const all = comments.get({});
-      (all[id] = all[id] || []).push({
-        text,
-        author: $("comment-anon").checked ? "Anonymous" : (me.get({}).name || "Named (not verified)"),
-        at: new Date().toISOString(),
-      });
-      comments.set(all);
-      $("comment-text").value = "";
-      renderComments();
-    });
+    const u = new URL(cfg.boardUrl, location.href);
+    u.hash = id;
+    location.replace(u.href);
   }
 
   function load(done, status) {

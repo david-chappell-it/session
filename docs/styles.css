@@ -402,7 +402,7 @@
   background: var(--card); color: var(--brown-dark); border: 1.5px solid var(--border); border-radius: 6px; padding: 20px;
 }
 .board dialog.bb-card-pop::backdrop { background: rgba(74, 46, 7, .55); }
-.board .bb-card-pop .bb-x { display: block; margin-left: auto; }
+.board .bb-card-pop .bb-x { float: right; margin: 0 0 8px 10px; }
 .board .bb-card-pop .bb-person { grid-template-columns: 40px 1fr; }
 .board .bb-card-pop .bb-act { grid-column: 1 / -1; justify-content: flex-start; }
 .board .bb-card-pop .bb-phone { text-align: left; }
@@ -444,7 +444,6 @@
 /* Comments + links */
 .board .bb-comment { padding: .55rem 0; border-bottom: 1px solid rgba(196, 184, 138, .6); }
 .board .bb-comment p { margin-top: .1rem; }
-.board .bb-comments.is-compact .bb-comment { font-size: 14.5px; }
 .board .bb-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14.5px; }
 .board .bb-go { font-weight: 600; color: var(--brown); }
 
@@ -461,8 +460,6 @@
 .board .bb-disc .bb-title { margin: .2rem 0 .3rem; font-size: clamp(1.4rem, 4vw, 1.9rem); }
 .board .bb-disc .bb-billlink, .board .bb-disc .bb-meta { display: block; margin-top: .2rem; }
 .board .bb-thread { margin-top: 1.8rem; }
-.board .bb-thread textarea { min-height: 120px; resize: vertical; }
-.board .bb-comment-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
 .board .bb-check { display: flex; align-items: center; gap: 6px; font-size: 14.5px; }
 
 /* Breathing room */
@@ -507,9 +504,59 @@
 .board .bb-q { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: 4px; vertical-align: -2px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 700; line-height: 1; flex: none; }
 .board .bb-status.is-estimate { display: inline-block; padding: 2px 8px; border: 1.5px dotted var(--brown); border-radius: 5px; }
 .board .bb-lines { white-space: pre-line; }
-.board .bb-comment time { margin-left: 10px; }
 
 /* Secondary actions are outlined, so each view has one filled button */
 .board .bb-btn.is-quiet, .board .bb-act a.bb-cbtn.is-quiet { background: transparent; box-shadow: inset 0 0 0 1.5px var(--green); color: var(--green-dark) !important; }
 .board .bb-btn.is-quiet:hover, .board .bb-act a.bb-cbtn.is-quiet:hover { background: var(--green-light); }
 .board #bb-more { margin: 18px 0; }
+
+/* Phones */
+@media (max-width: 640px) {
+  .board { padding: 1rem .75rem 4.5rem; }
+  .board #bb-extras { padding-inline: 4px; }
+  .board .bb-head { padding: 16px 14px; }
+  .board .bb-body { padding: 16px 12px; }
+  .board .bb-dock { padding: 1.1rem 1rem; }
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .board input[type=text], .board input[type=search], .board input[type=password], .board textarea, .board select { font-size: 16px; }
+
+  /* The path snakes: four steps left to right, then four right to left */
+  .board .bb-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; overflow: visible; }
+  .board .bb-steps li { min-width: 0; max-width: none; min-height: 46px; font-size: 11px; padding: 6px 8px 6px 13px; }
+  .board .bb-steps li:first-child { padding-left: 8px; }
+  .board .bb-steps li:nth-child(4) { padding: 6px 4px 12px 12px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 50% 100%, 0 calc(100% - 9px), 10px 50%); }
+  .board .bb-steps li:nth-child(n+5) { padding: 6px 13px 6px 8px; border-radius: 0; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 10px 100%, 0 50%); }
+  .board .bb-steps li:nth-child(5) { grid-area: 2 / 4; padding-right: 6px; clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); }
+  .board .bb-steps li:nth-child(6) { grid-area: 2 / 3; }
+  .board .bb-steps li:nth-child(7) { grid-area: 2 / 2; }
+  .board .bb-steps li:nth-child(8) { grid-area: 2 / 1; padding-left: 6px; border-radius: 4px 0 0 4px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
+
+  /* Coming up stacks instead of scrolling sideways */
+  .board .bb-events { grid-auto-flow: row; grid-template-columns: 1fr; overflow: visible; }
+  .board .bb-events li, .board .bb-events li:first-child { padding: 10px 0; gap: 2px; }
+  .board .bb-events li + li { border-left: 0; border-top: 1px solid var(--border); }
+
+  /* Bigger things to tap */
+  .board a.bb-add, .board .bb-billlink, .board .bb-go { display: inline-block; padding-block: 5px; }
+  .board .bb-top { right: 10px; bottom: 10px; padding: 8px 11px; font-size: 13px; }
+}
+
+/* Comments */
+.board .bb-compose { background: #fff; border: 1px solid var(--border); border-radius: 5px; margin-top: 4px; }
+.board .bb-compose:focus-within { border-color: var(--green); }
+.board .bb-compose textarea { display: block; width: 100%; min-height: 56px; margin: 0; padding: 12px 14px 4px; border: 0; background: transparent; outline: none; resize: none; field-sizing: content; }
+.board .bb-compose-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 14px; }
+.board .bb-compose-row .bb-check { font-size: 13px; color: var(--muted); }
+.board .bb-compose-row .bb-btn { min-height: 0; padding: 7px 18px; }
+.board .bb-compose :disabled { opacity: .55; cursor: default; }
+.board .bb-say-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; }
+.board .bb-district { padding: 0 6px; border: 1px solid var(--border); border-radius: 3px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.board .bb-comment p { white-space: pre-line; overflow-wrap: anywhere; }
+.board .bb-say-pic { flex: none; width: 36px; height: 36px; border-radius: 4px; overflow: hidden; background: var(--border); }
+.board .bb-say-pic img { width: 100%; height: 100%; object-fit: cover; }
+.board .bb-comment.is-rep { background: #fff1c9; border: 3px solid var(--amber); border-radius: 5px; padding: 12px 14px; margin-block: 8px; }
+.board .bb-comment.is-hidden { opacity: .55; }
+.board .bb-mod { display: flex; gap: 14px; margin-top: 4px; font-size: 13px; }
+.board .bb-pins[hidden] { display: none; }
+.board .bb-pins .bb-comment { margin: 0 0 8px; font-size: 17px; }
+.board .bb-status.is-pinned { padding: 1px 8px; border-radius: 4px; background: var(--amber); color: var(--brown-dark); }
