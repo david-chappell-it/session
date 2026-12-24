@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "64";
+  const VERSION = "65";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -616,6 +616,11 @@
 
     if (bill.briefing_checked && bill.briefing && bill.briefing.length) {
       const [lead, ...points] = bill.briefing;
+      if (bill.background && bill.background.length) {
+        box.append(make("h3", "bb-sub", "How it works today"));
+        para(bill.background.join(" "));
+        box.append(make("h3", "bb-sub", "What would change"));
+      }
       box.append(make("p", "bb-lead", lead));
       const ul = make("ul", "bb-dots");
       points.forEach((t) => ul.append(make("li", null, t)));

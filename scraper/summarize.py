@@ -20,6 +20,7 @@ still unverified AI output and the site labels them that way.
 """
 import argparse
 import difflib
+import functools
 import hashlib
 import html
 import json
@@ -35,7 +36,7 @@ from pathlib import Path
 DATA_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "bills_2027GS.json"
 
 # Bump when the prompt changes so every bill is redone.
-PROMPT_VERSION = "8"
+PROMPT_VERSION = "9"
 # Longest stretch of bill sent in one request. Longer bills are read in parts.
 PART_WORDS = 30000
 
@@ -70,7 +71,10 @@ PROMPT = (
     '  "summary": 1 or 2 sentences, under 40 words. It must start with "If passed, this bill would".\n'
     '  "briefing": a list of 4 to 6 strings. The first is one sentence starting "If passed, this bill would" with the '
     "biggest change. Each of the others is one short bullet under 18 words that starts with a subject, never a verb: who it affects, what else changes, "
-    'money, penalties, start date. Leave out cleanup edits, cross-references and section numbers.\n'
+    'money, penalties. Leave out cleanup edits, cross-references and section numbers. '
+    'Be concrete: never say \"more details\" or \"certain information\", name the actual things. Give old and new amounts. '
+    'Say what a council, board or program is the first time you name it. '
+    'Do not say when the bill takes effect unless it is a date other than May 5, 2027.\n'
     '  "contention": 1 to 5. How likely this is to draw organized public disagreement '
     "(1 = technical cleanup, 5 = hot-button issue like guns, abortion, LGBTQ rights, immigration, elections, taxes, public lands).\n"
     '  "committees": a list of 1 or 2 ids from this list that would most likely hear it in its first chamber:\n'
@@ -202,11 +206,65 @@ def changes_text(xml):
     return "\n\n".join(out)
 
 
-def bill_text(bill):
-    req = urllib.request.Request(bill["doc_url"].replace(" ", "%20"), headers={"User-Agent": "bill-discussion-board/0.3"})
+@functools.lru_cache(maxsize=4)
+def bill_xml(url):
+    req = urllib.request.Request(url.replace(" ", "%20"), headers={"User-Agent": "bill-discussion-board/0.3"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         raw = resp.read()
-    return changes_text(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace"))
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace")
+
+
+def bill_text(bill):
+    """What the bill would change."""
+    return changes_text(bill_xml(bill["doc_url"]))
+
+
+def full_text(bill):
+    """The whole bill, including the current law around each change."""
+    return marked_text(bill_xml(bill["doc_url"]))
+
+
+BACKGROUND_PROMPT = (
+    "Bill: {label}, {title}\n"
+    "Official description: {description}\n\n"
+    "Bill text. Unmarked text and [removed: ...] text is the law today. [added: ...] is only proposed.\n"
+    "<bill>\n{body}\n</bill>\n\n"
+    "A voter does not know this topic. Explain only how things work today, before this bill: "
+    "what the program, board or rule this bill touches is, who is in charge, and today's amounts, limits or end dates. "
+    "Do not say what the bill would do. Do not guess why the bill was written. If the text does not show it, leave it out.\n"
+    'Return {{"background": [1 to 3 short sentences]}}.'
+)
+BACKGROUND_CHECK = (
+    "Text of a bill. Unmarked text and [removed: ...] text is the law today. [added: ...] is only proposed.\n"
+    "<bill>\n{body}\n</bill>\n\n"
+    "Statements about how things work today:\n{statements}\n\n"
+    "A statement passes only if the text shows it is true today, with every detail right. If unsure, fail it.\n"
+    'Return {{"pass": [numbers of the statements that pass]}}.'
+)
+
+
+def reply_json(reply):
+    m = re.search(r"\{.*\}", reply, re.S)
+    return json.loads(m.group(0), strict=False) if m else {}
+
+
+def background(bill, whole, ask, check):
+    """How things work now, checked against the bill. Empty when nothing holds up."""
+    body = " ".join(whole.split(" ")[:12000])
+    reply, _ = ask(BACKGROUND_PROMPT.format(label=bill["label"], title=bill["title"],
+                                            description=bill.get("description") or "(none)", body=body))
+    lines = [" ".join(str(s).split()) for s in reply_json(reply).get("background") or []][:3]
+    if not lines:
+        return []
+    verdict, _ = check(BACKGROUND_CHECK.format(body=body, statements="\n".join(f"{i}. {s}" for i, s in enumerate(lines, 1))))
+    passed = {int(n) for n in reply_json(verdict).get("pass", [])}
+    allowed = numbers(body)
+    return [s for i, s in enumerate(lines, 1) if i in passed and numbers(s) <= allowed]
+
+
+def usual_start(statement):
+    """Nearly every bill starts May 5, so saying so tells the reader nothing."""
+    return bool(re.search(r"May 5, 2027", statement) and re.search(r"(take|go)(s)? (in)?to effect|take(s)? effect|start(s)?\b|begin", statement, re.I))
 
 
 def prompt_for(bill, body, body_label="The full bill"):
@@ -413,7 +471,7 @@ def main():
             if update and not numbers(update) <= changed_numbers(bill, text):
                 update = None
             (summary, briefing, contention, coms), model = summarize(bill, ask, text)
-            briefing = verify(bill, text, briefing, check)
+            briefing = verify(bill, text, [b for i, b in enumerate(briefing) if not i or not usual_start(b)], check)
             if not briefing:
                 # Better the Legislature's own wording than something we can't stand behind
                 rejected += 1
@@ -432,6 +490,12 @@ def main():
                 n = fails_so_far(bill) + 1
                 bill["summary_fails"] = {"hash": source_hash(bill), "n": n}
             continue
+        try:
+            today_now = background(bill, full_text(bill), ask, check)
+        except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
+            errors.append(f"{bill['id']} background {type(err).__name__} {err}"[:120])
+            today_now = []
+        bill["background"] = today_now
         # The one-line summary is the checked lead sentence, never unchecked text
         bill["summary"] = briefing[0]
         bill["briefing"] = briefing
