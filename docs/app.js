@@ -706,19 +706,14 @@
     const needsAddress = () => !!cfg.api && !me.get({}).pass;
     // Without an address the buttons are greyed out, with the way in just above them
     const lock = make("div", "bb-lock");
-    const askAddress = () => {
-      const locked = needsAddress();
-      lock.classList.toggle("is-locked", locked);
-      btns.forEach((b) => { b.disabled = locked; });
-      lock.querySelectorAll(".bb-unlock").forEach((n) => n.remove());
-      if (!locked) return;
+    const addressLink = () => {
       const onBoard = !!$("bb-dock"); // the discussion page has no popup, so it links to the board
       const add = onBoard ? make("button", "bb-unlock", "Add your address to vote") : link("Add your address to vote", cfg.boardUrl, "bb-unlock");
       if (onBoard) {
         add.type = "button";
         add.addEventListener("click", () => $("bb-dock").querySelector("button").click());
       }
-      lock.prepend(add);
+      return add;
     };
     const btns = ["yea", "nay"].map((v) => {
       const b = make("button", `bb-vote-btn is-${v}`, v === "yea" ? "Yes, pass it" : "No, stop it");
@@ -726,32 +721,41 @@
       b.dataset.v = v;
       return b;
     });
-    // The count shows before anyone votes
+    // The count shows before anyone votes. It is always three rows (count, bar, note),
+    // so nothing below moves when the first vote lands or an address is added.
     const showResult = () => {
       const mineV = votes.get({})[bill.id];
-      btns.forEach((b) => b.setAttribute("aria-pressed", String(mineV === b.dataset.v)));
+      const locked = needsAddress();
+      lock.classList.toggle("is-locked", locked);
+      btns.forEach((b) => {
+        b.disabled = locked;
+        b.setAttribute("aria-pressed", String(mineV === b.dataset.v));
+      });
       result.replaceChildren();
-      if (!cfg.api || !talliesLoaded) {
-        result.replaceChildren();
+      if (!cfg.api) {
         if (mineV) result.append(make("p", "bb-hint", "Your vote is saved in this browser."));
         return;
       }
       const t = tallies[bill.id] || {};
       const yea = t.yea || 0, nay = t.nay || 0, total = yea + nay;
-      if (!total) {
-        result.append(make("p", "bb-count-line", "No votes yet. Be the first."));
-        return;
-      }
-      const pct = Math.round((yea / total) * 100);
-      const bar = make("div", "bb-bar");
-      const y = make("span", "bb-bar-yea");
-      y.style.width = `${pct}%`;
-      bar.append(y);
       const line = make("p", "bb-count-line");
-      line.append(make("strong", "is-yea", `${pct}% yes (${yea})`), make("strong", "is-nay", `${100 - pct}% no (${nay})`));
-      const more = `${total} vote${total === 1 ? "" : "s"}${t.hd62 ? `, ${t.hd62} from House District 62` : ""}. ` +
-        (mineV ? "Tap the other button to change yours." : "Add yours.");
-      result.append(line, bar, make("p", "bb-hint", more));
+      const bar = make("div", total ? "bb-bar" : "bb-bar is-empty");
+      const foot = make("p", "bb-hint bb-vote-foot");
+      if (!talliesLoaded) {
+        line.textContent = mineV ? "Your vote is saved in this browser." : "\u00a0";
+      } else if (!total) {
+        line.textContent = "No votes yet. Be the first.";
+      } else {
+        const pct = Math.round((yea / total) * 100);
+        const y = make("span", "bb-bar-yea");
+        y.style.width = `${pct}%`;
+        bar.append(y);
+        line.append(make("strong", "is-yea", `${pct}% yes (${yea})`), make("strong", "is-nay", `${100 - pct}% no (${nay})`));
+        foot.textContent = `${total} vote${total === 1 ? "" : "s"}${t.hd62 ? `, ${t.hd62} from House District 62` : ""}. ` +
+          (locked ? "" : mineV ? "Tap the other button to change yours." : "Add yours.");
+      }
+      if (locked) foot.append(addressLink());
+      result.append(line, bar, foot);
     };
     const keep = (value) => {
       const all = votes.get({});
@@ -764,7 +768,7 @@
     btns.forEach((b) => b.addEventListener("click", async () => {
       const was = votes.get({})[bill.id] || null;
       const next = was === b.dataset.v ? null : b.dataset.v;
-      if (next && needsAddress()) { askAddress(); return; }
+      if (next && needsAddress()) { showResult(); return; }
       note.textContent = "";
       keep(next);
       if (!cfg.api) return;
@@ -780,7 +784,6 @@
     row.append(...btns);
     lock.append(row);
     wrap.append(result, lock, note);
-    askAddress();
     wrap.refresh = showResult;
     showResult();
     return wrap;

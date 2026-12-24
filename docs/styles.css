@@ -6,6 +6,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "VS John Muir Sans Thin";
+  src: url("https://static1.squarespace.com/static/6a0cdd8dbef19f4286fea8b0/t/6b11c52761a9c507a481600e/1796326695941/VSJohnMuirSans-Thin.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
   font-family: "VS Trailhead";
   src: url("https://static1.squarespace.com/static/6a0cdd8dbef19f4286fea8b0/t/6a10c5c7842261086b8666c1/1779484103995/VSTrailhead-Clean.woff2") format("woff2");
   font-display: swap;
@@ -587,3 +592,9 @@
 /* let the arrows nest, so only a thin gap shows between steps */
 .board .bb-steps li + li { margin-left: -9px !important; }
 @media (max-width: 640px) { .board .bb-steps li:nth-child(8) { margin-left: 0 !important; } }
+/* the vote count keeps its height whether or not anyone has voted */
+.board .bb-bar.is-empty { background: #d5cba1 !important; }
+.board .bb-vote .bb-count-line { min-height: 1.55em !important; }
+.board .bb-vote .bb-vote-foot { min-height: 1.5em !important; margin: 0 !important; line-height: 1.5 !important; }
+.board .bb-vote .bb-vote-foot .bb-unlock { margin: 0 !important; line-height: 1.5 !important; }
+@media (max-width: 640px) { .board .bb-vote .bb-vote-foot { min-height: 3em !important; } }
