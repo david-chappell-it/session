@@ -19,8 +19,16 @@ def get(path, delay=0.3):
         sys.exit("Set LEG_API_TOKEN (get one at le.utah.gov/data/developer.htm).")
     time.sleep(delay)
     req = urllib.request.Request(f"{BASE}/{path}/{token}", headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+    for attempt in (1, 2, 3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except (OSError, ValueError) as err:
+            if attempt == 3:
+                # The error text never includes the address, so the token stays private
+                print(f"::warning::Legislature API failed on {path}: {type(err).__name__} {err}")
+                raise
+            time.sleep(20 * attempt)
 
 
 def write_if_changed(path, payload):

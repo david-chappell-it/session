@@ -22,6 +22,7 @@ import argparse
 import difflib
 import functools
 import hashlib
+import http.client
 import html
 import json
 import re
@@ -397,6 +398,12 @@ def source_hash(bill):
     return hashlib.sha256(json.dumps(source).encode()).hexdigest()[:16]
 
 
+def save(data):
+    # A stray half-character in a reply must not stop the file from being written
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    DATA_PATH.write_bytes(text.encode("utf-8", errors="replace"))
+
+
 def fails_so_far(bill):
     fails = bill.get("summary_fails") or {}
     return fails.get("n", 0) if fails.get("hash") == source_hash(bill) else 0
@@ -479,20 +486,21 @@ def main():
                 for key in ("summary", "briefing", "briefing_checked"):
                     bill.pop(key, None)
                 continue
-        except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
-            print(f"  {bill['id']}: {err}", file=sys.stderr)
+        except Exception as err:  # whatever goes wrong with one bill, the others still get done
+            print(f"  {bill['id']}: {type(err).__name__} {err}", file=sys.stderr)
             errors.append(f"{bill['id']} {type(err).__name__} {err}"[:120])
             if isinstance(err, urllib.error.HTTPError) and err.code == 429:
                 # "::warning::" puts this on the run's summary page, not just in the log
                 print("::warning::The AI service said rate limited (429), so summaries stopped. The next run picks up the rest.")
                 break
-            if not isinstance(err, (urllib.error.URLError, TimeoutError)):
+            # A dropped connection is not the bill's fault, so it doesn't count against it
+            if not isinstance(err, (OSError, http.client.HTTPException)):
                 n = fails_so_far(bill) + 1
                 bill["summary_fails"] = {"hash": source_hash(bill), "n": n}
             continue
         try:
             today_now = background(bill, full_text(bill), ask, check)
-        except (urllib.error.URLError, KeyError, IndexError, RuntimeError, ValueError, TimeoutError) as err:
+        except Exception as err:
             errors.append(f"{bill['id']} background {type(err).__name__} {err}"[:120])
             today_now = []
         bill["background"] = today_now
@@ -513,9 +521,11 @@ def main():
                 {"date": today, "version": version_name(bill["doc_url"]), "text": update}]
         bill["summary_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         done += 1
+        if done % 10 == 0:
+            save(data)  # so a cancelled or crashed run keeps what it already paid for
         time.sleep(0.3)
 
-    DATA_PATH.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save(data)
     print(f"::notice::Summarized {done} of {len(pending)} bills that needed a briefing. {rejected} failed the fact check, {len(errors)} had errors.")
     if errors:
         print(f"::warning::First errors: {'; '.join(errors[:5])}")
