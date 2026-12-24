@@ -149,7 +149,7 @@
 .board .bb-status.is-law { color: var(--green); }
 
 /* Party badge */
-.board .bb-badge { display: inline-block; min-width: 1.45em; padding: 0 .3em; border-radius: 3px; color: #fff; font-size: .85em; font-weight: 700; line-height: 1.45; text-align: center; vertical-align: 1px; }
+.board .bb-badge { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; font-size: .85em; font-weight: 700; line-height: 1; vertical-align: middle; flex: none; }
 .board .bb-badge.is-R { background: #b3362c; }
 .board .bb-badge.is-D { background: #2a5fa8; }
 .board .bb-badge.is-I { background: #3f7d20; }
