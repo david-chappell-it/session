@@ -1888,6 +1888,9 @@
     Promise.all([get("bills_2027GS.json"), get("legislators.json").catch(() => null)])
       .then(([bills, roster]) => {
         if (roster) { people = roster.legislators; committees = roster.committees; schedule = roster.schedule || []; }
+        // Stands in until the Legislature posts an official portrait
+        const rep = people.find((p) => p.chamber === "H" && p.name === "David Chappell");
+        if (rep && !rep.image) rep.image = new URL("img/chappell.jpg", here).href;
         done(bills);
       })
       .catch(() => {
