@@ -1001,7 +1001,7 @@
       post.disabled = false;
     });
     box.append(form, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, with your House and Senate districts."));
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment and what districts you live in."));
     box.append(list);
     return box;
   }
