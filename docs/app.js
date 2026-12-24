@@ -455,7 +455,7 @@
         if (next.committee) due.append(commentSteps(bill, next));
         intro.append(due);
       }
-      intro.append(make("p", "bb-hint", "Tap a face for their number. Here's what to say:"), say);
+      intro.append(make("p", "bb-hint", "Tap a face to contact them. Here's what to say:"), say);
       box.append(intro);
     }
 

@@ -602,3 +602,5 @@
 @media (max-width: 640px) { .board .bb-vote .bb-vote-foot { min-height: 3em !important; } }
 /* HOUSE and SENATE above the sponsor's name (the name keeps its own casing) */
 .board .bb-mug figcaption { text-transform: uppercase !important; }
+/* the headings over the people to call */
+.board .bb-committee > h3.bb-sub:not(#_):not(#_), .board .bb-side h3.bb-sub:not(#_):not(#_) { font-size: 23px !important; line-height: 1.25 !important; margin-bottom: 8px !important; }
