@@ -1,7 +1,7 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-24T19:33:08+00:00",
+ "scraped_at": "2026-12-27T00:45:39+00:00",
  "count": 232,
  "bills": [
   {
@@ -20269,6 +20269,14 @@
    "sponsor_id": "FILLML",
    "chamber": "S",
    "sponsor_party": "R"
+  },
+  {
+   "id": "INIJBMCMXS",
+   "title": "Local School Board Election Amendments",
+   "sponsor": "",
+   "sponsor_id": "CHAPPD",
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "CRUXCPRBQQ",
