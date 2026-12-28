@@ -10,17 +10,68 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | `GET`, `PUT /api/me` | Read or change your profile |
 | `POST /api/household` | Check an address and return a signed pass |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
-| `GET`, `POST /api/comments` | Comments on bills |
-| `POST /api/moderate` | Hide, show, delete, pin or unpin a comment |
+| `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
+| `POST /api/moderate` | Hide, show, soft-delete, pin or unpin a comment |
 | `POST /api/ask` | AI search answers |
 
-## Roles
+## Comment permissions
 
-`david` posts as the representative and can pin. `david` and `volunteer` can hide or delete comments, but only `david` can change the representative's. The names are set at the top of the comments section in the Worker.
+The Worker creates and seeds the `permissions` catalog. Grants are stored per account in `user_permissions`. New signups automatically receive `comments.write`, `comments.edit_own`, and `comments.delete_own`; existing accounts are not changed. Assign or revoke moderator/official grants through a trusted Neon database connection, not from a public endpoint.
+On deployment, the first API request creates these tables. Old username-based privileges are not carried forward automatically. To preserve the current representative account's existing comments and access, run this after that request:
+
+```sql
+UPDATE comments AS c
+SET official = 1
+FROM users AS u
+WHERE c.voter = 'user:' || u.id
+  AND lower(u.username) = lower('david')
+  AND c.official = 0;
+
+INSERT INTO user_permissions (user_id, permission_key)
+SELECT u.id, p.permission_key
+FROM users AS u
+CROSS JOIN (VALUES
+    ('comments.official'),
+    ('comments.edit_own'),
+    ('comments.delete_own'),
+    ('comments.delete_any'),
+    ('comments.pin'),
+    ('comments.hide')
+) AS p(permission_key)
+WHERE lower(u.username) = lower('david')
+ON CONFLICT (user_id, permission_key) DO NOTHING;
+```
+
+| Permission | Effect |
+| --- | --- |
+| `comments.write` | Post without an address pass |
+| `comments.edit_own` | Edit comments posted by that account |
+| `comments.edit_any` | Edit any non-official comment |
+| `comments.delete_own` | Soft-delete your own comment |
+| `comments.delete_any` | Soft-delete any comment and its replies |
+| `comments.hide` | Hide or unhide comments |
+| `comments.pin` | Pin or unpin comments |
+| `comments.official` | Post as the official representative; bypasses the address-pass requirement |
+
+New accounts can comment without an address pass. Visitors without an account can still comment using a valid address pass. A self-delete hides the author's comment; if it has replies, a deleted-parent placeholder remains so those replies stay visible. Authors cannot self-delete a thread containing an official reply; a moderator with `comments.delete_any` can decide whether to remove that thread, including the official reply. Official comments are protected from edit, hide, and pin actions unless the actor also has `comments.official`. Deleted records are retained in the database.
+
+For example, after the volunteer has signed up, grant that account moderation permissions by replacing the two usernames below:
+
+```sql
+INSERT INTO user_permissions (user_id, permission_key, granted_by)
+SELECT target.id, p.permission_key, admin.id
+FROM users AS target
+JOIN users AS admin ON lower(admin.username) = lower('trusted-admin')
+JOIN permissions AS p ON p.permission_key IN ('comments.hide', 'comments.delete_any')
+WHERE lower(target.username) = lower('volunteer-account')
+ON CONFLICT (user_id, permission_key) DO NOTHING;
+```
+
+Revoke a grant by deleting its row from `user_permissions`. There is no account-facing permission-management endpoint.
 
 ## Limits, per internet address per minute
 
-Sign-in 10, signup 10, address checks 10, AI questions 10, comments 5 (no limit for `david`). Up to 8 voters per household, except addresses in `OPEN_ADDRESSES`.
+Sign-in 10, signup 10, address checks 10, AI questions 10, comments 5 (no limit for accounts with `comments.official`). Up to 8 voters per household, except addresses in `OPEN_ADDRESSES`.
 
 ## Settings
 

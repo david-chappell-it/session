@@ -856,13 +856,28 @@
   const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
   const REP_NAME = "Representative Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
-  let may = { rep: false, mod: false }; // what the server says this account can do
+  let may = {
+    rep: false, write: false, editOwn: false, editAny: false,
+    deleteOwn: false, deleteAny: false, hide: false, pin: false,
+  };
   let canReply = false; // an older server would post a reply as a new comment
   let replyTo = null; // the comment whose reply box is open
+  let editingComment = null;
+
+  function takeAccess(r) {
+    const p = r.permissions || {};
+    may = {
+      rep: !!r.rep, write: !!p.write,
+      editOwn: !!p.editOwn, editAny: !!p.editAny, deleteOwn: !!p.deleteOwn,
+      deleteAny: p.deleteAny == null ? (p.delete == null ? !!r.mod : !!p.delete) : !!p.deleteAny,
+      hide: p.hide == null ? !!r.mod : !!p.hide,
+      pin: p.pin == null ? !!r.rep : !!p.pin,
+    };
+  }
 
   function takeComments(r) {
     talk = r.comments || {};
-    may = { rep: !!r.rep, mod: !!r.mod };
+    takeAccess(r);
     canReply = !!r.replies;
   }
 
@@ -893,6 +908,7 @@
   function commentItem(c, bill) {
     const li = make("li", "bb-comment");
     if (c.rep) li.classList.add("is-rep");
+    if (c.deleted) li.classList.add("is-deleted");
     if (c.hidden) li.classList.add("is-hidden");
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
@@ -906,8 +922,17 @@
     who.append(date);
     if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
     if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
-    li.append(who, make("p", null, c.text));
-    if (may.mod && (may.rep || !c.rep)) {
+    if (c.edited) who.append(make("span", "bb-hint", "Edited"));
+    li.append(who);
+    if (editingComment === c.id) li.append(commentEditForm(c, bill));
+    else li.append(make("p", null, c.text));
+
+    const protectedOfficial = c.rep && !may.rep;
+    const canEdit = !c.deleted && !protectedOfficial && (may.editAny || (c.mine && may.editOwn));
+    const canDeleteOwn = !c.deleted && !protectedOfficial && c.mine && may.deleteOwn;
+    const canDeleteAny = may.deleteAny;
+    const canModerate = !c.deleted && !protectedOfficial;
+    if (canEdit || canDeleteOwn || canDeleteAny || (canModerate && (may.pin || may.hide))) {
       const tools = make("div", "bb-mod");
       const act = (label, action, ask) => {
         const b = make("button", "bb-linkbtn", label);
@@ -921,13 +946,73 @@
         });
         tools.append(b);
       };
-      if (may.rep && c.rep) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
-      act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
-      act("Delete", "delete", "Delete this comment for good?");
-      li.append(tools);
+      if (canEdit) {
+        const edit = make("button", "bb-linkbtn", "Edit");
+        edit.type = "button";
+        edit.addEventListener("click", () => {
+          editingComment = c.id;
+          redrawComments(bill.id);
+          const input = document.querySelector(`[data-edit="${c.id}"]`);
+          if (input) input.focus();
+        });
+        tools.append(edit);
+      }
+      if (canModerate && may.pin) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
+      if (canModerate && may.hide) act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
+      if (canDeleteOwn) {
+        const replies = (talk[bill.id] || []).filter((r) => r.parent === c.id);
+        if (!replies.some((r) => r.rep)) {
+          act("Delete mine", "delete_own", replies.length
+            ? "Remove your comment but keep its replies visible?"
+            : "Delete your comment?");
+        }
+      }
+      if (canDeleteAny) act(c.parent ? "Delete" : "Delete thread", "delete_any", "Remove this comment and its replies from public view?");
+      if (tools.childElementCount) li.append(tools);
     }
     if (!c.parent) li.append(...replyParts(c, bill));
     return li;
+  }
+
+  function commentEditForm(c, bill) {
+    const form = make("form", "bb-compose bb-edit-form");
+    const text = make("textarea");
+    text.rows = 3;
+    text.maxLength = 2000;
+    text.setAttribute("aria-label", "Edit comment");
+    text.dataset.edit = c.id;
+    text.value = unsent[`e${c.id}`] == null ? c.text : unsent[`e${c.id}`];
+    text.addEventListener("input", () => { unsent[`e${c.id}`] = text.value; });
+    const row = make("div", "bb-compose-row");
+    const cancel = make("button", "bb-linkbtn", "Cancel");
+    cancel.type = "button";
+    cancel.addEventListener("click", () => {
+      editingComment = null;
+      delete unsent[`e${c.id}`];
+      redrawComments(bill.id);
+    });
+    const save = make("button", "bb-btn", "Save");
+    save.type = "submit";
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    row.append(cancel, save);
+    form.append(text, row, problem);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = text.value.trim();
+      if (!value) return;
+      save.disabled = true;
+      try {
+        takeComments(await api("/api/comments", { method: "PUT", body: { id: c.id, text: value } }));
+        editingComment = null;
+        delete unsent[`e${c.id}`];
+        redrawComments(bill.id);
+      } catch (err) {
+        problem.textContent = `That didn't save: ${err.message}`;
+        save.disabled = false;
+      }
+    });
+    return form;
   }
 
   // Under a top-level comment: its replies, oldest first, then the way to add one.
@@ -939,7 +1024,7 @@
       ul.append(...kids.map((r) => commentItem(r, bill)));
       parts.push(ul);
     }
-    if (!canReply || c.hidden || (!may.rep && !me.get({}).pass)) return parts;
+    if (!canReply || c.deleted || c.hidden || (!may.rep && !may.write && !me.get({}).pass)) return parts;
     if (replyTo !== c.id) {
       const open = make("button", "bb-linkbtn bb-reply", "Reply");
       open.type = "button";
@@ -1031,7 +1116,7 @@
     if (!cfg.api) return box;
     const isRep = may.rep;
     const home = me.get({}).pass;
-    const locked = !isRep && !home;
+    const locked = !isRep && !may.write && !home;
 
     const form = make("form", "bb-compose");
     const text = make("textarea");
@@ -1049,6 +1134,7 @@
     // For the representative this pins; for everyone else it leaves their name off
     tick.checked = !isRep && !me.get({}).name;
     tick.disabled = locked;
+    check.hidden = isRep && !may.pin;
     check.append(tick, isRep ? " Pin to the top" : " Post anonymously");
     const post = make("button", "bb-btn", "Post");
     post.type = "submit";
@@ -1082,7 +1168,7 @@
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, text: value, device, pass: me.get({}).pass,
-          name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && tick.checked,
+          name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && may.pin && tick.checked,
         } }));
         text.value = unsent[bill.id] = "";
         redrawComments(bill.id);
@@ -1388,7 +1474,10 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           auth.set({});
+          takeAccess({});
           show();
+          api("/api/comments").then((r) => { takeComments(r); onChange(); })
+            .catch((err) => window.alert(`Signed out, but comments couldn't refresh: ${err.message}`));
         });
         line.append(`Signed in as ${a.username}. Your info is saved. `, out);
         return;
@@ -1421,11 +1510,14 @@
           ? await api("/api/login", { method: "POST", body: { username, password } })
           : await api("/api/signup", { method: "POST", body: { username, password, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: lastAddress, house: m.house, senate: m.senate } } });
         auth.set({ token: out.token, username: out.username });
+        takeAccess(out);
         $("bb-pass").value = "";
         $("bb-acct-form").hidden = true;
         useProfile(out.profile);
         show();
         onChange();
+        api("/api/comments").then((r) => { takeComments(r); onChange(); })
+          .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
         const now = me.get({});
         if (now.house || now.senate) dismiss();
       } catch (err) {
