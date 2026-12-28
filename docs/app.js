@@ -907,7 +907,8 @@
     if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
     if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
     li.append(who, make("p", null, c.text));
-    if (may.mod && (may.rep || !c.rep)) {
+    const moderates = may.mod && (may.rep || !c.rep);
+    if (moderates || c.mine) {
       const tools = make("div", "bb-mod");
       const act = (label, action, ask) => {
         const b = make("button", "bb-linkbtn", label);
@@ -922,7 +923,7 @@
         tools.append(b);
       };
       if (may.rep && c.rep) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
-      act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
+      if (moderates) act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
       act("Delete", "delete", "Delete this comment for good?");
       li.append(tools);
     }
@@ -1389,6 +1390,7 @@
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           auth.set({});
           show();
+          loadComments(onChange);
         });
         line.append(`Signed in as ${a.username}. Your info is saved. `, out);
         return;
@@ -1426,6 +1428,7 @@
         useProfile(out.profile);
         show();
         onChange();
+        loadComments(onChange);
         const now = me.get({});
         if (now.house || now.senate) dismiss();
       } catch (err) {

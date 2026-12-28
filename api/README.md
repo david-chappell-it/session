@@ -11,7 +11,7 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | `POST /api/household` | Check an address and return a signed pass |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
 | `GET`, `POST /api/comments` | Comments on bills |
-| `POST /api/moderate` | Hide, show, delete, pin or unpin a comment |
+| `POST /api/moderate` | Hide, show, delete, pin or unpin a comment. Signed-in people can delete their own |
 | `POST /api/ask` | AI search answers |
 
 ## Roles

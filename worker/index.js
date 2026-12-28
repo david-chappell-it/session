@@ -186,7 +186,8 @@ async function logout(req, env) {
 /* ---------- comments ---------- */
 
 // The representative posts, pins and moderates. Moderators can hide or delete
-// other people's comments, but not the representative's.
+// other people's comments, but not the representative's. Anyone signed in can
+// delete their own.
 const REP_ACCOUNT = "david";
 const MODERATORS = [REP_ACCOUNT, "volunteer"];
 const role = (u) => ({
@@ -195,7 +196,8 @@ const role = (u) => ({
 });
 
 async function comments(req, env) {
-  const { rep, mod } = role(await userFrom(req, env));
+  const u = await userFrom(req, env);
+  const { rep, mod } = role(u);
   const results = await all(env,
     `SELECT c.*, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id
      LEFT JOIN comments p ON p.id = c.parent
@@ -207,6 +209,7 @@ async function comments(req, env) {
       id: r.id, parent: r.parent, name: r.name, text: r.text, house: r.house, senate: r.senate,
       at: r.created_at.replace(" ", "T") + "Z",
       rep: isRep, pinned: !!r.pinned, hidden: !!r.hidden,
+      mine: !!u && r.voter === `user:${u.id}`,
     });
   }
   return { comments: out, rep, mod, replies: true };
@@ -242,13 +245,26 @@ async function postComment(req, env) {
 
 // action: hide, show, delete, pin or unpin
 async function moderate(req, env) {
-  const { rep, mod } = role(await userFrom(req, env));
-  if (!mod) return json({ error: "Only moderators can do that." }, 403);
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Sign in to do that." }, 401);
+  const { rep, mod } = role(u);
   const body = await req.json().catch(() => ({}));
   const id = Number(body.id) || 0;
   const row = await first(env,
-    "SELECT u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
+    "SELECT c.voter, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
+  if (!mod) {
+    // Who wrote it comes from the sign-in token, never from the request body
+    if (body.action !== "delete" || row.voter !== `user:${u.id}`) {
+      return json({ error: "You can only delete your own comments." }, 403);
+    }
+    // Replies go with a comment, so it stays if anyone else has answered it
+    const gone = await all(env,
+      `DELETE FROM comments WHERE (id = $1 OR parent = $1)
+         AND NOT EXISTS (SELECT 1 FROM comments WHERE parent = $1 AND voter <> $2) RETURNING id`, [id, row.voter]);
+    if (!gone.length) return json({ error: "Someone replied to this, so only a moderator can delete it." }, 403);
+    return json(await comments(req, env));
+  }
   if (!rep && String(row.username || "").toLowerCase() === REP_ACCOUNT) return json({ error: "Only the representative can change that one." }, 403);
   // Deleting a comment takes its replies with it, so a moderator can't remove the representative's that way
   if (body.action === "delete" && !rep && (await first(env,
