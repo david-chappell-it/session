@@ -66,6 +66,25 @@
     if (text != null) n.textContent = text;
     return n;
   }
+
+  function sanitizeCommentText(value) {
+    return String(value == null ? "" : value)
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+      .replace(/[<>]/g, (ch) => ch === "<" ? "\uFF1C" : "\uFF1E")
+      .trim()
+      .slice(0, 2000);
+  }
+
+  function sanitizeCommentName(value) {
+    return String(value == null ? "" : value)
+      .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 40);
+  }
+
   function link(text, href, cls, external) {
     const a = make("a", cls, text);
     a.href = href;
@@ -912,7 +931,7 @@
     if (c.hidden) li.classList.add("is-hidden");
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
-    who.append(make("strong", null, c.rep ? REP_NAME : c.name));
+    who.append(make("strong", null, c.rep ? REP_NAME : sanitizeCommentName(c.name)));
     // the representative's comments always show House District 62, and no Senate district
     const house = c.rep ? 62 : c.house;
     if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
@@ -925,7 +944,7 @@
     if (c.edited) who.append(make("span", "bb-hint", "Edited"));
     li.append(who);
     if (editingComment === c.id) li.append(commentEditForm(c, bill));
-    else li.append(make("p", null, c.text));
+    else li.append(make("p", null, sanitizeCommentText(c.text)));
 
     const protectedOfficial = c.rep && !may.rep;
     const canEdit = !c.deleted && !protectedOfficial && (may.editAny || (c.mine && may.editOwn));
@@ -981,7 +1000,7 @@
     text.maxLength = 2000;
     text.setAttribute("aria-label", "Edit comment");
     text.dataset.edit = c.id;
-    text.value = unsent[`e${c.id}`] == null ? c.text : unsent[`e${c.id}`];
+    text.value = unsent[`e${c.id}`] == null ? sanitizeCommentText(c.text) : sanitizeCommentText(unsent[`e${c.id}`]);
     text.addEventListener("input", () => { unsent[`e${c.id}`] = text.value; });
     const row = make("div", "bb-compose-row");
     const cancel = make("button", "bb-linkbtn", "Cancel");
@@ -999,8 +1018,9 @@
     form.append(text, row, problem);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
+      const value = sanitizeCommentText(text.value);
       if (!value) return;
+      text.value = unsent[`e${c.id}`] = value;
       save.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "PUT", body: { id: c.id, text: value } }));
@@ -1064,8 +1084,9 @@
     form.append(text, row, problem);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
+      const value = sanitizeCommentText(text.value);
       if (!value) return;
+      text.value = unsent[`r${c.id}`] = value;
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
@@ -1161,8 +1182,9 @@
     }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
+      const value = sanitizeCommentText(text.value);
       if (!value) return;
+      text.value = unsent[bill.id] = value;
       problem.textContent = "";
       post.disabled = true;
       try {

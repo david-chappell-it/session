@@ -259,6 +259,27 @@ async function logout(req, env) {
 
 /* ---------- comments ---------- */
 
+// Comments are rendered as text, never HTML. Map markup characters
+// at the API boundary and remove control characters so legacy clients cannot
+// store executable or bidirectional text. PostgreSQL values always use parameters.
+export function sanitizeCommentText(value) {
+  return String(value == null ? "" : value)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, (ch) => ch === "<" ? "\uFF1C" : "\uFF1E")
+    .trim()
+    .slice(0, 2000);
+}
+
+export function sanitizeCommentName(value) {
+  return String(value == null ? "" : value)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
 async function comments(req, env) {
   const user = await userFrom(req, env);
   const permissions = await permissionsFor(env, user);
@@ -276,8 +297,8 @@ async function comments(req, env) {
     const isRep = !!r.is_official;
     const deleted = !!r.tombstone;
     (out[r.bill] = out[r.bill] || []).push({
-      id: r.id, parent: r.parent, name: deleted ? "Deleted" : r.name,
-      text: deleted ? "This comment was deleted by its author." : r.text,
+      id: r.id, parent: r.parent, name: deleted ? "Deleted" : sanitizeCommentName(r.name),
+      text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
       house: deleted ? null : r.house, senate: deleted ? null : r.senate,
       at: r.created_at.replace(" ", "T") + "Z",
       edited: !deleted && !!r.edited_at, deleted, mine: !!user && r.voter === `user:${user.id}`,
@@ -288,15 +309,15 @@ async function comments(req, env) {
 }
 
 // Only the representative can look like the representative.
-function commenterName(name) {
-  const n = String(name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+export function commenterName(name) {
+  const n = sanitizeCommentName(name);
   return !n || /chappell|^(rep|sen|representative|senator)\b|d4u/i.test(n) ? "Anonymous" : n;
 }
 
 async function postComment(req, env) {
   const body = await req.json().catch(() => ({}));
   const bill = String(body.bill || "");
-  const text = String(body.text || "").trim().slice(0, 2000);
+  const text = sanitizeCommentText(body.text);
   if (!/^[A-Z]{1,4}[0-9]{4}$/.test(bill) || !text) return json({ error: "Write something first." }, 400);
   const u = await userFrom(req, env);
   const permissions = await permissionsFor(env, u);
@@ -324,7 +345,7 @@ async function editComment(req, env) {
   const permissions = await permissionsFor(env, u);
   const body = await req.json().catch(() => ({}));
   const id = Number(body.id) || 0;
-  const text = String(body.text || "").trim().slice(0, 2000);
+  const text = sanitizeCommentText(body.text);
   if (!Number.isInteger(id) || id < 1 || !text) return json({ error: "Write something first." }, 400);
   const canEditAny = permissions.has("comments.edit_any");
   const canEditOwn = permissions.has("comments.edit_own");
