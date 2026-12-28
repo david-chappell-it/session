@@ -1,8 +1,8 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-27T00:45:39+00:00",
- "count": 232,
+ "scraped_at": "2026-12-28T23:23:44+00:00",
+ "count": 236,
  "bills": [
   {
    "id": "HB0011",
@@ -6756,6 +6756,11 @@
   },
   {
    "id": "HB0090",
+   "summary": "If passed, this bill would make stealing a firearm or a car always a felony.",
+   "briefing": [
+    "If passed, this bill would make stealing a firearm or a car always a felony.",
+    "Theft of a rental car is a crime."
+   ],
    "contention": 2,
    "likely_committees": [
     "HSTLAW"
@@ -6763,6 +6768,14 @@
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
    "summary_source_hash": "a4796a4c2b95fc5a",
    "summary_at": "2026-12-24T19:35:04+00:00",
+   "summary_text_hash": "428b932980a82f7f",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0090.xml",
+   "briefing_checked": true,
+   "background": [
+    "Utah law defines theft as taking someone else's property with the intent to deprive them of it.",
+    "Theft can range from a class B misdemeanor to a second degree felony, depending on the value of the property or the type of property stolen.",
+    "Theft penalties in Utah include jail time, fines, and restitution to the victim."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/HB0090.html",
    "updated": "2026-12-10 16:37:43.52|2026-12-10 16:37:37.77",
    "label": "H.B. 90",
@@ -6828,20 +6841,7 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0090.xml",
    "fiscal_note_url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0090.fn.html",
    "words": 15312,
-   "sponsor_party": "R",
-   "background": [
-    "Utah law defines theft as taking someone else's property with the intent to deprive them of it.",
-    "Theft can range from a class B misdemeanor to a second degree felony, depending on the value of the property or the type of property stolen.",
-    "Theft penalties in Utah include jail time, fines, and restitution to the victim."
-   ],
-   "summary": "If passed, this bill would make stealing a firearm or a car always a felony.",
-   "briefing": [
-    "If passed, this bill would make stealing a firearm or a car always a felony.",
-    "Theft of a rental car is a crime."
-   ],
-   "briefing_checked": true,
-   "summary_text_hash": "428b932980a82f7f",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0090.xml"
+   "sponsor_party": "R"
   },
   {
    "id": "HB0091",
@@ -11581,6 +11581,306 @@
    "sponsor_party": "D"
   },
   {
+   "id": "HB0149",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0149.html",
+   "updated": "2026-12-28 12:38:34.583|2026-12-28 12:38:34.58",
+   "label": "H.B. 149",
+   "title": "Coaching Policy Amendments",
+   "sponsor": "Rep. Hayes, Sahara",
+   "sponsor_id": "HAYESS",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill addresses policies to prevent and respond to abusive coaching practices in public schools.",
+   "provisions": [
+    "defines terms;",
+    "requires the State Board of Education to create a model policy regarding abusive coaching practices that:",
+    "establishes best practices for coaching and interactions between coaches and students;",
+    "prohibits abusive coaching practices and retaliation;",
+    "establishes complaint, reporting, investigation, and disciplinary procedures; and",
+    "promotes parental involvement and safeguards for one-on-one interactions between coaches and students;",
+    "requires a local education agency to adopt a policy based on the model policy; and",
+    "authorizes the State Board of Education to make rules."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Education"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/28/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-28",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-28",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 0,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0149.xml",
+   "fiscal_note_url": "",
+   "words": 936,
+   "sponsor_party": "D",
+   "background": [],
+   "summary": "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
+   "briefing": [
+    "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
+    "The state board of education would work with the Utah Interscholastic Athletic Administrators Association to make the model policy.",
+    "The state board of education would post the model policy on its website.",
+    "Local school districts would have to adopt the model policy or their own version by July 1, 2028.",
+    "Local school districts would have to train coaches on the policy and post it on their website.",
+    "Local school districts would have to investigate complaints of abusive coaching within 30 days."
+   ],
+   "briefing_checked": true,
+   "contention": 3,
+   "likely_committees": [
+    "HSTEDU"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "8df22254db256c30",
+   "summary_text_hash": "40203fdeb336382a",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0149.xml",
+   "summary_at": "2026-12-28T23:24:06+00:00"
+  },
+  {
+   "id": "HB0150",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0150.html",
+   "updated": "2026-12-28 12:48:09.27|2026-12-28 12:48:09.257",
+   "label": "H.B. 150",
+   "title": "Unlawful Detainer Amendments",
+   "sponsor": "Rep. Shallenberger, David",
+   "sponsor_id": "SHALLD",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill amends provisions relating to unlawful detainer.",
+   "provisions": [
+    "provides that, under the repair and deduct remedy, a renter may take commercially reasonable steps to correct a deficient condition in a residential rental unit;",
+    "defines \"quit\";",
+    "amends the circumstances under which a tenant is guilty of unlawful detainer;",
+    "provides that a tenant is guilty of unlawful detainer if an animal under the control of the tenant engages in certain acts;",
+    "provides that a tenant is guilty of unlawful detainer if the tenant violates a provision of the lease agreement that the lease agreement designates as an incurable violation; and",
+    "makes technical changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Business"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/28/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-28",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-28",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 3,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0150.xml",
+   "fiscal_note_url": "",
+   "words": 2851,
+   "sponsor_party": "R",
+   "background": [
+    "Renters can sue landlords who do not fix problems.",
+    "Utah courts can order people to leave a property if they stay after being told to leave."
+   ],
+   "summary": "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
+   "briefing": [
+    "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
+    "The state would define 'quit' as leaving the rented home.",
+    "A tenant would be guilty of unlawful detainer if their animal attacks someone or an animal.",
+    "A tenant would be guilty of unlawful detainer if they break a lease rule that the lease says cannot be fixed.",
+    "The state would change who can be a commercial tenant.",
+    "The state would change the rules for evictions."
+   ],
+   "briefing_checked": true,
+   "contention": 2,
+   "likely_committees": [
+    "HSTJUD"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "6b6936c04128e8ab",
+   "summary_text_hash": "7632d82bf37cc9b5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0150.xml",
+   "summary_at": "2026-12-28T23:24:14+00:00"
+  },
+  {
+   "id": "HB0151",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0151.html",
+   "updated": "2026-12-28 12:53:17.49|2026-12-28 12:53:18.073",
+   "label": "H.B. 151",
+   "title": "Uniform Commercial Code Negotiable Instruments Amendments",
+   "sponsor": "Rep. Shallenberger, David",
+   "sponsor_id": "SHALLD",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill amends provisions relating to the loss, destruction, or theft of a negotiable instrument.",
+   "provisions": [
+    "authorizes a person to enforce a negotiable instrument if the person was not in possession of the negotiable instrument at the time the negotiable instrument was lost, if the person acquired the negotiable instrument from a person that was entitled to enforce the negotiable instrument at the time the instrument was lost."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Business"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/28/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-28",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-28",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 1,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0151.xml",
+   "fiscal_note_url": "",
+   "words": 403,
+   "sponsor_party": "R",
+   "background": [],
+   "summary": "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
+   "briefing": [
+    "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
+    "A person who got a check from someone who could enforce it when it was lost would also be able to enforce it."
+   ],
+   "briefing_checked": true,
+   "contention": 1,
+   "likely_committees": [
+    "HSTJUD"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "b9d84593fec35ac8",
+   "summary_text_hash": "b0bd1a93d0c0d5f0",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0151.xml",
+   "summary_at": "2026-12-28T23:23:52+00:00"
+  },
+  {
+   "id": "HB0152",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0152.html",
+   "updated": "2026-12-28 16:02:56.727|2026-12-28 16:02:57.337",
+   "label": "H.B. 152",
+   "title": "Special Education Caseload Standards",
+   "sponsor": "Rep. Arthur, John",
+   "sponsor_id": "ARTHUJ",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill requires a study of special education teacher caseload standards.",
+   "provisions": [
+    "directs Utah State University's Institute for Disability Research, Policy & Practice (the institute) to study special education teacher caseload standards; and",
+    "requires the institute to report findings to the Education Interim Committee."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Education"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/28/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-28",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-28",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 0,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0152.xml",
+   "fiscal_note_url": "",
+   "words": 530,
+   "sponsor_party": "D",
+   "background": [
+    "Utah State University has an Institute for Disability Research, Policy Practice.",
+    "The state board of education oversees public schools in Utah.",
+    "Local education agencies (LEAs) run public schools in Utah."
+   ],
+   "summary": "If passed, this bill would order Utah State University to study special education teacher workloads.",
+   "briefing": [
+    "If passed, this bill would order Utah State University to study special education teacher workloads.",
+    "The Utah State Board of Education would help the university with the study.",
+    "The study would look at current workloads for special education teachers in Utah public schools.",
+    "The study would look at workload rules in other states.",
+    "The study would look at how workloads affect the number of teacher's assistants in a school.",
+    "The study would look at how workloads affect rural schools, charter schools, and schools for the deaf and blind."
+   ],
+   "briefing_checked": true,
+   "contention": 2,
+   "likely_committees": [
+    "HSTEDU"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "8647485b92781857",
+   "summary_text_hash": "6f14dc090cd3c51b",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0152.xml",
+   "summary_at": "2026-12-28T23:23:58+00:00"
+  },
+  {
    "id": "HCR0001",
    "summary": "If passed, this bill would let Utah use new sentencing guidelines for adults and juveniles.",
    "briefing": [
@@ -14034,6 +14334,15 @@
   },
   {
    "id": "SB0033",
+   "summary": "If passed, this bill would change how Utah describes property tax rates in state law.",
+   "briefing": [
+    "If passed, this bill would change how Utah describes property tax rates in state law.",
+    "Counties would describe property tax rates as a rate instead of a tax per dollar.",
+    "Towns would describe property tax rates as a rate instead of a tax per dollar.",
+    "Cities would describe property tax rates as a rate instead of a tax per dollar.",
+    "School districts would describe property tax rates as a rate instead of a tax per dollar.",
+    "The state would describe property tax rates as a rate instead of a tax per dollar."
+   ],
    "contention": 2,
    "likely_committees": [
     "SSTREV"
@@ -14041,6 +14350,12 @@
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
    "summary_source_hash": "9a40ff7f22f416c9",
    "summary_at": "2026-12-24T21:59:13+00:00",
+   "summary_text_hash": "7549d830d1cb00cd",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml",
+   "briefing_checked": true,
+   "background": [
+    "Utah counties, cities, and towns can raise money with property taxes."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/SB0033.html",
    "updated": "2026-12-07 13:08:53.773|2026-12-07 13:08:54.78",
    "label": "S.B. 33",
@@ -14093,22 +14408,7 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml",
    "fiscal_note_url": "",
    "words": 12609,
-   "sponsor_party": "R",
-   "background": [
-    "Utah counties, cities, and towns can raise money with property taxes."
-   ],
-   "summary": "If passed, this bill would change how Utah describes property tax rates in state law.",
-   "briefing": [
-    "If passed, this bill would change how Utah describes property tax rates in state law.",
-    "Counties would describe property tax rates as a rate instead of a tax per dollar.",
-    "Towns would describe property tax rates as a rate instead of a tax per dollar.",
-    "Cities would describe property tax rates as a rate instead of a tax per dollar.",
-    "School districts would describe property tax rates as a rate instead of a tax per dollar.",
-    "The state would describe property tax rates as a rate instead of a tax per dollar."
-   ],
-   "briefing_checked": true,
-   "summary_text_hash": "7549d830d1cb00cd",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0033.xml"
+   "sponsor_party": "R"
   },
   {
    "id": "SB0034",
@@ -18400,6 +18700,13 @@
   },
   {
    "id": "SB0085",
+   "summary": "If passed, this bill would let airports charge fees to some aircraft but not to the Civil Air Patrol.",
+   "briefing": [
+    "If passed, this bill would let airports charge fees to some aircraft but not to the Civil Air Patrol.",
+    "The state would let airports lease land for hotels for up to 75 years.",
+    "The state would change how much it costs to register an aircraft.",
+    "The state would change the definition of some words related to air travel."
+   ],
    "contention": 2,
    "likely_committees": [
     "SSTTPT"
@@ -18407,6 +18714,14 @@
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
    "summary_source_hash": "87a36a3fdae1d97e",
    "summary_at": "2026-12-24T19:34:16+00:00",
+   "summary_text_hash": "65d3cb0806a46cce",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0085.xml",
+   "briefing_checked": true,
+   "background": [
+    "Utah has a program for aeronautics. The state's Department of Transportation runs it. The program covers airports, aircraft, and air navigation.",
+    "The state has rules for aircraft registration. Owners must register their aircraft with the state. The state charges a fee for registration.",
+    "Airports in Utah can charge fees for landing and using their facilities. The state sets rules for these fees. The state also has rules to protect airspace around airports."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/SB0085.html",
    "updated": "2026-12-17 14:10:45.66|2026-12-17 14:10:45.64",
    "label": "S.B. 85",
@@ -18465,22 +18780,7 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0085.xml",
    "fiscal_note_url": "",
    "words": 12821,
-   "sponsor_party": "R",
-   "background": [
-    "Utah has a program for aeronautics. The state's Department of Transportation runs it. The program covers airports, aircraft, and air navigation.",
-    "The state has rules for aircraft registration. Owners must register their aircraft with the state. The state charges a fee for registration.",
-    "Airports in Utah can charge fees for landing and using their facilities. The state sets rules for these fees. The state also has rules to protect airspace around airports."
-   ],
-   "summary": "If passed, this bill would let airports charge fees to some aircraft but not to the Civil Air Patrol.",
-   "briefing": [
-    "If passed, this bill would let airports charge fees to some aircraft but not to the Civil Air Patrol.",
-    "The state would let airports lease land for hotels for up to 75 years.",
-    "The state would change how much it costs to register an aircraft.",
-    "The state would change the definition of some words related to air travel."
-   ],
-   "briefing_checked": true,
-   "summary_text_hash": "65d3cb0806a46cce",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0085.xml"
+   "sponsor_party": "R"
   },
   {
    "id": "SB0086",
@@ -19291,6 +19591,15 @@
   },
   {
    "id": "SJR0001",
+   "summary": "If passed, this bill would change how the Utah legislature handles budgets, committees, and rules.",
+   "briefing": [
+    "If passed, this bill would change how the Utah legislature handles budgets, committees, and rules.",
+    "The Utah legislature would change how it defines and handles budget processes.",
+    "The Utah legislature would change how it handles joint committees and their rules.",
+    "The Utah legislature would change how it handles appropriations committees and their rules.",
+    "The Utah legislature would change how it handles conference committees and their rules.",
+    "The Utah legislature would change how it handles legislative committee meetings and their rules."
+   ],
    "contention": 2,
    "likely_committees": [
     "SSTGOP"
@@ -19298,6 +19607,14 @@
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
    "summary_source_hash": "6dcabca38e26ebf9",
    "summary_at": "2026-12-24T19:34:41+00:00",
+   "summary_text_hash": "ca1a54e2ae42ca9a",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SJR001.xml",
+   "briefing_checked": true,
+   "background": [
+    "Utah's Legislature has rules for how lawmakers work together. These rules cover things like how committees meet, how money is spent, and how laws are made.",
+    "The Legislature has many committees. Some are for specific topics like education or health. Others are for spending money, like the Executive Appropriations Committee.",
+    "Lawmakers follow these rules when they meet, vote, and make laws. The rules also say what lawmakers can and cannot do in meetings."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/SJR001.html",
    "updated": "2026-12-08 11:02:50.467|2026-12-08 11:02:51.777",
    "label": "S.J.R. 1",
@@ -19363,24 +19680,7 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SJR001.xml",
    "fiscal_note_url": "",
    "words": 13732,
-   "sponsor_party": "R",
-   "background": [
-    "Utah's Legislature has rules for how lawmakers work together. These rules cover things like how committees meet, how money is spent, and how laws are made.",
-    "The Legislature has many committees. Some are for specific topics like education or health. Others are for spending money, like the Executive Appropriations Committee.",
-    "Lawmakers follow these rules when they meet, vote, and make laws. The rules also say what lawmakers can and cannot do in meetings."
-   ],
-   "summary": "If passed, this bill would change how the Utah legislature handles budgets, committees, and rules.",
-   "briefing": [
-    "If passed, this bill would change how the Utah legislature handles budgets, committees, and rules.",
-    "The Utah legislature would change how it defines and handles budget processes.",
-    "The Utah legislature would change how it handles joint committees and their rules.",
-    "The Utah legislature would change how it handles appropriations committees and their rules.",
-    "The Utah legislature would change how it handles conference committees and their rules.",
-    "The Utah legislature would change how it handles legislative committee meetings and their rules."
-   ],
-   "briefing_checked": true,
-   "summary_text_hash": "ca1a54e2ae42ca9a",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SJR001.xml"
+   "sponsor_party": "R"
   },
   {
    "id": "SR0001",
@@ -19885,6 +20185,14 @@
    "sponsor_party": "D"
   },
   {
+   "id": "FXHBRDOTMC",
+   "title": "Early Literacy Modifications",
+   "sponsor": "Sen. Fillmore, Lincoln",
+   "sponsor_id": "FILLML",
+   "chamber": "S",
+   "sponsor_party": "R"
+  },
+  {
    "id": "SDNBSGNGSN",
    "title": "Economic Mobility Initiative",
    "sponsor": "Sen. McKell, Michael K.",
@@ -19895,14 +20203,6 @@
   {
    "id": "KNFHUQLCKJ",
    "title": "Education Funding Amendments",
-   "sponsor": "Sen. Fillmore, Lincoln",
-   "sponsor_id": "FILLML",
-   "chamber": "S",
-   "sponsor_party": "R"
-  },
-  {
-   "id": "FXHBRDOTMC",
-   "title": "Education Modifications",
    "sponsor": "Sen. Fillmore, Lincoln",
    "sponsor_id": "FILLML",
    "chamber": "S",
