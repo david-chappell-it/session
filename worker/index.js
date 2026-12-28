@@ -129,10 +129,34 @@ async function newSession(env, userId) {
   return token;
 }
 
+/* ---------- bot checks ---------- */
+
+// Cloudflare Turnstile. The page sends a one-time token made for this action.
+async function isHuman(req, env, token, action) {
+  if (!token) return false;
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token), remoteip: req.headers.get("CF-Connecting-IP") || "" }),
+  });
+  const out = await res.json();
+  return out.success === true && out.action === action;
+}
+const NOT_HUMAN = "We couldn't confirm you're a person. Reload the page and try again.";
+
+// Where the internet address appears to be. Only used to warn, never to block:
+// phones and VPNs often show another state.
+function where(req) {
+  const { country, regionCode } = req.cf || {};
+  const known = !!country && (country !== "US" || !!regionCode);
+  return { outside: known && !(country === "US" && regionCode === "UT") };
+}
+
 /* ---------- accounts ---------- */
 
 // Sign-ins and signups each allowed per minute from one internet address
 const SIGN_IN_TRIES = 10;
+// New accounts per day from one internet address
+const SIGNUPS_A_DAY = 10;
 
 async function signup(req, env) {
   if (await tooMany(env, req, "signup", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
@@ -141,8 +165,10 @@ async function signup(req, env) {
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
+  if (!(await isHuman(req, env, body.human, "signup"))) return json({ error: NOT_HUMAN }, 403);
   // Nobody can newly claim the representative or moderator names
   if ([...MODERATORS, "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  if (await tooMany(env, req, "signupday", SIGNUPS_A_DAY, 10)) return json({ error: "That's the limit of new accounts from your connection today." }, 429);
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   try {
@@ -322,6 +348,7 @@ async function household(req, env) {
   const unit = str(body.unit, 20).toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
   if (!street || (!city && !zip)) return json({ error: "Add your street and your city or ZIP." }, 400);
   if (await tooMany(env, req, "home", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  if (!(await isHuman(req, env, body.human, "address"))) return json({ error: NOT_HUMAN }, 403);
 
   const res = await fetch(env.DISTRICT_URL, {
     method: "POST",
@@ -375,10 +402,11 @@ async function joinHousehold(env, home, voter, device) {
 
 const COUNT_ASK = "INSERT INTO asks (ip, minute, n) VALUES ($1, $2, 1) ON CONFLICT (ip, minute) DO UPDATE SET n = asks.n + 1 RETURNING n";
 
-// Counts requests per internet address per minute.
-async function tooMany(env, req, what, limit) {
+// Counts requests per internet address per minute, or per day with span 10
+// (the length of the date part of the timestamp).
+async function tooMany(env, req, what, limit, span = 16) {
   const ip = `${what}:${req.headers.get("CF-Connecting-IP") || "unknown"}`;
-  const row = await first(env, COUNT_ASK, [ip, new Date().toISOString().slice(0, 16)]);
+  const row = await first(env, COUNT_ASK, [ip, new Date().toISOString().slice(0, span)]);
   return row.n > limit;
 }
 
@@ -508,6 +536,7 @@ export default {
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
+      else if (pathname === "/api/where" && req.method === "GET") res = json(where(req));
       else if (pathname === "/api/me") res = await me(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/vote" && req.method === "POST") res = await vote(req, env);

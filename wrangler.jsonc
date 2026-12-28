@@ -8,7 +8,7 @@
   "workers_dev": true,
   "ai": { "binding": "AI" },
   // Deploys fail until this secret exists, so the running Worker stays up
-  "secrets": { "required": ["DATABASE_URL"] },
+  "secrets": { "required": ["DATABASE_URL", "TURNSTILE_SECRET"] },
   "vars": {
     "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
     "SITE_DATA": "https://david-chappell-it.github.io/session/data/",

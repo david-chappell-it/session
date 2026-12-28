@@ -24,6 +24,7 @@
       // The Cloudflare Worker in worker/. Empty means accounts, shared vote
       // counts and AI answers are off, and the page still works without them.
       api: "https://session.david-chappell-office-it.workers.dev",
+      turnstile: "0x4AAAAAAHGhhEp6wXIhlTxR", // public site key for the bot check
     },
     window.BILL_BOARD || {}
   );
@@ -87,6 +88,40 @@
     const out = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(out.error || res.status), { status: res.status });
     return out;
+  }
+
+  // Cloudflare's bot check. It stays invisible unless it wants a click, which
+  // shows up in "box". Each token works once.
+  let turnstileLoading = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (!turnstileLoading) {
+      turnstileLoading = new Promise((resolve, reject) => {
+        const s = make("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.onload = resolve;
+        s.onerror = () => { s.remove(); turnstileLoading = null; reject(botError()); };
+        document.head.append(s);
+      });
+    }
+    return turnstileLoading;
+  }
+  const botError = () => Object.assign(new Error("The bot check didn't load or didn't pass. Reload the page and try again."), { status: 403 });
+  async function humanToken(action, box) {
+    await loadTurnstile();
+    return new Promise((resolve, reject) => {
+      const slot = make("div");
+      box.append(slot);
+      let id = null;
+      const done = () => { window.turnstile.remove(id); slot.remove(); };
+      id = window.turnstile.render(slot, {
+        sitekey: cfg.turnstile,
+        action,
+        appearance: "interaction-only",
+        callback: (token) => { done(); resolve(token); },
+        "error-callback": () => { done(); reject(botError()); return true; },
+      });
+    });
   }
 
   const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
@@ -1314,7 +1349,10 @@
     // Our server checks the address and returns districts plus a voting pass.
     async function lookUp(a) {
       try {
-        if (cfg.api) return await api("/api/household", { method: "POST", body: a });
+        if (cfg.api) {
+          const human = await humanToken("address", $("bb-you-form"));
+          return await api("/api/household", { method: "POST", body: { ...a, human } });
+        }
       } catch (err) {
         if (err.status !== 404) throw err; // 404: the server is an older version
       }
@@ -1352,8 +1390,9 @@
         } else {
           throw new Error("unavailable");
         }
-      } catch {
-        msg.textContent = "The address lookup isn't working right now. You can still look at the bills.";
+      } catch (err) {
+        msg.textContent = err.status === 403 || err.status === 429 ? err.message
+          : "The address lookup isn't working right now. You can still look at the bills.";
       }
       btn.disabled = false;
       btn.textContent = "Find my legislators";
@@ -1418,10 +1457,14 @@
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
       const m = me.get({});
+      const go = $("bb-acct-go");
+      if (go.disabled) return;
+      go.disabled = true;
       try {
+        const human = mode === "signup" ? await humanToken("signup", $("bb-acct-form")) : undefined;
         const out = mode === "signin"
           ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: lastAddress, house: m.house, senate: m.senate } } });
+          : await api("/api/signup", { method: "POST", body: { username, password, human, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: lastAddress, house: m.house, senate: m.senate } } });
         auth.set({ token: out.token, username: out.username });
         $("bb-pass").value = "";
         $("bb-acct-form").hidden = true;
@@ -1433,8 +1476,13 @@
         if (now.house || now.senate) dismiss();
       } catch (err) {
         $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
+      } finally {
+        go.disabled = false;
       }
     });
+
+    // A heads-up, not a block, when the connection looks like it's outside Utah
+    if (cfg.api) api("/api/where").then((r) => { $("bb-away").hidden = !r.outside; }).catch(() => {});
 
     // Signed in on this browser already: pull the saved info.
     if (cfg.api && auth.get({}).token) {
