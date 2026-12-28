@@ -45,6 +45,8 @@ def about(p):
     out = {k: p[k] for k in ABOUT if p.get(k)}
     if "bio" in out:
         out["bio"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", out["bio"]))).strip()
+        if out["bio"].lower() in ("true", "false"):  # a flag, not a biography
+            del out["bio"]
     if "CofI" in out:  # conflict of interest forms
         out["CofI"] = [x["url"] for x in out["CofI"] if x.get("url")]
     if "committees" in out:

@@ -17,9 +17,13 @@ Starter for a bill discussion board for the 2027 Utah General Session. One threa
 - `docs/squarespace-loader.html` goes in a Code block on the Squarespace bills page. `docs/discussion.html` and its loader only redirect old links to the bill on the board.
 - `api/README.md` lists the Worker's endpoints, settings and limits.
 
+## Results map
+
+`docs/data/house_districts.json` holds the 2022 to 2032 Utah House district outlines from UGRC, simplified. The counts come from `GET /api/results`.
+
 ## Address lookup
 
-The "Your legislators" box posts `{action: "districts"}` to the Get Help Apps Script, which geocodes with UGRC and returns House and Senate district numbers. The page keeps only those two numbers in localStorage. The Apps Script needs the `lookupBothDistricts` function from `website/gethelp-apps-script/Code.gs` in the project files and a new deployment of the same web app.
+The "Your legislators" box posts `{action: "districts"}` to the Get Help Apps Script, which geocodes with UGRC and returns House and Senate district numbers. The page keeps those two numbers, the first name, address and voting pass in localStorage, so the popup can show what's saved. Signing out clears everything the board keeps in this browser (info, votes, reasons, sign-in and device id) and reloads the page. The Apps Script needs the `lookupBothDistricts` function from `website/gethelp-apps-script/Code.gs` in the project files and a new deployment of the same web app.
 
 ## Turn on AI summaries
 
