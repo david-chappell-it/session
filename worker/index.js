@@ -259,15 +259,6 @@ async function logout(req, env) {
 
 /* ---------- comments ---------- */
 
-// The representative posts, pins and moderates. Moderators can hide or delete
-// other people's comments, but not the representative's.
-const REP_ACCOUNT = "david";
-const MODERATORS = [REP_ACCOUNT, "volunteer"];
-const role = (u) => ({
-  rep: !!u && u.username.toLowerCase() === REP_ACCOUNT,
-  mod: !!u && MODERATORS.includes(u.username.toLowerCase()),
-});
-
 // Comments are rendered as text, never HTML. Map markup characters
 // at the API boundary and remove control characters so legacy clients cannot
 // store executable or bidirectional text. PostgreSQL values always use parameters.
