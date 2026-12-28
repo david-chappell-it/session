@@ -16,19 +16,14 @@
 
     <div class="bb-dock" id="bb-dock"></div>
 
-    <dialog class="bb-you" id="bb-you" aria-labelledby="bb-you-h">
-      <div class="bb-pop-head">
-        <h2 class="bb-step" id="bb-you-h">Start here</h2>
-        <button type="button" id="bb-x" class="bb-x" aria-label="Close">&times;</button>
-      </div>
-
+    <dialog class="bb-you" id="bb-you" aria-label="Your info">
       <div id="bb-guest-box">
-        <button type="button" id="bb-guest" class="bb-btn is-quiet bb-wide" autofocus>Continue as guest</button>
-        <p class="bb-or">or add your voting address</p>
+        <button type="button" id="bb-guest" class="bb-btn bb-wide" autofocus>Continue as guest</button>
+        <p class="bb-or" id="bb-or">or add your voting address</p>
       </div>
 
       <div id="bb-you-form">
-        <p class="bb-hint bb-you-why">Your voting address shows your own legislators, fills in your call script and lets you vote. Up to 8 people per household.</p>
+        <p class="bb-hint bb-you-why">Your address pulls up your legislators, fills in your call script and lets you participate in the discussion and vote on each bill on this page.</p>
         <div class="bb-grid">
           <div>
             <label class="bb-label" for="bb-name">First name <i>(optional, for your call script)</i></label>
@@ -73,7 +68,7 @@
       <div class="bb-searchbox" id="bb-searchbox">
       <form class="bb-search" id="bb-search" role="search">
         <input id="filter" type="search" placeholder="Search bills or ask a question" aria-label="Search bills or ask a question">
-        <button type="submit" class="bb-btn is-quiet" id="bb-ask">Search</button>
+        <button type="submit" class="bb-btn" id="bb-ask">Search</button>
       </form>
       <div id="bb-answer" class="bb-answer" aria-live="polite" hidden></div>
       </div>
@@ -101,10 +96,9 @@
       <ol id="bill-list" class="bb-list"></ol>
       <button type="button" id="bb-more" class="bb-btn is-quiet bb-wide" hidden>Show more bills</button>
       <p id="status" class="bb-hint" hidden></p>
-      <p class="bb-fine">Bill status refreshes every morning from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
-      <p class="bb-fine"><strong>AI disclosure:</strong> Search answers and plain-language briefings are written by AI. It can get things wrong, so check the bill before you act on it.</p>
+      <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=73"></script>
+  <script src="app.js?v=74"></script>
 </body>
 </html>

@@ -52,6 +52,8 @@ const SCHEMA = [
      pinned INTEGER NOT NULL DEFAULT 0,
      hidden INTEGER NOT NULL DEFAULT 0,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
+  // a reply points at the comment it answers; replies to replies aren't allowed
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent INTEGER`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
@@ -196,17 +198,18 @@ async function comments(req, env) {
   const { rep, mod } = role(await userFrom(req, env));
   const results = await all(env,
     `SELECT c.*, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id
-     ${mod ? "" : "WHERE c.hidden = 0"} ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
+     LEFT JOIN comments p ON p.id = c.parent
+     ${mod ? "" : "WHERE c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"} ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
   const out = {};
   for (const r of results) {
     const isRep = String(r.username || "").toLowerCase() === REP_ACCOUNT;
     (out[r.bill] = out[r.bill] || []).push({
-      id: r.id, name: r.name, text: r.text, house: r.house, senate: r.senate,
+      id: r.id, parent: r.parent, name: r.name, text: r.text, house: r.house, senate: r.senate,
       at: r.created_at.replace(" ", "T") + "Z",
       rep: isRep, pinned: !!r.pinned, hidden: !!r.hidden,
     });
   }
-  return { comments: out, rep, mod };
+  return { comments: out, rep, mod, replies: true };
 }
 
 // Only the representative can look like the representative.
@@ -227,9 +230,13 @@ async function postComment(req, env) {
   const device = String(body.device || "");
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
-  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+  const parent = Number(body.parent) || null;
+  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0", [parent, bill]))) {
+    return json({ error: "You can't reply to that comment." }, 400);
+  }
+  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
     [bill, u ? `user:${u.id}` : `dev:${device}`, rep ? "Rep. David Chappell" : commenterName(body.name), text,
-      home ? home.house : null, home ? home.senate : null, rep && body.pinned ? 1 : 0]);
+      home ? home.house : null, home ? home.senate : null, rep && body.pinned && !parent ? 1 : 0, parent]);
   return json(await comments(req, env));
 }
 
@@ -243,10 +250,15 @@ async function moderate(req, env) {
     "SELECT u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
   if (!rep && String(row.username || "").toLowerCase() === REP_ACCOUNT) return json({ error: "Only the representative can change that one." }, 403);
+  // Deleting a comment takes its replies with it, so a moderator can't remove the representative's that way
+  if (body.action === "delete" && !rep && (await first(env,
+    "SELECT 1 FROM comments c JOIN users u ON c.voter = 'user:' || u.id WHERE c.parent = $1 AND lower(u.username) = $2", [id, REP_ACCOUNT]))) {
+    return json({ error: "The representative replied to this, so only they can delete it. You can hide it." }, 403);
+  }
   const sql = {
     hide: "UPDATE comments SET hidden = 1 WHERE id = $1",
     show: "UPDATE comments SET hidden = 0 WHERE id = $1",
-    delete: "DELETE FROM comments WHERE id = $1",
+    delete: "DELETE FROM comments WHERE id = $1 OR parent = $1",
     pin: rep && "UPDATE comments SET pinned = 1 WHERE id = $1",
     unpin: rep && "UPDATE comments SET pinned = 0 WHERE id = $1",
   }[body.action];
@@ -456,13 +468,15 @@ async function ask(req, env) {
         "You answer questions about bills in the 2027 Utah General Session using only the bill list given. " +
         "Answer in under 90 words, plain language, neutral, no opinions on whether bills are good. " +
         "Name bills by number (like H.B. 13). Point out the one or two that matter most for the question. " +
+        "Which bills matter most is a judgment call, so never state it as fact: " +
+        "write \"The most important bills on this appear to be\" (or \"appears to be\" for one bill). " +
         "If none of the bills fit, say no current bill covers it." },
       { role: "user", content: `Question: ${q}\n\nBills:\n${context}` },
     ],
     max_tokens: 220,
     temperature: 0.2,
   });
-  return json({ answer: String(out.response || "").trim(), bills: top.map(({ b, s }) => ({ id: b.id, score: Math.round(s * 100) / 100 })) });
+  return json({ answer: String(out.response || "").trim(), model: MODEL, bills: top.map(({ b, s }) => ({ id: b.id, score: Math.round(s * 100) / 100 })) });
 }
 
 /* ---------- router ---------- */
