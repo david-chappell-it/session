@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "118";
+  const VERSION = "119";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -55,6 +55,10 @@
     device = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
     deviceStore.set(device);
   }
+  const hasMyAddress = () => {
+    const m = me.get({});
+    return !!m.pass || (!!auth.get({}).token && !!m.address);
+  };
 
   let people = [];
   let committees = [];
@@ -1030,7 +1034,7 @@
     const result = make("div", "bb-result");
     const note = make("p", "bb-vote-note");
     note.setAttribute("role", "status");
-    const needsAddress = () => !!cfg.api && !me.get({}).pass;
+    const needsAddress = () => !!cfg.api && !hasMyAddress();
     // Without an address the buttons are greyed out, with the way in just above them
     const lock = make("div", "bb-lock");
     const addressLink = () => {
@@ -1409,7 +1413,7 @@
       ul.append(...kids.map((r) => commentItem(r, bill)));
       parts.push(ul);
     }
-    if (!canReply || c.deleted || c.hidden || (!may.rep && !may.write && !me.get({}).pass)) return parts;
+    if (!canReply || c.deleted || c.hidden || (!may.rep && !hasMyAddress())) return parts;
     if (replyTo !== c.id) {
       const open = make("button", "bb-linkbtn bb-reply", "Reply");
       open.type = "button";
@@ -1532,7 +1536,7 @@
     box.append(make("h2", "bb-step", "Discussion"));
     if (!cfg.api) return box;
     const isRep = may.rep;
-    const home = me.get({}).pass;
+    const home = hasMyAddress();
     const locked = !isRep && !may.write && !home;
 
     const form = make("form", "bb-compose");
@@ -1746,6 +1750,7 @@
     let closing = false;
     let editing = false; // changing info that's already saved
     let asked = false; // offered an account since the popup opened
+    let signupAfterAddress = false;
     const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct"];
 
     const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
@@ -1950,15 +1955,18 @@
           show();
           onChange();
           // Someone already has an account at this address: maybe it's this person
-          if (out.account && !auth.get({}).token) askClaim();
+          if (signupAfterAddress) {
+            signupAfterAddress = false;
+            openForm("signup");
+          } else if (out.account && !auth.get({}).token) askClaim();
           else dismiss();
         } else if (out.status === "not_found") {
           msg.textContent = "Couldn't find that address. Check the N/S/E/W and ZIP.";
         } else {
           throw new Error("unavailable");
         }
-      } catch {
-        msg.textContent = "The address lookup isn't working right now. You can still look at the bills.";
+      } catch (err) {
+        msg.textContent = err.message || "The address lookup isn't working right now. You can still look at the bills.";
       }
       btn.disabled = false;
       btn.textContent = findLabel();
@@ -1972,17 +1980,36 @@
 
     /* account: optional, only when the API is set up */
     let mode = "signin";
+    function profilePayload(m) {
+      const address = splitAddress(m.address || lastAddress);
+      address.city = address.city || m.city || "";
+      return { name: m.name || "", address, house: m.house, senate: m.senate };
+    }
     async function saveProfile() {
       const a = auth.get({});
       if (!cfg.api || !a.token) return;
       const m = me.get({});
-      try { await api("/api/me", { method: "PUT", body: { pass: m.pass, profile: { name: m.name, city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } }); } catch { /* fine */ }
+      await api("/api/me", { method: "PUT", body: { pass: m.pass, profile: profilePayload(m) } });
+    }
+    function formatAddress(address) {
+      if (!address) return "";
+      if (typeof address === "string") return address;
+      const street = [address.street, address.unit && `Apt ${address.unit}`].filter(Boolean).join(" ");
+      return [street, address.city, address.zip].filter(Boolean).join(", ");
     }
     function useProfile(p) {
-      if (!p || !(p.house || p.senate)) return;
+      if (!p) return;
       const was = me.get({});
       const pass = was.house === p.house && was.senate === p.senate ? was.pass : undefined;
-      me.set({ name: p.name || "", address: p.address || was.address, city: p.city || "", house: p.house, senate: p.senate, pass });
+      const address = formatAddress(p.address);
+      me.set({
+        name: p.name || "",
+        address: address || was.address,
+        city: p.address && typeof p.address === "object" ? p.address.city || "" : "",
+        house: p.house,
+        senate: p.senate,
+        pass,
+      });
     }
     function passwordForm() {
       const open = make("button", "bb-linkbtn", "Change password");
@@ -2047,6 +2074,19 @@
     }
     function openForm(m) {
       mode = m;
+      if (m === "signup" && !me.get({}).pass) {
+        signupAfterAddress = true;
+        $("bb-acct-form").hidden = true;
+        $("bb-acct-msg").textContent = "Check your address before making an account.";
+        editing = true;
+        showSaved();
+        $("bb-you-form").hidden = false;
+        $("bb-saved").hidden = true;
+        $("bb-or").hidden = true;
+        $("bb-addr").focus();
+        return;
+      }
+      signupAfterAddress = false;
       $("bb-acct-form").hidden = false;
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
@@ -2062,7 +2102,8 @@
       try {
         const out = mode === "signin"
           ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } });
+          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
+            profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }) } });
         auth.set({ token: out.token, username: out.username });
         takeAccess(out);
         $("bb-pass").value = "";
