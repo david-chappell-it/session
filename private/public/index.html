@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Whip count and notes</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Whip count and notes</h1>
+    <a href="/cdn-cgi/access/logout">Sign out</a>
+  </header>
+  <p id="problem" role="alert" hidden></p>
+
+  <section id="pick">
+    <input id="find" type="search" placeholder="Bill number or title" aria-label="Find a bill" autocomplete="off">
+    <ul id="bills"></ul>
+    <button id="add" type="button" hidden></button>
+  </section>
+
+  <section id="bill" hidden>
+    <button id="back" type="button">All bills</button>
+    <h2 id="title"></h2>
+
+    <textarea id="notes" rows="4" maxlength="20000" placeholder="Private notes" aria-label="Private notes on this bill"></textarea>
+    <p id="saved" role="status"></p>
+
+    <div class="choose" id="chamber" role="group" aria-label="Chamber">
+      <button type="button" data-v="H">House</button>
+      <button type="button" data-v="S">Senate</button>
+    </div>
+    <div class="choose" id="needs" role="group" aria-label="Votes needed">
+      <button type="button" data-v="half">Majority</button>
+      <button type="button" data-v="two-thirds">Two-thirds</button>
+    </div>
+
+    <div id="tally" aria-live="polite">
+      <p id="count"></p>
+      <div id="bar"><i class="yes"></i><i class="lean-yes"></i><b></b></div>
+      <p id="split"></p>
+    </div>
+
+    <input id="who" type="search" placeholder="Name or district" aria-label="Find a legislator" autocomplete="off">
+    <ul id="people"></ul>
+  </section>
+</main>
+</body>
+</html>

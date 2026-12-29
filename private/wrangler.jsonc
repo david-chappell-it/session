@@ -1,0 +1,14 @@
+// Private bill notes and whip counts. A separate Worker with its own database,
+// so nothing the public board runs can read it. Sits behind Cloudflare Access.
+// Until the three secrets below are set, every request is refused.
+{
+  "name": "session-private",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // run_worker_first keeps the sign-in check in front of the page files too
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "session-private" }],
+  "vars": { "SITE_DATA": "https://david-chappell-it.github.io/session/data/" }
+}
