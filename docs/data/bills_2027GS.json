@@ -1,7 +1,7 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-28T23:23:44+00:00",
+ "scraped_at": "2026-12-29T20:48:42+00:00",
  "count": 236,
  "bills": [
   {
@@ -11582,6 +11582,26 @@
   },
   {
    "id": "HB0149",
+   "summary": "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
+   "briefing": [
+    "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
+    "The state board of education would work with the Utah Interscholastic Athletic Administrators Association to make the model policy.",
+    "The state board of education would post the model policy on its website.",
+    "Local school districts would have to adopt the model policy or their own version by July 1, 2028.",
+    "Local school districts would have to train coaches on the policy and post it on their website.",
+    "Local school districts would have to investigate complaints of abusive coaching within 30 days."
+   ],
+   "contention": 3,
+   "likely_committees": [
+    "HSTEDU"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "8df22254db256c30",
+   "summary_at": "2026-12-28T23:24:06+00:00",
+   "summary_text_hash": "40203fdeb336382a",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0149.xml",
+   "briefing_checked": true,
+   "background": [],
    "url": "https://le.utah.gov/~2027/bills/static/HB0149.html",
    "updated": "2026-12-28 12:38:34.583|2026-12-28 12:38:34.58",
    "label": "H.B. 149",
@@ -11636,30 +11656,33 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0149.xml",
    "fiscal_note_url": "",
    "words": 936,
-   "sponsor_party": "D",
-   "background": [],
-   "summary": "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
-   "briefing": [
-    "If passed, this bill would make the state board of education set a model policy to stop abusive coaching in Utah schools.",
-    "The state board of education would work with the Utah Interscholastic Athletic Administrators Association to make the model policy.",
-    "The state board of education would post the model policy on its website.",
-    "Local school districts would have to adopt the model policy or their own version by July 1, 2028.",
-    "Local school districts would have to train coaches on the policy and post it on their website.",
-    "Local school districts would have to investigate complaints of abusive coaching within 30 days."
-   ],
-   "briefing_checked": true,
-   "contention": 3,
-   "likely_committees": [
-    "HSTEDU"
-   ],
-   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "8df22254db256c30",
-   "summary_text_hash": "40203fdeb336382a",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0149.xml",
-   "summary_at": "2026-12-28T23:24:06+00:00"
+   "sponsor_party": "D"
   },
   {
    "id": "HB0150",
+   "summary": "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
+   "briefing": [
+    "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
+    "The state would define 'quit' as leaving the rented home.",
+    "A tenant would be guilty of unlawful detainer if their animal attacks someone or an animal.",
+    "A tenant would be guilty of unlawful detainer if they break a lease rule that the lease says cannot be fixed.",
+    "The state would change who can be a commercial tenant.",
+    "The state would change the rules for evictions."
+   ],
+   "contention": 2,
+   "likely_committees": [
+    "HSTJUD"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "6b6936c04128e8ab",
+   "summary_at": "2026-12-28T23:24:14+00:00",
+   "summary_text_hash": "7632d82bf37cc9b5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0150.xml",
+   "briefing_checked": true,
+   "background": [
+    "Renters can sue landlords who do not fix problems.",
+    "Utah courts can order people to leave a property if they stay after being told to leave."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/HB0150.html",
    "updated": "2026-12-28 12:48:09.27|2026-12-28 12:48:09.257",
    "label": "H.B. 150",
@@ -11680,7 +11703,13 @@
    ],
    "appropriations": "None",
    "subjects": [
-    "Business"
+    "Business",
+    "Landlord -- Tenant",
+    "Contracts and Obligations",
+    "Judicial Operations",
+    "Real Property",
+    "Rental and Leasing Services",
+    "Civil Litigation"
    ],
    "last_action": "Numbered Bill Publicly Distributed",
    "last_action_date": "12/28/2026",
@@ -11712,33 +11741,26 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0150.xml",
    "fiscal_note_url": "",
    "words": 2851,
-   "sponsor_party": "R",
-   "background": [
-    "Renters can sue landlords who do not fix problems.",
-    "Utah courts can order people to leave a property if they stay after being told to leave."
-   ],
-   "summary": "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
+   "sponsor_party": "R"
+  },
+  {
+   "id": "HB0151",
+   "summary": "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
    "briefing": [
-    "If passed, this bill would let renters hire a licensed and insured contractor to fix problems in their home.",
-    "The state would define 'quit' as leaving the rented home.",
-    "A tenant would be guilty of unlawful detainer if their animal attacks someone or an animal.",
-    "A tenant would be guilty of unlawful detainer if they break a lease rule that the lease says cannot be fixed.",
-    "The state would change who can be a commercial tenant.",
-    "The state would change the rules for evictions."
+    "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
+    "A person who got a check from someone who could enforce it when it was lost would also be able to enforce it."
    ],
-   "briefing_checked": true,
-   "contention": 2,
+   "contention": 1,
    "likely_committees": [
     "HSTJUD"
    ],
    "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "6b6936c04128e8ab",
-   "summary_text_hash": "7632d82bf37cc9b5",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0150.xml",
-   "summary_at": "2026-12-28T23:24:14+00:00"
-  },
-  {
-   "id": "HB0151",
+   "summary_source_hash": "b9d84593fec35ac8",
+   "summary_at": "2026-12-28T23:23:52+00:00",
+   "summary_text_hash": "b0bd1a93d0c0d5f0",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0151.xml",
+   "briefing_checked": true,
+   "background": [],
    "url": "https://le.utah.gov/~2027/bills/static/HB0151.html",
    "updated": "2026-12-28 12:53:17.49|2026-12-28 12:53:18.073",
    "label": "H.B. 151",
@@ -11754,7 +11776,12 @@
    ],
    "appropriations": "None",
    "subjects": [
-    "Business"
+    "Business",
+    "Commerce and Trade",
+    "Contracts and Obligations",
+    "Judicial Operations",
+    "Legislative Operations",
+    "Uniform Laws"
    ],
    "last_action": "Numbered Bill Publicly Distributed",
    "last_action_date": "12/28/2026",
@@ -11786,26 +11813,34 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0151.xml",
    "fiscal_note_url": "",
    "words": 403,
-   "sponsor_party": "R",
-   "background": [],
-   "summary": "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
-   "briefing": [
-    "If passed, this bill would let someone enforce a lost, stolen, or destroyed check if they got it from someone who could enforce it when it was lost.",
-    "A person who got a check from someone who could enforce it when it was lost would also be able to enforce it."
-   ],
-   "briefing_checked": true,
-   "contention": 1,
-   "likely_committees": [
-    "HSTJUD"
-   ],
-   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "b9d84593fec35ac8",
-   "summary_text_hash": "b0bd1a93d0c0d5f0",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0151.xml",
-   "summary_at": "2026-12-28T23:23:52+00:00"
+   "sponsor_party": "R"
   },
   {
    "id": "HB0152",
+   "summary": "If passed, this bill would order Utah State University to study special education teacher workloads.",
+   "briefing": [
+    "If passed, this bill would order Utah State University to study special education teacher workloads.",
+    "The Utah State Board of Education would help the university with the study.",
+    "The study would look at current workloads for special education teachers in Utah public schools.",
+    "The study would look at workload rules in other states.",
+    "The study would look at how workloads affect the number of teacher's assistants in a school.",
+    "The study would look at how workloads affect rural schools, charter schools, and schools for the deaf and blind."
+   ],
+   "contention": 2,
+   "likely_committees": [
+    "HSTEDU"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "8647485b92781857",
+   "summary_at": "2026-12-28T23:23:58+00:00",
+   "summary_text_hash": "6f14dc090cd3c51b",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0152.xml",
+   "briefing_checked": true,
+   "background": [
+    "Utah State University has an Institute for Disability Research, Policy Practice.",
+    "The state board of education oversees public schools in Utah.",
+    "Local education agencies (LEAs) run public schools in Utah."
+   ],
    "url": "https://le.utah.gov/~2027/bills/static/HB0152.html",
    "updated": "2026-12-28 16:02:56.727|2026-12-28 16:02:57.337",
    "label": "H.B. 152",
@@ -11854,31 +11889,7 @@
    "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0152.xml",
    "fiscal_note_url": "",
    "words": 530,
-   "sponsor_party": "D",
-   "background": [
-    "Utah State University has an Institute for Disability Research, Policy Practice.",
-    "The state board of education oversees public schools in Utah.",
-    "Local education agencies (LEAs) run public schools in Utah."
-   ],
-   "summary": "If passed, this bill would order Utah State University to study special education teacher workloads.",
-   "briefing": [
-    "If passed, this bill would order Utah State University to study special education teacher workloads.",
-    "The Utah State Board of Education would help the university with the study.",
-    "The study would look at current workloads for special education teachers in Utah public schools.",
-    "The study would look at workload rules in other states.",
-    "The study would look at how workloads affect the number of teacher's assistants in a school.",
-    "The study would look at how workloads affect rural schools, charter schools, and schools for the deaf and blind."
-   ],
-   "briefing_checked": true,
-   "contention": 2,
-   "likely_committees": [
-    "HSTEDU"
-   ],
-   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-   "summary_source_hash": "8647485b92781857",
-   "summary_text_hash": "6f14dc090cd3c51b",
-   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0152.xml",
-   "summary_at": "2026-12-28T23:23:58+00:00"
+   "sponsor_party": "D"
   },
   {
    "id": "HCR0001",
