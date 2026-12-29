@@ -1296,7 +1296,7 @@
     const house = c.rep ? 62 : c.house;
     if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
     if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
-    if (c.vote) who.append(make("span", `bb-voted is-${c.vote}`, c.vote === "yea" ? "Voted yes" : "Voted no"));
+    if (c.vote) who.append(make("span", `bb-voted is-${c.vote}`, c.vote === "yea" ? "Yes" : "No"));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);

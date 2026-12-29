@@ -628,8 +628,8 @@
 .board .bb-comment .bb-say-who .bb-district { border-color: var(--green) !important; }
 .board .bb-comment > p:not(#_):not(#_) { color: #000 !important; }
 /* replies sit indented under the comment they answer */
-.board .bb-comment .bb-say-who .bb-voted:not(#_):not(#_) { font-weight: 700 !important; font-size: 13px !important; }
-.board .bb-comment .bb-say-who .bb-voted.is-nay:not(#_):not(#_) { color: #8a2b12 !important; }
+.board .bb-comment .bb-say-who .bb-voted:not(#_):not(#_) { padding: 1px 8px !important; border-radius: 5px !important; background: #2d4a0a !important; color: #f2efe2 !important; font-weight: 700 !important; font-size: 12px !important; }
+.board .bb-comment .bb-say-who .bb-voted.is-nay:not(#_):not(#_) { background: #7a2a10 !important; }
 .board .bb-hide-vote { margin-top: .5rem !important; font-size: 13px !important; color: var(--muted) !important; }
 .board .bb-replies { list-style: none !important; margin: 4px 0 0 14px !important; padding: 0 0 0 12px !important; border-left: 2px solid var(--border) !important; }
 .board .bb-replies .bb-comment:last-child { border-bottom: 0 !important; }
