@@ -1,7 +1,7 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-29T20:48:42+00:00",
+ "scraped_at": "2026-12-29T23:35:48+00:00",
  "count": 236,
  "bills": [
   {
@@ -20054,8 +20054,8 @@
   {
    "id": "XCMSLDTQJX",
    "title": "Consumer Protection Amendments",
-   "sponsor": "Rep. Thurston, Norman K",
-   "sponsor_id": "THURSNK",
+   "sponsor": "Rep. Defay, Ariel",
+   "sponsor_id": "DEFAYA",
    "chamber": "H",
    "sponsor_party": "R"
   },
@@ -20066,14 +20066,6 @@
    "sponsor_id": "PLUMBJ",
    "chamber": "S",
    "sponsor_party": "D"
-  },
-  {
-   "id": "KPTNVBCAHH",
-   "title": "County Formation Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
-   "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
   },
   {
    "id": "VOOGGMUIWE",
@@ -20590,6 +20582,14 @@
    "sponsor_party": ""
   },
   {
+   "id": "AVIIABCRUA",
+   "title": "Local School Board Reporting",
+   "sponsor": "Sen. Balderree, Heidi",
+   "sponsor_id": "BALDEH",
+   "chamber": "S",
+   "sponsor_party": "R"
+  },
+  {
    "id": "CRUXCPRBQQ",
    "title": "Mandatory Communication System for Title Agents",
    "sponsor": "Sen. Wilson, Chris H.",
@@ -21085,6 +21085,14 @@
    "sponsor": "Sen. Harper, Wayne A.",
    "sponsor_id": "HARPEWA",
    "chamber": "S",
+   "sponsor_party": "R"
+  },
+  {
+   "id": "KPTNVBCAHH",
+   "title": "Special District Withdrawal Amendments",
+   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor_id": "TEUSCJ",
+   "chamber": "H",
    "sponsor_party": "R"
   },
   {
