@@ -2,15 +2,17 @@
 
 The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings in [wrangler.jsonc](../wrangler.jsonc)) at `https://session.david-chappell-office-it.workers.dev`. Data is in Neon Postgres (project `session-board`). The Worker creates its tables if they're missing. The site itself is static files in `docs/`, served by GitHub Pages.
 
+Account names and checked street addresses are stored in the database. A user's street address is only returned to that signed-in account; public comments show districts, not street addresses.
+
 ## Endpoints
 
 | Endpoint | What it does |
 | --- | --- |
-| `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
+| `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password; signup requires a checked address |
 | `GET /api/private`, `POST /api/private/note`, `POST /api/private/position` | Private notes and whip count, `private.notes` only |
 | `POST /api/password` | Change your password. Signs the account out everywhere |
-| `GET`, `PUT /api/me` | Read or change your profile |
-| `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer the sign-in. Accounts are matched by the household hash saved with signups and profile saves, or by having voted from it |
+| `GET`, `PUT /api/me` | Read or change your name, checked address and districts |
+| `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer sign-in. Matching uses the address stored for accounts or prior household votes |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
 | `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
@@ -20,7 +22,7 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 
 ## Comment permissions
 
-The Worker creates and seeds the `permissions` catalog. Grants are stored per account in `user_permissions`. New signups automatically receive `comments.write`, `comments.edit_own`, and `comments.delete_own`; existing accounts are not changed. Assign or revoke moderator/official grants through a trusted Neon database connection, not from a public endpoint.
+The Worker creates and seeds the `permissions` catalog. Grants are stored per account in `user_permissions`. New signups automatically receive `comments.edit_own` and `comments.delete_own`; a checked account address or address pass is required to comment. Assign or revoke moderator/official grants through a trusted Neon database connection, not from a public endpoint.
 On deployment, the first API request creates these tables. Old username-based privileges are not carried forward automatically. To preserve the current representative account's existing comments and access, run this after that request:
 
 ```sql
@@ -48,7 +50,6 @@ ON CONFLICT (user_id, permission_key) DO NOTHING;
 
 | Permission | Effect |
 | --- | --- |
-| `comments.write` | Post without an address pass |
 | `comments.edit_own` | Edit comments posted by that account |
 | `comments.edit_any` | Edit any non-official comment |
 | `comments.delete_own` | Soft-delete your own comment |
@@ -58,7 +59,7 @@ ON CONFLICT (user_id, permission_key) DO NOTHING;
 | `private.notes` | Sign in to [private notes](../private/README.md) |
 | `comments.official` | Post as the official representative; bypasses the address-pass requirement |
 
-New accounts can comment without an address pass. Visitors without an account can still comment using a valid address pass. A self-delete hides the author's comment; if it has replies, a deleted-parent placeholder remains so those replies stay visible. Authors cannot self-delete a thread containing an official reply; a moderator with `comments.delete_any` can decide whether to remove that thread, including the official reply. Official comments are protected from edit, hide, and pin actions unless the actor also has `comments.official`. Deleted records are retained in the database.
+New accounts must check an address before signup; their saved address is used for comments and voting after sign-in. Visitors without an account can still comment and vote using a valid address pass. A self-delete hides the author's comment; if it has replies, a deleted-parent placeholder remains so those replies stay visible. Authors cannot self-delete a thread containing an official reply; a moderator with `comments.delete_any` can decide whether to remove that thread, including the official reply. Official comments are protected from edit, hide, and pin actions unless the actor also has `comments.official`. Deleted records are retained in the database.
 
 For example, after the volunteer has signed up, grant that account moderation permissions by replacing the two usernames below:
 
@@ -89,3 +90,7 @@ Every push to `main` deploys.
 ## Not built
 
 Password reset, account deletion, CSV export and private messages.
+
+On its first request after deployment, the Worker moves legacy profile fields into user columns and the `addresses` table, then removes the old profile JSON and account-level household hash. Existing accounts without a saved address can still sign in, but must check an address before commenting or voting.
+
+Names and House/Senate districts are stored on `users`; street, city, ZIP and unit are stored in the one-to-one `addresses` table. Household hashes remain only for voter-slot tracking and are derived from the saved address when needed.

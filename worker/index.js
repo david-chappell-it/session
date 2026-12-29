@@ -1,8 +1,7 @@
 // Bill board API. Small on purpose: accounts are a username and password,
-// no email, no 2FA. Voting needs an address: it's checked once, and up to 8
-// voters (accounts or browsers) per address can vote on every bill. The address
-// is not stored for voting, only a keyed hash of it. Nothing here proves a voter
-// lives there, so this is not a verified count of real voters.
+// no email, no 2FA. Accounts store a checked address; up to 8 voters (accounts
+// or browsers) per address can vote on every bill. Nothing proves a voter lives
+// there, so this is not a verified count of real voters.
 
 // The data is in Postgres on Neon. DATABASE_URL is a Worker secret holding the
 // connection string; it is never written in this public repo.
@@ -18,11 +17,46 @@ const SCHEMA = [
      username TEXT NOT NULL,
      pass_hash TEXT NOT NULL,
      salt TEXT NOT NULL,
-     profile TEXT NOT NULL DEFAULT '{}',
+     name TEXT NOT NULL DEFAULT '',
+     house INTEGER,
+     senate INTEGER,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users (lower(username))`,
-  `ALTER TABLE users ADD COLUMN IF NOT EXISTS home TEXT`,
-  `CREATE INDEX IF NOT EXISTS users_home ON users (home)`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS house INTEGER`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS senate INTEGER`,
+  `CREATE TABLE IF NOT EXISTS addresses (
+     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+     street TEXT NOT NULL,
+     city TEXT NOT NULL DEFAULT '',
+     zip TEXT NOT NULL DEFAULT '',
+     unit TEXT NOT NULL DEFAULT '')`,
+  `DO $$ BEGIN
+     IF EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'profile'
+     ) THEN
+       EXECUTE $migration$
+         UPDATE users SET
+           name = COALESCE(NULLIF(name, ''), COALESCE(profile::jsonb->>'name', '')),
+           house = COALESCE(house, CASE WHEN COALESCE(profile::jsonb->>'house', '') ~ '^[0-9]{1,2}$'
+             THEN (profile::jsonb->>'house')::integer END),
+           senate = COALESCE(senate, CASE WHEN COALESCE(profile::jsonb->>'senate', '') ~ '^[0-9]{1,2}$'
+             THEN (profile::jsonb->>'senate')::integer END)
+       $migration$;
+       EXECUTE $migration$
+         INSERT INTO addresses (user_id, street, city)
+         SELECT id, profile::jsonb->>'address', COALESCE(profile::jsonb->>'city', '')
+         FROM users
+         WHERE COALESCE(profile::jsonb->>'address', '') <> ''
+         ON CONFLICT (user_id) DO NOTHING
+       $migration$;
+       ALTER TABLE users DROP COLUMN profile;
+     END IF;
+   END $$`,
+  `CREATE INDEX IF NOT EXISTS users_districts ON users (house, senate)`,
+  `DROP INDEX IF EXISTS users_home`,
+  `ALTER TABLE users DROP COLUMN IF EXISTS home`,
   `CREATE TABLE IF NOT EXISTS permissions (
      permission_key TEXT PRIMARY KEY,
      description TEXT NOT NULL)`,
@@ -33,7 +67,6 @@ const SCHEMA = [
      granted_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
      PRIMARY KEY (user_id, permission_key))`,
   `INSERT INTO permissions (permission_key, description) VALUES
-     ('comments.write', 'Post without an address pass'),
      ('comments.edit_own', 'Edit your own comments'),
      ('comments.edit_any', 'Edit any comment'),
      ('comments.delete_own', 'Soft-delete your own comments'),
@@ -43,6 +76,8 @@ const SCHEMA = [
      ('comments.official', 'Post as the official representative'),
      ('private.notes', 'Sign in to private notes and whip counts')
    ON CONFLICT (permission_key) DO NOTHING`,
+  `DELETE FROM user_permissions WHERE permission_key = 'comments.write'`,
+  `DELETE FROM permissions WHERE permission_key = 'comments.write'`,
   `INSERT INTO user_permissions (user_id, permission_key, granted_at, granted_by)
    SELECT user_id, 'comments.delete_any', granted_at, granted_by
    FROM user_permissions WHERE permission_key = 'comments.delete'
@@ -90,18 +125,6 @@ const SCHEMA = [
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone BOOLEAN NOT NULL DEFAULT FALSE`,
-  `DO $$ DECLARE field_name TEXT; field_type TEXT; BEGIN
-     FOREACH field_name IN ARRAY ARRAY['pinned', 'hidden', 'official', 'tombstone'] LOOP
-       SELECT data_type INTO field_type
-       FROM information_schema.columns
-       WHERE table_schema = current_schema() AND table_name = 'comments' AND column_name = field_name;
-       IF field_type IS DISTINCT FROM 'boolean' THEN
-         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I DROP DEFAULT', field_name);
-         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I TYPE BOOLEAN USING %I::text::boolean', field_name, field_name);
-         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I SET DEFAULT FALSE', field_name);
-       END IF;
-     END LOOP;
-   END $$`,
   `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
   // a row here keeps this voter's yes or no off their comments on that bill
   `CREATE TABLE IF NOT EXISTS hidden_votes (bill TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (bill, voter))`,
@@ -159,18 +182,43 @@ async function hashPassword(password, salt) {
   return hex(bits);
 }
 
-// Only these profile fields are kept. Everything is optional.
+function cleanAddress(value) {
+  const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
+  const address = value || {};
+  return {
+    street: str(address.street, 120),
+    city: str(address.city, 60),
+    zip: str(address.zip, 10),
+    unit: normalUnit(str(address.unit, 20)),
+  };
+}
+
 function cleanProfile(p) {
   p = p || {};
   const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
   const num = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 && Number(v) < 100 ? Number(v) : null);
-  return { name: str(p.name, 80), address: str(p.address, 160), city: str(p.city, 60), house: num(p.house), senate: num(p.senate) };
+  return { name: str(p.name, 80), address: cleanAddress(p.address), house: num(p.house), senate: num(p.senate) };
+}
+
+function profileFrom(row) {
+  return {
+    name: row.name || "",
+    address: row.street ? { street: row.street, city: row.city || "", zip: row.zip || "", unit: row.unit || "" } : null,
+    house: row.house,
+    senate: row.senate,
+  };
+}
+
+export function addressMatchesPass(profile, home) {
+  return !!home && !!profile && !!profile.address && !!profile.address.street &&
+    !!(profile.address.city || profile.address.zip) &&
+    home.house === profile.house && home.senate === profile.senate;
 }
 
 async function userFrom(req, env) {
   const m = /^Bearer\s+([a-f0-9]{64})$/.exec(req.headers.get("Authorization") || "");
   if (!m) return null;
-  return first(env, "SELECT u.id, u.username, u.profile FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1",
+  return first(env, "SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1",
     [await sha256(m[1])]);
 }
 
@@ -189,7 +237,7 @@ function permissionState(permissions) {
     rep,
     mod: hide || deleteAny || pin,
     permissions: {
-      write: rep || permissions.has("comments.write"),
+      write: rep,
       editOwn: permissions.has("comments.edit_own"),
       editAny: permissions.has("comments.edit_any"),
       deleteOwn: permissions.has("comments.delete_own"),
@@ -228,19 +276,29 @@ async function signup(req, env) {
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   const home = await readPass(env, body.pass);
+  if (!addressMatchesPass(profile, home) ||
+      (await addressHousehold(env, profile.address, profile.house, profile.senate)) !== home.household) {
+    return json({ error: "Check your address before creating an account." }, 400);
+  }
   try {
     const r = await first(env, `WITH new_user AS (
-      INSERT INTO users (username, pass_hash, salt, profile, home) VALUES ($1, $2, $3, $4, $5) RETURNING id
+      INSERT INTO users (username, pass_hash, salt, name, house, senate)
+      VALUES ($1, $2, $3, $4, $5, $6) RETURNING id
+    ), new_address AS (
+      INSERT INTO addresses (user_id, street, city, zip, unit)
+      SELECT id, $7, $8, $9, $10 FROM new_user RETURNING user_id
     ), default_grants AS (
       INSERT INTO user_permissions (user_id, permission_key)
       SELECT new_user.id, p.permission_key
       FROM new_user CROSS JOIN permissions p
-      WHERE p.permission_key IN ('comments.write', 'comments.edit_own', 'comments.delete_own')
+      WHERE p.permission_key IN ('comments.edit_own', 'comments.delete_own')
       RETURNING user_id
     )
     SELECT new_user.id FROM new_user
+    JOIN new_address ON new_address.user_id = new_user.id
     JOIN default_grants ON default_grants.user_id = new_user.id
-    LIMIT 1`, [username, await hashPassword(password, salt), salt, JSON.stringify(profile), home ? home.household : null]);
+    LIMIT 1`, [username, await hashPassword(password, salt), salt, profile.name, home.house, home.senate,
+      profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
     return json({ token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user) });
   } catch (e) {
@@ -252,7 +310,10 @@ async function signup(req, env) {
 async function login(req, env) {
   if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
-  const u = await first(env, "SELECT id, username, pass_hash, salt, profile FROM users WHERE lower(username) = lower($1)",
+  const u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+      a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id
+    WHERE lower(u.username) = lower($1)`,
     [String(body.username || "").trim()]);
   // The notes account takes only so many tries an hour, from anywhere
   if (u && (await permissionsFor(env, u)).has("private.notes")) {
@@ -263,7 +324,7 @@ async function login(req, env) {
   if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
     return json({ error: "Wrong username or password." }, 401);
   }
-  return json({ token: await newSession(env, u.id), username: u.username, profile: JSON.parse(u.profile), ...await commentAccess(env, u) });
+  return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u) });
 }
 
 async function me(req, env) {
@@ -272,12 +333,35 @@ async function me(req, env) {
   if (req.method === "PUT") {
     const body = await req.json().catch(() => ({}));
     const profile = cleanProfile(body.profile);
-    const home = await readPass(env, body.pass);
-    await all(env, "UPDATE users SET profile = $1, home = COALESCE($3, home) WHERE id = $2",
-      [JSON.stringify(profile), u.id, home ? home.household : null]);
-    return json({ username: u.username, profile });
+    if (body.pass) {
+      const home = await readPass(env, body.pass);
+      if (!addressMatchesPass(profile, home) ||
+          (await addressHousehold(env, profile.address, profile.house, profile.senate)) !== home.household) {
+        return json({ error: "Check your address before saving it." }, 400);
+      }
+      await together(env, [
+        ["UPDATE users SET name = $1, house = $2, senate = $3 WHERE id = $4",
+          [profile.name, home.house, home.senate, u.id]],
+        [`INSERT INTO addresses (user_id, street, city, zip, unit) VALUES ($1, $2, $3, $4, $5)
+          ON CONFLICT (user_id) DO UPDATE SET street = excluded.street, city = excluded.city,
+            zip = excluded.zip, unit = excluded.unit`,
+          [u.id, profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]],
+      ]);
+    } else {
+      if (body.profile && (Object.prototype.hasOwnProperty.call(body.profile, "address") ||
+          Object.prototype.hasOwnProperty.call(body.profile, "house") ||
+          Object.prototype.hasOwnProperty.call(body.profile, "senate"))) {
+        return json({ error: "Check your address before saving it." }, 400);
+      }
+      await all(env, "UPDATE users SET name = $1 WHERE id = $2", [profile.name, u.id]);
+    }
+    const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+      FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
+    return json({ username: row.username, profile: profileFrom(row) });
   }
-  return json({ username: u.username, profile: JSON.parse(u.profile) });
+  const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
+  return json({ username: row.username, profile: profileFrom(row) });
 }
 
 async function logout(req, env) {
@@ -397,9 +481,8 @@ async function postComment(req, env) {
   const u = await userFrom(req, env);
   const permissions = await permissionsFor(env, u);
   const rep = permissions.has("comments.official");
-  const canWrite = rep || permissions.has("comments.write");
-  const home = await readPass(env, body.pass);
-  if (!home && !canWrite) return json({ error: "Add your address to comment." }, 403);
+  const home = await readPass(env, body.pass) || (u && await homeForUser(env, u));
+  if (!home && !rep) return json({ error: "Add your address to comment." }, 403);
   const device = String(body.device || "");
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
@@ -510,9 +593,16 @@ async function moderate(req, env) {
 const PER_HOUSEHOLD = 8;
 
 async function sign(env, text) {
+  return signWith(await householdKey(env), text);
+}
+
+async function householdKey(env) {
   await all(env, "INSERT INTO secrets (name, value) VALUES ('household', $1) ON CONFLICT DO NOTHING", [randomHex(32)]);
   const { value } = await first(env, "SELECT value FROM secrets WHERE name = 'household'");
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(value), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(value), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+}
+
+async function signWith(key, text) {
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
 }
 
@@ -523,6 +613,59 @@ function normalStreet(street) {
   return String(street).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
     .filter((w) => w && !/^(street|st|avenue|ave|road|rd|drive|dr|lane|ln|way|circle|cir|court|ct|boulevard|blvd|place|pl)$/.test(w))
     .map((w) => short[w] || w).join(" ");
+}
+
+function normalUnit(unit) {
+  return String(unit || "").toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
+}
+
+function storedAddress(row) {
+  let text = ` ${String(row.street || "").replace(/\s+/g, " ").trim()} `;
+  let zip = row.zip || "";
+  if (!zip) {
+    const match = text.match(/^(.*\S)\s+(\d{5})(?:-\d{4})?\s*$/);
+    if (match) { zip = match[2]; text = match[1]; }
+  }
+  text = text.replace(/[,\s]+(UT|Utah)\.?[,\s]*$/i, "").trim();
+  let unit = row.unit || "";
+  const unitMatch = text.match(/[,\s]+((?:apt|apartment|unit|ste|suite|bldg|#)\.?\s*#?[\w-]+)/i);
+  if (!unit && unitMatch) unit = unitMatch[1];
+  if (unitMatch) text = (text.slice(0, unitMatch.index) + text.slice(unitMatch.index + unitMatch[0].length)).trim();
+  const parts = text.split(",").map((part) => part.trim()).filter(Boolean);
+  let street = parts[0] || "";
+  let city = row.city || "";
+  if (!city && parts.length > 1) city = parts.slice(1).join(" ");
+  else if (!city) {
+    const match = street.match(/^(.*\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|way|cir|circle|ct|court|blvd|boulevard|pkwy|parkway|pl|place|ter|terrace|hwy|highway|loop|trl|trail|cv|cove|row|\d+\s+[NSEW]|[NSEW]))\.?\s+([A-Za-z][A-Za-z .'-]*)$/i);
+    if (match && !/\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|way|blvd|cir|ct|pkwy|pl)\.?$/i.test(match[2])) {
+      street = match[1];
+      city = match[2].trim();
+    }
+  }
+  return { street, city, zip, unit: normalUnit(unit) };
+}
+
+async function addressHouseholdWithKey(key, address, house, senate) {
+  const text = `home|${house}|${senate}|${normalStreet(address.street)}|${address.unit}`;
+  return (await signWith(key, text)).slice(0, 32);
+}
+
+async function addressHousehold(env, address, house, senate) {
+  if (!address.street || !house || !senate) return null;
+  return addressHouseholdWithKey(await householdKey(env), address, house, senate);
+}
+
+async function homeForUser(env, user) {
+  const row = await first(env, `SELECT a.street, a.city, a.zip, a.unit, u.house, u.senate
+    FROM users u JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [user.id]);
+  if (!row || !row.house || !row.senate) return null;
+  const address = storedAddress(row);
+  if (!address.street) return null;
+  return {
+    household: await addressHousehold(env, address, row.house, row.senate),
+    house: row.house,
+    senate: row.senate,
+  };
 }
 
 // Addresses with no household limit. Kept in the OPEN_ADDRESSES secret, not in
@@ -541,7 +684,7 @@ async function household(req, env) {
   const body = await req.json().catch(() => ({}));
   const str = (v, n) => String(v || "").trim().slice(0, n);
   const street = str(body.street, 120), city = str(body.city, 60), zip = str(body.zip, 10);
-  const unit = str(body.unit, 20).toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
+  const unit = normalUnit(str(body.unit, 20));
   if (!street || (!city && !zip)) return json({ error: "Add your street and your city or ZIP." }, 400);
   if (await tooMany(env, req, "home", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
 
@@ -555,15 +698,28 @@ async function household(req, env) {
   const house = Number(found.house), senate = Number(found.senate);
   if (found.status !== "found" || !house || !senate) return json({ error: "The address lookup isn't working right now." }, 502);
 
-  const id = (await sign(env, `home|${house}|${senate}|${normalStreet(street)}|${unit}`)).slice(0, 32);
+  const address = { street, city, zip, unit };
+  const key = await householdKey(env);
+  const id = await addressHouseholdWithKey(key, address, house, senate);
   // Noted on the server only, so the pass looks like any other
   await all(env, isOpenAddress(env, street, city, zip)
     ? "INSERT INTO open_homes (household) VALUES ($1) ON CONFLICT DO NOTHING"
     : "DELETE FROM open_homes WHERE household = $1", [id]);
   const claim = `${id}.${house}.${senate}`;
-  const account = !(await userFrom(req, env)) && !!(await first(env,
-    `SELECT 1 FROM users WHERE home = $1
-     UNION ALL SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1`, [id]));
+  let account = false;
+  if (!(await userFrom(req, env))) {
+    const candidates = await all(env, `SELECT a.street, a.city, a.zip, a.unit
+      FROM users u JOIN addresses a ON a.user_id = u.id WHERE u.house = $1 AND u.senate = $2`,
+      [house, senate]);
+    for (const row of candidates) {
+      if (await addressHouseholdWithKey(key, storedAddress(row), house, senate) === id) {
+        account = true;
+        break;
+      }
+    }
+    if (!account) account = !!(await first(env,
+      "SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1", [id]));
+  }
   return json({ status: "found", house, senate, account, pass: `${claim}.${await sign(env, claim)}` });
 }
 
@@ -641,7 +797,7 @@ async function vote(req, env) {
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   const voter = u ? `user:${u.id}` : `dev:${device}`;
   if (body.vote === "yea" || body.vote === "nay") {
-    const home = await readPass(env, body.pass);
+    const home = await readPass(env, body.pass) || (u && await homeForUser(env, u));
     if (!home) return json({ error: "Add your voting address to vote." }, 403);
     if (!(await joinHousehold(env, home.household, voter, /^[a-f0-9]{32}$/.test(device) ? device : ""))) {
       return json({ error: `${PER_HOUSEHOLD} people from this address are already voting. That's the limit.` }, 403);

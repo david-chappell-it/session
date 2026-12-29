@@ -5,7 +5,21 @@ import {
   sanitizeCommentText,
   sanitizeCommentName,
   commenterName,
+  addressMatchesPass,
 } from "../worker/index.js";
+
+test("account addresses require a valid checked address and matching districts", () => {
+  const profile = {
+    address: { street: "123 N 500 W", city: "Provo", zip: "84601", unit: "" },
+    house: 62,
+    senate: 24,
+  };
+  assert.equal(addressMatchesPass(profile, { house: 62, senate: 24 }), true);
+  assert.equal(addressMatchesPass(profile, null), false);
+  assert.equal(addressMatchesPass({ ...profile, house: 61 }, { house: 62, senate: 24 }), false);
+  assert.equal(addressMatchesPass({ ...profile, address: { ...profile.address, street: "" } },
+    { house: 62, senate: 24 }), false);
+});
 
 test("sanitizeCommentText maps HTML angle brackets to full-width characters", () => {
   assert.equal(
