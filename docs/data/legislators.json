@@ -1,6 +1,6 @@
 {
  "source": "house.utleg.gov + senate.utah.gov 2027 assignments; contact info from le.utah.gov",
- "scraped_at": "2026-12-23T20:34:06+00:00",
+ "scraped_at": "2026-12-28T23:23:46+00:00",
  "legislators": [
   {
    "profession": "Building Official",
@@ -4316,6 +4316,12 @@
   }
  ],
  "schedule": [
+  {
+   "name": "House Legislative Expenses Oversight Committee",
+   "time": "2027-01-05T14:00",
+   "place": "450 State Capitol",
+   "link": "https://le.utah.gov/committee/committee.jsp?year=2026&com=speheo"
+  },
   {
    "name": "Legislative Audit Subcommittee",
    "time": "2027-01-13T13:30",

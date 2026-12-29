@@ -20,9 +20,33 @@ const SCHEMA = [
      profile TEXT NOT NULL DEFAULT '{}',
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users (lower(username))`,
-  // the household (keyed hash of the address, never the address) the account last saved
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS home TEXT`,
   `CREATE INDEX IF NOT EXISTS users_home ON users (home)`,
+  `CREATE TABLE IF NOT EXISTS permissions (
+     permission_key TEXT PRIMARY KEY,
+     description TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS user_permissions (
+     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     permission_key TEXT NOT NULL REFERENCES permissions(permission_key) ON DELETE CASCADE,
+     granted_at TEXT NOT NULL DEFAULT ${NOW},
+     granted_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+     PRIMARY KEY (user_id, permission_key))`,
+  `INSERT INTO permissions (permission_key, description) VALUES
+     ('comments.write', 'Post without an address pass'),
+     ('comments.edit_own', 'Edit your own comments'),
+     ('comments.edit_any', 'Edit any comment'),
+     ('comments.delete_own', 'Soft-delete your own comments'),
+     ('comments.delete_any', 'Soft-delete any comment and its replies'),
+     ('comments.hide', 'Hide or unhide comments'),
+     ('comments.pin', 'Pin or unpin comments'),
+     ('comments.official', 'Post as the official representative')
+   ON CONFLICT (permission_key) DO NOTHING`,
+  `INSERT INTO user_permissions (user_id, permission_key, granted_at, granted_by)
+   SELECT user_id, 'comments.delete_any', granted_at, granted_by
+   FROM user_permissions WHERE permission_key = 'comments.delete'
+   ON CONFLICT (user_id, permission_key) DO NOTHING`,
+  `DELETE FROM user_permissions WHERE permission_key = 'comments.delete'`,
+  `DELETE FROM permissions WHERE permission_key = 'comments.delete'`,
   `CREATE TABLE IF NOT EXISTS sessions (
      token_hash TEXT PRIMARY KEY,
      user_id INTEGER NOT NULL,
@@ -54,11 +78,17 @@ const SCHEMA = [
      senate INTEGER,
      pinned INTEGER NOT NULL DEFAULT 0,
      hidden INTEGER NOT NULL DEFAULT 0,
+     official INTEGER NOT NULL DEFAULT 0,
+     tombstone INTEGER NOT NULL DEFAULT 0,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   // a reply points at the comment it answers; replies to replies aren't allowed
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent INTEGER`,
-  // set when the author changes the text, so readers can see it was edited
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS edited_at TEXT`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_at TEXT`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone INTEGER NOT NULL DEFAULT 0`,
+  `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
@@ -128,6 +158,36 @@ async function userFrom(req, env) {
     [await sha256(m[1])]);
 }
 
+async function permissionsFor(env, user) {
+  if (!user) return new Set();
+  const rows = await all(env, "SELECT permission_key FROM user_permissions WHERE user_id = $1", [user.id]);
+  return new Set(rows.map((row) => row.permission_key));
+}
+
+function permissionState(permissions) {
+  const rep = permissions.has("comments.official");
+  const hide = permissions.has("comments.hide");
+  const deleteAny = permissions.has("comments.delete_any");
+  const pin = permissions.has("comments.pin");
+  return {
+    rep,
+    mod: hide || deleteAny || pin,
+    permissions: {
+      write: rep || permissions.has("comments.write"),
+      editOwn: permissions.has("comments.edit_own"),
+      editAny: permissions.has("comments.edit_any"),
+      deleteOwn: permissions.has("comments.delete_own"),
+      deleteAny,
+      hide,
+      pin,
+    },
+  };
+}
+
+async function commentAccess(env, user) {
+  return permissionState(await permissionsFor(env, user));
+}
+
 async function newSession(env, userId) {
   const token = randomHex(32);
   await all(env, "INSERT INTO sessions (token_hash, user_id) VALUES ($1, $2)", [await sha256(token), userId]);
@@ -146,15 +206,26 @@ async function signup(req, env) {
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
-  // Nobody can newly claim the representative or moderator names
-  if ([...MODERATORS, "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  // Keep reserved public identities separate from permission grants.
+  if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   const home = await readPass(env, body.pass);
   try {
-    const r = await first(env, "INSERT INTO users (username, pass_hash, salt, profile, home) VALUES ($1, $2, $3, $4, $5) RETURNING id",
-      [username, await hashPassword(password, salt), salt, JSON.stringify(profile), home ? home.household : null]);
-    return json({ token: await newSession(env, r.id), username, profile });
+    const r = await first(env, `WITH new_user AS (
+      INSERT INTO users (username, pass_hash, salt, profile, home) VALUES ($1, $2, $3, $4, $5) RETURNING id
+    ), default_grants AS (
+      INSERT INTO user_permissions (user_id, permission_key)
+      SELECT new_user.id, p.permission_key
+      FROM new_user CROSS JOIN permissions p
+      WHERE p.permission_key IN ('comments.write', 'comments.edit_own', 'comments.delete_own')
+      RETURNING user_id
+    )
+    SELECT new_user.id FROM new_user
+    JOIN default_grants ON default_grants.user_id = new_user.id
+    LIMIT 1`, [username, await hashPassword(password, salt), salt, JSON.stringify(profile), home ? home.household : null]);
+    const user = { id: r.id, username };
+    return json({ token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user) });
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
     throw e;
@@ -169,7 +240,7 @@ async function login(req, env) {
   if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
     return json({ error: "Wrong username or password." }, 401);
   }
-  return json({ token: await newSession(env, u.id), username: u.username, profile: JSON.parse(u.profile) });
+  return json({ token: await newSession(env, u.id), username: u.username, profile: JSON.parse(u.profile), ...await commentAccess(env, u) });
 }
 
 async function me(req, env) {
@@ -194,111 +265,155 @@ async function logout(req, env) {
 
 /* ---------- comments ---------- */
 
-// The representative posts, pins and moderates. Moderators can hide or delete
-// other people's comments, but not the representative's. Anyone signed in can
-// delete their own.
-const REP_ACCOUNT = "david";
-const MODERATORS = [REP_ACCOUNT, "volunteer"];
-const role = (u) => ({
-  rep: !!u && u.username.toLowerCase() === REP_ACCOUNT,
-  mod: !!u && MODERATORS.includes(u.username.toLowerCase()),
-});
+// Comments are rendered as text, never HTML. Map markup characters
+// at the API boundary and remove control characters so legacy clients cannot
+// store executable or bidirectional text. PostgreSQL values always use parameters.
+export function sanitizeCommentText(value) {
+  return String(value == null ? "" : value)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, (ch) => ch === "<" ? "\uFF1C" : "\uFF1E")
+    .trim()
+    .slice(0, 2000);
+}
+
+export function sanitizeCommentName(value) {
+  return String(value == null ? "" : value)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
 
 async function comments(req, env) {
-  const u = await userFrom(req, env);
-  const { rep, mod } = role(u);
+  const user = await userFrom(req, env);
+  const permissions = await permissionsFor(env, user);
+  const access = permissionState(permissions);
+  const canHide = permissions.has("comments.hide");
   const results = await all(env,
-    `SELECT c.*, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id
+    `SELECT c.*, c.official = 1 AS is_official FROM comments c
      LEFT JOIN comments p ON p.id = c.parent
-     ${mod ? "" : "WHERE c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"} ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
+     WHERE (c.deleted_at IS NULL OR c.tombstone = 1)
+       AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = 1)))
+     ${canHide ? "" : "AND c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"}
+     ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
   const out = {};
   for (const r of results) {
-    const isRep = String(r.username || "").toLowerCase() === REP_ACCOUNT;
+    const isRep = !!r.is_official;
+    const deleted = !!r.tombstone;
     (out[r.bill] = out[r.bill] || []).push({
-      id: r.id, parent: r.parent, name: r.name, text: r.text, house: r.house, senate: r.senate,
+      id: r.id, parent: r.parent, name: deleted ? "Deleted" : sanitizeCommentName(r.name),
+      text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
+      house: deleted ? null : r.house, senate: deleted ? null : r.senate,
       at: r.created_at.replace(" ", "T") + "Z",
-      rep: isRep, pinned: !!r.pinned, hidden: !!r.hidden,
-      mine: !!u && r.voter === `user:${u.id}`,
-      edited: !!r.edited_at,
+      edited: !deleted && !!r.edited_at, deleted, mine: !!user && r.voter === `user:${user.id}`,
+      rep: !deleted && isRep, pinned: !!r.pinned, hidden: !!r.hidden,
     });
   }
-  return { comments: out, rep, mod, replies: true };
+  return { comments: out, ...access, replies: true };
 }
 
 // Only the representative can look like the representative.
-function commenterName(name) {
-  const n = String(name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+export function commenterName(name) {
+  const n = sanitizeCommentName(name);
   return !n || /chappell|^(rep|sen|representative|senator)\b|d4u/i.test(n) ? "Anonymous" : n;
 }
 
 async function postComment(req, env) {
   const body = await req.json().catch(() => ({}));
   const bill = String(body.bill || "");
-  const text = String(body.text || "").trim().slice(0, 2000);
+  const text = sanitizeCommentText(body.text);
   if (!/^[A-Z]{1,4}[0-9]{4}$/.test(bill) || !text) return json({ error: "Write something first." }, 400);
   const u = await userFrom(req, env);
-  const { rep } = role(u);
+  const permissions = await permissionsFor(env, u);
+  const rep = permissions.has("comments.official");
+  const canWrite = rep || permissions.has("comments.write");
   const home = await readPass(env, body.pass);
-  if (!home && !rep) return json({ error: "Add your address to comment." }, 403);
+  if (!home && !canWrite) return json({ error: "Add your address to comment." }, 403);
   const device = String(body.device || "");
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
   const parent = Number(body.parent) || null;
-  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0", [parent, bill]))) {
+  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0 AND deleted_at IS NULL", [parent, bill]))) {
     return json({ error: "You can't reply to that comment." }, 400);
   }
-  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
     [bill, u ? `user:${u.id}` : `dev:${device}`, rep ? "Rep. David Chappell" : commenterName(body.name), text,
-      home ? home.house : null, home ? home.senate : null, rep && body.pinned && !parent ? 1 : 0, parent]);
+      home ? home.house : null, home ? home.senate : null, permissions.has("comments.pin") && body.pinned && !parent ? 1 : 0,
+      parent, rep ? 1 : 0]);
   return json(await comments(req, env));
 }
 
-// action: hide, show, delete, pin, unpin, or edit (with text)
-async function moderate(req, env) {
+async function editComment(req, env) {
   const u = await userFrom(req, env);
-  if (!u) return json({ error: "Sign in to do that." }, 401);
-  const { rep, mod } = role(u);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const permissions = await permissionsFor(env, u);
   const body = await req.json().catch(() => ({}));
   const id = Number(body.id) || 0;
-  const row = await first(env,
-    "SELECT c.voter, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
+  const text = sanitizeCommentText(body.text);
+  if (!Number.isInteger(id) || id < 1 || !text) return json({ error: "Write something first." }, 400);
+  const canEditAny = permissions.has("comments.edit_any");
+  const canEditOwn = permissions.has("comments.edit_own");
+  if (!canEditAny && !canEditOwn) return json({ error: "You don't have permission to edit comments." }, 403);
+  if (!permissions.has("comments.official") && await tooMany(env, req, "say", 5)) {
+    return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  }
+  const comment = await first(env, "SELECT voter, official = 1 AS is_official FROM comments WHERE id = $1 AND deleted_at IS NULL", [id]);
+  if (!comment) return json({ error: "That comment is already gone." }, 404);
+  if (comment.is_official && !permissions.has("comments.official")) {
+    return json({ error: "Only an official account can edit that comment." }, 403);
+  }
+  const owns = comment.voter === `user:${u.id}`;
+  if (!canEditAny && !(owns && canEditOwn)) {
+    return json({ error: "You can't edit that comment." }, 403);
+  }
+  await all(env, `UPDATE comments SET text = $1, edited_at = ${NOW} WHERE id = $2`, [text, id]);
+  return json(await comments(req, env));
+}
+
+// action: hide, show, delete_own, delete_any, pin or unpin
+async function moderate(req, env) {
+  const u = await userFrom(req, env);
+  const permissions = await permissionsFor(env, u);
+  const body = await req.json().catch(() => ({}));
+  const id = Number(body.id) || 0;
+  const action = body.action === "delete" ? "delete_any" : body.action;
+  if (action === "delete_own" && !u) return json({ error: "Not signed in." }, 401);
+  const required = {
+    hide: "comments.hide", show: "comments.hide",
+    delete_own: "comments.delete_own", delete_any: "comments.delete_any",
+    pin: "comments.pin", unpin: "comments.pin",
+  };
+  const permission = required[action];
+  if (!permission) return json({ error: "You can't do that." }, 403);
+  if (!permissions.has(permission)) return json({ error: "You don't have permission to do that." }, 403);
+  const row = await first(env, `SELECT voter, official = 1 AS is_official
+    FROM comments WHERE id = $1
+      AND (deleted_at IS NULL OR (tombstone = 1 AND $2 = 'delete_any'))`, [id, action]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
-  // Only the author edits, moderators included: the sign-in token says who that is
-  if (body.action === "edit") {
-    if (row.voter !== `user:${u.id}`) return json({ error: "You can only edit your own comments." }, 403);
-    const text = String(body.text || "").trim().slice(0, 2000);
-    if (!text) return json({ error: "Write something first." }, 400);
-    if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
-    await all(env, `UPDATE comments SET text = $2, edited_at = ${NOW} WHERE id = $1`, [id, text]);
-    return json(await comments(req, env));
+  if (action === "delete_own" && row.voter !== `user:${u.id}`) {
+    return json({ error: "You can only delete your own comments." }, 403);
   }
-  if (!mod) {
-    // Who wrote it comes from the sign-in token, never from the request body
-    if (body.action !== "delete" || row.voter !== `user:${u.id}`) {
-      return json({ error: "You can only delete your own comments." }, 403);
+  if (action !== "delete_any" && row.is_official && !permissions.has("comments.official")) {
+    return json({ error: "Only an official account can change that comment." }, 403);
+  }
+  if (action === "delete_own") {
+    const replies = await all(env, "SELECT official FROM comments WHERE parent = $1 AND deleted_at IS NULL", [id]);
+    if (replies.some((reply) => !!reply.official)) {
+      return json({ error: "An official account replied to this comment. A moderator must review the thread." }, 409);
     }
-    // Replies go with a comment, so it stays if anyone else has answered it
-    const gone = await all(env,
-      `DELETE FROM comments WHERE (id = $1 OR parent = $1)
-         AND NOT EXISTS (SELECT 1 FROM comments WHERE parent = $1 AND voter <> $2) RETURNING id`, [id, row.voter]);
-    if (!gone.length) return json({ error: "Someone replied to this, so only a moderator can delete it." }, 403);
-    return json(await comments(req, env));
+    const tombstone = replies.length > 0 ? 1 : 0;
+    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2,
+      tombstone = $3, hidden = 0, pinned = 0 WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
+  } else if (action === "delete_any") {
+    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2, tombstone = 0
+      WHERE (id = $1 OR parent = $1) AND (deleted_at IS NULL OR tombstone = 1)`, [id, u.id]);
+  } else {
+    const column = action === "hide" || action === "show" ? "hidden" : "pinned";
+    const value = action === "hide" || action === "pin" ? 1 : 0;
+    await all(env, `UPDATE comments SET ${column} = $1 WHERE id = $2`, [value, id]);
   }
-  if (!rep && String(row.username || "").toLowerCase() === REP_ACCOUNT) return json({ error: "Only the representative can change that one." }, 403);
-  // Deleting a comment takes its replies with it, so a moderator can't remove the representative's that way
-  if (body.action === "delete" && !rep && (await first(env,
-    "SELECT 1 FROM comments c JOIN users u ON c.voter = 'user:' || u.id WHERE c.parent = $1 AND lower(u.username) = $2", [id, REP_ACCOUNT]))) {
-    return json({ error: "The representative replied to this, so only they can delete it. You can hide it." }, 403);
-  }
-  const sql = {
-    hide: "UPDATE comments SET hidden = 1 WHERE id = $1",
-    show: "UPDATE comments SET hidden = 0 WHERE id = $1",
-    delete: "DELETE FROM comments WHERE id = $1 OR parent = $1",
-    pin: rep && "UPDATE comments SET pinned = 1 WHERE id = $1",
-    unpin: rep && "UPDATE comments SET pinned = 0 WHERE id = $1",
-  }[body.action];
-  if (!sql) return json({ error: "You can't do that." }, 403);
-  await all(env, sql, [id]);
   return json(await comments(req, env));
 }
 
@@ -358,8 +473,6 @@ async function household(req, env) {
     ? "INSERT INTO open_homes (household) VALUES ($1) ON CONFLICT DO NOTHING"
     : "DELETE FROM open_homes WHERE household = $1", [id]);
   const claim = `${id}.${house}.${senate}`;
-  // For someone not signed in: does an account already use this address? Only
-  // yes or no, never which account, so they can be offered the sign-in.
   const account = !(await userFrom(req, env)) && !!(await first(env,
     `SELECT 1 FROM users WHERE home = $1
      UNION ALL SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1`, [id]));
@@ -549,6 +662,7 @@ export default {
       else if (pathname === "/api/ask" && req.method === "POST") res = await ask(req, env);
       else if (pathname === "/api/comments" && req.method === "GET") res = json(await comments(req, env));
       else if (pathname === "/api/comments" && req.method === "POST") res = await postComment(req, env);
+      else if (pathname === "/api/comments" && req.method === "PUT") res = await editComment(req, env);
       else if (pathname === "/api/moderate" && req.method === "POST") res = await moderate(req, env);
       else if (pathname === "/") res = json({ ok: true, service: "bill board api" });
       else res = json({ error: "Not found." }, 404);
