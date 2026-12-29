@@ -8,8 +8,9 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | --- | --- |
 | `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
 | `GET`, `PUT /api/me` | Read or change your profile |
-| `POST /api/household` | Check an address and return a signed pass |
+| `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer the sign-in. Accounts are matched by the household hash saved with signups and profile saves, or by having voted from it |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
+| `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
 | `POST /api/moderate` | Hide, show, soft-delete, pin or unpin a comment |
 | `POST /api/ask` | AI search answers |

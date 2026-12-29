@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "74";
+  const VERSION = "116";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -45,6 +45,7 @@
     };
   }
   const votes = store("bill-votes-v0");
+  const reasons = store("bill-board-reasons"); // bill id -> why it matters to you
   const me = store("bill-board-me-v2"); // { name, city, house, senate, pass, skipped }
   const auth = store("bill-board-auth-v1"); // { token, username }
   const deviceStore = store("bill-board-device");
@@ -409,26 +410,52 @@
 
   function aboutBlock(p) {
     const since = String(p.serviceStart || "").match(/\d{4}(?!.*\d{4})/);
+    const bio = /^(true|false)$/i.test(p.bio || "") ? "" : p.bio;
+    // [label, short version, the whole thing]
+    const whole = (list, joiner = "; ") => list.join(joiner);
+    const areas = items(p.counties, /\s*,\s*/);
+    const groups = items(p.professionalAffiliations);
+    const honors = items(p.recognitionsAndHonors);
+    const panels = p.committees || [];
     const facts = [
       ["Role", p.position && abbrev(p.position)],
-      ["Work", p.profession && clip(p.profession, 60)],
-      ["Area", p.counties && few(items(p.counties, /\s*,\s*/), 3)],
+      ["Work", p.profession && clip(p.profession, 60), p.profession],
+      ["Area", p.counties && few(areas, 3), whole(areas, ", ")],
       ["Since", since && since[0]],
-      ["School", p.education && clip(abbrev(p.education), 70)],
-      ["Member", p.professionalAffiliations && few(items(p.professionalAffiliations).map((x) => clip(abbrev(x), 40)), 2, "; ")],
-      ["Honors", p.recognitionsAndHonors && few(items(p.recognitionsAndHonors).map((x) => clip(abbrev(x), 40)), 2, "; ")],
-      ["Panels", p.committees && p.committees.length && few(p.committees.map(abbrev), 3, "; ")],
+      ["School", p.education && clip(abbrev(p.education), 70), p.education],
+      ["Member", p.professionalAffiliations && few(groups.map((x) => clip(abbrev(x), 40)), 2, "; "), whole(groups)],
+      ["Honors", p.recognitionsAndHonors && few(honors.map((x) => clip(abbrev(x), 40)), 2, "; "), whole(honors)],
+      ["Panels", panels.length && few(panels.map(abbrev), 3, "; "), whole(panels)],
+      // the Legislature's data says just "True" for some people
+      ["Bio", bio && clip(bio, 140), bio],
     ].filter((f) => f[1]);
-    if (p.bio) facts.push(["Bio", clip(p.bio, 140)]);
     const socials = Object.keys(SOCIAL).filter((k) => p[k]);
     const records = [["Their bills", p.legislation],
-      ["Conflicts", p.CofI && p.CofI[0]], ["District", p.demographic]].filter((r) => r[1]);
+      ["Conflicts of Interest", p.CofI && p.CofI[0]], ["District Demographics", p.demographic]].filter((r) => r[1]);
     if (!facts.length && !socials.length && !records.length) return null;
     const d = make("details", "bb-about");
     d.append(make("summary", null, "About"));
     if (facts.length) {
       const dl = make("dl", "bb-facts");
-      facts.forEach(([k, v]) => dl.append(make("dt", null, k), make("dd", null, v)));
+      facts.forEach(([k, short, full]) => {
+        const dd = make("dd");
+        const text = make("span", null, short);
+        dd.append(text);
+        // Only offer more when something was actually cut off
+        if (full && (short.includes("\u2026") || / \+\d+ more$/.test(short))) {
+          const more = make("button", "bb-linkbtn bb-more-text", "(show more)");
+          more.type = "button";
+          more.setAttribute("aria-expanded", "false");
+          more.addEventListener("click", () => {
+            const open = more.getAttribute("aria-expanded") !== "true";
+            more.setAttribute("aria-expanded", String(open));
+            more.textContent = open ? "(show less)" : "(show more)";
+            text.textContent = open ? full : short;
+          });
+          dd.append(" ", more);
+        }
+        dl.append(make("dt", null, k), dd);
+      });
       d.append(dl);
     }
     if (socials.length) {
@@ -467,8 +494,27 @@
     const ask = v === "yea" ? "vote yes" : v === "nay" ? "vote no" : "vote [yes or no]";
     const name = m.name || "[your name]";
     const where = m.city ? `${m.city}${m.house ? ` in House District ${m.house}` : ""}` : m.house ? `House District ${m.house}` : "[your city]";
+    const why = (reasons.get({})[bill.id] || "").trim().replace(/[.!?\s]+$/, "") || "[one sentence on why it matters to you]";
     return `Hi, my name is ${name} and I live in ${where}. I'm calling about ${bill.label}, ${bill.title}. ` +
-      `I'd like ${target} to ${ask} on it because [one sentence on why it matters to you]. Thank you.`;
+      `I'd like ${target} to ${ask} on it because ${why}. Thank you.`;
+  }
+
+  // A box for your own reason, which drops into the script as you type
+  function reasonBox(bill) {
+    const label = make("label", "bb-why");
+    const box = make("textarea");
+    box.rows = 2;
+    box.maxLength = 300;
+    box.placeholder = "It matters to me because\u2026";
+    box.value = reasons.get({})[bill.id] || "";
+    box.addEventListener("input", () => {
+      const all = reasons.get({});
+      if (box.value.trim()) all[bill.id] = box.value; else delete all[bill.id];
+      reasons.set(all);
+      document.querySelectorAll(`.bb-say[data-bill="${bill.id}"]`).forEach((n) => { n.textContent = scriptFor(bill, "you"); });
+    });
+    label.append(make("span", "bb-label", "Add your reason"), box);
+    return label;
   }
 
   // Contact details for one person, opened by tapping their picture.
@@ -536,7 +582,7 @@
         if (next.committee) due.append(commentSteps(bill, next));
         intro.append(due);
       }
-      intro.append(make("p", "bb-hint", "Tap a face to contact them. Here's what to say:"), say);
+      intro.append(make("p", "bb-hint", "Tap a face to contact them. Here's what to say:"), say, reasonBox(bill));
       box.append(intro);
     }
 
@@ -658,17 +704,211 @@
     return fig;
   }
 
+  // The top of a card, laid out like a printed Utah bill
+  function masthead(label, title) {
+    const box = make("div", "bb-mast");
+    box.append(
+      label,
+      make("span", "bb-name-line", title));
+    return box;
+  }
+
+  // A bold heading with its text indented under it, like the parts of a long title
+  function section(heading, ...body) {
+    const box = make("span", "bb-sec");
+    box.append(make("strong", null, heading), ...body);
+    return box;
+  }
+
+  /* Cards are solid objects: they never cross or cover each other. An open bill
+     takes two columns, the cards beside it stay put, and the ones it needs the
+     room from slide straight down. */
+  const columns = (list) => getComputedStyle(list).gridTemplateColumns.split(" ").length;
+  const openCard = (list) => list.querySelector('.bb-toggle[aria-expanded="true"]')?.closest("li");
+
+  function arrange(list) {
+    const cards = [...list.children];
+    const put = (c, k, v) => (v ? c.style.setProperty(k, v, "important") : c.style.removeProperty(k));
+    cards.forEach((c) => { put(c, "grid-column", ""); put(c, "grid-row", ""); });
+    const star = openCard(list);
+    const n = columns(list);
+    if (!star || n < 2) return;
+    const at = cards.indexOf(star);
+    const row = Math.floor(at / n);
+    const col = Math.min(at % n, n - 2); // the last column opens leftward
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    put(star, "grid-column", `${col + 1} / span 2`);
+    // the middle height, since cards sharing the bill's row are stretched right now
+    const heights = cards.filter((c) => c !== star).map((c) => c.offsetHeight).sort((x, y) => x - y);
+    const closed = heights[Math.floor(heights.length / 2)] || 1;
+    const tall = Math.max(1, Math.ceil((star.offsetHeight + gap) / (closed + gap)));
+    put(star, "grid-row", `${row + 1} / span ${tall}`);
+    cards.forEach((c, i) => {
+      if (c === star) return;
+      const x = i % n, y = Math.floor(i / n);
+      put(c, "grid-column", String(x + 1));
+      put(c, "grid-row", String(y + 1 + ((x === col || x === col + 1) && y >= row ? tall : 0)));
+    });
+  }
+
+  const tween = (ms, step) => new Promise((done) => {
+    let start = null;
+    requestAnimationFrame(function frame(now) {
+      start = start === null ? now : start;
+      const t = Math.min(1, (now - start) / ms);
+      step(t);
+      if (t < 1) requestAnimationFrame(frame); else done();
+    });
+  });
+  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+  const springy = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2; // past the mark, then back
+
+  // A card's own box, ignoring its slight tilt
+  function trueBox(c) {
+    const r = c.getBoundingClientRect();
+    const w = c.offsetWidth, h = c.offsetHeight;
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2, width: w, height: h };
+  }
+
+  async function unfold(list, star, was, opening) {
+    const small = was.get(star);
+    const full = star.getBoundingClientRect();
+    // grow as far as the screen will show once the page has finished moving
+    const tall = Math.max(small.height, Math.min(full.height, window.innerHeight));
+    const others = [...list.children].filter((c) => c !== star && was.has(c)).map((c) => {
+      const now = c.getBoundingClientRect(), r = was.get(c);
+      // under: in the columns the open bill takes
+      const under = now.left < full.right - 1 && now.right > full.left + 1 && r.top > small.top - small.height / 2;
+      return { c, r, now, under, shiftX: r.left - now.left, shiftY: r.top - now.top };
+    });
+    const set = (el, k, v) => el.style.setProperty(k, v, "important");
+
+    const draw = (t) => {
+      const wind = clamp(t / 0.18), boom = clamp((t - 0.18) / 0.82);
+      const push = 1 - (1 - boom) ** 3;
+      const bump = Math.sin(Math.PI * clamp(boom * 1.25));
+      const open = springy(boom);
+      let w = small.width + (full.width - small.width) * open;
+      let x = small.left + (full.left - small.left) * clamp(open);
+      let h = small.height + (tall - small.height) * open;
+      let floor = Infinity;
+      const beside = [];
+      others.forEach((o) => {
+        const side = o.now.left + o.now.width / 2 < full.left + full.width / 2 ? -1 : 1;
+        const bumped = !o.under && Math.abs(o.r.top - small.top) < small.height;
+        const nudge = bumped ? side * 16 * bump : 0;
+        const y = o.shiftY * (1 - push);
+        set(o.c, "translate", `${o.shiftX * (1 - push) + nudge}px ${y}px`);
+        set(o.c, "rotate", `${bumped ? side * 2.5 * bump : 0}deg`);
+        if (!o.under) return;
+        const top = o.now.top + y;
+        if (o.r.top > small.top + small.height / 2) floor = Math.min(floor, top);
+        else beside.push(top);
+      });
+      h = Math.max(small.height, Math.min(h, floor - full.top - 8));
+      // no wider until the card next to it has dropped out of the way
+      if (beside.some((top) => top < full.top + h + 6)) { w = small.width; x = small.left; h = small.height; }
+      set(star, "width", `${w}px`);
+      set(star, "height", `${h}px`);
+      // hold the rows steady while the bill is still smaller than its place
+      set(star, "margin-bottom", `${full.height - h}px`);
+      set(star, "translate", `${x - full.left}px 0px`);
+      set(star, "scale", String(1 - 0.07 * Math.sin(Math.PI * wind)));
+    };
+
+    // opening is the closing played backwards
+    draw(opening ? 0 : 1);
+    if (opening) await tween(520, (t) => draw(t ** 1.4));
+    else await tween(520, (t) => draw((1 - t) ** 1.4));
+  }
+
+  // Glides until the top of the card sits near the top of the screen, easing in
+  // and out, longer for longer trips. Scrolling by hand takes over right away.
+  async function toTop(card) {
+    const margin = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+    const from = window.scrollY;
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    const to = clamp(from + card.getBoundingClientRect().top - margin, 0, Math.max(0, room));
+    if (Math.abs(to - from) < 4) return;
+    const jump = (top) => window.scrollTo({ top, behavior: "instant" });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { jump(to); return; }
+    let taken = false;
+    const take = () => { taken = true; };
+    const hands = ["wheel", "touchstart", "mousedown"];
+    hands.forEach((e) => window.addEventListener(e, take, { passive: true }));
+    await tween(Math.min(950, 550 + Math.abs(to - from) * 0.3), (t) => {
+      if (!taken) jump(from + (to - from) * (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2));
+    });
+    hands.forEach((e) => window.removeEventListener(e, take));
+  }
+
+  // "change" opens or closes the star; this wraps it in the motion.
+  let moving = false;
+  async function jostle(list, star, change) {
+    if (moving) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      change();
+      if (openCard(list) === star) toTop(star);
+      return;
+    }
+    moving = true;
+    const clean = () => [...list.children].forEach((c) =>
+      ["height", "width", "margin-bottom", "translate", "rotate", "scale"].forEach((k) => c.style.removeProperty(k)));
+    try {
+      const other = openCard(list);
+      if (other && other !== star) {
+        // put the other bill away first, with its own closing motion
+        await shut(list, other, () => other.querySelector(".bb-toggle").click());
+        clean();
+      }
+      if (openCard(list) === star) {
+        // closing from the bottom: get back to the top of the bill first
+        if (star.getBoundingClientRect().top < 0) await toTop(star);
+        await shut(list, star, change);
+      } else {
+        const was = places(list);
+        change();
+        // one motion: the page glides up while the bill opens
+        await Promise.all([unfold(list, star, was, true), toTop(star)]);
+      }
+    } finally {
+      clean();
+      moving = false;
+    }
+  }
+
+  const places = (list) => new Map([...list.children].map((c) => {
+    const r = c.getBoundingClientRect();
+    return [c, { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height, box: trueBox(c) }];
+  }));
+
+  // Closing needs the card's closed size first: peek at it, then play it backwards.
+  async function shut(list, star, change) {
+    const toggle = star.querySelector(".bb-toggle");
+    const body = star.querySelector(".bb-body");
+    toggle.setAttribute("aria-expanded", "false");
+    if (body) body.hidden = true;
+    arrange(list);
+    const was = places(list);
+    toggle.setAttribute("aria-expanded", "true");
+    if (body) body.hidden = false;
+    arrange(list);
+    await unfold(list, star, was, false);
+    change();
+  }
+
   function draftCard(d) {
     const li = make("li", "bb-bill is-draft");
     li.id = `bill-${d.id}`;
     const head = make("div", "bb-head");
     const text = make("div", "bb-head-text");
-    text.append(numberRow(make("span", "bb-status", "No number yet")), make("span", "bb-name-line", d.title));
+    text.append(section("Status:", numberRow(make("span", "bb-status", "No number yet"))));
     if (!d.sponsor && !d.committee) text.append(make("span", "bb-deadline", "No sponsor listed yet"));
     const mug = make("div", "bb-faces");
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
     else if (d.committee) mug.append(committeeFace(d.committee));
-    head.append(mug, text);
+    head.append(masthead(make("span", "bb-num", d.chamber === "S" ? "S. ___" : "H. ___"), d.title), mug, text);
     li.append(head);
     return li;
   }
@@ -867,8 +1107,89 @@
     row.append(...btns);
     lock.append(row);
     wrap.append(result, lock, note);
+    if (cfg.api) wrap.append(resultsMap(bill));
     wrap.refresh = showResult;
     showResult();
+    return wrap;
+  }
+
+  /* ---------- results by House district ---------- */
+
+  let outlines = null; // district shapes, fetched the first time a map is opened
+  const loadOutlines = () => (outlines = outlines || fetch(DATA("house_districts.json"))
+    .then((r) => { if (!r.ok) throw new Error("no outlines"); return r.json(); })
+    .catch((e) => { outlines = null; throw e; }));
+
+  // Darkest red is all no, darkest green is all yes, pale in the middle
+  function shade(share) {
+    const [no, even, yes] = [[122, 12, 12], [240, 230, 196], [24, 84, 16]];
+    const end = share < 0.5 ? no : yes;
+    const mix = Math.abs(share - 0.5) * 2;
+    return `rgb(${even.map((v, i) => Math.round(v + (end[i] - v) * mix)).join()})`;
+  }
+
+  // view is [west, south, east, north]
+  function drawMap(shapes, counts, view, say) {
+    const NS = "http://www.w3.org/2000/svg";
+    const squeeze = Math.cos((39.5 * Math.PI) / 180); // longitude is narrower than latitude here
+    const x = (lon) => (lon - view[0]) * squeeze * 1000;
+    const y = (lat) => (view[3] - lat) * 1000;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${x(view[2])} ${y(view[1])}`);
+    svg.setAttribute("role", "img");
+    shapes.features.forEach((f) => {
+      const n = Number(f.properties.DIST);
+      const { yea = 0, nay = 0 } = counts[n] || {};
+      const total = yea + nay;
+      const rings = f.geometry.type === "Polygon" ? f.geometry.coordinates : f.geometry.coordinates.flat();
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", rings.map((ring) => `M${ring.map(([lon, lat]) => `${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join("L")}Z`).join(""));
+      path.setAttribute("fill", total ? shade(yea / total) : "#d8d4c6");
+      const text = `House District ${n}: ` +
+        (total ? `${Math.round((yea / total) * 100)}% yes, ${yea} yes and ${nay} no` : "no votes yet");
+      const title = document.createElementNS(NS, "title");
+      title.textContent = text;
+      path.append(title);
+      ["pointerenter", "click"].forEach((e) => path.addEventListener(e, () => say(text)));
+      svg.append(path);
+    });
+    return svg;
+  }
+
+  function resultsMap(bill) {
+    const wrap = make("div", "bb-map");
+    const toggle = make("button", "bb-btn is-quiet", "Show results map");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    const body = make("div", "bb-map-body");
+    body.hidden = true;
+    toggle.addEventListener("click", async () => {
+      const open = body.hidden;
+      body.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Hide results map" : "Show results map";
+      if (!open) return;
+      body.replaceChildren(make("p", "bb-hint", "Loading the map\u2026"));
+      try {
+        const [shapes, results] = await Promise.all([loadOutlines(), api(`/api/results?bill=${bill.id}`)]);
+        const readout = make("p", "bb-map-readout", "Tap a district to see its count.");
+        readout.setAttribute("role", "status");
+        const say = (text) => { readout.textContent = text; };
+        const figure = (caption, view) => {
+          const fig = make("figure");
+          fig.append(drawMap(shapes, results.districts, view, say), make("figcaption", "bb-hint", caption));
+          return fig;
+        };
+        const maps = make("div", "bb-maps");
+        maps.append(figure("Utah", [-114.1, 36.95, -109, 42.05]), figure("Wasatch Front", [-112.2, 40.0, -111.55, 41.35]));
+        const key = make("p", "bb-map-key");
+        key.append(make("span", null, "All no"), make("i"), make("span", null, "All yes"));
+        body.replaceChildren(maps, readout, key, make("p", "bb-fine", "Votes from visitors to this page, not a poll. Gray districts have none yet."));
+      } catch {
+        body.replaceChildren(make("p", "bb-hint", "The map isn't available yet."));
+      }
+    });
+    wrap.append(toggle, body);
     return wrap;
   }
 
@@ -939,9 +1260,9 @@
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
+    if (c.edited) who.append(make("span", "bb-hint", "(edited)"));
     if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
     if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
-    if (c.edited) who.append(make("span", "bb-hint", "Edited"));
     li.append(who);
     if (editingComment === c.id) li.append(commentEditForm(c, bill));
     else li.append(make("p", null, sanitizeCommentText(c.text)));
@@ -1346,6 +1667,41 @@
     const acct = $("bb-acct");
     let lastAddress = "";
     let closing = false;
+    let editing = false; // changing info that's already saved
+    let asked = false; // offered an account since the popup opened
+    const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct"];
+
+    const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
+    const findLabel = () => (hasInfo() ? "Save" : "Find my legislators");
+
+    // What's saved, shown in place of the empty form
+    function showSaved() {
+      const m = me.get({});
+      // A device that has no voting pass yet has to confirm the address once
+      const confirm = hasInfo() && !!cfg.api && !m.pass;
+      const view = hasInfo() && !editing && !confirm;
+      if (!$("bb-offer").hidden || !$("bb-claim").hidden) return;
+      $("bb-guest-box").hidden = false;
+      $("bb-saved").hidden = !view;
+      $("bb-you-form").hidden = view;
+      $("bb-keep").hidden = !(editing && !confirm);
+      pop.querySelector(".bb-you-why").hidden = hasInfo();
+      btn.textContent = findLabel();
+      if (hasInfo() && !view) {
+        $("bb-name").value = m.name || "";
+        $("bb-addr").value = m.address || "";
+        if (confirm) msg.textContent = m.address ? "Press Save to confirm your address on this device, so you can vote and comment." : "Enter your address again so you can vote and comment.";
+      }
+      if (!view) return;
+      const username = auth.get({}).username;
+      const rows = [
+        ["Username", auth.get({}).token && username],
+        ["First name", m.name || "Not added"],
+        ["Voting address", m.address || "Not saved on this device"],
+        ["Districts", [m.house && `House ${m.house}`, m.senate && `Senate ${m.senate}`].filter(Boolean).join(", ")],
+      ].filter((r) => r[1]);
+      $("bb-saved-facts").replaceChildren(...rows.flatMap(([k, v]) => [make("dt", null, k), make("dd", null, v)]));
+    }
 
     // The strip at the top of the page. It's where the popup goes when closed.
     function showDock() {
@@ -1374,6 +1730,7 @@
       const known = has || !!auth.get({}).token;
       $("bb-guest").textContent = known ? "Done" : "Continue as guest";
       $("bb-or").hidden = known;
+      showSaved();
       if (m.name) $("bb-name").value = m.name;
       showDock();
       showAccount();
@@ -1382,6 +1739,10 @@
     function openPop() {
       if (pop.open) return;
       msg.textContent = "";
+      editing = false;
+      asked = false;
+      $("bb-offer").hidden = true;
+      $("bb-claim").hidden = true;
       show();
       pop.showModal();
     }
@@ -1389,11 +1750,35 @@
     // Close the popup by flying it up into the strip at the top of the page.
     async function dismiss() {
       if (!pop.open || closing) return;
+      // A guest gets one offer of an account before the popup goes away
+      if (cfg.api && !auth.get({}).token && !asked) {
+        asked = true;
+        parts.forEach((id) => { $(id).hidden = true; });
+        $("bb-offer").hidden = false;
+        $("bb-ask-yes").focus();
+        return;
+      }
       closing = true;
       const m = me.get({});
-      me.set(Object.assign(m, { skipped: true, name: $("bb-name").value.trim().slice(0, 40) || m.name }));
+      // a name typed by a new visitor counts; an unsaved edit doesn't
+      me.set(Object.assign(m, { skipped: true, name: hasInfo() ? m.name : $("bb-name").value.trim().slice(0, 40) || m.name }));
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !still) {
+        // The popup's box reshapes into the strip while its words blur into the strip's
+        pop.style.viewTransitionName = "bb-you-box";
+        const vt = document.startViewTransition(() => {
+          pop.style.viewTransitionName = "";
+          pop.close();
+          showDock();
+          dock.style.viewTransitionName = "bb-you-box";
+        });
+        await vt.finished.catch(() => {});
+        dock.style.viewTransitionName = "";
+        closing = false;
+        return;
+      }
       showDock();
-      if (pop.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (pop.animate && !still) {
         const from = pop.getBoundingClientRect();
         const to = dock.getBoundingClientRect();
         const x = to.left + to.width / 2 - (from.left + from.width / 2);
@@ -1416,6 +1801,30 @@
     }
 
     $("bb-guest").addEventListener("click", dismiss);
+    // "Is this your account?" in place of the rest of the popup
+    function askClaim() {
+      asked = true; // this question stands in for the account offer
+      parts.forEach((id) => { $(id).hidden = true; });
+      $("bb-claim").hidden = false;
+      $("bb-claim-in").focus();
+    }
+    const fromClaim = (m) => {
+      $("bb-claim").hidden = true;
+      show();
+      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      openForm(m);
+    };
+    $("bb-claim-in").addEventListener("click", () => fromClaim("signin"));
+    $("bb-claim-new").addEventListener("click", () => fromClaim("signup"));
+    $("bb-claim-skip").addEventListener("click", dismiss);
+    $("bb-ask-no").addEventListener("click", dismiss);
+    $("bb-ask-yes").addEventListener("click", () => {
+      $("bb-offer").hidden = true;
+      show();
+      // keep the top button so they can still leave as a guest
+      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      openForm("signup");
+    });
     pop.addEventListener("cancel", (e) => { e.preventDefault(); dismiss(); }); // Esc key
 
     // Our server checks the address and returns districts plus a voting pass.
@@ -1437,6 +1846,15 @@
       const raw = $("bb-addr").value.trim();
       const name = $("bb-name").value.trim().slice(0, 40);
       const a = splitAddress(raw);
+      const was = me.get({});
+      // Only the name changed, so there's nothing to look up again
+      if (hasInfo() && raw && raw === was.address && (was.pass || !cfg.api)) {
+        me.set(Object.assign(was, { name }));
+        editing = false;
+        await saveProfile();
+        show();
+        return;
+      }
       if (!a.street || (!a.zip && !a.city)) {
         msg.textContent = 'Add your city or ZIP, like "123 N 500 W, Provo 84601".';
         return;
@@ -1448,12 +1866,15 @@
         const out = await lookUp(a);
         if (out.status === "found" && (out.house || out.senate)) {
           lastAddress = raw;
-          me.set({ name, city: a.city ? titleCase(a.city) : "", house: out.house, senate: out.senate, pass: out.pass });
+          me.set({ name, address: raw, city: a.city ? titleCase(a.city) : "", house: out.house, senate: out.senate, pass: out.pass });
           $("bb-addr").value = "";
           await saveProfile();
+          editing = false;
           show();
           onChange();
-          dismiss();
+          // Someone already has an account at this address: maybe it's this person
+          if (out.account && !auth.get({}).token) askClaim();
+          else dismiss();
         } else if (out.status === "not_found") {
           msg.textContent = "Couldn't find that address. Check the N/S/E/W and ZIP.";
         } else {
@@ -1463,8 +1884,11 @@
         msg.textContent = "The address lookup isn't working right now. You can still look at the bills.";
       }
       btn.disabled = false;
-      btn.textContent = "Find my legislators";
+      btn.textContent = findLabel();
     }
+
+    $("bb-change").addEventListener("click", () => { editing = true; msg.textContent = ""; showSaved(); $("bb-addr").focus(); });
+    $("bb-keep").addEventListener("click", () => { editing = false; msg.textContent = ""; showSaved(); });
 
     btn.addEventListener("click", find);
     $("bb-addr").addEventListener("keydown", (e) => { if (e.key === "Enter") find(); });
@@ -1475,13 +1899,13 @@
       const a = auth.get({});
       if (!cfg.api || !a.token) return;
       const m = me.get({});
-      try { await api("/api/me", { method: "PUT", body: { profile: { name: m.name, city: m.city, address: lastAddress, house: m.house, senate: m.senate } } }); } catch { /* fine */ }
+      try { await api("/api/me", { method: "PUT", body: { pass: m.pass, profile: { name: m.name, city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } }); } catch { /* fine */ }
     }
     function useProfile(p) {
       if (!p || !(p.house || p.senate)) return;
       const was = me.get({});
       const pass = was.house === p.house && was.senate === p.senate ? was.pass : undefined;
-      me.set({ name: p.name || "", city: p.city || "", house: p.house, senate: p.senate, pass });
+      me.set({ name: p.name || "", address: p.address || was.address, city: p.city || "", house: p.house, senate: p.senate, pass });
     }
     function showAccount() {
       if (!cfg.api) return;
@@ -1495,11 +1919,10 @@
         out.type = "button";
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
-          auth.set({});
-          takeAccess({});
-          show();
-          api("/api/comments").then((r) => { takeComments(r); onChange(); })
-            .catch((err) => window.alert(`Signed out, but comments couldn't refresh: ${err.message}`));
+          // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-device"]
+            .forEach((k) => localStorage.removeItem(k));
+          location.reload();
         });
         line.append(`Signed in as ${a.username}. Your info is saved. `, out);
         return;
@@ -1530,7 +1953,7 @@
       try {
         const out = mode === "signin"
           ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: lastAddress, house: m.house, senate: m.senate } } });
+          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } });
         auth.set({ token: out.token, username: out.username });
         takeAccess(out);
         $("bb-pass").value = "";
@@ -1672,31 +2095,53 @@
       toggle.setAttribute("aria-label", `Open ${bill.label}`);
       const text = make("div", "bb-head-text");
       text.append(
-        numberRow(...[make("span", "bb-num", bill.label), statusPill(bill), hasPin(bill.id) && make("span", "bb-status is-pinned", "\u{1F4CC} Note from your rep")].filter(Boolean)),
-        make("span", "bb-name-line", bill.title),
-        link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true)
+        section("Status:", numberRow(statusPill(bill))),
+        ...(hasPin(bill.id) ? [make("span", "bb-status is-pinned", "\u{1F4CC} Note from Rep. Chappell")] : []),
+        section("Full Text:", link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true))
       );
       const next = nextMeeting(bill);
       // "No meeting set" already shows under Who to call, so the card skips it
-      if (next && !next.none) text.append(make("span", "bb-deadline",
-        next.committee ? `${next.text}, or comment at the meeting` : next.text));
-      head.append(faces(bill), text, toggle);
-      const flip = () => {
+      if (next && !next.none) text.append(section("Next Meeting:", make("span", "bb-deadline",
+        next.committee ? `${next.text}, or comment at the meeting` : next.text)));
+      head.append(masthead(make("span", "bb-num", bill.label), bill.title), faces(bill), text, make("button", "bb-open", "Learn more"), toggle);
+      head.querySelector(".bb-open").type = "button";
+      const change = () => {
+        // measured first: the card moves as soon as it's marked open
+        const top = li.getBoundingClientRect().top;
         const open = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!open));
         const body = li.querySelector(".bb-body");
-        if (open) { if (body) body.remove(); return; }
+        if (open) { if (body) body.remove(); arrange(list); return; }
         // One bill at a time. Closing one above would slide this one up, so hold it in place.
-        const top = li.getBoundingClientRect().top;
         list.querySelectorAll('.bb-toggle[aria-expanded="true"]').forEach((t) => {
           if (t === toggle) return;
           t.setAttribute("aria-expanded", "false");
           t.closest("li").querySelector(".bb-body")?.remove();
         });
-        li.append(panel(bill));
-        if (li.isConnected) window.scrollBy(0, li.getBoundingClientRect().top - top);
+        const content = panel(bill);
+        const shutBtn = make("button", "bb-btn bb-wide bb-close", "Close bill");
+        shutBtn.type = "button";
+        shutBtn.addEventListener("click", () => jostle(list, li, change));
+        content.append(shutBtn);
+        li.append(content);
+        if (window.ResizeObserver) {
+          let high = 0;
+          new ResizeObserver(([entry]) => {
+            const now = Math.round(entry.contentRect.height);
+            if (high && now !== high && !moving && content.isConnected) arrange(list);
+            high = now;
+          }).observe(content);
+        }
+        if (li.isConnected) {
+          arrange(list);
+          window.scrollBy({ top: li.getBoundingClientRect().top - top, behavior: "instant" });
+        }
       };
-      head.addEventListener("click", (e) => { if (!e.target.closest("a")) flip(); });
+      head.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        // Redraws and search results click from code, and those don't need the show
+        if (e.isTrusted) jostle(list, li, change); else change();
+      });
       li.append(head);
       return li;
     }
@@ -1773,6 +2218,7 @@
       }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
       $("bb-more").hidden = order.length <= limit;
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
+      arrange(list);
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
       $("sort-note").hidden = !unranked;
       $("sort-note").textContent = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : "";
@@ -1785,6 +2231,8 @@
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
       saveView();
     }
+
+    window.addEventListener("resize", () => arrange(list));
 
     function fillFilters() {
       const fs = $("f-status");
@@ -1818,9 +2266,7 @@
       void li.offsetWidth; // restarts the highlight
       li.classList.add("is-found");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Middle of the screen, unless the open bill is too tall to fit
-      const block = li.offsetHeight < window.innerHeight * 0.75 ? "center" : "start";
-      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block });
+      li.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
     }
 
     function billAnchor(id, label) {

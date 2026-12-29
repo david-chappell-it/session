@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=116">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -22,6 +22,11 @@
         <p class="bb-or" id="bb-or">or add your voting address</p>
       </div>
 
+      <div id="bb-saved" hidden>
+        <dl class="bb-saved-facts" id="bb-saved-facts"></dl>
+        <button type="button" id="bb-change" class="bb-btn is-quiet">Change</button>
+      </div>
+
       <div id="bb-you-form">
         <p class="bb-hint bb-you-why">Your address pulls up your legislators, fills in your call script and lets you participate in the discussion and vote on each bill on this page.</p>
         <div class="bb-grid">
@@ -36,8 +41,32 @@
         </div>
         <div class="bb-row">
           <button type="button" id="bb-find" class="bb-btn">Find my legislators</button>
+          <button type="button" id="bb-keep" class="bb-linkbtn" hidden>Cancel</button>
         </div>
         <p id="bb-you-msg" class="bb-hint" role="status"></p>
+      </div>
+
+      <div id="bb-claim" class="bb-ask" hidden>
+        <h2 class="bb-ask-head">Is this your account?</h2>
+        <p class="bb-hint">An account already uses this address. If it's yours, sign in to get your saved info and votes back.</p>
+        <div class="bb-join-btns">
+          <button type="button" id="bb-claim-in" class="bb-btn">Yes, sign in</button>
+          <button type="button" id="bb-claim-new" class="bb-btn is-quiet">No, make my own</button>
+        </div>
+        <p class="bb-claim-skip"><button type="button" id="bb-claim-skip" class="bb-linkbtn">Continue as guest</button></p>
+      </div>
+
+      <div id="bb-offer" class="bb-ask" hidden>
+        <h2 class="bb-ask-head">Want an account?</h2>
+        <p class="bb-hint">It's free. You only need a username and password, no email.</p>
+        <ul class="bb-ask-list">
+          <li>Your info and votes are saved, so they're here next time, on any device.</li>
+          <li>You can edit or delete your comments.</li>
+        </ul>
+        <div class="bb-join-btns">
+          <button type="button" id="bb-ask-no" class="bb-btn is-quiet">No thanks</button>
+          <button type="button" id="bb-ask-yes" class="bb-btn">Make an account</button>
+        </div>
       </div>
 
       <div id="bb-acct" class="bb-acct" hidden>
@@ -99,6 +128,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=74"></script>
+  <script src="app.js?v=116"></script>
 </body>
 </html>
