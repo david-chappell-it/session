@@ -20,6 +20,9 @@ const SCHEMA = [
      profile TEXT NOT NULL DEFAULT '{}',
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users (lower(username))`,
+  // the household (keyed hash of the address, never the address) the account last saved
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS home TEXT`,
+  `CREATE INDEX IF NOT EXISTS users_home ON users (home)`,
   `CREATE TABLE IF NOT EXISTS sessions (
      token_hash TEXT PRIMARY KEY,
      user_id INTEGER NOT NULL,
@@ -54,6 +57,8 @@ const SCHEMA = [
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   // a reply points at the comment it answers; replies to replies aren't allowed
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent INTEGER`,
+  // set when the author changes the text, so readers can see it was edited
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS edited_at TEXT`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
@@ -145,9 +150,10 @@ async function signup(req, env) {
   if ([...MODERATORS, "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
+  const home = await readPass(env, body.pass);
   try {
-    const r = await first(env, "INSERT INTO users (username, pass_hash, salt, profile) VALUES ($1, $2, $3, $4) RETURNING id",
-      [username, await hashPassword(password, salt), salt, JSON.stringify(profile)]);
+    const r = await first(env, "INSERT INTO users (username, pass_hash, salt, profile, home) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+      [username, await hashPassword(password, salt), salt, JSON.stringify(profile), home ? home.household : null]);
     return json({ token: await newSession(env, r.id), username, profile });
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
@@ -170,8 +176,11 @@ async function me(req, env) {
   const u = await userFrom(req, env);
   if (!u) return json({ error: "Not signed in." }, 401);
   if (req.method === "PUT") {
-    const profile = cleanProfile((await req.json().catch(() => ({}))).profile);
-    await all(env, "UPDATE users SET profile = $1 WHERE id = $2", [JSON.stringify(profile), u.id]);
+    const body = await req.json().catch(() => ({}));
+    const profile = cleanProfile(body.profile);
+    const home = await readPass(env, body.pass);
+    await all(env, "UPDATE users SET profile = $1, home = COALESCE($3, home) WHERE id = $2",
+      [JSON.stringify(profile), u.id, home ? home.household : null]);
     return json({ username: u.username, profile });
   }
   return json({ username: u.username, profile: JSON.parse(u.profile) });
@@ -210,6 +219,7 @@ async function comments(req, env) {
       at: r.created_at.replace(" ", "T") + "Z",
       rep: isRep, pinned: !!r.pinned, hidden: !!r.hidden,
       mine: !!u && r.voter === `user:${u.id}`,
+      edited: !!r.edited_at,
     });
   }
   return { comments: out, rep, mod, replies: true };
@@ -243,7 +253,7 @@ async function postComment(req, env) {
   return json(await comments(req, env));
 }
 
-// action: hide, show, delete, pin or unpin
+// action: hide, show, delete, pin, unpin, or edit (with text)
 async function moderate(req, env) {
   const u = await userFrom(req, env);
   if (!u) return json({ error: "Sign in to do that." }, 401);
@@ -253,6 +263,15 @@ async function moderate(req, env) {
   const row = await first(env,
     "SELECT c.voter, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
+  // Only the author edits, moderators included: the sign-in token says who that is
+  if (body.action === "edit") {
+    if (row.voter !== `user:${u.id}`) return json({ error: "You can only edit your own comments." }, 403);
+    const text = String(body.text || "").trim().slice(0, 2000);
+    if (!text) return json({ error: "Write something first." }, 400);
+    if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
+    await all(env, `UPDATE comments SET text = $2, edited_at = ${NOW} WHERE id = $1`, [id, text]);
+    return json(await comments(req, env));
+  }
   if (!mod) {
     // Who wrote it comes from the sign-in token, never from the request body
     if (body.action !== "delete" || row.voter !== `user:${u.id}`) {
@@ -339,7 +358,12 @@ async function household(req, env) {
     ? "INSERT INTO open_homes (household) VALUES ($1) ON CONFLICT DO NOTHING"
     : "DELETE FROM open_homes WHERE household = $1", [id]);
   const claim = `${id}.${house}.${senate}`;
-  return json({ status: "found", house, senate, pass: `${claim}.${await sign(env, claim)}` });
+  // For someone not signed in: does an account already use this address? Only
+  // yes or no, never which account, so they can be offered the sign-in.
+  const account = !(await userFrom(req, env)) && !!(await first(env,
+    `SELECT 1 FROM users WHERE home = $1
+     UNION ALL SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1`, [id]));
+  return json({ status: "found", house, senate, account, pass: `${claim}.${await sign(env, claim)}` });
 }
 
 async function readPass(env, pass) {
@@ -391,6 +415,15 @@ async function tallies(env) {
   const out = {};
   for (const r of results) out[r.bill] = { yea: r.yea, nay: r.nay, hd62: r.hd62 };
   return out;
+}
+
+// Yes and no counts for one bill, by House district
+async function results(req, env) {
+  const bill = String(new URL(req.url).searchParams.get("bill") || "");
+  if (!/^[A-Z]{2,4}\d{4}$/.test(bill)) return json({ error: "Bad bill id." }, 400);
+  const rows = await all(env,
+    `SELECT house, ${SUMS} FROM votes WHERE bill = $1 AND house IS NOT NULL GROUP BY house`, [bill]);
+  return json({ bill, districts: Object.fromEntries(rows.map((r) => [r.house, { yea: r.yea, nay: r.nay }])) });
 }
 
 async function vote(req, env) {
@@ -510,6 +543,7 @@ export default {
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
+      else if (pathname === "/api/results" && req.method === "GET") res = await results(req, env);
       else if (pathname === "/api/vote" && req.method === "POST") res = await vote(req, env);
       else if (pathname === "/api/household" && req.method === "POST") res = await household(req, env);
       else if (pathname === "/api/ask" && req.method === "POST") res = await ask(req, env);

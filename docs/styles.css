@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap");
 /* Everything is !important so the surrounding site's styles can't override the board. Add it to new rules too.
    :not(#_):not(#_) marks rules that must also beat the rest of this file. */
 @font-face {
@@ -583,7 +584,7 @@
 .board .bb-unreleased h3.bb-sub:not(#_):not(#_) { font-size: 24px !important; line-height: 1.3 !important; }
 
 /* room for the site's header when jumping to a bill too tall to center */
-.board .bb-bill { scroll-margin-top: 100px !important; }
+.board .bb-bill { scroll-margin-top: 40px !important; }
 .board .bb-status.is-estimate .bb-q { margin: 0 !important; }
 /* dots further apart than a CSS dotted border, one per corner, never cut off.
    "round" stretches the spacing so only whole dots fit. */
@@ -644,3 +645,119 @@
 /* "Note from your rep": the brand yellow, let through halfway so it sits back */
 .board .bb-status.is-pinned:not(#_):not(#_) { background: rgba(255, 173, 0, .5) !important; color: var(--brown) !important; }
 .board .bb-answer p.bb-answer-by { margin: 2px 0 0 !important; font-size: 13px !important; font-style: italic !important; line-height: 1.3 !important; color: var(--muted) !important; }
+
+/* ---------- cards shaped like printed bills ---------- */
+
+/* Wide enough for three bills; everything else keeps its old width */
+.board { max-width: 1140px !important; }
+.board > :not(#bb-main):not(dialog), .board #bb-main > :not(.bb-list) { max-width: 728px !important; margin-left: auto !important; margin-right: auto !important; }
+
+.board .bb-list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; grid-auto-flow: row dense !important; gap: 26px 22px !important; margin-top: 8px !important; }
+.board .bb-bill {
+  position: relative !important;
+  background: #fdfbf4 radial-gradient(ellipse at 50% 40%, #0000 60%, rgba(160, 130, 70, .09)) !important;
+  border: 1px solid #cdbf95 !important;
+  border-radius: 2px !important;
+  box-shadow: 0 1px 2px rgba(60, 40, 10, .18), 0 8px 18px -10px rgba(60, 40, 10, .4) !important;
+  color: #17120b !important;
+  font-family: "VS Trailhead", "Fredoka", system-ui, sans-serif !important;
+  transition: rotate .25s cubic-bezier(.3, 1.8, .5, 1), box-shadow .25s, background-color .2s !important;
+}
+/* A loose stack on a desk, not a spreadsheet */
+.board .bb-bill:nth-child(3n+1) { rotate: -.7deg !important; }
+.board .bb-bill:nth-child(3n+2) { rotate: .4deg !important; }
+.board .bb-bill:nth-child(5n) { rotate: .9deg !important; }
+.board .bb-bill:not(.is-draft):hover { rotate: 0deg !important; background: #fff !important; box-shadow: 0 2px 4px rgba(60, 40, 10, .2), 0 18px 30px -12px rgba(60, 40, 10, .5) !important; z-index: 2 !important; }
+
+.board .bb-bill .bb-head { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 14px !important; height: 100% !important; min-height: 480px !important; padding: 18px 20px 26px !important; position: relative !important; }
+.board .bb-mast { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 4px !important; }
+.board .bb-mast .bb-num { font-family: "Abril Fatface", "Bodoni 72", Didot, serif !important; font-size: 40px !important; line-height: 1.05 !important; color: #17120b !important; }
+
+.board .bb-bill .bb-faces { width: auto !important; justify-content: center !important; gap: 18px !important; }
+.board .bb-bill .bb-mug-pic { border-radius: 1px !important; border: 1px solid #17120b !important; }
+.board .bb-bill .bb-mug-pic img { filter: grayscale(1) sepia(.35) contrast(1.1) !important; transition: filter .3s !important; }
+.board .bb-bill:hover .bb-mug-pic img, .board .bb-bill:has([aria-expanded="true"]) .bb-mug-pic img { filter: none !important; }
+
+.board .bb-bill .bb-toggle { position: absolute !important; right: 10px !important; top: 10px !important; width: 28px !important; height: 28px !important; }
+
+/* Open: the bill takes the whole row and the others make way */
+.board .bb-bill:has(.bb-toggle[aria-expanded="true"]) { align-self: start !important; rotate: 0deg !important; z-index: 3 !important; border: 1px solid #cdbf95 !important; border-radius: 2px !important; background: #fff !important; }
+.board .bb-bill:has(.bb-toggle[aria-expanded="true"]) .bb-head { min-height: 0 !important; height: auto !important; }
+.board .bb-bill .bb-body { font-family: "VS Trailhead", "Fredoka", system-ui, sans-serif !important; color: var(--brown-dark) !important; border-top: 3px double #17120b !important; }
+
+@media (max-width: 640px) {
+  .board .bb-list { grid-template-columns: 1fr !important; }
+  .board .bb-bill .bb-head { min-height: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .board .bb-bill:not(#_):not(#_) { rotate: none !important; transition: none !important; } }
+.board .bb-bill .bb-status.is-estimate:not(#_):not(#_) { white-space: normal !important; max-width: 100% !important; justify-content: center !important; text-align: center !important; }
+/* One color edge to edge, on its own page and inside a narrower Squarespace section */
+.board { box-shadow: 0 0 0 100vmax var(--bg) !important; clip-path: inset(0 -100vmax) !important; }
+body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; }
+
+/* Laid out like a printed Utah bill: numbered margin, bold title, heavy double rules */
+.board .bb-bill .bb-head { padding: 18px 18px 26px 44px !important; }
+.board .bb-bill .bb-head::before { content: "1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20\A 21\A 22\A 23\A 24\A 25\A 26\A 27\A 28\A 29\A 30" !important; white-space: pre !important; overflow: hidden !important; position: absolute !important; left: 8px !important; top: 20px !important; bottom: 20px !important; width: 20px !important; text-align: right !important; font-size: 12px !important; line-height: 24px !important; pointer-events: none !important; }
+.board .bb-bill .bb-name-line { font-family: "Abril Fatface", "Bodoni 72", Didot, serif !important; font-weight: 400 !important; font-size: 20px !important; line-height: 1.25 !important; margin: 4px 0 2px !important; }
+.board .bb-bill .bb-head-text { flex: 1 !important; gap: 8px !important; align-items: stretch !important; text-align: left !important; border-top: 7px double #17120b !important; padding-top: 12px !important; }
+.board .bb-bill .bb-num-row, .board .bb-bill .bb-status.is-estimate:not(#_):not(#_) { justify-content: flex-start !important; text-align: left !important; }
+.board .bb-sec { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; font-size: 15px !important; }
+.board .bb-sec > :not(strong) { max-width: 100% !important; }
+.board .bb-bill .bb-billlink { font-size: 15px !important; }
+.board .bb-bill .bb-deadline { font-size: 15px !important; }
+.board .bb-bill .bb-head-text > .bb-status.is-pinned { align-self: flex-start !important; margin-left: 0 !important; }
+.board .bb-about .bb-more-text:not(#_):not(#_) { display: inline !important; padding: 0 !important; font-size: 12px !important; }
+/* No outline-only buttons: an outlined button is also filled with a color
+   that differs from what it sits on. Keep to this for new buttons. */
+.board .bb-btn.is-quiet:not(#_):not(#_), .board .bb-act a.bb-cbtn.is-quiet:not(#_):not(#_),
+.board .bb-about .bb-links a:not(#_):not(#_), .board .bb-bill .bb-toggle:not(#_):not(#_) { background: var(--green-light) !important; }
+.board .bb-btn.is-quiet:hover:not(#_):not(#_), .board .bb-act a.bb-cbtn.is-quiet:hover:not(#_):not(#_),
+.board .bb-about .bb-links a:hover:not(#_):not(#_), .board .bb-bill .bb-toggle:hover:not(#_):not(#_) { background: #d3ebb0 !important; }
+.board #bb-you #bb-acct .bb-btn.is-quiet:not(#_):not(#_) { background: rgba(255, 173, 0, .4) !important; }
+.board .bb-saved-facts { display: grid !important; grid-template-columns: auto 1fr !important; gap: 6px 16px !important; margin: 0 0 12px !important; }
+.board .bb-saved-facts dt { color: var(--muted) !important; font-size: 13.5px !important; }
+.board .bb-saved-facts dd { margin: 0 !important; font-weight: 700 !important; overflow-wrap: anywhere !important; }
+.board #bb-saved { margin-top: 14px !important; }
+/* The browser must not nudge the page while cards are rearranging */
+.board, .board * { overflow-anchor: none !important; }
+.board .bb-bill .bb-open:not(#_):not(#_) { align-self: center !important; margin-top: auto !important; padding: 6px 16px !important; border: 0 !important; border-radius: 999px !important; background: #eee8d2 !important; color: var(--brown-dark) !important; font: inherit !important; font-size: 14px !important; font-weight: 600 !important; box-shadow: none !important; cursor: pointer !important; }
+.board .bb-bill .bb-open:hover:not(#_):not(#_) { background: var(--green-light) !important; }
+.board .bb-bill:has(.bb-toggle[aria-expanded="true"]) .bb-open { display: none !important; }
+.board .bb-why { display: block !important; }
+.board .bb-why textarea { box-sizing: border-box !important; width: 100% !important; padding: 10px 12px !important; border: 1.5px solid var(--border) !important; border-radius: 5px !important; background: #fff !important; color: var(--brown-dark) !important; font: inherit !important; resize: vertical !important; }
+.board .bb-map { margin-top: 10px !important; }
+.board .bb-maps { display: flex !important; gap: 14px !important; align-items: flex-start !important; justify-content: center !important; margin-top: 12px !important; }
+.board .bb-maps figure { flex: 1 !important; min-width: 0 !important; margin: 0 !important; text-align: center !important; }
+.board .bb-maps svg { width: 100% !important; height: auto !important; max-height: 420px !important; }
+.board .bb-maps path { stroke: #4a2e07 !important; stroke-width: 1px !important; vector-effect: non-scaling-stroke !important; cursor: pointer !important; }
+.board .bb-maps path:hover { stroke-width: 2.5px !important; }
+.board .bb-map-readout { font-weight: 700 !important; text-align: center !important; margin: 8px 0 !important; }
+.board .bb-map-key { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; font-size: 13px !important; }
+.board .bb-map-key i { display: block !important; width: 160px !important; height: 12px !important; border-radius: 3px !important; background: linear-gradient(90deg, rgb(122, 12, 12), rgb(240, 230, 196), rgb(24, 84, 16)) !important; }
+
+/* the account offer a guest sees before the popup closes */
+.board #bb-you .bb-ask { text-align: left !important; }
+.board #bb-you .bb-ask-head { font-size: 20px !important; line-height: 1.3 !important; margin: 0 0 6px !important; }
+.board #bb-you .bb-ask-list { margin: 10px 0 18px !important; padding-left: 1.2em !important; font-size: 15px !important; line-height: 1.5 !important; }
+.board #bb-you .bb-ask-list li { margin: 4px 0 !important; }
+
+/* Closing the popup: the box reshapes into the strip at the top, and the
+   popup's words blur away as the strip's words blur in, so one becomes the other */
+::view-transition-group(bb-you-box) {
+  animation-duration: .6s !important;
+  animation-timing-function: cubic-bezier(.45, 0, .15, 1) !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+}
+::view-transition-old(bb-you-box), ::view-transition-new(bb-you-box) {
+  /* keep the words their real size instead of stretching them with the box */
+  height: 100% !important; width: 100% !important;
+  object-fit: none !important; object-position: 50% 0 !important;
+  mix-blend-mode: normal !important;
+}
+::view-transition-old(bb-you-box) { animation: bb-morph-out .34s cubic-bezier(.4, 0, 1, 1) both !important; }
+::view-transition-new(bb-you-box) { animation: bb-morph-in .38s .2s cubic-bezier(0, 0, .2, 1) both !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s !important; }
+@keyframes bb-morph-out { to { opacity: 0; filter: blur(8px); transform: scale(.96); } }
+@keyframes bb-morph-in { from { opacity: 0; filter: blur(8px); transform: scale(1.04); } }
+.board #bb-you .bb-claim-skip { text-align: center !important; margin: 14px 0 0 !important; font-size: 14px !important; }

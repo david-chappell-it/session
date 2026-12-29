@@ -8,10 +8,11 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | --- | --- |
 | `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
 | `GET`, `PUT /api/me` | Read or change your profile |
-| `POST /api/household` | Check an address and return a signed pass |
+| `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer the sign-in. Accounts are matched by the household hash saved with signups and profile saves, or by having voted from it |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
+| `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST /api/comments` | Comments on bills |
-| `POST /api/moderate` | Hide, show, delete, pin or unpin a comment. Signed-in people can delete their own |
+| `POST /api/moderate` | Hide, show, delete, pin, unpin or edit a comment. Signed-in people can edit (`action: "edit"` with `text`) and delete their own; an edited comment shows `edited: true` |
 | `POST /api/ask` | AI search answers |
 
 ## Roles

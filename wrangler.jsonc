@@ -13,5 +13,13 @@
     "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
     "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
     "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+  },
+  "previews": {
+    "vars": {
+      "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNV8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
+      "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
+      "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+    },
+    "ai": { "binding": "AI" }
   }
 }
