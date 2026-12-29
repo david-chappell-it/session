@@ -528,7 +528,7 @@
     const ul = make("ul", "bb-people");
     ul.append(personRow(p, role));
     pop.append(x, ul);
-    if (bill.stage && !["law", "dead"].includes(stageOf(bill).kind)) {
+    if (!may.rep && bill.stage && !["law", "dead"].includes(stageOf(bill).kind)) {
       const say = make("p", "bb-say", scriptFor(bill, "you"));
       pop.append(make("h3", "bb-sub", "What to say"), say);
     }
@@ -629,6 +629,10 @@
       group(yours, add);
     }
     box.append(side);
+    // Signed in as the representative there's nobody to call, so the section goes
+    box.dataset.comments = bill.id;
+    box.draw = () => { box.hidden = may.rep; };
+    box.draw();
     return box;
   }
 
