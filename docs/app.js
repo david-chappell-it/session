@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "116";
+  const VERSION = "118";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -46,6 +46,7 @@
   }
   const votes = store("bill-votes-v0");
   const reasons = store("bill-board-reasons"); // bill id -> why it matters to you
+  const hiddenVotes = store("bill-board-hidden-votes"); // bill id -> true
   const me = store("bill-board-me-v2"); // { name, city, house, senate, pass, skipped }
   const auth = store("bill-board-auth-v1"); // { token, username }
   const deviceStore = store("bill-board-device");
@@ -1099,6 +1100,7 @@
         const t = await api("/api/vote", { method: "POST", body: { bill: bill.id, vote: next, device, pass: me.get({}).pass } });
         tallies[bill.id] = t;
         showResult();
+        loadComments(() => redrawComments(bill.id)); // your comments show the new vote
       } catch (err) {
         keep(was); // it didn't count, so don't show it as your vote
         note.textContent = err.status === 403 ? err.message : "Your vote didn't go through. Try again.";
@@ -1198,7 +1200,7 @@
   let talk = {}; // bill id -> comments, shared with everyone
   let may = {
     rep: false, write: false, editOwn: false, editAny: false,
-    deleteOwn: false, deleteAny: false, hide: false, pin: false,
+    deleteOwn: false, deleteAny: false, hide: false, pin: false, notes: false,
   };
   let canReply = false; // an older server would post a reply as a new comment
   let replyTo = null; // the comment whose reply box is open
@@ -1212,6 +1214,7 @@
       deleteAny: p.deleteAny == null ? (p.delete == null ? !!r.mod : !!p.delete) : !!p.deleteAny,
       hide: p.hide == null ? !!r.mod : !!p.hide,
       pin: p.pin == null ? !!r.rep : !!p.pin,
+      notes: !!p.notes,
     };
   }
 
@@ -1245,6 +1248,42 @@
     return pic;
   }
 
+  // Your own comments know the saved choice; otherwise this browser remembers it
+  function voteIsHidden(id) {
+    const own = (talk[id] || []).find((c) => c.mine);
+    return own ? !!own.voteHidden : !!hiddenVotes.get({})[id];
+  }
+
+  function rememberHidden(id, hide) {
+    const all = hiddenVotes.get({});
+    if (hide) all[id] = true; else delete all[id];
+    hiddenVotes.set(all);
+  }
+
+  function voteSwitch(bill, problem) {
+    const label = make("label", "bb-check bb-hide-vote");
+    const box = make("input");
+    box.type = "checkbox";
+    box.dataset.hideVote = bill.id;
+    box.checked = voteIsHidden(bill.id);
+    box.addEventListener("change", async () => {
+      const hide = box.checked;
+      box.disabled = true;
+      problem.textContent = "";
+      try {
+        takeComments(await api("/api/vote-privacy", { method: "POST", body: { bill: bill.id, hide, device } }));
+        rememberHidden(bill.id, hide);
+        redrawComments(bill.id);
+      } catch (err) {
+        box.checked = !hide;
+        problem.textContent = `That didn't save: ${err.message}`;
+      }
+      box.disabled = false;
+    });
+    label.append(box, " Hide my vote on this bill from my comments");
+    return label;
+  }
+
   function commentItem(c, bill) {
     const li = make("li", "bb-comment");
     if (c.rep) li.classList.add("is-rep");
@@ -1257,6 +1296,7 @@
     const house = c.rep ? 62 : c.house;
     if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
     if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
+    if (c.vote) who.append(make("span", `bb-voted is-${c.vote}`, c.vote === "yea" ? "Voted yes" : "Voted no"));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
@@ -1412,6 +1452,7 @@
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
+          hideVote: voteIsHidden(bill.id),
           name: tick.checked ? "" : me.get({}).name,
         } }));
         unsent[`r${c.id}`] = "";
@@ -1424,6 +1465,36 @@
     });
     parts.push(form);
     return parts;
+  }
+
+  // The whip count loads only for the account that has private notes
+  let whipScript = null;
+  function loadWhip() {
+    return (whipScript = whipScript || new Promise((done, fail) => {
+      const s = document.createElement("script");
+      s.src = new URL("whip.js?v=" + VERSION, here).href;
+      s.onload = done;
+      s.onerror = () => { whipScript = null; s.remove(); fail(new Error("The whip count did not load.")); };
+      document.head.append(s);
+    }));
+  }
+
+  function whipBlock(bill) {
+    const box = make("div", "bb-whip");
+    box.dataset.comments = bill.id; // redrawn when we learn who is signed in
+    let shown = false;
+    box.draw = () => {
+      box.hidden = !may.notes;
+      if (!may.notes || shown) return;
+      shown = true;
+      loadWhip().then(() => window.BillWhip(box, {
+        api, make, bill, people, committees,
+        likely: (chamber) => estimatedCommittee(bill, { chamber }),
+        signInAgain: () => { auth.set({}); location.reload(); },
+      })).catch((err) => { shown = false; box.textContent = err.message; });
+    };
+    box.draw();
+    return box;
   }
 
   // Pinned notes sit at the top of the open bill
@@ -1488,7 +1559,9 @@
     problem.setAttribute("role", "status");
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
+    const hide = voteSwitch(bill, problem);
     list.draw = () => {
+      hide.firstChild.checked = voteIsHidden(bill.id);
       const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
@@ -1510,7 +1583,7 @@
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
-          bill: bill.id, text: value, device, pass: me.get({}).pass,
+          bill: bill.id, text: value, device, pass: me.get({}).pass, hideVote: voteIsHidden(bill.id),
           name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && may.pin && tick.checked,
         } }));
         text.value = unsent[bill.id] = "";
@@ -1520,8 +1593,8 @@
       }
       post.disabled = false;
     });
-    box.append(form, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment and what districts you live in."));
+    box.append(form, hide, problem);
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, what districts you live in and how you voted, unless you hide your vote."));
     box.append(list);
     return box;
   }
@@ -1907,6 +1980,38 @@
       const pass = was.house === p.house && was.senate === p.senate ? was.pass : undefined;
       me.set({ name: p.name || "", address: p.address || was.address, city: p.city || "", house: p.house, senate: p.senate, pass });
     }
+    function passwordForm() {
+      const open = make("button", "bb-linkbtn", "Change password");
+      open.type = "button";
+      open.addEventListener("click", () => {
+        const form = make("form", "bb-compose");
+        const field = (label, auto) => {
+          const i = make("input");
+          Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
+          i.setAttribute("aria-label", label);
+          return i;
+        };
+        const now = field("Current password", "current-password");
+        const next = field("New password", "new-password");
+        const save = make("button", "bb-btn", "Save new password");
+        save.type = "submit";
+        const note = make("span", "bb-hint");
+        note.setAttribute("role", "status");
+        form.append(now, next, save, note);
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await api("/api/password", { method: "POST", body: { current: now.value, password: next.value } });
+            auth.set({});
+            location.reload();
+          } catch (err) { note.textContent = err.message; }
+        });
+        open.replaceWith(form);
+        now.focus();
+      });
+      return open;
+    }
+
     function showAccount() {
       if (!cfg.api) return;
       acct.hidden = false;
@@ -1920,11 +2025,11 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-device"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out);
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm());
         return;
       }
       const signIn = make("button", "bb-btn is-quiet", "Sign in");
@@ -2078,6 +2183,7 @@
       const p = make("div", "bb-body");
       p.append(stepsBar(bill));
       p.append(pinBlock(bill));
+      p.append(whipBlock(bill));
       p.append(briefingBlock(bill));
       p.append(voteBlock(bill));
       p.append(callBlock(bill));
