@@ -218,21 +218,15 @@
       return scroll;
     }
 
-    // Chair at the bottom, everyone else in a half ring above, two deep for big committees.
-    // This is a picture of the roster, not the room's real seating.
-    function committeeMap(sat) {
-      const svg = draw("svg", { viewBox: "0 0 360 210", class: "bb-ring", role: "group", "aria-label": "Committee. Tap a circle to change it." });
-      const chair = sat.find((m) => m.role === "chair");
-      const rest = sat.filter((m) => m !== chair);
-      const inner = rest.length > 10 ? Math.max(rest.length - 10, Math.round(rest.length / 3)) : 0;
-      const arc = (list, r) => list.forEach((m, i) => {
-        const turn = Math.PI * (list.length > 1 ? i / (list.length - 1) : 0.5);
-        svg.append(seatNode(m.p, Math.round(180 - r * Math.cos(turn)), Math.round(182 - r * Math.sin(turn)), 0, true, m.role));
-      });
-      arc(rest.slice(0, rest.length - inner), 154);
-      arc(rest.slice(rest.length - inner), 96);
-      if (chair) svg.append(seatNode(chair.p, 180, 182, 0, true, chair.role));
-      return svg;
+    // One row in roster order, chair first. Scrolls sideways on a phone.
+    function committeeRow(sat) {
+      const scroll = make("div", "bb-floor");
+      const width = sat.length * 54;
+      const svg = draw("svg", { viewBox: `0 0 ${width} 56`, width, height: 56, class: "bb-ring", role: "group", "aria-label": "Committee. Tap a circle to change it." });
+      const chairFirst = [...sat].sort((a, b) => (b.role === "chair") - (a.role === "chair"));
+      chairFirst.forEach((m, i) => svg.append(seatNode(m.p, 27 + i * 54, 28, 0, true, m.role)));
+      scroll.append(svg);
+      return scroll;
     }
 
     // who the last tap landed on, with room to write what they said
@@ -248,7 +242,7 @@
       // redrawing must not lose the sideways scroll, or the keyboard's place
       const left = body.querySelector(".bb-floor")?.scrollLeft;
       const focused = document.activeElement && body.contains(document.activeElement) && document.activeElement.dataset.seat;
-      const parts = [choose("Count", [["floor", "Floor"], ["committee", "Committee"]], () => view, (v) => { view = v; }),
+      const parts = [choose("Count", [["floor", "Floor"], ["committee", "Committee"]], () => view, (v) => { view = v; body.replaceChildren(); }),
         choose("Chamber", [["H", "House"], ["S", "Senate"]], () => chamber, (v) => { chamber = v; committee = null; picked = null; })];
       const members = people.filter((p) => p.chamber === chamber).sort((a, b) => a.district - b.district);
 
@@ -271,18 +265,19 @@
           const pick = make("select");
           pick.setAttribute("aria-label", "Committee");
           list.forEach((c) => pick.append(new Option(c.name.replace(/ Committee$/, "") + (likely && c.id === likely.id ? " (likely)" : ""), c.id, false, c.id === committee)));
-          pick.addEventListener("change", () => { committee = pick.value; picked = null; render(); });
+          pick.addEventListener("change", () => { committee = pick.value; picked = null; body.replaceChildren(); render(); });
           const sat = current.members
             .map((m) => ({ p: people.find((x) => x.id === m.id && x.chamber === chamber), role: m.position === "member" ? "" : m.position }))
             .filter((m) => m.p);
           const names = sat.map((m) => m.p);
           const roles = new Map(sat.filter((m) => m.role).map((m) => [m.p.chamber + m.p.district, m.role]));
-          parts.push(pick, tally(names, Math.floor(sat.length / 2) + 1), committeeMap(sat), ...pickedNote(names, roles));
+          parts.push(pick, tally(names, Math.floor(sat.length / 2) + 1), committeeRow(sat), ...pickedNote(names, roles));
         }
       }
       body.replaceChildren(...parts);
       const floor = body.querySelector(".bb-floor");
-      if (floor) floor.scrollLeft = left == null ? (floor.scrollWidth - floor.clientWidth) / 2 : left;
+      // the floor opens centered, a committee row opens at the chair
+      if (floor) floor.scrollLeft = left == null ? (view === "floor" ? (floor.scrollWidth - floor.clientWidth) / 2 : 0) : left;
       if (focused) body.querySelector(`[data-seat="${focused}"]`)?.focus({ preventScroll: true });
     }
 

@@ -779,7 +779,7 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-floor { overflow-x: auto !important; margin-bottom: 8px !important; }
 .board .bb-floor svg { display: block !important; width: 100% !important; min-width: 700px !important; height: auto !important; }
 .board .bb-desk { cursor: pointer !important; }
-.board .bb-ring { display: block !important; width: 100% !important; max-width: 560px !important; height: auto !important; margin: 0 auto 8px !important; }
+.board .bb-floor svg.bb-ring { min-width: 0 !important; width: auto !important; max-width: none !important; height: 56px !important; }
 .board .bb-desk rect, .board .bb-desk circle { fill: #fffdf4; stroke: #6b573c; stroke-width: 2px; }
 .board .bb-desk.is-party-R rect, .board .bb-desk.is-party-R circle { stroke: #b3372f; }
 .board .bb-desk.is-party-D rect, .board .bb-desk.is-party-D circle { stroke: #2f55a0; }
