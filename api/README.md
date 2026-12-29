@@ -7,12 +7,15 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | Endpoint | What it does |
 | --- | --- |
 | `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
+| `GET /api/private`, `POST /api/private/note`, `POST /api/private/position` | Private notes and whip count, `private.notes` only |
+| `POST /api/password` | Change your password. Signs the account out everywhere |
 | `GET`, `PUT /api/me` | Read or change your profile |
 | `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer the sign-in. Accounts are matched by the household hash saved with signups and profile saves, or by having voted from it |
 | `GET /api/tallies`, `POST /api/vote` | Yes and no counts, and voting |
 | `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
 | `POST /api/moderate` | Hide, show, soft-delete, pin or unpin a comment |
+| `POST /api/vote-privacy` | Hide or show your vote next to your comments on one bill. Votes show by default |
 | `POST /api/ask` | AI search answers |
 
 ## Comment permissions
@@ -52,6 +55,7 @@ ON CONFLICT (user_id, permission_key) DO NOTHING;
 | `comments.delete_any` | Soft-delete any comment and its replies |
 | `comments.hide` | Hide or unhide comments |
 | `comments.pin` | Pin or unpin comments |
+| `private.notes` | Sign in to [private notes](../private/README.md) |
 | `comments.official` | Post as the official representative; bypasses the address-pass requirement |
 
 New accounts can comment without an address pass. Visitors without an account can still comment using a valid address pass. A self-delete hides the author's comment; if it has replies, a deleted-parent placeholder remains so those replies stay visible. Authors cannot self-delete a thread containing an official reply; a moderator with `comments.delete_any` can decide whether to remove that thread, including the official reply. Official comments are protected from edit, hide, and pin actions unless the actor also has `comments.official`. Deleted records are retained in the database.
