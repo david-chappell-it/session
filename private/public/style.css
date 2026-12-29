@@ -20,6 +20,11 @@ button { font: inherit; color: inherit; background: none; border: 1px solid var(
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 #problem { color: #8a2b12; margin-bottom: 12px; }
 
+#signin, #change { display: grid; gap: 10px; }
+#change { margin-top: 10px; }
+#account { margin-top: 24px; }
+summary { cursor: pointer; color: var(--muted); }
+#out { border: 0; color: var(--muted); text-decoration: underline; min-height: 0; padding: 0; }
 #bills button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 2px; }
 #bills span { display: block; color: var(--muted); font-size: 14px; }
 #add { margin-top: 12px; }

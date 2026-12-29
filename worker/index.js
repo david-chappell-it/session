@@ -39,7 +39,8 @@ const SCHEMA = [
      ('comments.delete_any', 'Soft-delete any comment and its replies'),
      ('comments.hide', 'Hide or unhide comments'),
      ('comments.pin', 'Pin or unpin comments'),
-     ('comments.official', 'Post as the official representative')
+     ('comments.official', 'Post as the official representative'),
+     ('private.notes', 'Sign in to private notes and whip counts')
    ON CONFLICT (permission_key) DO NOTHING`,
   `INSERT INTO user_permissions (user_id, permission_key, granted_at, granted_by)
    SELECT user_id, 'comments.delete_any', granted_at, granted_by
@@ -182,6 +183,7 @@ function permissionState(permissions) {
       deleteAny,
       hide,
       pin,
+      notes: permissions.has("private.notes"),
     },
   };
 }
@@ -239,6 +241,12 @@ async function login(req, env) {
   const body = await req.json().catch(() => ({}));
   const u = await first(env, "SELECT id, username, pass_hash, salt, profile FROM users WHERE lower(username) = lower($1)",
     [String(body.username || "").trim()]);
+  // The notes account takes only so many tries an hour, from anywhere
+  if (u && (await permissionsFor(env, u)).has("private.notes")) {
+    const hour = new Date().toISOString().slice(0, 13);
+    const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, hour]);
+    if (n > 10) return json({ error: "Too many tries. Wait an hour." }, 429);
+  }
   if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
     return json({ error: "Wrong username or password." }, 401);
   }
@@ -262,6 +270,25 @@ async function me(req, env) {
 async function logout(req, env) {
   const m = /^Bearer\s+([a-f0-9]{64})$/.exec(req.headers.get("Authorization") || "");
   if (m) await all(env, "DELETE FROM sessions WHERE token_hash = $1", [await sha256(m[1])]);
+  return json({ ok: true });
+}
+
+// A new password signs the account out everywhere
+async function password(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const body = await req.json().catch(() => ({}));
+  const next = String(body.password || "");
+  const least = (await permissionsFor(env, u)).has("private.notes") ? 12 : 6;
+  if (next.length < least) return json({ error: `Use at least ${least} characters for your password.` }, 400);
+  if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
+  if ((await hashPassword(String(body.current || ""), salt)) !== pass_hash) return json({ error: "Wrong current password." }, 403);
+  const fresh = randomHex(16);
+  await together(env, [
+    ["UPDATE users SET pass_hash = $1, salt = $2 WHERE id = $3", [await hashPassword(next, fresh), fresh, u.id]],
+    ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
+  ]);
   return json({ ok: true });
 }
 
@@ -685,6 +712,7 @@ export default {
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
+      else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/results" && req.method === "GET") res = await results(req, env);

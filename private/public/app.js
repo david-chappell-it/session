@@ -20,15 +20,23 @@ function fail(text) {
   $("problem").hidden = !text;
 }
 
+function askToSignIn() {
+  $("signin").hidden = false;
+  $("out").hidden = true;
+  $("pick").hidden = true;
+  $("bill").hidden = true;
+  $("account").hidden = true;
+}
+
 async function call(path, body) {
   const res = await fetch(path, {
     method: body ? "POST" : "GET",
     headers: body ? { "Content-Type": "application/json" } : {},
     body: body ? JSON.stringify(body) : undefined,
-    redirect: "manual",
   });
-  if (res.type === "opaqueredirect" || res.status === 403) throw new Error("Signed out. Open this page in a new tab to sign in again.");
   const out = await res.json().catch(() => ({}));
+  // the session ran out: ask again, keeping anything not saved yet
+  if (res.status === 401 && path !== "/api/login") askToSignIn();
   if (!res.ok) throw new Error(out.error || "That didn't save.");
   return out;
 }
@@ -155,6 +163,7 @@ function show() {
   const id = decodeURIComponent(location.hash.slice(1));
   const bill = allBills().find((b) => b.id === id);
   $("pick").hidden = !!bill;
+  $("account").hidden = !!bill;
   $("bill").hidden = !bill;
   current = bill ? bill.id : null;
   if (!bill) return listBills();
@@ -190,9 +199,59 @@ $("add").onclick = async () => {
 };
 addEventListener("hashchange", show);
 
-call("/api/all").then((out) => {
+async function start() {
+  const out = await call("/api/all");
   data = out;
+  notes.clear();
+  spots.clear();
   for (const n of out.notes) notes.set(n.bill, n.text);
   for (const p of out.positions) spots.set(`${p.bill}|${p.seat}`, { stance: p.stance, note: p.note });
+  // edits made before signing in again are newer than the server's copy
+  for (const { body } of waiting.values()) {
+    if ("text" in body) notes.set(body.bill, body.text);
+    else spots.set(`${body.bill}|${body.seat}`, { stance: body.stance, note: body.note });
+  }
+  $("signin").hidden = true;
+  $("out").hidden = false;
+  fail("");
   show();
-}).catch((e) => fail(e.message));
+  if (waiting.size) flush();
+}
+
+$("signin").onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await call("/api/login", { username: $("user").value.trim(), password: $("pass").value });
+    $("pass").value = "";
+    await start();
+  } catch (err) {
+    fail(err.message);
+  }
+};
+$("out").onclick = async () => {
+  await flush();
+  if (waiting.size) return fail("Something isn't saved yet. Try again in a moment.");
+  try {
+    await call("/api/logout", {});
+    location.replace("/");
+  } catch (err) {
+    fail(err.message);
+  }
+};
+
+$("change").onsubmit = async (e) => {
+  e.preventDefault();
+  await flush();
+  if (waiting.size) return fail("Something isn't saved yet. Try again in a moment.");
+  try {
+    await call("/api/password", { username: $("change-user").value.trim(), current: $("change-old").value, next: $("change-new").value });
+    $("change").reset();
+    $("account").open = false;
+    askToSignIn();
+    fail("Password changed. Sign in with the new one.");
+  } catch (err) {
+    fail(err.message);
+  }
+};
+
+start().catch((e) => { if ($("signin").hidden) fail(e.message); });

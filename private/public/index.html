@@ -12,15 +12,31 @@
 <main>
   <header>
     <h1>Whip count and notes</h1>
-    <a href="/cdn-cgi/access/logout">Sign out</a>
+    <button id="out" type="button" hidden>Sign out</button>
   </header>
   <p id="problem" role="alert" hidden></p>
 
-  <section id="pick">
+  <form id="signin" hidden>
+    <input id="user" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username" required>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <section id="pick" hidden>
     <input id="find" type="search" placeholder="Bill number or title" aria-label="Find a bill" autocomplete="off">
     <ul id="bills"></ul>
     <button id="add" type="button" hidden></button>
   </section>
+
+  <details id="account" hidden>
+    <summary>Change password</summary>
+    <form id="change">
+      <input id="change-user" autocomplete="username" autocapitalize="none" placeholder="Username" aria-label="Username" required>
+      <input id="change-old" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password" required>
+      <input id="change-new" type="password" autocomplete="new-password" minlength="12" placeholder="New password, 12 characters or more" aria-label="New password" required>
+      <button type="submit">Save new password</button>
+    </form>
+  </details>
 
   <section id="bill" hidden>
     <button id="back" type="button">All bills</button>
