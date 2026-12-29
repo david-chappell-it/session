@@ -167,11 +167,11 @@
       return i;
     }
 
-    function row(p, role) {
+    function row(p) {
       const seat = p.chamber + p.district;
       const li = make("li");
       const who = make("p", null, p.name);
-      who.append(make("span", "bb-hint", ` ${p.party} ${p.district}${role ? `, ${role}` : ""}`));
+      who.append(make("span", "bb-hint", ` ${p.party} ${p.district}`));
       const picks = make("div", "bb-picks");
       STANCES.forEach((s) => {
         const b = make("button", null, WORD[s]);
@@ -185,33 +185,62 @@
       return li;
     }
 
+    // one seat on either map: a desk on the floor, a circle in committee
+    function seatNode(p, x, y, tilt, round, role) {
+      const seat = p.chamber + p.district;
+      const s = spot(seat).stance;
+      const g = draw("g", { transform: `translate(${x} ${y}) rotate(${tilt})`, role: "button", tabindex: "0",
+        class: `bb-desk is-${s || "blank"} is-party-${p.party}${picked === seat ? " is-picked" : ""}`,
+        "aria-label": `${p.name}, district ${p.district}${role ? `, ${role}` : ""}: ${WORD[s] || "blank"}`, "data-seat": seat });
+      const name = lastName(p, people);
+      g.append(round ? draw("circle", { r: 24 }) : draw("rect", { x: -21, y: -17, width: 42, height: 34, rx: 3 }),
+        draw("text", { y: s ? -2 : 3, ...(name.length > 8 && { textLength: round ? 42 : 39, lengthAdjust: "spacingAndGlyphs" }) }, name));
+      if (s) g.append(draw("text", { y: 11 }, WORD[s]));
+      // yes, no, maybe, blank, and round again
+      const turn = () => {
+        picked = seat;
+        setSpot(seat, { stance: STANCES[s ? STANCES.indexOf(s) + 1 : 0] || "" }, 0);
+        render();
+      };
+      g.addEventListener("click", turn);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); turn(); } });
+      return g;
+    }
+
     function floorMap(members) {
       const scroll = make("div", "bb-floor");
       const svg = draw("svg", { viewBox: "70 70 880 640", role: "group", "aria-label": "House floor. Tap a desk to change it." });
       DESKS.forEach(([district, x, y, tilt]) => {
         const p = members.find((m) => m.district === district);
-        if (!p) return;
-        const seat = "H" + district;
-        const s = spot(seat).stance;
-        const g = draw("g", { transform: `translate(${x} ${y}) rotate(${tilt})`, role: "button", tabindex: "0",
-          class: `bb-desk is-${s || "blank"} is-party-${p.party}${picked === seat ? " is-picked" : ""}`,
-          "aria-label": `${p.name}, district ${district}: ${WORD[s] || "blank"}`, "data-seat": seat });
-        const name = lastName(p, people);
-        g.append(draw("rect", { x: -21, y: -17, width: 42, height: 34, rx: 3 }),
-          draw("text", { y: s ? -2 : 3, ...(name.length > 8 && { textLength: 39, lengthAdjust: "spacingAndGlyphs" }) }, name));
-        if (s) g.append(draw("text", { y: 11 }, WORD[s]));
-        // yes, no, maybe, blank, and round again
-        const turn = () => {
-          picked = seat;
-          setSpot(seat, { stance: STANCES[s ? STANCES.indexOf(s) + 1 : 0] || "" }, 0);
-          render();
-        };
-        g.addEventListener("click", turn);
-        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); turn(); } });
-        svg.append(g);
+        if (p) svg.append(seatNode(p, x, y, tilt));
       });
       scroll.append(svg);
       return scroll;
+    }
+
+    // Chair at the bottom, everyone else in a half ring above, two deep for big committees.
+    // This is a picture of the roster, not the room's real seating.
+    function committeeMap(sat) {
+      const svg = draw("svg", { viewBox: "0 0 360 210", class: "bb-ring", role: "group", "aria-label": "Committee. Tap a circle to change it." });
+      const chair = sat.find((m) => m.role === "chair");
+      const rest = sat.filter((m) => m !== chair);
+      const inner = rest.length > 10 ? Math.max(rest.length - 10, Math.round(rest.length / 3)) : 0;
+      const arc = (list, r) => list.forEach((m, i) => {
+        const turn = Math.PI * (list.length > 1 ? i / (list.length - 1) : 0.5);
+        svg.append(seatNode(m.p, Math.round(180 - r * Math.cos(turn)), Math.round(182 - r * Math.sin(turn)), 0, true, m.role));
+      });
+      arc(rest.slice(0, rest.length - inner), 154);
+      arc(rest.slice(rest.length - inner), 96);
+      if (chair) svg.append(seatNode(chair.p, 180, 182, 0, true, chair.role));
+      return svg;
+    }
+
+    // who the last tap landed on, with room to write what they said
+    function pickedNote(members, roles) {
+      const p = members.find((m) => m.chamber + m.district === picked);
+      if (!p) return [];
+      const role = roles?.get(picked);
+      return [make("p", "bb-sub", `${p.name}, District ${p.district}${role ? `, ${role}` : ""}: ${WORD[spot(picked).stance] || "blank"}`), noteField(p)];
     }
 
     const body = make("div");
@@ -227,12 +256,7 @@
         parts.push(choose("Votes needed", [["half", "Majority"], ["two", "Two-thirds"]], () => needs, (v) => { needs = v; }),
           tally(members, NEEDED[chamber][needs]));
         if (chamber === "H") {
-          parts.push(floorMap(members));
-          const p = members.find((m) => "H" + m.district === picked);
-          if (p) {
-            const who = make("p", "bb-sub", `${p.name}, District ${p.district}: ${WORD[spot(picked).stance] || "blank"}`);
-            parts.push(who, noteField(p));
-          }
+          parts.push(floorMap(members), ...pickedNote(members));
         } else {
           const ul = make("ul", "bb-whip-list");
           members.forEach((p) => ul.append(row(p)));
@@ -247,13 +271,13 @@
           const pick = make("select");
           pick.setAttribute("aria-label", "Committee");
           list.forEach((c) => pick.append(new Option(c.name.replace(/ Committee$/, "") + (likely && c.id === likely.id ? " (likely)" : ""), c.id, false, c.id === committee)));
-          pick.addEventListener("change", () => { committee = pick.value; render(); });
+          pick.addEventListener("change", () => { committee = pick.value; picked = null; render(); });
           const sat = current.members
             .map((m) => ({ p: people.find((x) => x.id === m.id && x.chamber === chamber), role: m.position === "member" ? "" : m.position }))
             .filter((m) => m.p);
-          const ul = make("ul", "bb-whip-list");
-          sat.forEach((m) => ul.append(row(m.p, m.role)));
-          parts.push(pick, tally(sat.map((m) => m.p), Math.floor(sat.length / 2) + 1), ul);
+          const names = sat.map((m) => m.p);
+          const roles = new Map(sat.filter((m) => m.role).map((m) => [m.p.chamber + m.p.district, m.role]));
+          parts.push(pick, tally(names, Math.floor(sat.length / 2) + 1), committeeMap(sat), ...pickedNote(names, roles));
         }
       }
       body.replaceChildren(...parts);

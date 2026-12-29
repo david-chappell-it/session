@@ -779,16 +779,17 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-floor { overflow-x: auto !important; margin-bottom: 8px !important; }
 .board .bb-floor svg { display: block !important; width: 100% !important; min-width: 700px !important; height: auto !important; }
 .board .bb-desk { cursor: pointer !important; }
-.board .bb-desk rect { fill: #fffdf4; stroke: #6b573c; stroke-width: 2px; }
-.board .bb-desk.is-party-R rect { stroke: #b3372f; }
-.board .bb-desk.is-party-D rect { stroke: #2f55a0; }
-.board .bb-desk.is-party-I rect { stroke: #a57c12; }
+.board .bb-ring { display: block !important; width: 100% !important; max-width: 560px !important; height: auto !important; margin: 0 auto 8px !important; }
+.board .bb-desk rect, .board .bb-desk circle { fill: #fffdf4; stroke: #6b573c; stroke-width: 2px; }
+.board .bb-desk.is-party-R rect, .board .bb-desk.is-party-R circle { stroke: #b3372f; }
+.board .bb-desk.is-party-D rect, .board .bb-desk.is-party-D circle { stroke: #2f55a0; }
+.board .bb-desk.is-party-I rect, .board .bb-desk.is-party-I circle { stroke: #a57c12; }
 .board .bb-desk text { fill: #2b1a04; font-size: 10px; text-anchor: middle; }
-.board .bb-desk.is-yes rect { fill: #2d4a0a; }
-.board .bb-desk.is-no rect { fill: #7a2a10; }
-.board .bb-desk.is-maybe rect { fill: #ffa71b; }
+.board .bb-desk.is-yes rect, .board .bb-desk.is-yes circle { fill: #2d4a0a; }
+.board .bb-desk.is-no rect, .board .bb-desk.is-no circle { fill: #7a2a10; }
+.board .bb-desk.is-maybe rect, .board .bb-desk.is-maybe circle { fill: #ffa71b; }
 .board .bb-desk.is-yes text, .board .bb-desk.is-no text { fill: #fff; }
-.board .bb-desk.is-picked rect, .board .bb-desk:focus-visible rect { stroke: #000; stroke-width: 3.5px; }
+.board .bb-desk.is-picked rect, .board .bb-desk.is-picked circle, .board .bb-desk:focus-visible rect, .board .bb-desk:focus-visible circle { stroke: #000; stroke-width: 3.5px; }
 .board .bb-desk:focus { outline: none !important; }
 .board .bb-whip-list li { padding: 8px 0 !important; border-bottom: 1px solid var(--border) !important; }
 .board .bb-picks { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important; margin: 4px 0 6px !important; }
