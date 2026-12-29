@@ -89,6 +89,8 @@ const SCHEMA = [
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official INTEGER NOT NULL DEFAULT 0`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone INTEGER NOT NULL DEFAULT 0`,
   `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
+  // a row here keeps this voter's yes or no off their comments on that bill
+  `CREATE TABLE IF NOT EXISTS hidden_votes (bill TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (bill, voter))`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
@@ -292,8 +294,10 @@ async function comments(req, env) {
   const access = permissionState(permissions);
   const canHide = permissions.has("comments.hide");
   const results = await all(env,
-    `SELECT c.*, c.official = 1 AS is_official FROM comments c
+    `SELECT c.*, c.official = 1 AS is_official, v.vote, h.voter IS NOT NULL AS vote_hidden FROM comments c
      LEFT JOIN comments p ON p.id = c.parent
+     LEFT JOIN votes v ON v.bill = c.bill AND v.voter = c.voter
+     LEFT JOIN hidden_votes h ON h.bill = c.bill AND h.voter = c.voter
      WHERE (c.deleted_at IS NULL OR c.tombstone = 1)
        AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = 1)))
      ${canHide ? "" : "AND c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"}
@@ -302,12 +306,15 @@ async function comments(req, env) {
   for (const r of results) {
     const isRep = !!r.is_official;
     const deleted = !!r.tombstone;
+    const mine = !!user && r.voter === `user:${user.id}`;
     (out[r.bill] = out[r.bill] || []).push({
       id: r.id, parent: r.parent, name: deleted ? "Deleted" : sanitizeCommentName(r.name),
       text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
       house: deleted ? null : r.house, senate: deleted ? null : r.senate,
       at: r.created_at.replace(" ", "T") + "Z",
-      edited: !deleted && !!r.edited_at, deleted, mine: !!user && r.voter === `user:${user.id}`,
+      edited: !deleted && !!r.edited_at, deleted, mine,
+      // a hidden vote never leaves the server
+      vote: deleted || r.vote_hidden ? null : r.vote, ...(mine && { voteHidden: !!r.vote_hidden }),
       rep: !deleted && isRep, pinned: !!r.pinned, hidden: !!r.hidden,
     });
   }
@@ -335,13 +342,32 @@ async function postComment(req, env) {
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
   const parent = Number(body.parent) || null;
+  const voter = u ? `user:${u.id}` : `dev:${device}`;
   if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0 AND deleted_at IS NULL", [parent, bill]))) {
     return json({ error: "You can't reply to that comment." }, 400);
   }
+  if (body.hideVote === true) await hideVote(env, bill, voter, true);
   await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
-    [bill, u ? `user:${u.id}` : `dev:${device}`, rep ? "Rep. David Chappell" : commenterName(body.name), text,
+    [bill, voter, rep ? "Rep. David Chappell" : commenterName(body.name), text,
       home ? home.house : null, home ? home.senate : null, permissions.has("comments.pin") && body.pinned && !parent ? 1 : 0,
       parent, rep ? 1 : 0]);
+  return json(await comments(req, env));
+}
+
+const hideVote = (env, bill, voter, hide) => all(env, hide
+  ? "INSERT INTO hidden_votes (bill, voter) VALUES ($1, $2) ON CONFLICT DO NOTHING"
+  : "DELETE FROM hidden_votes WHERE bill = $1 AND voter = $2", [bill, voter]);
+
+// Hide or show your own vote next to your comments on one bill
+async function votePrivacy(req, env) {
+  const body = await req.json().catch(() => ({}));
+  const bill = String(body.bill || "");
+  if (!/^[A-Z]{2,4}\d{4}$/.test(bill) || typeof body.hide !== "boolean") return json({ error: "Bad request." }, 400);
+  const u = await userFrom(req, env);
+  const device = String(body.device || "");
+  if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
+  if (await tooMany(env, req, "privacy", 20)) return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  await hideVote(env, bill, u ? `user:${u.id}` : `dev:${device}`, body.hide);
   return json(await comments(req, env));
 }
 
@@ -494,6 +520,11 @@ async function joinHousehold(env, home, voter, device) {
       `UPDATE members SET voter = $1 WHERE household = $2 AND voter = $3
          AND NOT EXISTS (SELECT 1 FROM members WHERE household = $2 AND voter = $1) RETURNING voter`, [voter, home, was]);
     if (moved.length) {
+      // the hide choice moves first, so a moved comment never shows a hidden vote
+      await all(env,
+        `INSERT INTO hidden_votes (bill, voter) SELECT bill, $1 FROM hidden_votes WHERE voter = $2 ON CONFLICT DO NOTHING`,
+        [voter, was]);
+      await all(env, "UPDATE comments SET voter = $1 WHERE voter = $2", [voter, was]);
       await all(env,
         `UPDATE votes v SET voter = $1 WHERE voter = $2
            AND NOT EXISTS (SELECT 1 FROM votes x WHERE x.bill = v.bill AND x.voter = $1)`, [voter, was]);
@@ -663,6 +694,7 @@ export default {
       else if (pathname === "/api/comments" && req.method === "GET") res = json(await comments(req, env));
       else if (pathname === "/api/comments" && req.method === "POST") res = await postComment(req, env);
       else if (pathname === "/api/comments" && req.method === "PUT") res = await editComment(req, env);
+      else if (pathname === "/api/vote-privacy" && req.method === "POST") res = await votePrivacy(req, env);
       else if (pathname === "/api/moderate" && req.method === "POST") res = await moderate(req, env);
       else if (pathname === "/") res = json({ ok: true, service: "bill board api" });
       else res = json({ error: "Not found." }, 404);

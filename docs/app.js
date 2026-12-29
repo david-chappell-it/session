@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "116";
+  const VERSION = "117";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -46,6 +46,7 @@
   }
   const votes = store("bill-votes-v0");
   const reasons = store("bill-board-reasons"); // bill id -> why it matters to you
+  const hiddenVotes = store("bill-board-hidden-votes"); // bill id -> true
   const me = store("bill-board-me-v2"); // { name, city, house, senate, pass, skipped }
   const auth = store("bill-board-auth-v1"); // { token, username }
   const deviceStore = store("bill-board-device");
@@ -1099,6 +1100,7 @@
         const t = await api("/api/vote", { method: "POST", body: { bill: bill.id, vote: next, device, pass: me.get({}).pass } });
         tallies[bill.id] = t;
         showResult();
+        loadComments(() => redrawComments(bill.id)); // your comments show the new vote
       } catch (err) {
         keep(was); // it didn't count, so don't show it as your vote
         note.textContent = err.status === 403 ? err.message : "Your vote didn't go through. Try again.";
@@ -1245,6 +1247,42 @@
     return pic;
   }
 
+  // Your own comments know the saved choice; otherwise this browser remembers it
+  function voteIsHidden(id) {
+    const own = (talk[id] || []).find((c) => c.mine);
+    return own ? !!own.voteHidden : !!hiddenVotes.get({})[id];
+  }
+
+  function rememberHidden(id, hide) {
+    const all = hiddenVotes.get({});
+    if (hide) all[id] = true; else delete all[id];
+    hiddenVotes.set(all);
+  }
+
+  function voteSwitch(bill, problem) {
+    const label = make("label", "bb-check bb-hide-vote");
+    const box = make("input");
+    box.type = "checkbox";
+    box.dataset.hideVote = bill.id;
+    box.checked = voteIsHidden(bill.id);
+    box.addEventListener("change", async () => {
+      const hide = box.checked;
+      box.disabled = true;
+      problem.textContent = "";
+      try {
+        takeComments(await api("/api/vote-privacy", { method: "POST", body: { bill: bill.id, hide, device } }));
+        rememberHidden(bill.id, hide);
+        redrawComments(bill.id);
+      } catch (err) {
+        box.checked = !hide;
+        problem.textContent = `That didn't save: ${err.message}`;
+      }
+      box.disabled = false;
+    });
+    label.append(box, " Hide my vote on this bill from my comments");
+    return label;
+  }
+
   function commentItem(c, bill) {
     const li = make("li", "bb-comment");
     if (c.rep) li.classList.add("is-rep");
@@ -1257,6 +1295,7 @@
     const house = c.rep ? 62 : c.house;
     if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
     if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
+    if (c.vote) who.append(make("span", `bb-voted is-${c.vote}`, c.vote === "yea" ? "Voted yes" : "Voted no"));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
@@ -1412,6 +1451,7 @@
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
+          hideVote: voteIsHidden(bill.id),
           name: tick.checked ? "" : me.get({}).name,
         } }));
         unsent[`r${c.id}`] = "";
@@ -1488,7 +1528,9 @@
     problem.setAttribute("role", "status");
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
+    const hide = voteSwitch(bill, problem);
     list.draw = () => {
+      hide.firstChild.checked = voteIsHidden(bill.id);
       const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
@@ -1510,7 +1552,7 @@
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
-          bill: bill.id, text: value, device, pass: me.get({}).pass,
+          bill: bill.id, text: value, device, pass: me.get({}).pass, hideVote: voteIsHidden(bill.id),
           name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && may.pin && tick.checked,
         } }));
         text.value = unsent[bill.id] = "";
@@ -1520,8 +1562,8 @@
       }
       post.disabled = false;
     });
-    box.append(form, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment and what districts you live in."));
+    box.append(form, hide, problem);
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, what districts you live in and how you voted, unless you hide your vote."));
     box.append(list);
     return box;
   }
@@ -1920,7 +1962,7 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-device"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-board-device"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });

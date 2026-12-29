@@ -13,6 +13,7 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
 | `POST /api/moderate` | Hide, show, soft-delete, pin or unpin a comment |
+| `POST /api/vote-privacy` | Hide or show your vote next to your comments on one bill. Votes show by default |
 | `POST /api/ask` | AI search answers |
 
 ## Comment permissions
