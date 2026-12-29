@@ -2183,11 +2183,11 @@
       const p = make("div", "bb-body");
       p.append(stepsBar(bill));
       p.append(pinBlock(bill));
-      p.append(whipBlock(bill));
       p.append(briefingBlock(bill));
       p.append(voteBlock(bill));
       p.append(callBlock(bill));
       p.append(discussionBlock(bill));
+      p.append(whipBlock(bill));
       return p;
     }
 
