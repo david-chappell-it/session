@@ -7,6 +7,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "ai": { "binding": "AI" },
+  // Private bill notes and whip counts, see worker/private.js
+  "d1_databases": [{ "binding": "NOTES", "database_name": "session-private", "database_id": "363a4589-2d13-40e1-a3c5-1499b8a37b46" }],
   // Deploys fail until this secret exists, so the running Worker stays up
   "secrets": { "required": ["DATABASE_URL"] },
   "vars": {
