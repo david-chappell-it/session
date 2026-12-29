@@ -7,6 +7,7 @@ The API is a Cloudflare Worker ([worker/index.js](../worker/index.js), settings 
 | Endpoint | What it does |
 | --- | --- |
 | `POST /api/signup`, `POST /api/login`, `POST /api/logout` | Accounts: username and password, no email |
+| `GET /api/private`, `POST /api/private/note`, `POST /api/private/position` | Private notes and whip count, `private.notes` only |
 | `POST /api/password` | Change your password. Signs the account out everywhere |
 | `GET`, `PUT /api/me` | Read or change your profile |
 | `POST /api/household` | Check an address and return a signed pass. For someone not signed in, `account: true` means an account already uses that address (never which one), so the page can offer the sign-in. Accounts are matched by the household hash saved with signups and profile saves, or by having voted from it |

@@ -764,3 +764,37 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 @keyframes bb-morph-out { to { opacity: 0; filter: blur(8px); transform: scale(.96); } }
 @keyframes bb-morph-in { from { opacity: 0; filter: blur(8px); transform: scale(1.04); } }
 .board #bb-you .bb-claim-skip { text-align: center !important; margin: 14px 0 0 !important; font-size: 14px !important; }
+
+/* private notes and whip count */
+.board .bb-whip { margin-top: 1.8rem !important; }
+.board .bb-whip textarea { resize: vertical !important; }
+.board .bb-whip > [role=status] { min-height: 20px !important; margin: 2px 0 8px !important; }
+.board .bb-choose { display: inline-flex !important; margin: 0 10px 8px 0 !important; }
+.board .bb-choose button, .board .bb-picks button { min-height: 40px !important; padding: 6px 12px !important; border: 1px solid var(--border) !important; background: transparent !important; color: var(--brown-dark) !important; cursor: pointer !important; }
+.board .bb-choose button { margin-left: -1px !important; border-radius: 0 !important; }
+.board .bb-choose button:first-child { margin-left: 0 !important; border-radius: 5px 0 0 5px !important; }
+.board .bb-choose button:last-child { border-radius: 0 5px 5px 0 !important; }
+.board .bb-choose button[aria-pressed=true] { background: var(--brown-dark) !important; border-color: var(--brown-dark) !important; color: var(--light) !important; }
+.board .bb-whip-count { display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 10px !important; margin: 4px 0 8px !important; font-size: 18px !important; }
+.board .bb-floor { overflow-x: auto !important; margin-bottom: 8px !important; }
+.board .bb-floor svg { display: block !important; width: 100% !important; min-width: 700px !important; height: auto !important; }
+.board .bb-desk { cursor: pointer !important; }
+.board .bb-desk rect { fill: #fffdf4; stroke: #6b573c; stroke-width: 2px; }
+.board .bb-desk.is-party-R rect { stroke: #b3372f; }
+.board .bb-desk.is-party-D rect { stroke: #2f55a0; }
+.board .bb-desk.is-party-I rect { stroke: #a57c12; }
+.board .bb-desk text { fill: #2b1a04; font-size: 10px; text-anchor: middle; }
+.board .bb-desk.is-yes rect { fill: #2d4a0a; }
+.board .bb-desk.is-no rect { fill: #7a2a10; }
+.board .bb-desk.is-maybe rect { fill: #ffa71b; }
+.board .bb-desk.is-yes text, .board .bb-desk.is-no text { fill: #fff; }
+.board .bb-desk.is-picked rect, .board .bb-desk:focus-visible rect { stroke: #000; stroke-width: 3.5px; }
+.board .bb-desk:focus { outline: none !important; }
+.board .bb-whip-list li { padding: 8px 0 !important; border-bottom: 1px solid var(--border) !important; }
+.board .bb-picks { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important; margin: 4px 0 6px !important; }
+.board .bb-picks button { border-radius: 5px !important; }
+.board .bb-picks button[aria-pressed=true] { border-color: transparent !important; }
+.board .bb-picks button[data-v=yes][aria-pressed=true] { background: #2d4a0a !important; color: #fff !important; }
+.board .bb-picks button[data-v=no][aria-pressed=true] { background: #7a2a10 !important; color: #fff !important; }
+.board .bb-picks button[data-v=maybe][aria-pressed=true] { background: #ffa71b !important; }
+.board .bb-whip select { margin-bottom: 8px !important; }

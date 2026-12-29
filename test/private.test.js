@@ -1,10 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker from "../private/worker.js";
-
-const site = { "bills_2027GS.json": { bills: [] }, "legislators.json": { legislators: [] } };
-globalThis.fetch = async (url) => Response.json(site[String(url).split("/").pop()]);
+import { readBill, writeBill } from "../worker/private.js";
 
 function d1() {
   const db = new DatabaseSync(":memory:");
@@ -21,76 +19,27 @@ function d1() {
   return { prepare, batch: async (list) => { for (const s of list) await s.run(); } };
 }
 
-// stands in for the board Worker's sign-in
-const calls = [];
-const BOARD = {
-  fetch: async (req) => {
-    const path = new URL(req.url).pathname;
-    calls.push(path);
-    if (path !== "/api/login") return Response.json({ ok: true });
-    const { username, password } = await req.json();
-    if (password !== "right") return Response.json({ error: "Wrong username or password." }, { status: 401 });
-    return Response.json({ token: "t", permissions: { notes: username === "owner" } });
-  },
-};
-const env = { SITE_DATA: "https://example.test/", DB: d1(), BOARD, ASSETS: { fetch: async () => new Response("page") } };
-
-function hit(path, { cookie, body, origin = "https://p.test" } = {}) {
-  const headers = {};
-  if (cookie) headers.Cookie = cookie;
-  if (body) Object.assign(headers, { "Content-Type": "application/json", Origin: origin });
-  return worker.fetch(new Request("https://p.test" + path, { method: body ? "POST" : "GET", headers, body: body && JSON.stringify(body) }), env);
-}
-const signIn = async (username = "owner", password = "right") => hit("/api/login", { body: { username, password } });
-const session = async () => (await signIn()).headers.get("Set-Cookie").split(";")[0];
-
-test("no data without a session", async () => {
-  for (const cookie of [undefined, "__Host-notes=" + "0".repeat(64)]) {
-    assert.equal((await hit("/api/all", { cookie })).status, 401);
-    assert.equal((await hit("/api/note", { cookie, body: { bill: "HB0001", text: "x" } })).status, 401);
-  }
+test("saves, reads back and refuses bad input", async () => {
+  const db = d1();
+  await writeBill(db, "note", { bill: "HB0001", text: "test note" });
+  await writeBill(db, "position", { bill: "HB0001", seat: "H1", stance: "maybe" });
+  const got = await readBill(db, "HB0001");
+  assert.equal(got.note, "test note");
+  assert.equal(got.positions[0].stance, "maybe");
+  assert.equal((await writeBill(db, "position", { bill: "HB0001", seat: "H1", stance: "lean-yes" })).status, 400);
+  assert.equal((await readBill(db, "x'; --")).status, 400);
+  await writeBill(db, "position", { bill: "HB0001", seat: "H1", stance: "" });
+  assert.equal((await readBill(db, "HB0001")).positions.length, 0);
 });
 
-test("only the granted account gets a session", async () => {
-  assert.equal((await signIn("owner", "wrong")).status, 401);
-  const other = await signIn("someone");
-  assert.equal(other.status, 403);
-  assert.equal(other.headers.get("Set-Cookie"), null);
-  const ok = await signIn();
-  assert.match(ok.headers.get("Set-Cookie"), /HttpOnly; Secure; SameSite=Strict/);
-  assert.ok(calls.includes("/api/logout"));
+test("notes follow a bill when it gets its number", async () => {
+  const db = d1();
+  await writeBill(db, "note", { bill: "ABCDEFGHIJ", title: "Sample Amendments", text: "early" });
+  assert.equal((await readBill(db, "HB0002", "Sample Amendments")).note, "early");
 });
 
-test("sessions expire and sign-out ends them", async () => {
-  const cookie = await session();
-  assert.equal((await hit("/api/all", { cookie })).status, 200);
-  await hit("/api/logout", { cookie, body: {} });
-  assert.equal((await hit("/api/all", { cookie })).status, 401);
-  const next = await session();
-  await env.DB.prepare("UPDATE sessions SET expires = 1").run();
-  assert.equal((await hit("/api/all", { cookie: next })).status, 401);
-});
-
-test("save, read back and refuse bad writes", async () => {
-  const cookie = await session();
-  assert.equal((await hit("/api/note", { cookie, body: { bill: "HB0001", text: "test note" } })).status, 200);
-  assert.equal((await hit("/api/position", { cookie, body: { bill: "HB0001", seat: "H1", stance: "yes" } })).status, 200);
-  const made = await (await hit("/api/bill", { cookie, body: { title: "Test bill" } })).json();
-  const res = await hit("/api/all", { cookie });
-  assert.equal(res.headers.get("Cache-Control"), "no-store");
-  assert.equal(res.headers.get("Access-Control-Allow-Origin"), null);
-  const all = await res.json();
-  assert.equal(all.notes[0].text, "test note");
-  assert.equal(all.positions[0].stance, "yes");
-  assert.equal(all.own[0].id, made.id);
-  assert.equal((await hit("/api/note", { cookie, origin: "https://evil.test", body: { bill: "HB0001", text: "x" } })).status, 403);
-  assert.equal((await hit("/api/note", { cookie, body: { bill: "x'; --", text: "x" } })).status, 400);
-  assert.equal((await hit("/api/position", { cookie, body: { bill: "HB0001", seat: "H1", stance: "maybe" } })).status, 400);
-});
-
-test("a password change ends every notes session", async () => {
-  const cookie = await session();
-  const res = await hit("/api/password", { cookie, body: { username: "owner", current: "right", next: "a much longer one" } });
-  assert.equal(res.status, 200);
-  assert.equal((await hit("/api/all", { cookie })).status, 401);
+test("every House district has exactly one desk", () => {
+  const block = /const DESKS = \[([\s\S]*?)\n  \];/.exec(readFileSync("docs/whip.js", "utf8"))[1];
+  const districts = [...block.matchAll(/\[(\d+),/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
+  assert.deepEqual(districts, Array.from({ length: 75 }, (_, i) => i + 1));
 });

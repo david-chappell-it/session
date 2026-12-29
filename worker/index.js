@@ -7,6 +7,7 @@
 // The data is in Postgres on Neon. DATABASE_URL is a Worker secret holding the
 // connection string; it is never written in this public repo.
 import { neon } from "@neondatabase/serverless";
+import { readBill, writeBill } from "./private.js";
 
 // Times are kept as UTC text, "2027-01-19 17:05:00"
 const NOW = "to_char(now() AT TIME ZONE 'utc', 'YYYY-MM-DD HH24:MI:SS')";
@@ -290,6 +291,28 @@ async function password(req, env) {
     ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
   ]);
   return json({ ok: true });
+}
+
+/* ---------- private notes ---------- */
+
+// Board sessions don't expire, so private notes ask for a sign-in from the last 12 hours
+async function privateNotes(req, env) {
+  const u = await userFrom(req, env);
+  if (!u || !(await permissionsFor(env, u)).has("private.notes")) return json({ error: "Not allowed." }, 403);
+  const token = req.headers.get("Authorization").slice(7).trim();
+  const fresh = await first(env, `SELECT 1 AS ok FROM sessions WHERE token_hash = $1
+    AND created_at > to_char(now() AT TIME ZONE 'utc' - interval '12 hours', 'YYYY-MM-DD HH24:MI:SS')`, [await sha256(token)]);
+  if (!fresh) return json({ error: "Sign in again to open your notes." }, 401);
+  const url = new URL(req.url);
+  let out;
+  if (req.method === "GET" && url.pathname === "/api/private") {
+    out = await readBill(env.NOTES, url.searchParams.get("bill") || "", url.searchParams.get("title"));
+  } else if (req.method === "POST" && /^\/api\/private\/(note|position)$/.test(url.pathname)) {
+    out = await writeBill(env.NOTES, url.pathname.split("/").pop(), (await req.json().catch(() => null)) || {});
+  } else {
+    return json({ error: "Not found." }, 404);
+  }
+  return json(out.error ? { error: out.error } : out, out.status || 200, { "Cache-Control": "no-store" });
 }
 
 /* ---------- comments ---------- */
@@ -713,6 +736,7 @@ export default {
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
+      else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/results" && req.method === "GET") res = await results(req, env);

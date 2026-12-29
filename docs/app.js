@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "117";
+  const VERSION = "118";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -1200,7 +1200,7 @@
   let talk = {}; // bill id -> comments, shared with everyone
   let may = {
     rep: false, write: false, editOwn: false, editAny: false,
-    deleteOwn: false, deleteAny: false, hide: false, pin: false,
+    deleteOwn: false, deleteAny: false, hide: false, pin: false, notes: false,
   };
   let canReply = false; // an older server would post a reply as a new comment
   let replyTo = null; // the comment whose reply box is open
@@ -1214,6 +1214,7 @@
       deleteAny: p.deleteAny == null ? (p.delete == null ? !!r.mod : !!p.delete) : !!p.deleteAny,
       hide: p.hide == null ? !!r.mod : !!p.hide,
       pin: p.pin == null ? !!r.rep : !!p.pin,
+      notes: !!p.notes,
     };
   }
 
@@ -1464,6 +1465,36 @@
     });
     parts.push(form);
     return parts;
+  }
+
+  // The whip count loads only for the account that has private notes
+  let whipScript = null;
+  function loadWhip() {
+    return (whipScript = whipScript || new Promise((done, fail) => {
+      const s = document.createElement("script");
+      s.src = new URL("whip.js?v=" + VERSION, here).href;
+      s.onload = done;
+      s.onerror = () => { whipScript = null; s.remove(); fail(new Error("The whip count did not load.")); };
+      document.head.append(s);
+    }));
+  }
+
+  function whipBlock(bill) {
+    const box = make("div", "bb-whip");
+    box.dataset.comments = bill.id; // redrawn when we learn who is signed in
+    let shown = false;
+    box.draw = () => {
+      box.hidden = !may.notes;
+      if (!may.notes || shown) return;
+      shown = true;
+      loadWhip().then(() => window.BillWhip(box, {
+        api, make, bill, people, committees,
+        likely: (chamber) => estimatedCommittee(bill, { chamber }),
+        signInAgain: () => { auth.set({}); location.reload(); },
+      })).catch((err) => { shown = false; box.textContent = err.message; });
+    };
+    box.draw();
+    return box;
   }
 
   // Pinned notes sit at the top of the open bill
@@ -1949,6 +1980,38 @@
       const pass = was.house === p.house && was.senate === p.senate ? was.pass : undefined;
       me.set({ name: p.name || "", address: p.address || was.address, city: p.city || "", house: p.house, senate: p.senate, pass });
     }
+    function passwordForm() {
+      const open = make("button", "bb-linkbtn", "Change password");
+      open.type = "button";
+      open.addEventListener("click", () => {
+        const form = make("form", "bb-compose");
+        const field = (label, auto) => {
+          const i = make("input");
+          Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
+          i.setAttribute("aria-label", label);
+          return i;
+        };
+        const now = field("Current password", "current-password");
+        const next = field("New password", "new-password");
+        const save = make("button", "bb-btn", "Save new password");
+        save.type = "submit";
+        const note = make("span", "bb-hint");
+        note.setAttribute("role", "status");
+        form.append(now, next, save, note);
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await api("/api/password", { method: "POST", body: { current: now.value, password: next.value } });
+            auth.set({});
+            location.reload();
+          } catch (err) { note.textContent = err.message; }
+        });
+        open.replaceWith(form);
+        now.focus();
+      });
+      return open;
+    }
+
     function showAccount() {
       if (!cfg.api) return;
       acct.hidden = false;
@@ -1962,11 +2025,11 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-board-device"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out);
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm());
         return;
       }
       const signIn = make("button", "bb-btn is-quiet", "Sign in");
@@ -2120,6 +2183,7 @@
       const p = make("div", "bb-body");
       p.append(stepsBar(bill));
       p.append(pinBlock(bill));
+      p.append(whipBlock(bill));
       p.append(briefingBlock(bill));
       p.append(voteBlock(bill));
       p.append(callBlock(bill));
