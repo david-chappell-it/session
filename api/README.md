@@ -22,11 +22,11 @@ On deployment, the first API request creates these tables. Old username-based pr
 
 ```sql
 UPDATE comments AS c
-SET official = 1
+SET official = TRUE
 FROM users AS u
 WHERE c.voter = 'user:' || u.id
   AND lower(u.username) = lower('david')
-  AND c.official = 0;
+  AND c.official = FALSE;
 
 INSERT INTO user_permissions (user_id, permission_key)
 SELECT u.id, p.permission_key

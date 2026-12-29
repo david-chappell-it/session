@@ -76,18 +76,30 @@ const SCHEMA = [
      text TEXT NOT NULL,
      house INTEGER,
      senate INTEGER,
-     pinned INTEGER NOT NULL DEFAULT 0,
-     hidden INTEGER NOT NULL DEFAULT 0,
-     official INTEGER NOT NULL DEFAULT 0,
-     tombstone INTEGER NOT NULL DEFAULT 0,
+     pinned BOOLEAN NOT NULL DEFAULT FALSE,
+     hidden BOOLEAN NOT NULL DEFAULT FALSE,
+     official BOOLEAN NOT NULL DEFAULT FALSE,
+     tombstone BOOLEAN NOT NULL DEFAULT FALSE,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   // a reply points at the comment it answers; replies to replies aren't allowed
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent INTEGER`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS edited_at TEXT`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_at TEXT`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL`,
-  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official INTEGER NOT NULL DEFAULT 0`,
-  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone BOOLEAN NOT NULL DEFAULT FALSE`,
+  `DO $$ DECLARE field_name TEXT; field_type TEXT; BEGIN
+     FOREACH field_name IN ARRAY ARRAY['pinned', 'hidden', 'official', 'tombstone'] LOOP
+       SELECT data_type INTO field_type
+       FROM information_schema.columns
+       WHERE table_schema = current_schema() AND table_name = 'comments' AND column_name = field_name;
+       IF field_type IS DISTINCT FROM 'boolean' THEN
+         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I DROP DEFAULT', field_name);
+         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I TYPE BOOLEAN USING %I::text::boolean', field_name, field_name);
+         EXECUTE format('ALTER TABLE comments ALTER COLUMN %I SET DEFAULT FALSE', field_name);
+       END IF;
+     END LOOP;
+   END $$`,
   `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
@@ -292,11 +304,11 @@ async function comments(req, env) {
   const access = permissionState(permissions);
   const canHide = permissions.has("comments.hide");
   const results = await all(env,
-    `SELECT c.*, c.official = 1 AS is_official FROM comments c
+    `SELECT c.*, c.official AS is_official FROM comments c
      LEFT JOIN comments p ON p.id = c.parent
-     WHERE (c.deleted_at IS NULL OR c.tombstone = 1)
-       AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = 1)))
-     ${canHide ? "" : "AND c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"}
+     WHERE (c.deleted_at IS NULL OR c.tombstone = TRUE)
+       AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = TRUE)))
+     ${canHide ? "" : "AND c.hidden = FALSE AND (c.parent IS NULL OR p.hidden = FALSE)"}
      ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
   const out = {};
   for (const r of results) {
@@ -335,13 +347,13 @@ async function postComment(req, env) {
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
   const parent = Number(body.parent) || null;
-  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0 AND deleted_at IS NULL", [parent, bill]))) {
+  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = FALSE AND deleted_at IS NULL", [parent, bill]))) {
     return json({ error: "You can't reply to that comment." }, 400);
   }
   await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
     [bill, u ? `user:${u.id}` : `dev:${device}`, rep ? "Rep. David Chappell" : commenterName(body.name), text,
-      home ? home.house : null, home ? home.senate : null, permissions.has("comments.pin") && body.pinned && !parent ? 1 : 0,
-      parent, rep ? 1 : 0]);
+      home ? home.house : null, home ? home.senate : null, Boolean(permissions.has("comments.pin") && body.pinned && !parent),
+      parent, rep]);
   return json(await comments(req, env));
 }
 
@@ -359,7 +371,7 @@ async function editComment(req, env) {
   if (!permissions.has("comments.official") && await tooMany(env, req, "say", 5)) {
     return json({ error: "Slow down a little. Try again in a minute." }, 429);
   }
-  const comment = await first(env, "SELECT voter, official = 1 AS is_official FROM comments WHERE id = $1 AND deleted_at IS NULL", [id]);
+  const comment = await first(env, "SELECT voter, official AS is_official FROM comments WHERE id = $1 AND deleted_at IS NULL", [id]);
   if (!comment) return json({ error: "That comment is already gone." }, 404);
   if (comment.is_official && !permissions.has("comments.official")) {
     return json({ error: "Only an official account can edit that comment." }, 403);
@@ -388,9 +400,9 @@ async function moderate(req, env) {
   const permission = required[action];
   if (!permission) return json({ error: "You can't do that." }, 403);
   if (!permissions.has(permission)) return json({ error: "You don't have permission to do that." }, 403);
-  const row = await first(env, `SELECT voter, official = 1 AS is_official
+  const row = await first(env, `SELECT voter, official AS is_official
     FROM comments WHERE id = $1
-      AND (deleted_at IS NULL OR (tombstone = 1 AND $2 = 'delete_any'))`, [id, action]);
+      AND (deleted_at IS NULL OR (tombstone = TRUE AND $2 = 'delete_any'))`, [id, action]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
   if (action === "delete_own" && row.voter !== `user:${u.id}`) {
     return json({ error: "You can only delete your own comments." }, 403);
@@ -400,18 +412,18 @@ async function moderate(req, env) {
   }
   if (action === "delete_own") {
     const replies = await all(env, "SELECT official FROM comments WHERE parent = $1 AND deleted_at IS NULL", [id]);
-    if (replies.some((reply) => !!reply.official)) {
+    if (replies.some((reply) => reply.official)) {
       return json({ error: "An official account replied to this comment. A moderator must review the thread." }, 409);
     }
-    const tombstone = replies.length > 0 ? 1 : 0;
+    const tombstone = replies.length > 0;
     await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2,
-      tombstone = $3, hidden = 0, pinned = 0 WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
+      tombstone = $3, hidden = FALSE, pinned = FALSE WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
   } else if (action === "delete_any") {
-    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2, tombstone = 0
-      WHERE (id = $1 OR parent = $1) AND (deleted_at IS NULL OR tombstone = 1)`, [id, u.id]);
+    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2, tombstone = FALSE
+      WHERE (id = $1 OR parent = $1) AND (deleted_at IS NULL OR tombstone = TRUE)`, [id, u.id]);
   } else {
     const column = action === "hide" || action === "show" ? "hidden" : "pinned";
-    const value = action === "hide" || action === "pin" ? 1 : 0;
+    const value = action === "hide" || action === "pin";
     await all(env, `UPDATE comments SET ${column} = $1 WHERE id = $2`, [value, id]);
   }
   return json(await comments(req, env));
