@@ -126,6 +126,16 @@ const SCHEMA = [
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE`,
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
+  // superpinned sits above the briefing, pinned sits on top of the comments
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS superpinned BOOLEAN NOT NULL DEFAULT FALSE`,
+  // parts of a comment its author chose not to show
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_name BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_house BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_senate BOOLEAN NOT NULL DEFAULT FALSE`,
+  // topics picked for sorting, and the optional email list
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS topics TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS wants_email BOOLEAN NOT NULL DEFAULT FALSE`,
   // a row here keeps this voter's yes or no off their comments on that bill
   `CREATE TABLE IF NOT EXISTS hidden_votes (bill TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (bill, voter))`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
@@ -233,9 +243,11 @@ function permissionState(permissions) {
   const hide = permissions.has("comments.hide");
   const deleteAny = permissions.has("comments.delete_any");
   const pin = permissions.has("comments.pin");
+  const mod = hide || deleteAny || pin;
   return {
     rep,
-    mod: hide || deleteAny || pin,
+    mod,
+    role: rep ? "rep" : mod ? "volunteer" : "account",
     permissions: {
       write: rep,
       editOwn: permissions.has("comments.edit_own"),
@@ -259,6 +271,37 @@ async function newSession(env, userId) {
   return token;
 }
 
+/* ---------- preferences ---------- */
+
+export const TOPICS = ["schools", "housing", "health", "crime", "taxes", "nature", "roads", "work", "elections", "energy", "family", "local", "guns", "veterans"];
+export const cleanTopics = (list) => TOPICS.filter((t) => Array.isArray(list) && list.includes(t));
+export function cleanEmail(value) {
+  const email = String(value == null ? "" : value).trim().slice(0, 254);
+  return /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? email : "";
+}
+
+async function prefsFor(env, userId) {
+  const row = await first(env, "SELECT topics, email, wants_email FROM users WHERE id = $1", [userId]);
+  return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email };
+}
+
+// Saves whichever of the two was sent
+async function prefs(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const body = await req.json().catch(() => ({}));
+  if (Array.isArray(body.topics)) {
+    await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
+  }
+  if (typeof body.updates === "boolean") {
+    const email = body.updates ? cleanEmail(body.email) : "";
+    if (body.updates && !email) return json({ error: "Check your email address." }, 400);
+    // turning updates off also forgets the address
+    await all(env, "UPDATE users SET email = $1, wants_email = $2 WHERE id = $3", [email, body.updates, u.id]);
+  }
+  return json(await prefsFor(env, u.id));
+}
+
 /* ---------- accounts ---------- */
 
 // Sign-ins and signups each allowed per minute from one internet address
@@ -273,6 +316,8 @@ async function signup(req, env) {
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  const email = body.updates === true ? cleanEmail(body.email) : "";
+  if (body.updates === true && !email) return json({ error: "Check your email address, or uncheck email updates." }, 400);
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   const home = await readPass(env, body.pass);
@@ -300,7 +345,9 @@ async function signup(req, env) {
     LIMIT 1`, [username, await hashPassword(password, salt), salt, profile.name, home.house, home.senate,
       profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
-    return json({ token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user) });
+    if (email) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+    return json({ token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
+      prefs: await prefsFor(env, r.id) });
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
     throw e;
@@ -324,7 +371,7 @@ async function login(req, env) {
   if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
     return json({ error: "Wrong username or password." }, 401);
   }
-  return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u) });
+  return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u), prefs: await prefsFor(env, u.id) });
 }
 
 async function me(req, env) {
@@ -361,7 +408,7 @@ async function me(req, env) {
   }
   const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
-  return json({ username: row.username, profile: profileFrom(row) });
+  return json({ username: row.username, profile: profileFrom(row), prefs: await prefsFor(env, u.id) });
 }
 
 async function logout(req, env) {
@@ -434,6 +481,26 @@ export function sanitizeCommentName(value) {
     .slice(0, 40);
 }
 
+// What one stored comment looks like from outside. Anything its author hid,
+// and a hidden vote, never leaves the server.
+export function shapeComment(r, userId) {
+  const rep = !!r.is_official;
+  const deleted = !!r.tombstone;
+  const mine = !!userId && r.voter === `user:${userId}`;
+  const show = (hidden) => !deleted && (rep || !hidden);
+  return {
+    id: r.id, parent: r.parent,
+    name: deleted ? "Deleted" : show(r.hide_name) ? sanitizeCommentName(r.name) : "Anonymous",
+    text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
+    house: show(r.hide_house) ? r.house : null, senate: show(r.hide_senate) ? r.senate : null,
+    at: r.created_at.replace(" ", "T") + "Z",
+    edited: !deleted && !!r.edited_at, deleted, mine,
+    vote: deleted || r.vote_hidden ? null : r.vote,
+    ...(mine && { voteHidden: !!r.vote_hidden, hides: { name: !!r.hide_name, house: !!r.hide_house, senate: !!r.hide_senate } }),
+    rep: !deleted && rep, pinned: !!r.pinned, superpinned: !!r.superpinned, hidden: !!r.hidden,
+  };
+}
+
 async function comments(req, env) {
   const user = await userFrom(req, env);
   const permissions = await permissionsFor(env, user);
@@ -447,23 +514,9 @@ async function comments(req, env) {
      WHERE (c.deleted_at IS NULL OR c.tombstone = TRUE)
        AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = TRUE)))
      ${canHide ? "" : "AND c.hidden = FALSE AND (c.parent IS NULL OR p.hidden = FALSE)"}
-     ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
+     ORDER BY c.superpinned DESC, c.pinned DESC, c.id DESC LIMIT 3000`);
   const out = {};
-  for (const r of results) {
-    const isRep = !!r.is_official;
-    const deleted = !!r.tombstone;
-    const mine = !!user && r.voter === `user:${user.id}`;
-    (out[r.bill] = out[r.bill] || []).push({
-      id: r.id, parent: r.parent, name: deleted ? "Deleted" : sanitizeCommentName(r.name),
-      text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
-      house: deleted ? null : r.house, senate: deleted ? null : r.senate,
-      at: r.created_at.replace(" ", "T") + "Z",
-      edited: !deleted && !!r.edited_at, deleted, mine,
-      // a hidden vote never leaves the server
-      vote: deleted || r.vote_hidden ? null : r.vote, ...(mine && { voteHidden: !!r.vote_hidden }),
-      rep: !deleted && isRep, pinned: !!r.pinned, hidden: !!r.hidden,
-    });
-  }
+  for (const r of results) (out[r.bill] = out[r.bill] || []).push(shapeComment(r, user && user.id));
   return { comments: out, ...access, replies: true };
 }
 
@@ -492,10 +545,12 @@ async function postComment(req, env) {
     return json({ error: "You can't reply to that comment." }, 400);
   }
   if (body.hideVote === true) await hideVote(env, bill, voter, true);
-  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
+  const hide = (!rep && body.hide) || {};
+  await all(env, `INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official, hide_name, hide_house, hide_senate)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
     [bill, voter, rep ? "Rep. David Chappell" : commenterName(body.name), text,
       home ? home.house : null, home ? home.senate : null, Boolean(permissions.has("comments.pin") && body.pinned && !parent),
-      parent, rep]);
+      parent, rep, hide.name === true, hide.house === true, hide.senate === true]);
   return json(await comments(req, env));
 }
 
@@ -513,6 +568,21 @@ async function votePrivacy(req, env) {
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (await tooMany(env, req, "privacy", 20)) return json({ error: "Slow down a little. Try again in a minute." }, 429);
   await hideVote(env, bill, u ? `user:${u.id}` : `dev:${device}`, body.hide);
+  return json(await comments(req, env));
+}
+
+// Hide or show your name or a district on a comment you already posted
+async function commentPrivacy(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const body = await req.json().catch(() => ({}));
+  const id = Number(body.id) || 0;
+  const column = { name: "hide_name", house: "hide_house", senate: "hide_senate" }[body.part];
+  if (!Number.isInteger(id) || id < 1 || !column || typeof body.hide !== "boolean") return json({ error: "Bad request." }, 400);
+  if (await tooMany(env, req, "privacy", 20)) return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  const done = await all(env, `UPDATE comments SET ${column} = $1 WHERE id = $2 AND voter = $3 AND deleted_at IS NULL RETURNING id`,
+    [body.hide, id, `user:${u.id}`]);
+  if (!done.length) return json({ error: "You can only change your own comments." }, 403);
   return json(await comments(req, env));
 }
 
@@ -543,7 +613,7 @@ async function editComment(req, env) {
   return json(await comments(req, env));
 }
 
-// action: hide, show, delete_own, delete_any, pin or unpin
+// action: hide, show, delete_own, delete_any, pin, superpin or unpin
 async function moderate(req, env) {
   const u = await userFrom(req, env);
   const permissions = await permissionsFor(env, u);
@@ -554,7 +624,7 @@ async function moderate(req, env) {
   const required = {
     hide: "comments.hide", show: "comments.hide",
     delete_own: "comments.delete_own", delete_any: "comments.delete_any",
-    pin: "comments.pin", unpin: "comments.pin",
+    pin: "comments.pin", superpin: "comments.pin", unpin: "comments.pin",
   };
   const permission = required[action];
   if (!permission) return json({ error: "You can't do that." }, 403);
@@ -576,14 +646,16 @@ async function moderate(req, env) {
     }
     const tombstone = replies.length > 0;
     await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2,
-      tombstone = $3, hidden = FALSE, pinned = FALSE WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
+      tombstone = $3, hidden = FALSE, pinned = FALSE, superpinned = FALSE WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
   } else if (action === "delete_any") {
     await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2, tombstone = FALSE
       WHERE (id = $1 OR parent = $1) AND (deleted_at IS NULL OR tombstone = TRUE)`, [id, u.id]);
+  } else if (action === "hide" || action === "show") {
+    await all(env, "UPDATE comments SET hidden = $1 WHERE id = $2", [action === "hide", id]);
   } else {
-    const column = action === "hide" || action === "show" ? "hidden" : "pinned";
-    const value = action === "hide" || action === "pin";
-    await all(env, `UPDATE comments SET ${column} = $1 WHERE id = $2`, [value, id]);
+    // a comment holds one kind of pin at a time, and replies can't be pinned
+    await all(env, "UPDATE comments SET pinned = $1, superpinned = $2 WHERE id = $3 AND parent IS NULL",
+      [action === "pin", action === "superpin", id]);
   }
   return json(await comments(req, env));
 }
@@ -906,6 +978,8 @@ export default {
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
+      else if (pathname === "/api/prefs" && req.method === "POST") res = await prefs(req, env);
+      else if (pathname === "/api/comments/privacy" && req.method === "POST") res = await commentPrivacy(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/results" && req.method === "GET") res = await results(req, env);
       else if (pathname === "/api/vote" && req.method === "POST") res = await vote(req, env);

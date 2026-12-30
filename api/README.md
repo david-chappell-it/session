@@ -17,6 +17,8 @@ Account names and checked street addresses are stored in the database. A user's 
 | `GET /api/results?bill=` | One bill's counts by House district, for the map |
 | `GET`, `POST`, `PUT /api/comments` | Read, post, or edit comments |
 | `POST /api/moderate` | Hide, show, soft-delete, pin or unpin a comment |
+| `POST /api/comments/privacy` | Hide or show your name, HD or SD on your own comment |
+| `POST /api/prefs` | Save topics, or turn email updates on or off |
 | `POST /api/vote-privacy` | Hide or show your vote next to your comments on one bill. Votes show by default |
 | `POST /api/ask` | AI search answers |
 
@@ -74,6 +76,28 @@ ON CONFLICT (user_id, permission_key) DO NOTHING;
 ```
 
 Revoke a grant by deleting its row from `user_permissions`. There is no account-facing permission-management endpoint.
+
+## Roles
+
+The API reports a role worked out from permissions. Signed-out visitors are "everyone".
+
+| Role | Has |
+| --- | --- |
+| rep | `comments.official` |
+| volunteer | `comments.hide`, `comments.delete_any` or `comments.pin` |
+| account | a sign-in and none of the above |
+
+The rep and volunteers get a "View as" menu. It only changes what their own browser draws.
+
+Pins come in two kinds. A superpin sits above the briefing. A pin sits on top of the comments. Both need `comments.pin`.
+
+## Email updates
+
+Nothing is sent to Substack automatically. To move people over, run this and import the file in Substack's dashboard:
+
+```sql
+SELECT email FROM users WHERE wants_email AND email <> '';
+```
 
 ## Limits, per internet address per minute
 

@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "119";
+  const VERSION = "120";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -58,7 +58,13 @@
     device = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
     deviceStore.set(device);
   }
+  const myTopics = store("bill-board-topics"); // topic keys picked for sorting
+  let myPrefs = { email: "", updates: false };
+  let viewAs = ""; // "", "volunteer", "account" or "everyone": the rep and volunteers previewing
+  const SUBSTACK = "https://davidforutah.substack.com/subscribe";
   const hasMyAddress = () => {
+    if (viewAs === "everyone") return false;
+    if (viewAs === "account") return true;
     const m = me.get({});
     return !!m.pass || (!!auth.get({}).token && !!m.address);
   };
@@ -1099,6 +1105,8 @@
       showResult();
       // the call script says which way you voted
       document.querySelectorAll(`.bb-say[data-bill="${bill.id}"]`).forEach((n) => { n.textContent = scriptFor(bill, "you"); });
+      // and so does a comment preview
+      document.querySelectorAll(`[data-hide-vote="${bill.id}"]`).forEach((n) => n.dispatchEvent(new Event("synced")));
     };
     btns.forEach((b) => b.addEventListener("click", async () => {
       const was = votes.get({})[bill.id] || null;
@@ -1217,29 +1225,67 @@
   let replyTo = null; // the comment whose reply box is open
   let editingComment = null;
 
+  const hideParts = {}; // districts left off a comment being written, by form
+  let realMay = {}; // what the account can really do
+  let rawTalk = {};
+
   function takeAccess(r) {
     const p = r.permissions || {};
-    may = {
-      rep: !!r.rep, write: !!p.write,
+    realMay = {
+      rep: !!r.rep, mod: !!r.mod, write: !!p.write,
       editOwn: !!p.editOwn, editAny: !!p.editAny, deleteOwn: !!p.deleteOwn,
       deleteAny: p.deleteAny == null ? (p.delete == null ? !!r.mod : !!p.delete) : !!p.deleteAny,
       hide: p.hide == null ? !!r.mod : !!p.hide,
       pin: p.pin == null ? !!r.rep : !!p.pin,
       notes: !!p.notes,
     };
+    applyView();
+  }
+
+  // The page is drawn from may and talk, so a preview only has to trim those
+  function applyView() {
+    const own = { editOwn: realMay.editOwn, deleteOwn: realMay.deleteOwn };
+    may = !viewAs ? realMay
+      : viewAs === "volunteer" ? { ...own, mod: true, hide: true, deleteAny: true }
+      : viewAs === "account" ? own
+      : {};
+    if (!viewAs) { talk = rawTalk; return; }
+    talk = {};
+    Object.entries(rawTalk).forEach(([id, list]) => {
+      const gone = new Set(may.hide ? [] : list.filter((c) => c.hidden).map((c) => c.id));
+      talk[id] = list.filter((c) => !gone.has(c.id) && !gone.has(c.parent))
+        .map((c) => (viewAs === "everyone" ? { ...c, mine: false } : c));
+    });
   }
 
   function takeComments(r) {
-    talk = r.comments || {};
+    rawTalk = r.comments || {};
     takeAccess(r);
     canReply = !!r.replies;
+  }
+
+  // A switch for the rep and volunteers to see the page the way others do
+  function viewBar(redraw) {
+    let bar = $("bb-viewas");
+    const roles = realMay.rep ? [["", "Representative"], ["volunteer", "Volunteer"]] : realMay.mod ? [["", "Volunteer"]] : null;
+    if (!roles) { if (bar) bar.remove(); viewAs = ""; return; }
+    roles.push(["account", "Account holder"], ["everyone", "Everyone"]);
+    if (!bar) {
+      bar = make("label", "bb-viewas");
+      bar.id = "bb-viewas";
+      $("bb-main").prepend(bar);
+    }
+    const pick = make("select");
+    roles.forEach(([v, word]) => pick.append(new Option(word, v, false, v === viewAs)));
+    pick.addEventListener("change", () => { viewAs = pick.value; applyView(); redraw(); });
+    bar.replaceChildren("View as ", pick, ...(viewAs ? [make("span", "bb-hint", " Preview only. Posting is off.")] : []));
   }
 
   function loadComments(done) {
     if (cfg.api) api("/api/comments").then((r) => { takeComments(r); done(); }).catch(() => {});
   }
 
-  const hasPin = (id) => (talk[id] || []).some((c) => c.pinned && !c.hidden);
+  const hasPin = (id) => (talk[id] || []).some((c) => c.superpinned && !c.hidden);
 
   function redrawComments(id) {
     document.querySelectorAll(`[data-comments="${id}"]`).forEach((n) => n.draw());
@@ -1290,9 +1336,44 @@
         problem.textContent = `That didn't save: ${err.message}`;
       }
       box.disabled = false;
+      box.dispatchEvent(new Event("synced"));
     });
-    label.append(box, " Hide my vote on this bill from my comments");
+    label.title = "Keeps your yes or no off all your comments on this bill";
+    label.append(box, " Hide my vote");
     return label;
+  }
+
+  // How the comment will look. Tapping your name, a district or your vote hides it.
+  function previewBlock(bill, text, hide, anon, voteBox) {
+    const box = make("div", "bb-preview");
+    const chip = (word, off, flip, what) => {
+      const b = make("button", "bb-chip", word);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(off));
+      b.setAttribute("aria-label", `${off ? "Show" : "Hide"} ${what}`);
+      b.addEventListener("click", () => { flip(); draw(); });
+      return b;
+    };
+    function draw() {
+      const m = me.get({});
+      const value = sanitizeCommentText(text.value);
+      box.hidden = !value || may.rep || !!viewAs;
+      if (box.hidden) return;
+      const who = make("p", "bb-say-who");
+      who.append(chip(m.name || "Anonymous", anon.checked, () => { anon.checked = !anon.checked; }, "your name"));
+      if (m.house) who.append(chip(`HD ${m.house}`, !!hide.house, () => { hide.house = !hide.house; }, "your House district"));
+      if (m.senate) who.append(chip(`SD ${m.senate}`, !!hide.senate, () => { hide.senate = !hide.senate; }, "your Senate district"));
+      const vote = votes.get({})[bill.id];
+      if (vote) who.append(chip(vote === "yea" ? "Yes" : "No", voteBox.checked, () => voteBox.click(), "your vote"));
+      box.replaceChildren(make("p", "bb-fine", "Preview. Tap anything crossed out to bring it back, or anything else to hide it."),
+        who, make("p", "bb-preview-text", value));
+    }
+    text.addEventListener("input", draw);
+    anon.addEventListener("change", draw);
+    voteBox.addEventListener("change", draw);
+    voteBox.addEventListener("synced", draw);
+    draw();
+    return box;
   }
 
   function commentItem(c, bill) {
@@ -1312,7 +1393,8 @@
     date.dateTime = c.at;
     who.append(date);
     if (c.edited) who.append(make("span", "bb-hint", "(edited)"));
-    if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
+    if (c.superpinned) who.append(make("span", "bb-hint", "\u{1F4CC} Superpinned"));
+    else if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
     if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
     li.append(who);
     if (editingComment === c.id) li.append(commentEditForm(c, bill));
@@ -1348,7 +1430,11 @@
         });
         tools.append(edit);
       }
-      if (canModerate && may.pin) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
+      if (canModerate && may.pin && !c.parent) {
+        if (!c.pinned) act("Pin", "pin");
+        if (!c.superpinned) act("Superpin", "superpin");
+        if (c.pinned || c.superpinned) act("Unpin", "unpin");
+      }
       if (canModerate && may.hide) act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
       if (canDeleteOwn) {
         const replies = (talk[bill.id] || []).filter((r) => r.parent === c.id);
@@ -1357,6 +1443,19 @@
             ? "Remove your comment but keep its replies visible?"
             : "Delete your comment?");
         }
+      }
+      if (c.hides && c.mine && !c.deleted && !c.rep) {
+        [["name", "name"], ["house", "HD"], ["senate", "SD"]].forEach(([part, word]) => {
+          const b = make("button", "bb-linkbtn", `${c.hides[part] ? "Show" : "Hide"} my ${word}`);
+          b.type = "button";
+          b.addEventListener("click", async () => {
+            try {
+              takeComments(await api("/api/comments/privacy", { method: "POST", body: { id: c.id, part, hide: !c.hides[part] } }));
+              redrawComments(bill.id);
+            } catch (err) { window.alert(err.message); }
+          });
+          tools.append(b);
+        });
       }
       if (canDeleteAny) act(c.parent ? "Delete" : "Delete thread", "delete_any", "Remove this comment and its replies from public view?");
       if (tools.childElementCount) li.append(tools);
@@ -1445,26 +1544,32 @@
     tick.checked = !may.rep && !me.get({}).name;
     check.append(tick, " Post anonymously");
     check.hidden = may.rep; // the representative always posts by name
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    const hide = (hideParts[`r${c.id}`] = hideParts[`r${c.id}`] || {});
+    const hideVoteLabel = voteSwitch(bill, problem);
+    const voteBox = hideVoteLabel.firstChild;
+    const picks = make("div", "bb-compose-picks");
+    picks.append(check, hideVoteLabel);
     const cancel = make("button", "bb-linkbtn", "Cancel");
     cancel.type = "button";
     cancel.addEventListener("click", () => { replyTo = null; redrawComments(bill.id); });
     const post = make("button", "bb-btn", "Reply");
     post.type = "submit";
-    row.append(check, cancel, post);
-    const problem = make("p", "bb-fine");
-    problem.setAttribute("role", "status");
-    form.append(text, row, problem);
+    row.append(picks, cancel, post);
+    post.disabled = !!viewAs;
+    form.append(text, previewBlock(bill, text, hide, tick, voteBox), row, problem);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const value = sanitizeCommentText(text.value);
-      if (!value) return;
+      if (!value || viewAs) return;
       text.value = unsent[`r${c.id}`] = value;
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
           hideVote: voteIsHidden(bill.id),
-          name: tick.checked ? "" : me.get({}).name,
+          name: me.get({}).name, hide: { ...hide, name: tick.checked },
         } }));
         unsent[`r${c.id}`] = "";
         replyTo = null;
@@ -1513,7 +1618,7 @@
     const list = make("ul", "bb-comments bb-pins");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned && !c.parent).map((c) => commentItem(c, bill)));
+      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.superpinned && !c.parent).map((c) => commentItem(c, bill)));
       list.hidden = !list.children.length;
     };
     list.draw();
@@ -1563,17 +1668,23 @@
     const post = make("button", "bb-btn", "Post");
     post.type = "submit";
     post.disabled = locked;
-    row.append(check, post);
-    form.append(text, row);
-
+    const hidden = (hideParts[bill.id] = hideParts[bill.id] || {});
     const problem = make("p", "bb-fine");
     problem.setAttribute("role", "status");
+    const hide = voteSwitch(bill, problem);
+    hide.firstChild.disabled = locked;
+    const picks = make("div", "bb-compose-picks");
+    picks.append(check, hide);
+    row.append(picks, post);
+    post.disabled = locked || !!viewAs;
+    form.append(text, previewBlock(bill, text, hidden, tick, hide.firstChild), row);
+
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
-    const hide = voteSwitch(bill, problem);
     list.draw = () => {
       hide.firstChild.checked = voteIsHidden(bill.id);
-      const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
+      const items = (talk[bill.id] || []).filter((c) => !c.superpinned && !c.parent)
+        .sort((a, b) => b.pinned - a.pinned || b.id - a.id).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
     };
@@ -1588,24 +1699,25 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const value = sanitizeCommentText(text.value);
-      if (!value) return;
+      if (!value || viewAs) return;
       text.value = unsent[bill.id] = value;
       problem.textContent = "";
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, text: value, device, pass: me.get({}).pass, hideVote: voteIsHidden(bill.id),
-          name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && may.pin && tick.checked,
+          name: me.get({}).name, hide: { ...hidden, name: !isRep && tick.checked }, pinned: isRep && may.pin && tick.checked,
         } }));
         text.value = unsent[bill.id] = "";
+        text.dispatchEvent(new Event("input")); // clears the preview
         redrawComments(bill.id);
       } catch (err) {
         problem.textContent = `That didn't post: ${err.message}`;
       }
       post.disabled = false;
     });
-    box.append(form, hide, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, what districts you live in and how you voted, unless you hide your vote."));
+    box.append(form, problem);
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, with your districts and vote unless you hide them."));
     box.append(list);
     return box;
   }
@@ -2000,6 +2112,36 @@
       const street = [address.street, address.unit && `Apt ${address.unit}`].filter(Boolean).join(" ");
       return [street, address.city, address.zip].filter(Boolean).join(", ");
     }
+    function usePrefs(p) {
+      if (!p) return;
+      myPrefs = { email: p.email || "", updates: !!p.updates };
+      if (p.topics && p.topics.length) myTopics.set(p.topics);
+    }
+    // Turn email updates on or off from the signed-in view
+    function updatesForm() {
+      const form = make("form", "bb-updates");
+      const tick = make("input");
+      tick.type = "checkbox";
+      tick.checked = myPrefs.updates;
+      const label = make("label", "bb-check");
+      label.append(tick, " Email me updates");
+      const email = make("input");
+      Object.assign(email, { type: "email", autocomplete: "email", placeholder: "you@example.com", value: myPrefs.email, hidden: !myPrefs.updates });
+      email.setAttribute("aria-label", "Email address");
+      const save = make("button", "bb-linkbtn", "Save");
+      const note = make("span", "bb-hint");
+      note.setAttribute("role", "status");
+      tick.addEventListener("change", () => { email.hidden = !tick.checked; });
+      form.append(label, email, save, note);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: { updates: tick.checked, email: email.value } }));
+          note.textContent = "Saved";
+        } catch (err) { note.textContent = err.message; }
+      });
+      return form;
+    }
     function useProfile(p) {
       if (!p) return;
       const was = me.get({});
@@ -2059,11 +2201,11 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm());
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm());
         return;
       }
       const signIn = make("button", "bb-btn is-quiet", "Sign in");
@@ -2073,7 +2215,7 @@
       create.addEventListener("click", () => openForm("signup"));
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
-      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "No email needed."), buttons);
+      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "Email is optional."), buttons);
     }
     function openForm(m) {
       mode = m;
@@ -2091,6 +2233,7 @@
       }
       signupAfterAddress = false;
       $("bb-acct-form").hidden = false;
+      $("bb-updates-ask").hidden = m === "signin";
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
@@ -2106,9 +2249,12 @@
         const out = mode === "signin"
           ? await api("/api/login", { method: "POST", body: { username, password } })
           : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
-            profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }) } });
+            profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
+            updates: $("bb-updates").checked, email: $("bb-email").value.trim() } });
         auth.set({ token: out.token, username: out.username });
         takeAccess(out);
+        usePrefs(out.prefs);
+        const joined = mode === "signup";
         $("bb-pass").value = "";
         $("bb-acct-form").hidden = true;
         useProfile(out.profile);
@@ -2117,7 +2263,8 @@
         api("/api/comments").then((r) => { takeComments(r); onChange(); })
           .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
         const now = me.get({});
-        if (now.house || now.senate) dismiss();
+        if (now.house || now.senate) await dismiss();
+        if (joined) openTopics((saved) => onChange(saved), true);
       } catch (err) {
         $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
       }
@@ -2125,7 +2272,7 @@
 
     // Signed in on this browser already: pull the saved info.
     if (cfg.api && auth.get({}).token) {
-      api("/api/me").then((out) => { useProfile(out.profile); show(); onChange(); }).catch((err) => {
+      api("/api/me").then((out) => { usePrefs(out.prefs); useProfile(out.profile); show(); onChange(); }).catch((err) => {
         if (err.status === 401) { auth.set({}); show(); }
       });
     }
@@ -2170,6 +2317,76 @@
       if (k.includes(" ") && lq.includes(k) && SYNONYMS[k].some((a) => hay.includes(a))) score += 3;
     });
     return score;
+  }
+
+  /* ---------- topics you care about ---------- */
+
+  // Matched against the Legislature's subject tags, or the title when a bill has none
+  const TOPICS = [
+    ["schools", "Schools", /education|school/i],
+    ["housing", "Housing and land", /housing|real property|land use|landlord|rental|zoning/i],
+    ["health", "Health care", /health|medicaid|medical|insurance/i],
+    ["crime", "Crime and courts", /crime|criminal|judicial|court|punishment|sentencing|law enforcement|offense|peace officer/i],
+    ["taxes", "Taxes and budget", /\btax|revenue|appropriation|budget/i],
+    ["nature", "Water, air and wildlife", /water|environment|natural resource|wildlife|air quality/i],
+    ["roads", "Roads and transit", /transportation|road|motor vehicle|transit|highway/i],
+    ["work", "Jobs and business", /business|labor|employment|licensing|economic|workforce/i],
+    ["elections", "Elections", /election|campaign|ballot|voter/i],
+    ["energy", "Energy and tech", /energy|utilit|technology|data center|artificial intelligence/i],
+    ["family", "Kids and families", /child|family|foster|adoption|human services|parent/i],
+    ["local", "Cities and counties", /political subdivision|count(y|ies)|municipal|local government/i],
+    ["guns", "Guns", /weapon|firearm/i],
+    ["veterans", "Veterans and military", /veteran|military/i],
+  ];
+  const topicText = (b) => (b.subjects && b.subjects.length ? b.subjects.join(" | ") : b.title);
+  function topicScore(b) {
+    const mine = myTopics.get([]);
+    const text = topicText(b);
+    return TOPICS.filter(([key, , re]) => mine.includes(key) && re.test(text)).length;
+  }
+
+  function openTopics(done, joined) {
+    const pop = make("dialog", "bb-card-pop bb-topics");
+    pop.setAttribute("aria-label", "Topics you care about");
+    const form = make("form");
+    const picks = make("div", "bb-topic-picks");
+    const mine = myTopics.get([]);
+    TOPICS.forEach(([key, word]) => {
+      const label = make("label");
+      const box = make("input");
+      box.type = "checkbox";
+      box.value = key;
+      box.checked = mine.includes(key);
+      label.append(box, " ", word);
+      picks.append(label);
+    });
+    const row = make("div", "bb-row");
+    const save = make("button", "bb-btn", "Sort my bills");
+    save.type = "submit";
+    const skip = make("button", "bb-linkbtn", "Skip");
+    skip.type = "button";
+    skip.addEventListener("click", () => pop.close());
+    row.append(save, skip);
+    form.append(make("h2", "bb-step", "What do you care about?"),
+      make("p", "bb-hint", "Bills on these topics go to the top of your list."), picks, row);
+    if (joined && myPrefs.updates) {
+      const p = make("p", "bb-hint", "You're on our update list. Want the Substack too? ");
+      p.append(link("Subscribe there", SUBSTACK, null, true));
+      form.append(p);
+    }
+    let saved = false;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const topics = [...picks.querySelectorAll("input:checked")].map((i) => i.value);
+      myTopics.set(topics);
+      saved = true;
+      if (auth.get({}).token) api("/api/prefs", { method: "POST", body: { topics } }).catch(() => {});
+      pop.close();
+    });
+    pop.addEventListener("close", () => { pop.remove(); done(saved); });
+    pop.append(form);
+    document.querySelector(".board").append(pop);
+    pop.showModal();
   }
 
   /* ---------- board ---------- */
@@ -2325,6 +2542,7 @@
       long: (a, b) => (b.words || 0) - (a.words || 0),
       short: (a, b) => (a.words || 1e9) - (b.words || 1e9),
       sections: (a, b) => (b.sections || 0) - (a.sections || 0),
+      topics: (a, b) => topicScore(b) - topicScore(a),
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
@@ -2384,6 +2602,7 @@
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
       saveView();
+      viewBar(render);
     }
 
     window.addEventListener("resize", () => arrange(list));
@@ -2399,7 +2618,16 @@
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
       ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
+      $("f-sort").addEventListener("change", () => { if ($("f-sort").value === "topics" && !myTopics.get([]).length) pickTopics(); });
+      $("bb-pick-topics").addEventListener("click", pickTopics);
     }
+
+    function sortByTopics() {
+      $("f-sort").value = myTopics.get([]).length ? "topics" : "number";
+      limit = PAGE;
+      render();
+    }
+    function pickTopics() { openTopics(sortByTopics); }
 
     // Opens a bill from a search result, clearing the filters if they're hiding it.
     function openBill(id) {
@@ -2581,7 +2809,8 @@
       $("bb-more").addEventListener("click", () => { limit += PAGE; render(); });
       comingUp();
       drafts = data.drafts || [];
-      initYou(render);
+      // true means topics were just saved, so the list should use them
+      initYou((topicsSaved) => (topicsSaved ? sortByTopics() : render()));
       render();
       loadComments(render);
       if (cfg.api) api("/api/tallies").then((t) => { tallies = t; talliesLoaded = true; render(); }).catch(() => {});

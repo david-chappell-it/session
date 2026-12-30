@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=116">
+  <link rel="stylesheet" href="styles.css?v=120">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -48,7 +48,7 @@
 
       <details class="bb-privacy">
         <summary>Address privacy</summary>
-        <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. Only David and our IT director on our team could access it; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
+        <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. If you ask for email updates, we save your email too, and you can turn that off any time. Only David and our IT director on our team could access it; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
       </details>
 
       <div id="bb-claim" class="bb-ask" hidden>
@@ -63,7 +63,7 @@
 
       <div id="bb-offer" class="bb-ask" hidden>
         <h2 class="bb-ask-head">Want an account?</h2>
-        <p class="bb-hint">It's free. You need a username, password, and checked address. No email needed.</p>
+        <p class="bb-hint">It's free. You need a username, password, and checked address. Email is optional.</p>
         <ul class="bb-ask-list">
           <li>Your info and votes are saved, so they're here next time, on any device.</li>
           <li>You can edit or delete your comments.</li>
@@ -86,6 +86,10 @@
               <label class="bb-label" for="bb-pass">Password</label>
               <input id="bb-pass" type="password" autocomplete="current-password">
             </div>
+          </div>
+          <div id="bb-updates-ask" class="bb-updates" hidden>
+            <label class="bb-check"><input type="checkbox" id="bb-updates"> Email me with updates</label>
+            <input id="bb-email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address">
           </div>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
@@ -115,6 +119,7 @@
         </select></label>
         <label><span class="bb-label">Sort</span><select id="f-sort">
           <option value="number">Bill number</option>
+          <option value="topics">My topics</option>
           <option value="supported">Most supported</option>
           <option value="contested">Most contested</option>
           <option value="high">High profile</option>
@@ -125,6 +130,7 @@
           <option value="recent">Recently updated</option>
         </select></label>
       </div>
+      <p class="bb-fine"><button type="button" class="bb-linkbtn" id="bb-pick-topics">Pick the topics you care about</button></p>
       <p class="bb-fine" id="sort-note" role="status" hidden></p>
       <p id="count" class="bb-count bb-lines"></p>
       <ol id="bill-list" class="bb-list"></ol>
@@ -133,6 +139,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=118"></script>
+  <script src="app.js?v=120"></script>
 </body>
 </html>
