@@ -1,6 +1,6 @@
 // Cloudflare Worker for the bill board: optional accounts, shared yea/nay
-// counts and the AI search box. GitHub Actions deploys test on pushes to test;
-// production deploys are manual from main.
+// counts and the AI search box. GitHub Actions deploys test on pushes to test
+// and production on pushes to main.
 // The data is in Neon Postgres: add the DATABASE_URL secret before deploying.
 {
   "name": "session",
