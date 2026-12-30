@@ -17,13 +17,16 @@
   }
 
   const DATA = (f) => new URL(`data/${f}`, here).href;
+  const apiUrl = location.hostname === "session-test-site.pages.dev"
+    ? "https://session-test.david-chappell-office-it.workers.dev"
+    : "https://session.david-chappell-office-it.workers.dev";
   const cfg = Object.assign(
     {
       boardUrl: new URL("index.html", here).href,
       discussionUrl: new URL("discussion.html", here).href,
       // The Cloudflare Worker in worker/. Empty means accounts, shared vote
       // counts and AI answers are off, and the page still works without them.
-      api: "https://session.david-chappell-office-it.workers.dev",
+      api: apiUrl,
     },
     window.BILL_BOARD || {}
   );

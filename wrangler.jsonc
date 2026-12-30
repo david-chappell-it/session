@@ -29,7 +29,7 @@
       "vars": {
         "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
         "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
-        "ALLOWED_ORIGINS": "http://localhost:8000"
+        "ALLOWED_ORIGINS": "https://session-test-site.pages.dev,http://localhost:8000"
       }
     }
   },
