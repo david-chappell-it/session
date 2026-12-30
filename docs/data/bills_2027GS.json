@@ -1,8 +1,8 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-29T23:35:48+00:00",
- "count": 236,
+ "scraped_at": "2026-12-30T20:16:30+00:00",
+ "count": 241,
  "bills": [
   {
    "id": "HB0011",
@@ -11892,6 +11892,245 @@
    "sponsor_party": "D"
   },
   {
+   "id": "HB0153",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0153.html",
+   "updated": "2026-12-30 11:34:59.157|2026-12-30 11:34:59.153",
+   "label": "H.B. 153",
+   "title": "Limitations on Dangerous Weapon Restrictions",
+   "sponsor": "Rep. Maloy, A. Cory",
+   "sponsor_id": "MALOYC",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill addresses individuals who are restricted persons with regard to dangerous weapons due to possession or use of a controlled substance.",
+   "provisions": [
+    "amends when an individual who is an unlawful user of a controlled substance qualifies as a restricted person by adding a requirement that:",
+    "the individual also be a danger to the individual's self or to another individual based on the individual's use of the controlled substance; or",
+    "the controlled substance always renders a user of the controlled substance dangerous because of the controlled substance's potency or other effects;",
+    "amends when an individual who is in possession of both a firearm and a controlled substance qualifies as a restricted person by adding a requirement that the possession of the controlled substance increases the risk of the individual using the dangerous weapon unlawfully; and",
+    "makes technical and conforming changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Law Enforcement and Criminal Justice"
+   ],
+   "last_action": "",
+   "last_action_date": "",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Bill Numbered but not Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 1,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0153.xml",
+   "fiscal_note_url": "",
+   "words": 941,
+   "sponsor_party": "R",
+   "background": [
+    "Utah law says some people cannot own or use dangerous weapons.",
+    "These people are called 'restricted persons'.",
+    "The state decides who is a restricted person."
+   ],
+   "summary": "If passed, this bill would ban fewer people who use drugs from having guns.",
+   "briefing": [
+    "If passed, this bill would ban fewer people who use drugs from having guns.",
+    "People who use drugs would be banned from guns only if they are a danger to themselves or others.",
+    "People who have guns and certain drugs would be banned from guns only if they are more likely to use the gun illegally.",
+    "This bill would not set aside money or change penalties."
+   ],
+   "briefing_checked": true,
+   "contention": 4,
+   "likely_committees": [
+    "HSTJUD",
+    "HSTHHS"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "c92248f8c07dde23",
+   "summary_text_hash": "d5a03c3b7d70e2a5",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0153.xml",
+   "summary_at": "2026-12-30T20:16:52+00:00"
+  },
+  {
+   "id": "HB0154",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0154.html",
+   "updated": "2026-12-30 12:00:09.4|2026-12-30 12:00:09.397",
+   "label": "H.B. 154",
+   "title": "Transgender Medical Procedures Amendments",
+   "sponsor": "Rep. Peck, Nicholeen P.",
+   "sponsor_id": "PECKNI",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill addresses public funding for certain transgender medical treatments and procedures.",
+   "provisions": [
+    "subject to certain exceptions, prohibits the use of public funds to pay for the performance of certain transgender medical treatments or procedures;",
+    "requires a government entity that, before May 5, 2027, via insurance coverage, paid or reimbursed for a procedure to transition an individual from the individual's biological sex, to offer the same type and amount of insurance coverage for a procedure to restore that individual, to the extent possible, to that individual's biological sex; and",
+    "describes the effect of the provisions of this bill in relation to:",
+    "procedures, treatment, health insurance, or third party administrator services offered, provided, or paid for by the University of Utah; or",
+    "Medicaid funds; and",
+    "makes technical changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Government Operations (State Issues)"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/30/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 1,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0154.xml",
+   "fiscal_note_url": "",
+   "words": 1389,
+   "sponsor_party": "R",
+   "background": [
+    "The University of Utah is a public university in Utah.",
+    "The state of Utah gives money to the University of Utah.",
+    "Medicaid is a health program for people with low income."
+   ],
+   "summary": "If passed, this bill would stop Utah from paying for some transgender medical treatments with public money.",
+   "briefing": [
+    "If passed, this bill would stop Utah from paying for some transgender medical treatments with public money.",
+    "The University of Utah must offer insurance that covers reversing a sex change, if it covered the original change.",
+    "People who were getting hormone treatments on May 4, 2027, can finish their treatment with public money.",
+    "Medicaid could not pay for those treatments, unless federal law says it must."
+   ],
+   "briefing_checked": true,
+   "contention": 5,
+   "likely_committees": [
+    "HSTHHS",
+    "HSTGOC"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "2867c8d4f09b42a3",
+   "summary_text_hash": "551cb5c7a7a62505",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0154.xml",
+   "summary_at": "2026-12-30T20:17:01+00:00"
+  },
+  {
+   "id": "HB0155",
+   "url": "https://le.utah.gov/~2027/bills/static/HB0155.html",
+   "updated": "2026-12-30 12:10:43.737|2026-12-30 12:10:43.733",
+   "label": "H.B. 155",
+   "title": "Cash Payments Amendments",
+   "sponsor": "Rep. Chevrier, Kristen",
+   "sponsor_id": "CHEVRK",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill establishes requirements governing the acceptance of cash payments.",
+   "provisions": [
+    "defines terms;",
+    "prohibits certain suppliers whose revenue from consumer staples exceeds 50% of the supplier's total revenue from goods and services from rejecting cash payments unless the supplier provides a no-cost cash-conversion alternative;",
+    "prohibits government entities that accept card or digital payments in person from refusing to accept cash payments unless the government entity provides a no-cost cash-conversion alternative;",
+    "prohibits a covered supplier or government entity from imposing a surcharge or charging a higher price solely because a consumer pays in cash;",
+    "establishes requirements for prepaid-card cash-conversion options;",
+    "requires a covered supplier or government entity with multiple physical points of sale to maintain at least one compliant physical point of sale at each place of business or government-operated location;",
+    "permits a covered supplier or government entity to require exact change and round change, subject to specified limitations;",
+    "permits a covered supplier or government entity to refuse certain large-denomination, large-value, damaged, or suspected counterfeit cash transactions;",
+    "creates exceptions for automated transaction devices, temporary equipment failures, temporary security situations, certain security-deposit transactions, health care services, and transactions for which payment must be traceable under state or federal law;",
+    "grants enforcement authority to the Division of Consumer Protection, provides administrative fines, civil penalties, and judicial remedies, and provides that the chapter does not create a private right of action; and",
+    "makes technical and conforming changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Labor and Employment"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/30/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "H",
+    "origin": "H",
+    "step": 0,
+    "place": "House Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 1,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0155.xml",
+   "fiscal_note_url": "",
+   "words": 2698,
+   "sponsor_party": "R",
+   "background": [
+    "The Division of Consumer Protection is part of the Department of Commerce.",
+    "The division enforces many consumer protection laws in Utah.",
+    "The division can impose fines and bring legal actions against violators."
+   ],
+   "summary": "If passed, this bill would force most stores and government agencies to accept cash payments.",
+   "briefing": [
+    "If passed, this bill would force most stores and government agencies to accept cash payments.",
+    "The state's Consumer Protection Division would enforce the new rules.",
+    "A store or agency could refuse cash for a single transaction over $500.",
+    "A store or agency could refuse cash in a denomination over $50.",
+    "A store or agency could refuse cash that is damaged or counterfeit.",
+    "A store or agency could refuse cash if it has a temporary equipment failure."
+   ],
+   "briefing_checked": true,
+   "contention": 3,
+   "likely_committees": [
+    "HSTBUS",
+    "HSTGOC"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "c53c02c760361c4c",
+   "summary_text_hash": "c1d3f90f914ad018",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/HB0155.xml",
+   "summary_at": "2026-12-30T20:17:12+00:00"
+  },
+  {
    "id": "HCR0001",
    "summary": "If passed, this bill would let Utah use new sentencing guidelines for adults and juveniles.",
    "briefing": [
@@ -19349,6 +19588,167 @@
    "fiscal_note_url": "",
    "words": 895,
    "sponsor_party": "R"
+  },
+  {
+   "id": "SB0093",
+   "url": "https://le.utah.gov/~2027/bills/static/SB0093.html",
+   "updated": "2026-12-30 11:44:19.513|2026-12-30 11:44:19.51",
+   "label": "S.B. 93",
+   "title": "Lobbyist Amendments",
+   "sponsor": "Sen. Plumb, Jen",
+   "sponsor_id": "PLUMBJ",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill amends provisions relating to lobbying.",
+   "provisions": [
+    "defines terms, including by moving several exceptions from the term \"lobbyist'\" to the term \"lobbying\";",
+    "modifies provisions relating to denying a license application;",
+    "provides a deadline for updating client disclosures and foreign agent disclosures;",
+    "prohibits a lobbyist from failing to disclose the identity of a client;",
+    "modifies the provisions prohibiting:",
+    "contingent compensation; and",
+    "communicating false information;",
+    "prohibits omitting information, or providing false or misleading information, in a required filing;",
+    "prohibits a lobbyist or applicant from engaging in certain unprofessional conduct;",
+    "modifies existing administrative penalties, and imposes new administrative penalties, for violating certain provisions of the Lobbyist Disclosure and Regulation Act;",
+    "modifies the mental state that must be proven for certain violations;",
+    "makes it a class B misdemeanor to lobby without a license;",
+    "removes an exception to the prohibition on former state officials lobbying within one year after leaving office; and",
+    "makes technical and conforming changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Government Operations (State Issues)"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/30/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "S",
+    "origin": "S",
+    "step": 0,
+    "place": "Senate Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 13,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0093.xml",
+   "fiscal_note_url": "",
+   "words": 9490,
+   "sponsor_party": "D",
+   "background": [
+    "Utah has rules for lobbyists. The lieutenant governor is in charge of these rules.",
+    "Lobbyists must get a license from the lieutenant governor. The license costs $60 and lasts until December 31 each year.",
+    "Lobbyists must report how much they spend on public officials. They must file these reports every three months."
+   ],
+   "summary": "If passed, this bill would make it illegal for lobbyists to hide who they work for.",
+   "briefing": [
+    "If passed, this bill would make it illegal for lobbyists to hide who they work for.",
+    "Lobbyists must update who they work for within two business days.",
+    "Lobbyists cannot lie about who they represent or what they do.",
+    "Lobbyists who break the rules face fines up to $5,000 and license suspension.",
+    "Former state officials cannot lobby for a year after leaving office.",
+    "The lieutenant governor decides penalties for breaking lobbyist rules."
+   ],
+   "briefing_checked": true,
+   "contention": 2,
+   "likely_committees": [
+    "SSTGOP"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "d4a8bdcff8b44852",
+   "summary_text_hash": "c051f60c850ca9a8",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0093.xml",
+   "summary_at": "2026-12-30T20:17:28+00:00"
+  },
+  {
+   "id": "SB0094",
+   "url": "https://le.utah.gov/~2027/bills/static/SB0094.html",
+   "updated": "2026-12-30 12:04:33.423|2026-12-30 12:04:34.1",
+   "label": "S.B. 94",
+   "title": "Local Government Procurement Amendments",
+   "sponsor": "Sen. Pitcher, Stephanie",
+   "sponsor_id": "PITCHS",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill amends provisions relating to local government procurement.",
+   "provisions": [
+    "provides that a county, municipality, or the Utah Housing Corporation may adopt procurement rules to consider factors other than cost;",
+    "prohibits a county, municipality, or the Utah Housing Corporation from adopting procurement rules that prohibit considering factors other than cost;",
+    "requires that a county, municipality, or the Utah Housing Corporation post notice of a solicitation only on the state website; and",
+    "makes technical and conforming changes."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Political Subdivisions (Local Issues)"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/30/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "S",
+    "origin": "S",
+    "step": 0,
+    "place": "Senate Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 2,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0094.xml",
+   "fiscal_note_url": "",
+   "words": 556,
+   "sponsor_party": "D",
+   "background": [
+    "Local governments in Utah buy goods and services from companies."
+   ],
+   "summary": "If passed, this bill would let counties, cities, and the Utah Housing Corporation consider factors besides cost when buying things.",
+   "briefing": [
+    "If passed, this bill would let counties, cities, and the Utah Housing Corporation consider factors besides cost when buying things.",
+    "Counties, cities, and the Utah Housing Corporation could not ban considering factors besides cost.",
+    "Counties, cities, and the Utah Housing Corporation must post notices of bids on the state website."
+   ],
+   "briefing_checked": true,
+   "contention": 2,
+   "likely_committees": [
+    "SSTGOP"
+   ],
+   "summary_model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "summary_source_hash": "92827097272b5c94",
+   "summary_text_hash": "4a69bf07b23b8fb8",
+   "summary_doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0094.xml",
+   "summary_at": "2026-12-30T20:16:40+00:00"
   },
   {
    "id": "SCR0001",
