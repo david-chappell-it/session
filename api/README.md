@@ -82,10 +82,10 @@ Sign-in 10, signup 10, address checks 10, AI questions 10, comments 5 (no limit 
 ## Settings
 
 - `DATABASE_URL`: Worker secret holding the Neon connection string. Deploys fail without it.
-- `OPEN_ADDRESSES`: GitHub repo secret, copied to the Worker by the deploy workflow.
+- `OPEN_ADDRESSES`: production GitHub Actions secret, copied to the production Worker by the deploy workflow. Test deploys do not receive it.
 - `DISTRICT_URL`, `SITE_DATA`, `ALLOWED_ORIGINS`: in `wrangler.jsonc`.
 
-Every push to `main` deploys.
+Pushes to the `test` branch deploy the isolated `session-test` Worker. Production deploys are manual from `main`; the production Worker remains `session`.
 
 ## Not built
 

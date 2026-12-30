@@ -1,5 +1,6 @@
 // Cloudflare Worker for the bill board: optional accounts, shared yea/nay
-// counts and the AI search box. Workers Builds deploys it on every push to main.
+// counts and the AI search box. GitHub Actions deploys test on pushes to test;
+// production deploys are manual from main.
 // The data is in Neon Postgres: add the DATABASE_URL secret before deploying.
 {
   "name": "session",
@@ -15,6 +16,22 @@
     "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
     "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
     "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+  },
+  "env": {
+    "test": {
+      "ai": { "binding": "AI" },
+      "d1_databases": [{
+        "binding": "NOTES",
+        "database_name": "session-private-test",
+        "database_id": "47d99f83-f0cd-4308-a72a-c79e0078c75b"
+      }],
+      "secrets": { "required": ["DATABASE_URL"] },
+      "vars": {
+        "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
+        "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
+        "ALLOWED_ORIGINS": "http://localhost:8000"
+      }
+    }
   },
   "previews": {
     "vars": {
