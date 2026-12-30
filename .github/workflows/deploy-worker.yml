@@ -3,7 +3,7 @@ name: Deploy worker
 on:
   push:
     branches: [test]
-    paths: [worker/**, wrangler.jsonc, package.json, .github/workflows/deploy-worker.yml]
+    paths: [worker/**, docs/**, wrangler.jsonc, wrangler.test-site.jsonc, package.json, .github/workflows/deploy-worker.yml]
   workflow_dispatch:
 
 jobs:
@@ -35,6 +35,12 @@ jobs:
           else
             npx wrangler deploy "${deploy_args[@]}"
           fi
+      - name: Deploy test website
+        if: github.event_name == 'push'
+        run: npx wrangler deploy --config wrangler.test-site.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       - name: Deploy private notes
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         run: npx wrangler deploy -c private/wrangler.jsonc

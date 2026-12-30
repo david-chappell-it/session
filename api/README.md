@@ -85,7 +85,7 @@ Sign-in 10, signup 10, address checks 10, AI questions 10, comments 5 (no limit 
 - `OPEN_ADDRESSES`: production GitHub Actions secret, copied to the production Worker by the deploy workflow. Test deploys do not receive it.
 - `DISTRICT_URL`, `SITE_DATA`, `ALLOWED_ORIGINS`: in `wrangler.jsonc`.
 
-Pushes to the `test` branch deploy the isolated `session-test` Worker and should publish `docs/` to the separate Cloudflare Pages project `session-test-site` (`session-test-site.pages.dev`). The test site calls the test Worker. Production deploys are manual from `main`; the production Worker remains `session`. The existing GitHub Pages site remains production.
+Pushes to the `test` branch deploy the isolated `session-test` API Worker and the static-assets Worker serving `docs/` at `https://session-test-site.david-chappell-office-it.workers.dev`. The test site calls the test API. Production API deploys are manual from `main`; the production Worker remains `session`. The existing GitHub Pages site remains production.
 
 ## Not built
 

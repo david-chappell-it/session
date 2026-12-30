@@ -17,7 +17,7 @@
   }
 
   const DATA = (f) => new URL(`data/${f}`, here).href;
-  const apiUrl = location.hostname === "session-test-site.pages.dev"
+  const apiUrl = location.hostname === "session-test-site.david-chappell-office-it.workers.dev"
     ? "https://session-test.david-chappell-office-it.workers.dev"
     : "https://session.david-chappell-office-it.workers.dev";
   const cfg = Object.assign(
