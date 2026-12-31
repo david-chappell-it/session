@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=120">
+  <link rel="stylesheet" href="styles.css?v=121">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -48,7 +49,7 @@
 
       <details class="bb-privacy">
         <summary>Address privacy</summary>
-        <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. If you ask for email updates, we save your email too, and you can turn that off any time. Only David and our IT director on our team could access it; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
+        <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. Email is optional; if provided, we store a hash for account recovery. If you subscribe to updates, we also store your email in plain text for that purpose, and you can turn that off any time. Only David and our IT director on our team could access your saved information; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
       </details>
 
       <div id="bb-claim" class="bb-ask" hidden>
@@ -87,9 +88,11 @@
               <input id="bb-pass" type="password" autocomplete="current-password">
             </div>
           </div>
-          <div id="bb-updates-ask" class="bb-updates" hidden>
-            <label class="bb-check"><input type="checkbox" id="bb-updates"> Email me with updates</label>
-            <input id="bb-email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+          <div id="bb-updates-ask" hidden>
+            <label class="bb-label" for="bb-email">Recovery email <i>(optional, recommended)</i></label>
+            <input id="bb-email" type="email" autocomplete="email" placeholder="you@example.com">
+            <label class="bb-check"><input type="checkbox" id="bb-updates"> Also subscribe me to email updates</label>
+            <p class="bb-hint">For recovery, your email is stored as a hash. If you subscribe, it is also stored in plain text to send updates.</p>
           </div>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
@@ -97,6 +100,31 @@
           </div>
           <p id="bb-acct-msg" class="bb-hint" role="status"></p>
         </form>
+        <p id="bb-recovery-open-row" class="bb-fine" hidden>
+          <button type="button" id="bb-recovery-open" class="bb-linkbtn">Forgot your username or password?</button>
+        </p>
+        <div id="bb-recovery-tools" hidden>
+          <h3 class="bb-step">Recover your account</h3>
+          <p class="bb-hint">Choose an option you set up. An email address is optional; a trail pass or ranger badge can also restore access.</p>
+          <form id="bb-recovery-email-form">
+            <label class="bb-label" for="bb-recovery-email">Email recovery</label>
+            <input id="bb-recovery-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button type="submit" class="bb-btn">Email me a sign-in link</button>
+          </form>
+          <form id="bb-recovery-trail-form">
+            <label class="bb-label" for="bb-trail-pass">Trail pass</label>
+            <input id="bb-trail-pass" type="text" autocomplete="off" placeholder="juniper-canyon-lantern-otter" required>
+            <button type="submit" class="bb-btn">Use trail pass</button>
+          </form>
+          <form id="bb-recovery-badge-form">
+            <label class="bb-label" for="bb-badge-code">Ranger badge code</label>
+            <input id="bb-badge-code" type="text" autocomplete="off" placeholder="Enter the code from your badge">
+            <button type="submit" class="bb-btn">Use badge code</button>
+          </form>
+          <p id="bb-recovery-msg" class="bb-hint" role="status"></p>
+          <button type="button" id="bb-recovery-back" class="bb-linkbtn">Back to sign in</button>
+        </div>
+        <div id="bb-recovery-delivery" hidden></div>
       </div>
     </dialog>
 
@@ -139,6 +167,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=120"></script>
+  <script src="app.js?v=121"></script>
 </body>
 </html>

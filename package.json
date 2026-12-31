@@ -11,6 +11,8 @@
     "wrangler": "^4.176.0"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2"
+    "@neondatabase/serverless": "^1.2.2",
+    "@scure/bip39": "^2.5.0",
+    "qrcode-generator": "^2.0.4"
   }
 }
