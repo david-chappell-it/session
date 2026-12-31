@@ -202,6 +202,22 @@
 .board .bb-you .bb-hint[role=status]:not(:empty) { margin-top: 8px !important; }
 .board .bb-acct { margin-top: 1rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
 .board .bb-acct form { margin-top: .6rem !important; }
+.board #bb-you #bb-acct input[type=email] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 4px 0 8px !important;
+  padding: 9px 14px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 5px !important;
+  background: var(--light) !important;
+  font: inherit !important;
+  font-size: 15px !important;
+}
+.board #bb-recovery-tools form { margin: 10px 0 !important; }
+.board #bb-recovery-delivery { margin-top: 12px !important; padding-top: 12px !important; border-top: 1px solid var(--border) !important; }
+.board #bb-recovery-delivery[hidden], .board #bb-recovery-tools[hidden],
+.board #bb-recovery-open-row[hidden], .board #bb-updates-ask[hidden] { display: none !important; }
+.board .bb-recovery-secret { font: 700 17px ui-monospace, Consolas, monospace !important; overflow-wrap: anywhere !important; }
 .board .bb-join { text-align: center !important; }
 .board .bb-join strong { display: block !important; font-size: 17px !important; line-height: 1.4 !important; }
 .board .bb-join .bb-hint { display: block !important; margin-top: 2px !important; }

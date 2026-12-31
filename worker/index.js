@@ -1,11 +1,11 @@
-// Bill board API. Small on purpose: accounts are a username and password,
-// no email, no 2FA. Accounts store a checked address; up to 8 voters (accounts
-// or browsers) per address can vote on every bill. Nothing proves a voter lives
-// there, so this is not a verified count of real voters.
+// Bill board API. Accounts use a username and password, with optional recovery
+// by email, trail pass, or ranger badge. Accounts store a checked address; up
+// to 8 voters (accounts or browsers) per address can vote on every bill.
 
 // The data is in Postgres on Neon. DATABASE_URL is a Worker secret holding the
 // connection string; it is never written in this public repo.
 import { neon } from "@neondatabase/serverless";
+import { wordlist as TRAIL_WORDS } from "@scure/bip39/wordlists/english.js";
 import { readBill, writeBill } from "./private.js";
 
 // Times are kept as UTC text, "2027-01-19 17:05:00"
@@ -87,7 +87,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sessions (
      token_hash TEXT PRIMARY KEY,
      user_id INTEGER NOT NULL,
+     recovery BOOLEAN NOT NULL DEFAULT FALSE,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
+  `ALTER TABLE sessions ADD COLUMN IF NOT EXISTS recovery BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE TABLE IF NOT EXISTS votes (
      bill TEXT NOT NULL,
      voter TEXT NOT NULL,
@@ -136,6 +138,17 @@ const SCHEMA = [
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS topics TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS wants_email BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_email_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS trail_pass_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS badge_hash TEXT`,
+  `CREATE INDEX IF NOT EXISTS users_recovery_email_hash ON users (recovery_email_hash) WHERE recovery_email_hash IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_trail_pass_hash ON users (trail_pass_hash) WHERE trail_pass_hash IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_badge_hash ON users (badge_hash) WHERE badge_hash IS NOT NULL`,
+  `CREATE TABLE IF NOT EXISTS account_recovery_tokens (
+     token_hash TEXT PRIMARY KEY,
+     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     expires_at TEXT NOT NULL,
+     used_at TEXT)`,
   // a row here keeps this voter's yes or no off their comments on that bill
   `CREATE TABLE IF NOT EXISTS hidden_votes (bill TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (bill, voter))`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
@@ -158,6 +171,7 @@ let ready = null;
 function setup(env) {
   if (!ready) {
     ready = together(env, [lock("schema"), ...SCHEMA.map((s) => [s])])
+      .then(() => migrateRecoveryEmails(env))
       .catch((e) => { ready = null; throw e; });
   }
   return ready;
@@ -228,7 +242,9 @@ export function addressMatchesPass(profile, home) {
 async function userFrom(req, env) {
   const m = /^Bearer\s+([a-f0-9]{64})$/.exec(req.headers.get("Authorization") || "");
   if (!m) return null;
-  return first(env, "SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1",
+  return first(env, `SELECT u.id, u.username, s.recovery AS recovery_session,
+      (s.recovery AND s.created_at > to_char(now() AT TIME ZONE 'utc' - interval '30 minutes', 'YYYY-MM-DD HH24:MI:SS')) AS recovery
+    FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1`,
     [await sha256(m[1])]);
 }
 
@@ -265,9 +281,10 @@ async function commentAccess(env, user) {
   return permissionState(await permissionsFor(env, user));
 }
 
-async function newSession(env, userId) {
+async function newSession(env, userId, recovery) {
   const token = randomHex(32);
-  await all(env, "INSERT INTO sessions (token_hash, user_id) VALUES ($1, $2)", [await sha256(token), userId]);
+  await all(env, "INSERT INTO sessions (token_hash, user_id, recovery) VALUES ($1, $2, $3)",
+    [await sha256(token), userId, !!recovery]);
   return token;
 }
 
@@ -280,9 +297,32 @@ export function cleanEmail(value) {
   return /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? email : "";
 }
 
+export function cleanRecoveryEmail(value) {
+  const email = cleanEmail(value);
+  return email ? email.toLowerCase() : "";
+}
+
+export function generateTrailPass() {
+  const indexes = crypto.getRandomValues(new Uint16Array(4));
+  return [...indexes].map((index) => TRAIL_WORDS[index % TRAIL_WORDS.length]).join("-");
+}
+
+async function migrateRecoveryEmails(env) {
+  const rows = await all(env, `SELECT id, email FROM users
+    WHERE email <> '' AND recovery_email_hash IS NULL`);
+  for (const row of rows) {
+    const email = cleanRecoveryEmail(row.email);
+    if (email) {
+      await all(env, "UPDATE users SET recovery_email_hash = $1 WHERE id = $2 AND recovery_email_hash IS NULL",
+        [await sha256(email), row.id]);
+    }
+  }
+}
+
 async function prefsFor(env, userId) {
-  const row = await first(env, "SELECT topics, email, wants_email FROM users WHERE id = $1", [userId]);
-  return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email };
+  const row = await first(env, "SELECT topics, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
+  return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email,
+    recoveryEmailSet: !!row.recovery_email_hash };
 }
 
 // Saves whichever of the two was sent
@@ -294,10 +334,14 @@ async function prefs(req, env) {
     await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
   }
   if (typeof body.updates === "boolean") {
-    const email = body.updates ? cleanEmail(body.email) : "";
+    const rawEmail = String(body.email == null ? "" : body.email).trim();
+    const email = cleanEmail(rawEmail);
     if (body.updates && !email) return json({ error: "Check your email address." }, 400);
-    // turning updates off also forgets the address
-    await all(env, "UPDATE users SET email = $1, wants_email = $2 WHERE id = $3", [email, body.updates, u.id]);
+    if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
+    const hash = email ? await sha256(email.toLowerCase()) : null;
+    await all(env, `UPDATE users SET email = $1, wants_email = $2,
+      recovery_email_hash = CASE WHEN $3 THEN NULL ELSE COALESCE($4, recovery_email_hash) END WHERE id = $5`,
+    [body.updates ? email : "", body.updates, body.clearRecoveryEmail === true, hash, u.id]);
   }
   return json(await prefsFor(env, u.id));
 }
@@ -316,8 +360,15 @@ async function signup(req, env) {
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
-  const email = body.updates === true ? cleanEmail(body.email) : "";
+  const rawEmail = String(body.email == null ? "" : body.email).trim();
+  const email = cleanEmail(rawEmail);
+  if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
   if (body.updates === true && !email) return json({ error: "Check your email address, or uncheck email updates." }, 400);
+  const trailPass = generateTrailPass();
+  const badgeCode = randomHex(32);
+  const trailHash = await sha256(trailPass);
+  const badgeHash = await sha256(badgeCode);
+  const recoveryEmailHash = email ? await sha256(email.toLowerCase()) : null;
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   const home = await readPass(env, body.pass);
@@ -327,11 +378,11 @@ async function signup(req, env) {
   }
   try {
     const r = await first(env, `WITH new_user AS (
-      INSERT INTO users (username, pass_hash, salt, name, house, senate)
-      VALUES ($1, $2, $3, $4, $5, $6) RETURNING id
+      INSERT INTO users (username, pass_hash, salt, name, house, senate, recovery_email_hash, trail_pass_hash, badge_hash)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id
     ), new_address AS (
       INSERT INTO addresses (user_id, street, city, zip, unit)
-      SELECT id, $7, $8, $9, $10 FROM new_user RETURNING user_id
+      SELECT id, $10, $11, $12, $13 FROM new_user RETURNING user_id
     ), default_grants AS (
       INSERT INTO user_permissions (user_id, permission_key)
       SELECT new_user.id, p.permission_key
@@ -343,10 +394,11 @@ async function signup(req, env) {
     JOIN new_address ON new_address.user_id = new_user.id
     JOIN default_grants ON default_grants.user_id = new_user.id
     LIMIT 1`, [username, await hashPassword(password, salt), salt, profile.name, home.house, home.senate,
+      recoveryEmailHash, trailHash, badgeHash,
       profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
-    if (email) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
-    return json({ token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
+    if (body.updates === true) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+    return json({ token: await newSession(env, r.id), username, profile, trailPass, badgeCode, ...await commentAccess(env, user),
       prefs: await prefsFor(env, r.id) });
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
@@ -372,6 +424,113 @@ async function login(req, env) {
     return json({ error: "Wrong username or password." }, 401);
   }
   return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u), prefs: await prefsFor(env, u.id) });
+}
+
+async function recoverySession(env, userId) {
+  const row = await first(env, `SELECT u.id, u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [userId]);
+  const user = { id: row.id, username: row.username };
+  return { token: await newSession(env, userId, true), username: row.username, profile: profileFrom(row), recovery: true,
+    ...await commentAccess(env, user), prefs: await prefsFor(env, userId) };
+}
+
+function recoveryBaseUrl(value, env) {
+  try {
+    const url = new URL(String(value || ""));
+    const allowed = env.ALLOWED_ORIGINS.split(",").map((origin) => origin.trim());
+    if (!allowed.includes(url.origin)) return null;
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function sendRecoveryEmail(env, email, user, baseUrl) {
+  await all(env, `DELETE FROM account_recovery_tokens WHERE expires_at <= ${NOW} OR used_at IS NOT NULL`);
+  const token = randomHex(32);
+  const tokenHash = await sha256(token);
+  await all(env, `INSERT INTO account_recovery_tokens (token_hash, user_id, expires_at)
+    VALUES ($1, $2, to_char(now() AT TIME ZONE 'utc' + interval '30 minutes', 'YYYY-MM-DD HH24:MI:SS'))`,
+  [tokenHash, user.id]);
+  const link = new URL(baseUrl);
+  link.searchParams.set("recovery", token);
+  let response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.RECOVERY_FROM,
+        to: [email],
+        subject: "Your account recovery link",
+        text: `We received a request to recover the Bill Board account ${user.username}.\n\nOpen this one-time sign-in link within 30 minutes:\n${link}\n\nIf you didn't request this, you can ignore this email.`,
+        html: `<p>We received a request to recover the Bill Board account <strong>${user.username}</strong>.</p><p><a href="${link}">Sign in to your account</a>. This one-time link expires in 30 minutes.</p><p>If you didn't request this, you can ignore this email.</p>`,
+      }),
+    });
+  } catch (error) {
+    await all(env, "DELETE FROM account_recovery_tokens WHERE token_hash = $1", [tokenHash]);
+    console.error("Recovery email provider request failed", error);
+    return false;
+  }
+  if (!response.ok) {
+    await all(env, "DELETE FROM account_recovery_tokens WHERE token_hash = $1", [tokenHash]);
+    console.error("Recovery email provider returned", response.status);
+    return false;
+  }
+  return true;
+}
+
+async function requestEmailRecovery(req, env) {
+  if (await tooMany(env, req, "recovery-email", 5)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  if (!env.RESEND_API_KEY || !env.RECOVERY_FROM) {
+    return json({ error: "Email recovery isn't configured yet. Please use your trail pass or ranger badge." }, 503);
+  }
+  const body = await req.json().catch(() => ({}));
+  const email = cleanRecoveryEmail(body.email);
+  if (!email) return json({ error: "Enter a valid email address." }, 400);
+  const baseUrl = recoveryBaseUrl(body.returnUrl, env);
+  if (!baseUrl) return json({ error: "Recovery links aren't available from this page." }, 400);
+  const hash = await sha256(email);
+  const targetLimit = await first(env, COUNT_ASK, [`recovery-to:${hash}`, new Date().toISOString().slice(0, 16)]);
+  if (targetLimit.n > 3) return json({ error: "Too many requests for that email. Wait a minute." }, 429);
+  const users = await all(env, "SELECT id, username FROM users WHERE recovery_email_hash = $1", [hash]);
+  let failed = false;
+  for (const user of users) {
+    if (!(await sendRecoveryEmail(env, email, user, baseUrl))) failed = true;
+  }
+  if (failed) return json({ error: "We couldn't send the recovery email. Please try again later." }, 502);
+  return json({ ok: true });
+}
+
+async function completeEmailRecovery(req, env) {
+  if (await tooMany(env, req, "recovery-link", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const body = await req.json().catch(() => ({}));
+  const token = String(body.token || "");
+  if (!/^[a-f0-9]{64}$/.test(token)) return json({ error: "This recovery link is invalid or expired." }, 400);
+  const row = await first(env, `UPDATE account_recovery_tokens SET used_at = ${NOW}
+    WHERE token_hash = $1 AND used_at IS NULL AND expires_at > ${NOW} RETURNING user_id`, [await sha256(token)]);
+  if (!row) return json({ error: "This recovery link is invalid or expired." }, 400);
+  return json(await recoverySession(env, row.user_id));
+}
+
+async function recoverWithSecret(req, env, column, value, validate) {
+  if (await tooMany(env, req, "recovery-code", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const body = await req.json().catch(() => ({}));
+  const secret = String(body[value] || "").trim().toLowerCase();
+  if (!validate.test(secret)) return json({ error: "That recovery code didn't match." }, 401);
+  const user = await first(env, `SELECT id FROM users WHERE ${column} = $1`, [await sha256(secret)]);
+  if (!user) return json({ error: "That recovery code didn't match." }, 401);
+  return json(await recoverySession(env, user.id));
+}
+
+async function rotateBadge(req, env) {
+  const user = await userFrom(req, env);
+  if (!user) return json({ error: "Not signed in." }, 401);
+  const badgeCode = randomHex(32);
+  await all(env, "UPDATE users SET badge_hash = $1 WHERE id = $2", [await sha256(badgeCode), user.id]);
+  return json({ username: user.username, badgeCode });
 }
 
 async function me(req, env) {
@@ -408,7 +567,7 @@ async function me(req, env) {
   }
   const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
-  return json({ username: row.username, profile: profileFrom(row), prefs: await prefsFor(env, u.id) });
+  return json({ username: row.username, profile: profileFrom(row), recovery: !!u.recovery, prefs: await prefsFor(env, u.id) });
 }
 
 async function logout(req, env) {
@@ -427,7 +586,12 @@ async function password(req, env) {
   if (next.length < least) return json({ error: `Use at least ${least} characters for your password.` }, 400);
   if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
-  if ((await hashPassword(String(body.current || ""), salt)) !== pass_hash) return json({ error: "Wrong current password." }, 403);
+  if (u.recovery_session && !u.recovery) {
+    return json({ error: "Your recovery sign-in expired. Recover the account again before setting a new password." }, 403);
+  }
+  if (!u.recovery && (await hashPassword(String(body.current || ""), salt)) !== pass_hash) {
+    return json({ error: "Wrong current password." }, 403);
+  }
   const fresh = randomHex(16);
   await together(env, [
     ["UPDATE users SET pass_hash = $1, salt = $2 WHERE id = $3", [await hashPassword(next, fresh), fresh, u.id]],
@@ -974,6 +1138,13 @@ export default {
       await setup(env);
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
+      else if (pathname === "/api/recovery/email" && req.method === "POST") res = await requestEmailRecovery(req, env);
+      else if (pathname === "/api/recovery/link" && req.method === "POST") res = await completeEmailRecovery(req, env);
+      else if (pathname === "/api/recovery/trail" && req.method === "POST") res = await recoverWithSecret(req, env,
+        "trail_pass_hash", "trailPass", /^[a-z]+(?:-[a-z]+){3}$/);
+      else if (pathname === "/api/recovery/badge" && req.method === "POST") res = await recoverWithSecret(req, env,
+        "badge_hash", "badgeCode", /^[a-f0-9]{64}$/);
+      else if (pathname === "/api/recovery/badge/rotate" && req.method === "POST") res = await rotateBadge(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);

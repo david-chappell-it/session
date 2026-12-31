@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "120";
+  const VERSION = "121";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -30,6 +30,14 @@
     },
     window.BILL_BOARD || {}
   );
+  const entryUrl = new URL(location.href);
+  const recoveryTokenFromUrl = entryUrl.searchParams.get("recovery");
+  const badgeCodeFromUrl = entryUrl.searchParams.get("badge");
+  if (recoveryTokenFromUrl || badgeCodeFromUrl) {
+    entryUrl.searchParams.delete("recovery");
+    entryUrl.searchParams.delete("badge");
+    history.replaceState(null, "", entryUrl);
+  }
   // Same Apps Script the Get Help form uses. action "districts" geocodes with UGRC
   // and returns House and Senate district numbers. It saves nothing.
   const DISTRICT_URL = "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec";
@@ -59,7 +67,7 @@
     deviceStore.set(device);
   }
   const myTopics = store("bill-board-topics"); // topic keys picked for sorting
-  let myPrefs = { email: "", updates: false };
+  let myPrefs = { email: "", updates: false, recoveryEmailSet: false };
   let viewAs = ""; // "", "volunteer", "account" or "everyone": the rep and volunteers previewing
   const SUBSTACK = "https://davidforutah.substack.com/subscribe";
   const hasMyAddress = () => {
@@ -121,6 +129,21 @@
     const out = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(out.error || res.status), { status: res.status });
     return out;
+  }
+
+  let qrCodeLoader;
+  function loadQrCode() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrCodeLoader) {
+      qrCodeLoader = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("vendor/qrcode.js", here).href;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("The ranger badge QR generator couldn't load."));
+        document.head.appendChild(script);
+      });
+    }
+    return qrCodeLoader;
   }
 
   const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
@@ -2095,6 +2118,7 @@
 
     /* account: optional, only when the API is set up */
     let mode = "signin";
+    let recoveryNotice = "";
     function profilePayload(m) {
       const address = splitAddress(m.address || lastAddress);
       address.city = address.city || m.city || "";
@@ -2114,7 +2138,7 @@
     }
     function usePrefs(p) {
       if (!p) return;
-      myPrefs = { email: p.email || "", updates: !!p.updates };
+      myPrefs = { email: p.email || "", updates: !!p.updates, recoveryEmailSet: !!p.recoveryEmailSet };
       if (p.topics && p.topics.length) myTopics.set(p.topics);
     }
     // Turn email updates on or off from the signed-in view
@@ -2124,19 +2148,32 @@
       tick.type = "checkbox";
       tick.checked = myPrefs.updates;
       const label = make("label", "bb-check");
-      label.append(tick, " Email me updates");
+      label.append(tick, " Also subscribe me to email updates");
       const email = make("input");
-      Object.assign(email, { type: "email", autocomplete: "email", placeholder: "you@example.com", value: myPrefs.email, hidden: !myPrefs.updates });
+      Object.assign(email, { type: "email", autocomplete: "email", placeholder: "you@example.com", value: myPrefs.email });
       email.setAttribute("aria-label", "Email address");
+      const hint = make("p", "bb-hint", myPrefs.recoveryEmailSet
+        ? "A recovery email is set. Enter another to change it, or remove it below. Subscribing stores the address in plain text for updates."
+        : "Email is optional and recommended for recovery. We store a hash for recovery; subscribing also stores the address in plain text for updates.");
+      const clearRecovery = make("input");
+      clearRecovery.type = "checkbox";
+      const clearLabel = make("label", "bb-check");
+      clearLabel.append(clearRecovery, " Remove my recovery email");
       const save = make("button", "bb-linkbtn", "Save");
       const note = make("span", "bb-hint");
       note.setAttribute("role", "status");
-      tick.addEventListener("change", () => { email.hidden = !tick.checked; });
-      form.append(label, email, save, note);
+      form.append(hint, label, email);
+      if (myPrefs.recoveryEmailSet) form.append(clearLabel);
+      form.append(save, note);
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         try {
-          usePrefs(await api("/api/prefs", { method: "POST", body: { updates: tick.checked, email: email.value } }));
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: tick.checked, email: email.value, clearRecoveryEmail: clearRecovery.checked,
+          } }));
+          hint.textContent = myPrefs.recoveryEmailSet
+            ? "A recovery email is set. Enter another to change it, or remove it below. Subscribing stores the address in plain text for updates."
+            : "No recovery email is set. Email is optional; subscribing stores the address in plain text for updates.";
           note.textContent = "Saved";
         } catch (err) { note.textContent = err.message; }
       });
@@ -2167,23 +2204,24 @@
           i.setAttribute("aria-label", label);
           return i;
         };
-        const now = field("Current password", "current-password");
+        const recovering = !!auth.get({}).recovery;
+        const now = recovering ? null : field("Current password", "current-password");
         const next = field("New password", "new-password");
-        const save = make("button", "bb-btn", "Save new password");
+        const save = make("button", "bb-btn", recovering ? "Set new password" : "Save new password");
         save.type = "submit";
         const note = make("span", "bb-hint");
         note.setAttribute("role", "status");
-        form.append(now, next, save, note);
+        form.append(...[now, next, save, note].filter(Boolean));
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           try {
-            await api("/api/password", { method: "POST", body: { current: now.value, password: next.value } });
+            await api("/api/password", { method: "POST", body: { current: now ? now.value : "", password: next.value } });
             auth.set({});
             location.reload();
           } catch (err) { note.textContent = err.message; }
         });
         open.replaceWith(form);
-        now.focus();
+        (now || next).focus();
       });
       return open;
     }
@@ -2195,6 +2233,7 @@
       const a = auth.get({});
       line.replaceChildren();
       line.className = a.token ? "bb-hint" : "bb-join";
+      $("bb-recovery-open-row").hidden = !!a.token || mode === "signup";
       if (a.token) {
         const out = make("button", "bb-linkbtn", "Sign out");
         out.type = "button";
@@ -2205,7 +2244,24 @@
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm());
+        const badge = make("button", "bb-linkbtn", "Replace ranger badge");
+        badge.type = "button";
+        badge.addEventListener("click", async () => {
+          let replacement = null;
+          try {
+            await loadQrCode();
+            replacement = await api("/api/recovery/badge/rotate", { method: "POST", body: {} });
+            await downloadBadge(replacement.username, replacement.badgeCode);
+            recoveryNotice = "Your old ranger badge no longer works. Keep the new downloaded card somewhere safe.";
+          } catch (err) {
+            recoveryNotice = replacement
+              ? `Badge replaced, but the card couldn't download. Your new recovery code is ${replacement.badgeCode}.`
+              : err.message;
+          }
+          show();
+        });
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm(), badge);
+        if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
         return;
       }
       const signIn = make("button", "bb-btn is-quiet", "Sign in");
@@ -2216,9 +2272,12 @@
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
       line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "Email is optional."), buttons);
+      if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
     }
     function openForm(m) {
       mode = m;
+      $("bb-recovery-tools").hidden = true;
+      $("bb-recovery-open-row").hidden = m !== "signin";
       if (m === "signup" && !me.get({}).pass) {
         signupAfterAddress = true;
         $("bb-acct-form").hidden = true;
@@ -2239,6 +2298,121 @@
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
       $("bb-user").focus();
     }
+    $("bb-recovery-open").addEventListener("click", () => {
+      $("bb-acct-form").hidden = true;
+      $("bb-recovery-open-row").hidden = true;
+      $("bb-recovery-tools").hidden = false;
+      $("bb-recovery-email").focus();
+    });
+    $("bb-recovery-back").addEventListener("click", () => openForm("signin"));
+    $("bb-recovery-email-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const note = $("bb-recovery-msg");
+      note.textContent = "";
+      try {
+        await api("/api/recovery/email", { method: "POST", body: {
+          email: $("bb-recovery-email").value.trim(), returnUrl: new URL(cfg.boardUrl, location.href).href,
+        } });
+        note.textContent = "If that email is on an account, a one-time sign-in link is on its way. Check your inbox and spam folder.";
+      } catch (err) { note.textContent = err.message; }
+    });
+    async function useRecoveryCode(path, body) {
+      const note = $("bb-recovery-msg");
+      note.textContent = "";
+      try {
+        const out = await api(path, { method: "POST", body });
+        recoveryNotice = `Account recovered: ${out.username}. Set a new password in account settings within 30 minutes.`;
+        auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
+        takeAccess(out);
+        usePrefs(out.prefs);
+        useProfile(out.profile);
+        $("bb-acct-form").hidden = true;
+        $("bb-recovery-tools").hidden = true;
+        $("bb-recovery-open-row").hidden = true;
+        const cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete("recovery");
+        cleanUrl.searchParams.delete("badge");
+        history.replaceState(null, "", cleanUrl);
+        show();
+        if (!pop.open) pop.showModal();
+        onChange();
+        api("/api/comments").then((r) => { takeComments(r); onChange(); })
+          .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
+        return true;
+      } catch (err) {
+        note.textContent = err.message;
+        return false;
+      }
+    }
+    $("bb-recovery-trail-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      useRecoveryCode("/api/recovery/trail", { trailPass: $("bb-trail-pass").value });
+    });
+    $("bb-recovery-badge-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      useRecoveryCode("/api/recovery/badge", { badgeCode: $("bb-badge-code").value });
+    });
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[ch]);
+    }
+    async function downloadBadge(username, badgeCode) {
+      await loadQrCode();
+      const target = new URL(cfg.boardUrl, location.href);
+      target.searchParams.set("badge", badgeCode);
+      const qr = window.qrcode(0, "M");
+      qr.addData(target.href);
+      qr.make();
+      const svg = qr.createSvgTag(5, 8);
+      const card = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ranger badge</title><style>body{font:16px Arial,sans-serif;color:#302316;margin:0;padding:24px}.card{box-sizing:border-box;border:3px solid #59841b;border-radius:14px;padding:22px;max-width:520px;text-align:center}h1{margin:0 0 8px;color:#426314}p{line-height:1.45}.warning{font-weight:bold;color:#8b2d18}.qr svg{width:220px;height:220px}small{display:block;color:#555;margin-top:8px}code{overflow-wrap:anywhere}@media print{body{padding:0}.card{max-width:none;width:100%}}</style><main class="card"><h1>Bill Board Ranger Badge</h1><p>Username: <strong>${escapeHtml(username)}</strong></p><div class="qr">${svg}</div><p class="warning">Anyone holding this card can access your account. Keep it private and secure.</p><small>Scan the QR code to sign in and recover your account.</small><small>Manual recovery code: <code>${escapeHtml(badgeCode)}</code></small></main></html>`;
+      const blob = new Blob([card], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const link = make("a");
+      link.href = url;
+      link.download = `ranger-badge-${username}.html`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function showRecoveryDelivery(out) {
+      const box = $("bb-recovery-delivery");
+      box.replaceChildren();
+      box.hidden = false;
+      box.append(make("h3", "bb-step", "Save your account recovery options"));
+      box.append(make("p", "bb-hint", "Your trail pass is shown only now. Save it somewhere private."));
+      box.append(make("p", "bb-recovery-secret", out.trailPass));
+      box.append(make("p", "bb-hint", "The ranger badge is also a login credential. Anyone holding the card can access your account."));
+      const save = make("button", "bb-btn", "Download ranger badge");
+      save.type = "button";
+      save.addEventListener("click", async () => {
+        try { await downloadBadge(out.username, out.badgeCode); }
+        catch (err) { recoveryNotice = err.message; show(); }
+      });
+      box.append(save);
+      const next = make("button", "bb-linkbtn", "I've saved my recovery info — continue");
+      next.type = "button";
+      next.addEventListener("click", async () => {
+        box.hidden = true;
+        await dismiss();
+        openTopics((saved) => onChange(saved), true);
+      });
+      box.append(" ", next);
+    }
+    async function recoverFromUrl() {
+      const token = recoveryTokenFromUrl;
+      const badgeCode = badgeCodeFromUrl;
+      if (!token && !badgeCode) return;
+      const recovered = await useRecoveryCode(token ? "/api/recovery/link" : "/api/recovery/badge",
+        token ? { token } : { badgeCode });
+      if (!recovered) {
+        recoveryNotice = $("bb-recovery-msg").textContent;
+        show();
+        if (!pop.open) pop.showModal();
+        openForm("signin");
+      }
+    }
     $("bb-acct-cancel").addEventListener("click", () => { $("bb-acct-form").hidden = true; });
     $("bb-acct-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2251,7 +2425,7 @@
           : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
             updates: $("bb-updates").checked, email: $("bb-email").value.trim() } });
-        auth.set({ token: out.token, username: out.username });
+        auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);
         usePrefs(out.prefs);
         const joined = mode === "signup";
@@ -2259,12 +2433,12 @@
         $("bb-acct-form").hidden = true;
         useProfile(out.profile);
         show();
+        if (joined) showRecoveryDelivery(out);
         onChange();
         api("/api/comments").then((r) => { takeComments(r); onChange(); })
           .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
         const now = me.get({});
-        if (now.house || now.senate) await dismiss();
-        if (joined) openTopics((saved) => onChange(saved), true);
+        if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
         $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
       }
@@ -2272,7 +2446,10 @@
 
     // Signed in on this browser already: pull the saved info.
     if (cfg.api && auth.get({}).token) {
-      api("/api/me").then((out) => { usePrefs(out.prefs); useProfile(out.profile); show(); onChange(); }).catch((err) => {
+      api("/api/me").then((out) => {
+        auth.set({ ...auth.get({}), recovery: !!out.recovery });
+        usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
+      }).catch((err) => {
         if (err.status === 401) { auth.set({}); show(); }
       });
     }
@@ -2280,6 +2457,7 @@
     // First visit only. Closing it or continuing as a guest is remembered.
     const m = me.get({});
     if (!(m.house || m.senate || m.skipped || auth.get({}).token)) openPop();
+    recoverFromUrl();
   }
 
   /* ---------- search ---------- */
