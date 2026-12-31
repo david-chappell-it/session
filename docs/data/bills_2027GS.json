@@ -1,7 +1,7 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-31T02:40:41+00:00",
+ "scraped_at": "2026-12-31T18:43:55+00:00",
  "count": 242,
  "bills": [
   {
@@ -19802,7 +19802,7 @@
    "sponsor_party": "R",
    "summary_fails": {
     "hash": "830bccde8f64ebc8",
-    "n": 2
+    "n": 3
    }
   },
   {
@@ -20245,18 +20245,18 @@
   {
    "id": "JTYHVTTVTL",
    "title": "Administrative Rules Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "UMTDQPBMGU",
    "title": "Adult Content Tax Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "HRIYLQTFHF",
@@ -20309,10 +20309,10 @@
   {
    "id": "LDXAPKKCOG",
    "title": "Animal Fighting Penalties",
-   "sponsor": "Rep. Okerlund, Clinton",
+   "sponsor": "",
    "sponsor_id": "OKERLC",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "ONJJPACJHK",
@@ -20365,10 +20365,10 @@
   {
    "id": "OTLEEYFBHH",
    "title": "Building Code Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "PKDBQNHWXW",
@@ -20397,10 +20397,10 @@
   {
    "id": "PVKQFINLWR",
    "title": "Capital Felony Amendments",
-   "sponsor": "Sen. Buss, Emily",
+   "sponsor": "",
    "sponsor_id": "BUSSEM",
-   "chamber": "S",
-   "sponsor_party": "F"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "RTTUOETCEA",
@@ -20461,18 +20461,18 @@
   {
    "id": "TKFCHQMQVX",
    "title": "Civil Judgment Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "YXDVILQHGE",
    "title": "Clean Air Fund",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "WGCBGBOEQS",
@@ -20501,10 +20501,10 @@
   {
    "id": "BNTPQSBFNB",
    "title": "Conscience Protection Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "XCMSLDTQJX",
@@ -20565,10 +20565,10 @@
   {
    "id": "FRLURCNWKU",
    "title": "Data Center Water and Energy Use",
-   "sponsor": "Sen. Buss, Emily",
+   "sponsor": "",
    "sponsor_id": "BUSSEM",
-   "chamber": "S",
-   "sponsor_party": "F"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "PDNTDQCILP",
@@ -20581,10 +20581,10 @@
   {
    "id": "CGDXLOVWQB",
    "title": "Division of Child and Family Services Amendments",
-   "sponsor": "Rep. Ballard, Melissa G.",
+   "sponsor": "",
    "sponsor_id": "BALLAMG",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "ITUFOQIOKI",
@@ -20693,10 +20693,10 @@
   {
    "id": "GAGWWEOVRN",
    "title": "Elective Academic Credit Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "HNXUWGGRFQ",
@@ -20797,10 +20797,10 @@
   {
    "id": "JRVDFXPOCA",
    "title": "Fireworks Amendments",
-   "sponsor": "Rep. Dunnigan, James A.",
+   "sponsor": "",
    "sponsor_id": "DUNNIJA",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "HAWOLTYFHI",
@@ -20934,10 +20934,10 @@
   {
    "id": "CVUWAKXTIS",
    "title": "Income Tax Exception Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "SRQOOSKPAM",
@@ -21015,10 +21015,10 @@
   {
    "id": "TUYIFFBQAI",
    "title": "Lightrail Intersection Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "XLIYDOWFEM",
@@ -21071,10 +21071,10 @@
   {
    "id": "JQCJXYHNAS",
    "title": "Medicaid Reimbursement Rate Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "VLMTTBSBFI",
@@ -21199,18 +21199,18 @@
   {
    "id": "JSJRLIUNIE",
    "title": "Non-Compete Modifications",
-   "sponsor": "Rep. Ballard, Melissa G.",
+   "sponsor": "",
    "sponsor_id": "BALLAMG",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "KVISPXPAMV",
    "title": "Noxious Weed Designation",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "OGRYGPBBEA",
@@ -21255,10 +21255,10 @@
   {
    "id": "YDWXISPLOI",
    "title": "Paraquat Restrictions",
-   "sponsor": "Sen. Buss, Emily",
+   "sponsor": "",
    "sponsor_id": "BUSSEM",
-   "chamber": "S",
-   "sponsor_party": "F"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "KRMUEGEGXH",
@@ -21317,6 +21317,14 @@
    "sponsor_party": "D"
   },
   {
+   "id": "RSRNEAXJSW",
+   "title": "Power Facility Closure Amendments",
+   "sponsor": "Rep. Shelley, Troy",
+   "sponsor_id": "SHELLT",
+   "chamber": "H",
+   "sponsor_party": "R"
+  },
+  {
    "id": "WOYKBKGCYL",
    "title": "Prayer in Government Meetings",
    "sponsor": "Sen. Brammer, Brady",
@@ -21335,10 +21343,10 @@
   {
    "id": "EMVFGFIOAD",
    "title": "Preventive Care Billing Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "XCQUTBINOO",
@@ -21489,18 +21497,18 @@
   {
    "id": "QBMWTIPNWC",
    "title": "School District Funding Amendments",
-   "sponsor": "Sen. Buss, Emily",
+   "sponsor": "",
    "sponsor_id": "BUSSEM",
-   "chamber": "S",
-   "sponsor_party": "F"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "HMPJCFJHNG",
    "title": "School-based Speech-language Pathologist Funding Amendments",
-   "sponsor": "Rep. Koford, Jill",
+   "sponsor": "",
    "sponsor_id": "KOFORJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "PWIAMCSVOL",
@@ -21513,10 +21521,10 @@
   {
    "id": "PADJIIIIWI",
    "title": "Short Term Rental Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "ICVFMEDSPC",
@@ -21553,10 +21561,10 @@
   {
    "id": "KPTNVBCAHH",
    "title": "Special District Withdrawal Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "YDCYTWNYFM",
@@ -21642,18 +21650,18 @@
   {
    "id": "PCSAKAJPAL",
    "title": "State-Created Remedies for Federal Constitutional Violations",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "FPNVHJTKON",
    "title": "State-Endorsed Digital Identification Acceptance Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "UVUQPHQSQN",
@@ -21714,10 +21722,10 @@
   {
    "id": "UDSQQCXQMS",
    "title": "Tax Penalties Amendments",
-   "sponsor": "Rep. Ballard, Melissa G.",
+   "sponsor": "",
    "sponsor_id": "BALLAMG",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "QIDSHUIDIQ",
@@ -21730,10 +21738,10 @@
   {
    "id": "RQGOQXMKAX",
    "title": "Teaching Eligibility Amendments",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "AJHTVUFPAM",
@@ -21762,10 +21770,10 @@
   {
    "id": "TNUYWIRXPJ",
    "title": "Ticket Sales and Resale Amendments",
-   "sponsor": "Rep. Ivory, Ken",
+   "sponsor": "",
    "sponsor_id": "IVORYK",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "WWITFYDRBF",
@@ -21906,18 +21914,18 @@
   {
    "id": "RPGGEGRYOY",
    "title": "Vehicle Registration Modifications",
-   "sponsor": "Rep. Teuscher, Jordan D.",
+   "sponsor": "",
    "sponsor_id": "TEUSCJ",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "JCTDYFWFAC",
    "title": "Vehicle Tax and Fee Changes",
-   "sponsor": "Rep. Thurston, Norman K",
+   "sponsor": "",
    "sponsor_id": "THURSNK",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "LIVYDVISOY",
@@ -21938,10 +21946,10 @@
   {
    "id": "HEECXRDNSM",
    "title": "Victim Services Amendments",
-   "sponsor": "Rep. Ivory, Ken",
+   "sponsor": "",
    "sponsor_id": "IVORYK",
-   "chamber": "H",
-   "sponsor_party": "R"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "BFRXVMOUOU",
@@ -21962,10 +21970,10 @@
   {
    "id": "HYSULRYROG",
    "title": "Water Infrastructure Funding Amendments",
-   "sponsor": "Sen. Buss, Emily",
+   "sponsor": "",
    "sponsor_id": "BUSSEM",
-   "chamber": "S",
-   "sponsor_party": "F"
+   "chamber": "",
+   "sponsor_party": ""
   },
   {
    "id": "OWTXPHPEAR",
