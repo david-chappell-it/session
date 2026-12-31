@@ -1,8 +1,8 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-30T20:16:30+00:00",
- "count": 241,
+ "scraped_at": "2026-12-31T02:40:41+00:00",
+ "count": 242,
  "bills": [
   {
    "id": "HB0011",
@@ -19751,6 +19751,61 @@
    "summary_at": "2026-12-30T20:16:40+00:00"
   },
   {
+   "id": "SB0095",
+   "url": "https://le.utah.gov/~2027/bills/static/SB0095.html",
+   "updated": "2026-12-30 16:42:31.283|2026-12-30 16:42:31.927",
+   "label": "S.B. 95",
+   "title": "Broadband Center Advisory Commission Sunset Extension",
+   "sponsor": "Sen. Wilson, Chris H.",
+   "sponsor_id": "WILSOCH",
+   "floor_sponsor": "",
+   "floor_sponsor_id": "",
+   "cosponsors": [],
+   "description": "This bill extends the repeal date for the Utah Broadband Center Advisory Commission.",
+   "provisions": [
+    "extends the repeal date for the Utah Broadband Center Advisory Commission by two years."
+   ],
+   "appropriations": "None",
+   "subjects": [
+    "Education"
+   ],
+   "last_action": "Numbered Bill Publicly Distributed",
+   "last_action_date": "12/30/2026",
+   "stage": {
+    "kind": "committee",
+    "chamber": "S",
+    "origin": "S",
+    "step": 0,
+    "place": "Senate Rules Committee",
+    "status": "Numbered Bill Publicly Distributed",
+    "status_date": "2026-12-30",
+    "hearing": null
+   },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "text": "Bill Numbered but not Distributed"
+    },
+    {
+     "date": "2026-12-30",
+     "text": "Numbered Bill Publicly Distributed"
+    }
+   ],
+   "hearings": [],
+   "debates": [],
+   "documents": [],
+   "recommended_by": [],
+   "sections": 1,
+   "doc_url": "https://le.utah.gov/Session/2027/bills/introduced/SB0095.xml",
+   "fiscal_note_url": "",
+   "words": 156,
+   "sponsor_party": "R",
+   "summary_fails": {
+    "hash": "830bccde8f64ebc8",
+    "n": 1
+   }
+  },
+  {
    "id": "SCR0001",
    "summary": "If passed, this bill would ask the U.S. government not to restart nuclear weapons testing.",
    "briefing": [
@@ -20881,6 +20936,14 @@
    "title": "Income Tax Exception Amendments",
    "sponsor": "Rep. Teuscher, Jordan D.",
    "sponsor_id": "TEUSCJ",
+   "chamber": "H",
+   "sponsor_party": "R"
+  },
+  {
+   "id": "SRQOOSKPAM",
+   "title": "Income Tax Form Amendments",
+   "sponsor": "Rep. Pace, Grant",
+   "sponsor_id": "PACEG",
    "chamber": "H",
    "sponsor_party": "R"
   },
