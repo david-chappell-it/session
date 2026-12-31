@@ -1,0 +1,22 @@
+name: Deploy test website
+
+on:
+  push:
+    branches: [test]
+    paths: [docs/**, wrangler.test-site.jsonc, package.json, .github/workflows/deploy-test-site.yml]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Deploy static website Worker
+        run: npx wrangler deploy --config wrangler.test-site.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

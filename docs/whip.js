@@ -31,6 +31,14 @@
     [12,507,660,0],
   ];
 
+  // Senate desk spots from le.utah.gov/asp/seating/SSeatOrig.asp. Nobody has published
+  // who sits where in 2027, so district N stands in at spot N.
+  const SENATE_DESKS = [
+    [20,312],[74,300],[132,284],[198,270],[256,264],[440,264],[500,268],[556,280],[612,292],[668,310],
+    [36,204],[96,188],[156,176],[216,168],[274,164],[426,164],[492,168],[552,176],[608,184],[660,196],
+    [76,76],[142,66],[206,64],[268,64],[428,64],[492,64],[562,64],[632,68],[342,418],
+  ].map(([x, y], i) => [i + 1, x, y, 0]);
+
   const UNSENT = "bill-whip-unsent";
   const readUnsent = () => { try { return JSON.parse(localStorage.getItem(UNSENT)) || {}; } catch { return {}; } };
   const keepUnsent = (v) => { try { localStorage.setItem(UNSENT, JSON.stringify(v)); } catch { /* full or blocked */ } };
@@ -167,24 +175,6 @@
       return i;
     }
 
-    function row(p) {
-      const seat = p.chamber + p.district;
-      const li = make("li");
-      const who = make("p", null, p.name);
-      who.append(make("span", "bb-hint", ` ${p.party} ${p.district}`));
-      const picks = make("div", "bb-picks");
-      STANCES.forEach((s) => {
-        const b = make("button", null, WORD[s]);
-        b.type = "button";
-        b.dataset.v = s;
-        b.setAttribute("aria-pressed", String(spot(seat).stance === s));
-        b.addEventListener("click", () => { setSpot(seat, { stance: spot(seat).stance === s ? "" : s }, 0); render(); });
-        picks.append(b);
-      });
-      li.append(who, picks, noteField(p));
-      return li;
-    }
-
     // one seat on either map: a desk on the floor, a circle in committee
     function seatNode(p, x, y, tilt, round, role) {
       const seat = p.chamber + p.district;
@@ -209,8 +199,9 @@
 
     function floorMap(members) {
       const scroll = make("div", "bb-floor");
-      const svg = draw("svg", { viewBox: "70 70 880 640", role: "group", "aria-label": "House floor. Tap a desk to change it." });
-      DESKS.forEach(([district, x, y, tilt]) => {
+      const [desks, viewBox, word] = chamber === "H" ? [DESKS, "70 70 880 640", "House"] : [SENATE_DESKS, "-10 34 710 412", "Senate"];
+      const svg = draw("svg", { viewBox, role: "group", "aria-label": `${word} floor. Tap a desk to change it.` });
+      desks.forEach(([district, x, y, tilt]) => {
         const p = members.find((m) => m.district === district);
         if (p) svg.append(seatNode(p, x, y, tilt));
       });
@@ -249,13 +240,8 @@
       if (view === "floor") {
         parts.push(choose("Votes needed", [["half", "Majority"], ["two", "Two-thirds"]], () => needs, (v) => { needs = v; }),
           tally(members, NEEDED[chamber][needs]));
-        if (chamber === "H") {
-          parts.push(floorMap(members), ...pickedNote(members));
-        } else {
-          const ul = make("ul", "bb-whip-list");
-          members.forEach((p) => ul.append(row(p)));
-          parts.push(ul);
-        }
+        parts.push(floorMap(members), ...pickedNote(members));
+        if (chamber === "S") parts.push(make("p", "bb-fine", "Desk spots are real. Who sits where is by district number until a 2027 chart is out."));
       } else {
         const list = committees.filter((c) => c.id.startsWith(chamber + "ST"));
         const likely = ctx.likely(chamber);
