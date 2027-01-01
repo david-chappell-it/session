@@ -90,6 +90,34 @@
     return n;
   }
 
+  function passwordControl(input, label) {
+    const wrapper = make("div", "bb-password-field");
+    if (input.parentNode) input.replaceWith(wrapper);
+    wrapper.append(input);
+    const toggle = make("button", "bb-password-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", `Show ${label.toLowerCase()}`);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    const eye = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    eye.setAttribute("d", "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z");
+    const pupil = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    pupil.setAttribute("cx", "12");
+    pupil.setAttribute("cy", "12");
+    pupil.setAttribute("r", "3");
+    icon.append(eye, pupil);
+    toggle.append(icon);
+    toggle.addEventListener("click", () => {
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      toggle.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${label.toLowerCase()}`);
+    });
+    wrapper.append(toggle);
+    return { wrapper, input };
+  }
+
   function sanitizeCommentText(value) {
     return String(value == null ? "" : value)
       .replace(/\r\n?/g, "\n")
@@ -1890,6 +1918,7 @@
     let asked = false; // offered an account since the popup opened
     let signupAfterAddress = false;
     const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct"];
+    passwordControl($("bb-pass"), "password");
 
     const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
     const findLabel = () => (hasInfo() ? "Save" : "Find my legislators");
@@ -2202,7 +2231,7 @@
           const i = make("input");
           Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
           i.setAttribute("aria-label", label);
-          return i;
+          return passwordControl(i, label);
         };
         const recovering = !!auth.get({}).recovery;
         const now = recovering ? null : field("Current password", "current-password");
@@ -2211,17 +2240,17 @@
         save.type = "submit";
         const note = make("span", "bb-hint");
         note.setAttribute("role", "status");
-        form.append(...[now, next, save, note].filter(Boolean));
+        form.append(...[now && now.wrapper, next.wrapper, save, note].filter(Boolean));
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           try {
-            await api("/api/password", { method: "POST", body: { current: now ? now.value : "", password: next.value } });
+            await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
             auth.set({});
             location.reload();
           } catch (err) { note.textContent = err.message; }
         });
         open.replaceWith(form);
-        (now || next).focus();
+        (now || next).input.focus();
       });
       return open;
     }

@@ -103,6 +103,25 @@
   outline: none !important;
 }
 .board input:focus, .board textarea:focus { border-color: var(--brown) !important; }
+.board .bb-password-field { position: relative !important; width: 100% !important; }
+.board .bb-password-field input { padding-right: 42px !important; }
+.board .bb-password-toggle {
+  position: absolute !important;
+  top: 50% !important;
+  right: 5px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  cursor: pointer !important;
+}
+.board .bb-password-toggle:hover { background: rgba(196, 184, 138, .25) !important; color: var(--brown-dark) !important; }
+.board .bb-password-toggle svg { width: 19px !important; height: 19px !important; fill: none !important; stroke: currentColor !important; stroke-width: 2 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
 
 .board .bb-btn {
   padding: 9px 18px !important;
