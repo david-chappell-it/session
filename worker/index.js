@@ -364,10 +364,11 @@ async function signup(req, env) {
   const email = cleanEmail(rawEmail);
   if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
   if (body.updates === true && !email) return json({ error: "Check your email address, or uncheck email updates." }, 400);
-  const trailPass = generateTrailPass();
-  const badgeCode = randomHex(32);
-  const trailHash = await sha256(trailPass);
-  const badgeHash = await sha256(badgeCode);
+  const deferRecoveryCredentials = body.deferRecoveryCredentials === true;
+  const trailPass = deferRecoveryCredentials ? null : generateTrailPass();
+  const badgeCode = deferRecoveryCredentials ? null : randomHex(32);
+  const trailHash = trailPass ? await sha256(trailPass) : null;
+  const badgeHash = badgeCode ? await sha256(badgeCode) : null;
   const recoveryEmailHash = email ? await sha256(email.toLowerCase()) : null;
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
@@ -398,8 +399,10 @@ async function signup(req, env) {
       profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
     if (body.updates === true) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
-    return json({ token: await newSession(env, r.id), username, profile, trailPass, badgeCode, ...await commentAccess(env, user),
-      prefs: await prefsFor(env, r.id) });
+    const result = { token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
+      prefs: await prefsFor(env, r.id) };
+    if (trailPass && badgeCode) Object.assign(result, { trailPass, badgeCode });
+    return json(result);
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
     throw e;
@@ -523,6 +526,16 @@ async function recoverWithSecret(req, env, column, value, validate) {
   const user = await first(env, `SELECT id FROM users WHERE ${column} = $1`, [await sha256(secret)]);
   if (!user) return json({ error: "That recovery code didn't match." }, 401);
   return json(await recoverySession(env, user.id));
+}
+
+async function rotateRecoveryCredentials(req, env) {
+  const user = await userFrom(req, env);
+  if (!user) return json({ error: "Not signed in." }, 401);
+  const trailPass = generateTrailPass();
+  const badgeCode = randomHex(32);
+  await all(env, "UPDATE users SET trail_pass_hash = $1, badge_hash = $2 WHERE id = $3",
+    [await sha256(trailPass), await sha256(badgeCode), user.id]);
+  return json({ username: user.username, trailPass, badgeCode });
 }
 
 async function rotateBadge(req, env) {
@@ -1145,6 +1158,7 @@ export default {
       else if (pathname === "/api/recovery/badge" && req.method === "POST") res = await recoverWithSecret(req, env,
         "badge_hash", "badgeCode", /^[a-f0-9]{64}$/);
       else if (pathname === "/api/recovery/badge/rotate" && req.method === "POST") res = await rotateBadge(req, env);
+      else if (pathname === "/api/recovery/credentials/rotate" && req.method === "POST") res = await rotateRecoveryCredentials(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);

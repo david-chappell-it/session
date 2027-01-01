@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=122">
+  <link rel="stylesheet" href="styles.css?v=123">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -47,7 +47,7 @@
         <p id="bb-you-msg" class="bb-hint" role="status"></p>
       </div>
 
-      <details class="bb-privacy">
+      <details class="bb-privacy" id="bb-privacy">
         <summary>Address privacy</summary>
         <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. Email is optional; if provided, we store a hash for account recovery. If you subscribe to updates, we also store your email in plain text for that purpose, and you can turn that off any time. Only David and our IT director on our team could access your saved information; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
       </details>
@@ -76,7 +76,7 @@
       </div>
 
       <div id="bb-acct" class="bb-acct" hidden>
-        <p id="bb-acct-line" class="bb-hint"></p>
+        <div id="bb-acct-line" class="bb-hint"></div>
         <form id="bb-acct-form" hidden>
           <div class="bb-grid">
             <div>
@@ -87,12 +87,6 @@
               <label class="bb-label" for="bb-pass">Password</label>
               <input id="bb-pass" type="password" autocomplete="current-password">
             </div>
-          </div>
-          <div id="bb-updates-ask" hidden>
-            <label class="bb-label" for="bb-email">Recovery email <i>(optional, recommended)</i></label>
-            <input id="bb-email" type="email" autocomplete="email" placeholder="you@example.com">
-            <label class="bb-check"><input type="checkbox" id="bb-updates"> Also subscribe me to email updates</label>
-            <p class="bb-hint">For recovery, your email is stored as a hash. If you subscribe, it is also stored in plain text to send updates.</p>
           </div>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
@@ -124,7 +118,10 @@
           <p id="bb-recovery-msg" class="bb-hint" role="status"></p>
           <button type="button" id="bb-recovery-back" class="bb-linkbtn">Back to sign in</button>
         </div>
-        <div id="bb-recovery-delivery" hidden></div>
+      </div>
+      <div id="bb-recovery-delivery" hidden></div>
+      <div id="bb-done-row" class="bb-row bb-done-row" hidden>
+        <button type="button" id="bb-done" class="bb-btn bb-wide">Done</button>
       </div>
     </dialog>
 
@@ -167,6 +164,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=122"></script>
+  <script src="app.js?v=123"></script>
 </body>
 </html>

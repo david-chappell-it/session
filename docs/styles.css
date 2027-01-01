@@ -233,10 +233,19 @@
   font-size: 15px !important;
 }
 .board #bb-recovery-tools form { margin: 10px 0 !important; }
-.board #bb-recovery-delivery { margin-top: 12px !important; padding-top: 12px !important; border-top: 1px solid var(--border) !important; }
+.board #bb-recovery-delivery { margin-top: 0 !important; padding: 0 !important; border: 0 !important; }
 .board #bb-recovery-delivery[hidden], .board #bb-recovery-tools[hidden],
-.board #bb-recovery-open-row[hidden], .board #bb-updates-ask[hidden] { display: none !important; }
+.board #bb-recovery-open-row[hidden] { display: none !important; }
 .board .bb-recovery-secret { font: 700 17px ui-monospace, Consolas, monospace !important; overflow-wrap: anywhere !important; }
+.board .bb-recovery-pass-row { display: flex !important; align-items: center !important; gap: 8px !important; margin: 12px 0 !important; }
+.board .bb-recovery-pass-row .bb-recovery-secret { flex: 1 !important; min-width: 0 !important; padding: 10px !important; border: 1px solid var(--border) !important; border-radius: 5px !important; background: #fff !important; }
+.board .bb-recovery-warning { color: #8b2d18 !important; font-weight: 600 !important; }
+.board .bb-recovery-actions { display: grid !important; gap: 8px !important; margin-top: 14px !important; }
+.board .bb-recovery-actions .bb-linkbtn { justify-self: start !important; }
+.board .bb-recovery-email-setup { display: grid !important; gap: 8px !important; margin: 12px 0 !important; }
+.board .bb-recovery-email-setup .bb-label { margin: 0 !important; }
+.board .bb-recovery-email-setup input[type=email] { width: 100% !important; padding: 9px 14px !important; border: 1.5px solid var(--border) !important; border-radius: 5px !important; background: var(--light) !important; font: inherit !important; font-size: 15px !important; }
+.board .bb-done-row { justify-content: flex-end !important; margin-top: 1.2rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
 .board .bb-join { text-align: center !important; }
 .board .bb-join strong { display: block !important; font-size: 17px !important; line-height: 1.4 !important; }
 .board .bb-join .bb-hint { display: block !important; margin-top: 2px !important; }
@@ -861,6 +870,10 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-topic-picks label { display: flex !important; align-items: center !important; gap: 7px !important; }
 .board .bb-updates { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important; margin: 8px 0 !important; }
 .board .bb-updates[hidden], .board .bb-updates input[hidden] { display: none !important; }
+.board #bb-you #bb-acct .bb-updates { display: grid !important; grid-template-columns: 1fr !important; align-items: start !important; gap: 8px !important; }
+.board #bb-you #bb-acct .bb-updates .bb-label { margin: 0 !important; }
+.board #bb-you #bb-acct .bb-updates .bb-check { margin: 0 !important; }
+.board #bb-you #bb-acct .bb-updates .bb-btn { justify-self: start !important; }
 .board .bb-updates input[type=email] { flex: 1 1 200px !important; padding: 8px 10px !important; border: 1px solid var(--border) !important; border-radius: 5px !important; font: inherit !important; font-size: 16px !important; }
 .board .bb-floor svg[aria-label^=Senate] { min-width: 600px !important; }
 .board .bb-mod { display: flex !important; flex-wrap: wrap !important; gap: 2px 14px !important; }
