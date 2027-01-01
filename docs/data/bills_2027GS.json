@@ -1,7 +1,7 @@
 {
  "session": "2027GS",
  "source": "https://le.utah.gov/data/developer.htm",
- "scraped_at": "2026-12-31T20:33:47+00:00",
+ "scraped_at": "2027-01-01T20:53:59+00:00",
  "count": 242,
  "bills": [
   {
@@ -20248,10 +20248,10 @@
   {
    "id": "EJVKPKIFJQ",
    "title": "911 Mental Health Transfer Amendments",
-   "sponsor": "",
+   "sponsor": "Rep. Craythorne, Erik",
    "sponsor_id": "CRAYTE",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "H",
+   "sponsor_party": "R"
   },
   {
    "id": "JTYHVTTVTL",
@@ -20488,10 +20488,10 @@
   {
    "id": "WGCBGBOEQS",
    "title": "Code Blue Amendments",
-   "sponsor": "",
+   "sponsor": "Rep. Howells, Drew",
    "sponsor_id": "HOWELD",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "H",
+   "sponsor_party": "D"
   },
   {
    "id": "DCIKXOGMSQ",
@@ -21050,10 +21050,10 @@
   {
    "id": "INIJBMCMXS",
    "title": "Local School Board Election Amendments",
-   "sponsor": "",
+   "sponsor": "Rep. Chappell, David Russell",
    "sponsor_id": "CHAPPD",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "H",
+   "sponsor_party": "D"
   },
   {
    "id": "AVIIABCRUA",
@@ -21450,10 +21450,10 @@
   {
    "id": "TUTEDIEYPS",
    "title": "Public-private Partnership Amendments",
-   "sponsor": "",
+   "sponsor": "Rep. Taylor, John",
    "sponsor_id": "TAYLORJ",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "H",
+   "sponsor_party": "R"
   },
   {
    "id": "VJCRETIYVY",
@@ -21524,9 +21524,9 @@
   {
    "id": "PWIAMCSVOL",
    "title": "Security Camera Amendments",
-   "sponsor": "Rep. Fiefia, Doug",
+   "sponsor": "Sen. Fiefia, Doug",
    "sponsor_id": "FIEFID",
-   "chamber": "H",
+   "chamber": "S",
    "sponsor_party": "R"
   },
   {
@@ -21789,10 +21789,10 @@
   {
    "id": "WWITFYDRBF",
    "title": "Towing Amendments",
-   "sponsor": "",
+   "sponsor": "Sen. Benson, Brooks",
    "sponsor_id": "BENSBR",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "S",
+   "sponsor_party": "R"
   },
   {
    "id": "WIKLGIKGIN",
@@ -21917,10 +21917,10 @@
   {
    "id": "QBKXDHTEWT",
    "title": "Vehicle Manufacturing Requirements",
-   "sponsor": "",
+   "sponsor": "Rep. Howells, Drew",
    "sponsor_id": "HOWELD",
-   "chamber": "",
-   "sponsor_party": ""
+   "chamber": "H",
+   "sponsor_party": "D"
   },
   {
    "id": "RPGGEGRYOY",
