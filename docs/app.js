@@ -90,6 +90,34 @@
     return n;
   }
 
+  function passwordControl(input, label) {
+    const wrapper = make("div", "bb-password-field");
+    if (input.parentNode) input.replaceWith(wrapper);
+    wrapper.append(input);
+    const toggle = make("button", "bb-password-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", `Show ${label.toLowerCase()}`);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    const eye = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    eye.setAttribute("d", "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z");
+    const pupil = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    pupil.setAttribute("cx", "12");
+    pupil.setAttribute("cy", "12");
+    pupil.setAttribute("r", "3");
+    icon.append(eye, pupil);
+    toggle.append(icon);
+    toggle.addEventListener("click", () => {
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      toggle.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${label.toLowerCase()}`);
+    });
+    wrapper.append(toggle);
+    return { wrapper, input };
+  }
+
   function sanitizeCommentText(value) {
     return String(value == null ? "" : value)
       .replace(/\r\n?/g, "\n")
@@ -1889,7 +1917,8 @@
     let editing = false; // changing info that's already saved
     let asked = false; // offered an account since the popup opened
     let signupAfterAddress = false;
-    const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct"];
+    const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row"];
+    passwordControl($("bb-pass"), "password");
 
     const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
     const findLabel = () => (hasInfo() ? "Save" : "Find my legislators");
@@ -1946,10 +1975,12 @@
     function show() {
       const m = me.get({});
       const has = !!(m.house || m.senate);
-      // The top button is also the only way to close the popup, so it always shows
+      // Guests get a continue button at the top; known users get Done at the bottom.
       const known = has || !!auth.get({}).token;
-      $("bb-guest").textContent = known ? "Done" : "Continue as guest";
+      $("bb-guest-box").hidden = known;
+      $("bb-guest").textContent = "Continue as guest";
       $("bb-or").hidden = known;
+      $("bb-done-row").hidden = !known;
       showSaved();
       if (m.name) $("bb-name").value = m.name;
       showDock();
@@ -1961,6 +1992,20 @@
       msg.textContent = "";
       editing = false;
       asked = false;
+      mode = "signin";
+      signupAfterAddress = false;
+      $("bb-acct-form").reset();
+      $("bb-acct-form").hidden = true;
+      $("bb-acct-msg").textContent = "";
+      $("bb-pass").type = "password";
+      $("bb-pass").parentElement.querySelector(".bb-password-toggle").setAttribute("aria-label", "Show password");
+      $("bb-recovery-tools").hidden = true;
+      $("bb-recovery-email-form").reset();
+      $("bb-recovery-trail-form").reset();
+      $("bb-recovery-badge-form").reset();
+      $("bb-recovery-msg").textContent = "";
+      $("bb-recovery-delivery").replaceChildren();
+      $("bb-recovery-delivery").hidden = true;
       $("bb-offer").hidden = true;
       $("bb-claim").hidden = true;
       show();
@@ -2021,6 +2066,7 @@
     }
 
     $("bb-guest").addEventListener("click", dismiss);
+    $("bb-done").addEventListener("click", dismiss);
     // "Is this your account?" in place of the rest of the popup
     function askClaim() {
       asked = true; // this question stands in for the account offer
@@ -2045,7 +2091,10 @@
       ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
       openForm("signup");
     });
-    pop.addEventListener("cancel", (e) => { e.preventDefault(); dismiss(); }); // Esc key
+    pop.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      if ($("bb-recovery-delivery").hidden) dismiss();
+    }); // Esc key
 
     // Our server checks the address and returns districts plus a voting pass.
     async function lookUp(a) {
@@ -2141,40 +2190,61 @@
       myPrefs = { email: p.email || "", updates: !!p.updates, recoveryEmailSet: !!p.recoveryEmailSet };
       if (p.topics && p.topics.length) myTopics.set(p.topics);
     }
-    // Turn email updates on or off from the signed-in view
+    // Save the recovery email and email-update preference from account settings.
     function updatesForm() {
       const form = make("form", "bb-updates");
       const tick = make("input");
       tick.type = "checkbox";
       tick.checked = myPrefs.updates;
+      tick.id = "bb-settings-updates";
       const label = make("label", "bb-check");
+      label.htmlFor = tick.id;
       label.append(tick, " Also subscribe me to email updates");
+      const emailLabel = make("label", "bb-label", "Recovery email");
+      emailLabel.htmlFor = "bb-settings-email";
       const email = make("input");
-      Object.assign(email, { type: "email", autocomplete: "email", placeholder: "you@example.com", value: myPrefs.email });
-      email.setAttribute("aria-label", "Email address");
-      const hint = make("p", "bb-hint", myPrefs.recoveryEmailSet
-        ? "A recovery email is set. Enter another to change it, or remove it below. Subscribing stores the address in plain text for updates."
-        : "Email is optional and recommended for recovery. We store a hash for recovery; subscribing also stores the address in plain text for updates.");
-      const clearRecovery = make("input");
-      clearRecovery.type = "checkbox";
-      const clearLabel = make("label", "bb-check");
-      clearLabel.append(clearRecovery, " Remove my recovery email");
-      const save = make("button", "bb-linkbtn", "Save");
+      Object.assign(email, {
+        id: "bb-settings-email", type: "email", autocomplete: "email",
+        placeholder: myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com",
+        value: myPrefs.email,
+      });
+      const hint = make("p", "bb-hint", myPrefs.recoveryEmailSet && !myPrefs.email
+        ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
+        : myPrefs.recoveryEmailSet
+          ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
+          : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.");
+      const save = make("button", "bb-btn", "Save");
+      save.type = "submit";
+      const remove = make("button", "bb-linkbtn", "Remove email");
+      remove.type = "button";
+      remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
       const note = make("span", "bb-hint");
       note.setAttribute("role", "status");
-      form.append(hint, label, email);
-      if (myPrefs.recoveryEmailSet) form.append(clearLabel);
-      form.append(save, note);
+      form.append(emailLabel, email, label, save, hint, remove, note);
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         try {
           usePrefs(await api("/api/prefs", { method: "POST", body: {
-            updates: tick.checked, email: email.value, clearRecoveryEmail: clearRecovery.checked,
+            updates: tick.checked, email: email.value,
           } }));
-          hint.textContent = myPrefs.recoveryEmailSet
-            ? "A recovery email is set. Enter another to change it, or remove it below. Subscribing stores the address in plain text for updates."
-            : "No recovery email is set. Email is optional; subscribing stores the address in plain text for updates.";
+          email.value = myPrefs.email;
+          email.placeholder = myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com";
+          hint.textContent = myPrefs.recoveryEmailSet && !myPrefs.email
+            ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
+            : myPrefs.recoveryEmailSet
+              ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
+              : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.";
+          remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
           note.textContent = "Saved";
+        } catch (err) { note.textContent = err.message; }
+      });
+      remove.addEventListener("click", async () => {
+        if (!window.confirm("Remove your email from recovery and email updates?")) return;
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: false, email: "", clearRecoveryEmail: true,
+          } }));
+          show();
         } catch (err) { note.textContent = err.message; }
       });
       return form;
@@ -2202,7 +2272,7 @@
           const i = make("input");
           Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
           i.setAttribute("aria-label", label);
-          return i;
+          return passwordControl(i, label);
         };
         const recovering = !!auth.get({}).recovery;
         const now = recovering ? null : field("Current password", "current-password");
@@ -2211,17 +2281,17 @@
         save.type = "submit";
         const note = make("span", "bb-hint");
         note.setAttribute("role", "status");
-        form.append(...[now, next, save, note].filter(Boolean));
+        form.append(...[now && now.wrapper, next.wrapper, save, note].filter(Boolean));
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           try {
-            await api("/api/password", { method: "POST", body: { current: now ? now.value : "", password: next.value } });
+            await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
             auth.set({});
             location.reload();
           } catch (err) { note.textContent = err.message; }
         });
         open.replaceWith(form);
-        (now || next).focus();
+        (now || next).input.focus();
       });
       return open;
     }
@@ -2244,23 +2314,20 @@
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        const badge = make("button", "bb-linkbtn", "Replace ranger badge");
+        const badge = make("button", "bb-linkbtn", "Get a new trail pass and badge");
         badge.type = "button";
         badge.addEventListener("click", async () => {
-          let replacement = null;
+          if (!window.confirm("Your current trail pass and ranger badge will stop working. Get new recovery credentials?")) return;
           try {
-            await loadQrCode();
-            replacement = await api("/api/recovery/badge/rotate", { method: "POST", body: {} });
-            await downloadBadge(replacement.username, replacement.badgeCode);
-            recoveryNotice = "Your old ranger badge no longer works. Keep the new downloaded card somewhere safe.";
+            const replacement = await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
+            showRecoveryDelivery(replacement, { replacing: true, returnToSettings: true });
           } catch (err) {
-            recoveryNotice = replacement
-              ? `Badge replaced, but the card couldn't download. Your new recovery code is ${replacement.badgeCode}.`
-              : err.message;
+            recoveryNotice = err.message;
+            show();
           }
-          show();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm(), badge);
+        const badgeWarning = make("p", "bb-fine", "Replacing these credentials invalidates your current trail pass and badge.");
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm(), badge, badgeWarning);
         if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
         return;
       }
@@ -2292,7 +2359,6 @@
       }
       signupAfterAddress = false;
       $("bb-acct-form").hidden = false;
-      $("bb-updates-ask").hidden = m === "signin";
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
@@ -2357,7 +2423,7 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
       })[ch]);
     }
-    async function downloadBadge(username, badgeCode) {
+    async function downloadBadge(username, badgeCode, trailPass) {
       await loadQrCode();
       const target = new URL(cfg.boardUrl, location.href);
       target.searchParams.set("badge", badgeCode);
@@ -2365,7 +2431,7 @@
       qr.addData(target.href);
       qr.make();
       const svg = qr.createSvgTag(5, 8);
-      const card = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ranger badge</title><style>body{font:16px Arial,sans-serif;color:#302316;margin:0;padding:24px}.card{box-sizing:border-box;border:3px solid #59841b;border-radius:14px;padding:22px;max-width:520px;text-align:center}h1{margin:0 0 8px;color:#426314}p{line-height:1.45}.warning{font-weight:bold;color:#8b2d18}.qr svg{width:220px;height:220px}small{display:block;color:#555;margin-top:8px}code{overflow-wrap:anywhere}@media print{body{padding:0}.card{max-width:none;width:100%}}</style><main class="card"><h1>Bill Board Ranger Badge</h1><p>Username: <strong>${escapeHtml(username)}</strong></p><div class="qr">${svg}</div><p class="warning">Anyone holding this card can access your account. Keep it private and secure.</p><small>Scan the QR code to sign in and recover your account.</small><small>Manual recovery code: <code>${escapeHtml(badgeCode)}</code></small></main></html>`;
+      const card = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ranger badge</title><style>body{font:16px Arial,sans-serif;color:#302316;margin:0;padding:24px}.card{box-sizing:border-box;border:3px solid #59841b;border-radius:14px;padding:22px;max-width:520px;text-align:center}h1{margin:0 0 8px;color:#426314}p{line-height:1.45}.warning{font-weight:bold;color:#8b2d18}.qr svg{width:220px;height:220px}small{display:block;color:#555;margin-top:8px}code{overflow-wrap:anywhere}@media print{body{padding:0}.card{max-width:none;width:100%}}</style><main class="card"><h1>Bill Board Ranger Badge</h1><p>Username: <strong>${escapeHtml(username)}</strong></p><div class="qr">${svg}</div><p class="warning">Anyone holding this card or trail pass can access your account. Keep them private and secure.</p><p>Trail pass: <code>${escapeHtml(trailPass)}</code></p><small>Scan the QR code to sign in and recover your account.</small><small>Manual badge code: <code>${escapeHtml(badgeCode)}</code></small></main></html>`;
       const blob = new Blob([card], { type: "text/html" });
       const url = URL.createObjectURL(blob);
       const link = make("a");
@@ -2376,29 +2442,180 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    function showRecoveryDelivery(out) {
+    function recoveryScreen() {
       const box = $("bb-recovery-delivery");
       box.replaceChildren();
       box.hidden = false;
-      box.append(make("h3", "bb-step", "Save your account recovery options"));
-      box.append(make("p", "bb-hint", "Your trail pass is shown only now. Save it somewhere private."));
-      box.append(make("p", "bb-recovery-secret", out.trailPass));
-      box.append(make("p", "bb-hint", "The ranger badge is also a login credential. Anyone holding the card can access your account."));
-      const save = make("button", "bb-btn", "Download ranger badge");
-      save.type = "button";
-      save.addEventListener("click", async () => {
-        try { await downloadBadge(out.username, out.badgeCode); }
-        catch (err) { recoveryNotice = err.message; show(); }
-      });
-      box.append(save);
-      const next = make("button", "bb-linkbtn", "I've saved my recovery info — continue");
-      next.type = "button";
-      next.addEventListener("click", async () => {
+      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-privacy", "bb-claim", "bb-offer", "bb-acct", "bb-done-row"]) {
+        $(id).hidden = true;
+      }
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-labelledby", "bb-recovery-delivery-title");
+      if (!pop.open) pop.showModal();
+      return box;
+    }
+    function recoveryHeading(box, text) {
+      const title = make("h2", "bb-step", text);
+      title.id = "bb-recovery-delivery-title";
+      title.tabIndex = -1;
+      box.append(title);
+      return title;
+    }
+    async function finishRecoverySetup(returnToSettings = false) {
+      const box = $("bb-recovery-delivery");
+      if (returnToSettings) {
+        box.replaceChildren();
         box.hidden = true;
-        await dismiss();
-        openTopics((saved) => onChange(saved), true);
+        show();
+        return;
+      }
+      await dismiss();
+      box.replaceChildren();
+      box.hidden = true;
+      openTopics((savedTopics) => onChange(savedTopics), true);
+    }
+    async function openBadgeBackup(out, options = {}) {
+      const credentials = out.trailPass && out.badgeCode
+        ? out
+        : await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
+      showRecoveryDelivery(credentials, options);
+    }
+    function showSignupRecovery(out) {
+      if (myPrefs.recoveryEmailSet) {
+        showEmailRecoverySaved(out);
+        return;
+      }
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Don't get locked out");
+      box.append(make("p", "bb-hint", "Recommended: if you forget your password, we can email you a magic sign-in link."));
+      const form = make("form", "bb-recovery-email-setup");
+      const label = make("label", "bb-label", "Recovery email");
+      label.htmlFor = "bb-recovery-setup-email";
+      const email = make("input");
+      Object.assign(email, {
+        id: "bb-recovery-setup-email", type: "email", autocomplete: "email",
+        placeholder: "you@example.com", required: true,
       });
-      box.append(" ", next);
+      const updates = make("input");
+      updates.type = "checkbox";
+      updates.id = "bb-recovery-setup-updates";
+      updates.checked = false;
+      const updatesLabel = make("label", "bb-check");
+      updatesLabel.htmlFor = updates.id;
+      updatesLabel.append(updates, " Also subscribe me to email updates");
+      form.append(label, email, updatesLabel,
+        make("p", "bb-hint", "Recovery email is stored as a hash. If you subscribe, your address is stored in plain text for updates."));
+      const save = make("button", "bb-btn", "Save recovery email");
+      save.type = "submit";
+      const note = make("p", "bb-hint");
+      note.setAttribute("role", "status");
+      form.append(save, note);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        save.disabled = true;
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: updates.checked, email: email.value.trim(),
+          } }));
+          showEmailRecoverySaved(out);
+        } catch (err) {
+          note.textContent = err.message;
+          save.disabled = false;
+        }
+      });
+      box.append(form);
+      const badgeInstead = make("button", "bb-linkbtn", "No thanks — show me a ranger badge instead");
+      badgeInstead.type = "button";
+      badgeInstead.addEventListener("click", async () => {
+        badgeInstead.disabled = true;
+        try { await openBadgeBackup(out); }
+        catch (err) {
+          note.textContent = err.message;
+          badgeInstead.disabled = false;
+        }
+      });
+      box.append(badgeInstead);
+      title.focus();
+    }
+    function showEmailRecoverySaved(out) {
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Email recovery is ready");
+      box.append(make("p", "bb-hint", "If you forget your password, request a magic sign-in link using your recovery email. A ranger badge is another option for an offline backup."));
+      const actions = make("div", "bb-recovery-actions");
+      const done = make("button", "bb-btn", "Continue");
+      done.type = "button";
+      done.addEventListener("click", () => finishRecoverySetup());
+      const badgeToo = make("button", "bb-linkbtn", "Also save a ranger badge");
+      badgeToo.type = "button";
+      badgeToo.addEventListener("click", async () => {
+        badgeToo.disabled = true;
+        try { await openBadgeBackup(out); }
+        catch (err) {
+          const note = make("p", "bb-hint");
+          note.setAttribute("role", "status");
+          note.textContent = err.message;
+          actions.after(note);
+          badgeToo.disabled = false;
+        }
+      });
+      actions.append(done, badgeToo);
+      box.append(actions);
+      title.focus();
+    }
+    function showRecoveryDelivery(out, { replacing = false, returnToSettings = false } = {}) {
+      if (!out.trailPass || !out.badgeCode || !out.username) throw new Error("The server did not return the recovery credentials. Please try again.");
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Save a ranger badge");
+      box.append(make("p", "bb-hint", "This trail pass can get you back into your account. We can only show it once."));
+      box.append(make("p", "bb-hint", "Download the ranger badge to save this phrase and its sign-in code together in one file."));
+      const passRow = make("div", "bb-recovery-pass-row");
+      passRow.append(make("code", "bb-recovery-secret", out.trailPass));
+      const note = make("p", "bb-hint");
+      note.setAttribute("role", "status");
+      const copy = make("button", "bb-btn is-quiet", "Copy");
+      copy.type = "button";
+      copy.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard access isn't available in this browser.");
+          await navigator.clipboard.writeText(out.trailPass);
+          note.textContent = "Trail pass copied.";
+        } catch (err) {
+          note.textContent = `${err.message} You can select the trail pass or download the badge.`;
+        }
+      });
+      passRow.append(copy);
+      box.append(passRow);
+      const download = make("button", "bb-btn is-quiet", "Download ranger badge");
+      download.type = "button";
+      download.addEventListener("click", async () => {
+        try {
+          await downloadBadge(out.username, out.badgeCode, out.trailPass);
+          note.textContent = "Badge downloaded with your trail pass.";
+        } catch (err) { note.textContent = err.message; }
+      });
+      box.append(download);
+      box.append(make("p", "bb-hint", "Anyone with this trail pass or badge can get into your account. Keep them private."));
+      if (replacing) {
+        box.append(make("p", "bb-hint", "Your previous trail pass and badge have stopped working."));
+      }
+      if (!myPrefs.recoveryEmailSet) {
+        box.append(make("p", "bb-hint bb-recovery-warning", replacing
+          ? "Without a recovery email or saved new credentials, you could lose access to your account."
+          : "Without a recovery email or a saved badge, you could lose access to your account if you forget your password."));
+      }
+      box.append(note);
+      const actions = make("div", "bb-recovery-actions");
+      const saved = make("button", "bb-btn", "I saved it");
+      saved.type = "button";
+      saved.addEventListener("click", () => finishRecoverySetup(returnToSettings));
+      const noBackup = make("button", "bb-linkbtn", myPrefs.recoveryEmailSet
+        ? "No thanks, continue with email recovery"
+        : "No, I don't want to back up my account");
+      noBackup.type = "button";
+      noBackup.addEventListener("click", () => finishRecoverySetup(returnToSettings));
+      actions.append(saved, noBackup);
+      box.append(actions);
+      title.focus();
     }
     async function recoverFromUrl() {
       const token = recoveryTokenFromUrl;
@@ -2424,7 +2641,7 @@
           ? await api("/api/login", { method: "POST", body: { username, password } })
           : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
-            updates: $("bb-updates").checked, email: $("bb-email").value.trim() } });
+            deferRecoveryCredentials: true } });
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);
         usePrefs(out.prefs);
@@ -2433,7 +2650,7 @@
         $("bb-acct-form").hidden = true;
         useProfile(out.profile);
         show();
-        if (joined) showRecoveryDelivery(out);
+        if (joined) showSignupRecovery(out);
         onChange();
         api("/api/comments").then((r) => { takeComments(r); onChange(); })
           .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
