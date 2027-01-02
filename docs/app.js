@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "177";
+  const VERSION = "178";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3148,6 +3148,7 @@
 
     const sorters = {
       number: () => 0,
+      notes: () => 0, // bill number order, then the noted ones are lifted to the top below
       supported: (a, b) => share(b, "yea") - share(a, "yea") || voteCount(b) - voteCount(a),
       contested: (a, b) => share(b, "nay") - share(a, "nay") || voteCount(b) - voteCount(a),
       high: (a, b) => voteCount(b) - voteCount(a),
@@ -3159,9 +3160,21 @@
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
+    // "My notes first" is for the representative: pinned notes, plus private ones, which stay in memory only
+    let privateNoted = null; // bill ids once asked for
+    let notesProblem = "";
+    function loadNoted() {
+      privateNoted = [];
+      notesProblem = "";
+      api("/api/private/list").then((r) => { privateNoted = r.bills; render(); })
+        .catch((err) => { notesProblem = `Your private notes didn't load, so only pinned notes are on top. ${err.message}`; render(); });
+    }
+
     listWatches = () => render();
     function render() {
       const q = $("filter").value.trim();
+      const mine = may.rep || may.notes;
+      $("f-sort").querySelector('[value="notes"]').hidden = !mine;
       const fStatus = $("f-status").value;
       const fCom = $("f-com").value;
       const fParty = $("f-party").value;
@@ -3200,6 +3213,12 @@
       const rows = [...shown, ...early];
       const watched = auth.get({}).token ? watching().ids : []; // oldest watch first
       if (!q) rows.sort((x, y) => watched.indexOf(y.id) - watched.indexOf(x.id));
+      const byNotes = sort === "notes" && mine && !q;
+      if (byNotes) {
+        if (may.notes && privateNoted === null) loadNoted();
+        const noted = (b) => hasPin(b.id) || (!!may.notes && (privateNoted || []).includes(b.id));
+        rows.sort((x, y) => noted(y) - noted(x));
+      }
       order = rows.map((x) => x.id);
       list.replaceChildren(...rows.slice(0, limit).map((b) => {
         if (unnumbered.has(b)) return draftCard(b);
@@ -3212,8 +3231,9 @@
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       arrange(list);
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
-      $("sort-note").hidden = !unranked;
-      $("sort-note").textContent = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : "";
+      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : byNotes ? notesProblem : "";
+      $("sort-note").hidden = !sortNote;
+      $("sort-note").textContent = sortNote;
       const any = shown.length + early.length;
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
@@ -3237,7 +3257,7 @@
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
-      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
+      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; privateNoted = null; render(); }));
       $("f-sort").addEventListener("change", () => { if ($("f-sort").value === "topics" && !myTopics.get([]).length) pickTopics(); });
       $("bb-pick-topics").addEventListener("click", pickTopics);
     }
