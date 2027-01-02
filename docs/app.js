@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "185";
+  const VERSION = "186";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3234,6 +3234,7 @@
       // Bills carrying the "Note from Rep. Chappell" label first
       const byNotes = sort === "repnotes" && !q;
       if (byNotes) rows.sort((x, y) => hasPin(y.id) - hasPin(x.id));
+      if (sort === "shuffle" && !q) rows.sort((x, y) => dealt(x) - dealt(y));
       order = rows.map((x) => x.id);
       list.replaceChildren(...rows.slice(0, limit).map((b) => {
         if (unnumbered.has(b)) return draftCard(b);
