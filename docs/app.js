@@ -1687,13 +1687,34 @@
       asked = false;
       $("bb-offer").hidden = true;
       $("bb-claim").hidden = true;
-      show();
+      const simple = cfg.api && !hasInfo() && !auth.get({}).token;
+      pop.classList.toggle("is-account-simple", simple);
+      if (simple) {
+        parts.forEach((id) => { $(id).hidden = true; });
+        $("bb-guest-box").hidden = false;
+        acct.hidden = false;
+        $("bb-acct-line").hidden = false;
+        $("bb-acct-form").hidden = true;
+        show();
+        $("bb-saved").hidden = true;
+        $("bb-you-form").hidden = true;
+        $("bb-or").hidden = true;
+        $("bb-offer").hidden = true;
+        $("bb-claim").hidden = true;
+      } else {
+        pop.classList.remove("is-account-simple");
+        show();
+      }
       pop.showModal();
     }
 
     // Close the popup by flying it up into the strip at the top of the page.
     async function dismiss() {
       if (!pop.open || closing) return;
+      if (pop.classList.contains("is-account-simple")) {
+        asked = true;
+        pop.classList.remove("is-account-simple");
+      }
       // A guest gets one offer of an account before the popup goes away
       if (cfg.api && !auth.get({}).token && !asked) {
         asked = true;
@@ -1882,13 +1903,18 @@
     }
     function openForm(m) {
       mode = m;
+      $("bb-acct-line").hidden = true;
       $("bb-acct-form").hidden = false;
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
       $("bb-user").focus();
     }
-    $("bb-acct-cancel").addEventListener("click", () => { $("bb-acct-form").hidden = true; });
+    $("bb-acct-cancel").addEventListener("click", () => {
+      $("bb-acct-form").hidden = true;
+      $("bb-acct-line").hidden = false;
+      $("bb-acct-msg").textContent = "";
+    });
     $("bb-acct-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = $("bb-user").value.trim();
