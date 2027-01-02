@@ -396,7 +396,6 @@ async function signup(req, env) {
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
-  if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const rawEmail = String(body.email == null ? "" : body.email).trim();
