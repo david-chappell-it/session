@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "157";
+  const VERSION = "158";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2042,6 +2042,7 @@
       $("bb-acct-form").reset();
       $("bb-acct-form").hidden = true;
       $("bb-acct-msg").textContent = "";
+      $("bb-acct-address-error").textContent = "";
       $("bb-pass").type = "password";
       $("bb-pass").parentElement.querySelector(".bb-password-toggle").setAttribute("aria-label", "Show password");
       $("bb-recovery-tools").hidden = true;
@@ -2426,6 +2427,7 @@
       $("bb-acct-updates-row").hidden = m !== "signup";
       $("bb-acct-email").required = false;
       if (m !== "signup") $("bb-acct-updates").checked = false;
+      $("bb-acct-address-error").textContent = "";
       if (m === "signup") {
         const saved = me.get({});
         if (saved.address) $("bb-acct-address").value = saved.address;
@@ -2749,13 +2751,16 @@
           const rawAddress = $("bb-acct-address").value.trim();
           const address = splitAddress(rawAddress);
           if (!address.street || (!address.zip && !address.city)) {
-            throw new Error('Add your voting address, like "123 N 500 W, Provo 84601".');
+            $("bb-acct-address-error").textContent = 'Add your voting address, like "123 N 500 W, Provo 84601".';
+            return;
           }
+          $("bb-acct-address-error").textContent = "";
           $("bb-acct-go").disabled = true;
           $("bb-acct-go").textContent = "Checking address\u2026";
           const checked = await lookUp(address);
           if (checked.status !== "found" || (!checked.house && !checked.senate)) {
-            throw new Error("Couldn't find that address. Check the street, city or ZIP.");
+            $("bb-acct-address-error").textContent = "Couldn't find that address. Check the street, city or ZIP.";
+            return;
           }
           m = Object.assign(m, {
             address: rawAddress,
