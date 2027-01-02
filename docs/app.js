@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "169";
+  const VERSION = "170";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -74,6 +74,7 @@
   const watchStore = store("bill-board-watch"); // { ids, add, remove }
   const watching = () => ({ ids: [], add: [], remove: [], ...watchStore.get({}) });
   const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  let listWatches = () => {}; // set by the bill list, which keeps watched bills on top
   let askForAccount = () => {}; // set by initYou, which owns the popup
   const isWatched = (id) => !!auth.get({}).token && watching().ids.includes(id);
   function paintWatch(btn, on) {
@@ -100,7 +101,9 @@
         add: on ? [...without(w.add), id] : without(w.add),
         remove: on ? without(w.remove) : [...without(w.remove), id],
       });
-      paintAllWatches();
+      listWatches();
+      // The list was redrawn, so put a keyboard user back on the same eye, without scrolling
+      document.querySelector(`.bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
       saveWatches();
     });
     return btn;
@@ -2861,7 +2864,7 @@
         auth.set({ ...auth.get({}), recovery: !!out.recovery });
         usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
       }).catch((err) => {
-        if (err.status === 401) { auth.set({}); show(); if (pop.open) openForm("signin"); paintAllWatches(); }
+        if (err.status === 401) { auth.set({}); show(); if (pop.open) openForm("signin"); listWatches(); }
       });
     }
     show();
@@ -3130,6 +3133,7 @@
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
+    listWatches = () => render();
     function render() {
       const q = $("filter").value.trim();
       const fStatus = $("f-status").value;
@@ -3165,13 +3169,18 @@
       early.sort((x, y) => found.includes(y.id) - found.includes(x.id));
       const opened = [...list.querySelectorAll('.bb-toggle[aria-expanded="true"]')].map((t) => t.closest("li").id);
       matched = shown;
-      order = [...shown, ...early].map((x) => x.id);
-      list.replaceChildren(...shown.slice(0, limit).map((b) => {
+      // Watched bills come first, in the chosen sort. A search stays in best-match order.
+      const unnumbered = new Set(early);
+      const rows = [...shown, ...early];
+      if (!q) rows.sort((x, y) => isWatched(y.id) - isWatched(x.id));
+      order = rows.map((x) => x.id);
+      list.replaceChildren(...rows.slice(0, limit).map((b) => {
+        if (unnumbered.has(b)) return draftCard(b);
         const li = card(b);
         const com = committees.find((c) => c.id === fCom);
         if (com) li.querySelector(".bb-num-row .bb-status").replaceWith(statusPill(b, com));
         return li;
-      }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
+      }));
       $("bb-more").hidden = order.length <= limit;
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       arrange(list);
