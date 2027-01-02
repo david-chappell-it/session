@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=170">
+  <link rel="stylesheet" href="styles.css?v=171">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -127,21 +127,17 @@
         <form id="bb-account-form" novalidate>
           <div class="bb-grid">
             <div>
-              <label class="bb-label" for="bb-manage-username">Username</label>
+              <label class="bb-label" for="bb-manage-username">Change username</label>
               <input id="bb-manage-username" type="text" autocomplete="username" maxlength="30" aria-describedby="bb-err-manage-username">
               <p id="bb-err-manage-username" class="bb-field-error" role="alert"></p>
             </div>
             <div>
-              <label class="bb-label" for="bb-manage-name">Name</label>
-              <input id="bb-manage-name" type="text" autocomplete="given-name" maxlength="40">
-            </div>
-            <div>
-              <label class="bb-label" for="bb-manage-address">Address</label>
+              <label class="bb-label" for="bb-manage-address">Change address</label>
               <input id="bb-manage-address" type="text" autocomplete="street-address" maxlength="254" aria-describedby="bb-err-manage-address">
               <p id="bb-err-manage-address" class="bb-field-error" role="alert"></p>
             </div>
             <div>
-              <label class="bb-label" for="bb-manage-email">Recovery email <i>(optional)</i></label>
+              <label class="bb-label" for="bb-manage-email">Change recovery email <i>(optional)</i></label>
               <input id="bb-manage-email" type="email" autocomplete="email" maxlength="254" aria-describedby="bb-err-manage-email">
               <p id="bb-err-manage-email" class="bb-field-error" role="alert"></p>
             </div>
@@ -152,7 +148,7 @@
           </label>
           <div class="bb-row">
             <button type="submit" class="bb-btn">Save account</button>
-            <button type="button" id="bb-manage-cancel" class="bb-linkbtn">Back</button>
+            <button type="button" id="bb-manage-cancel" class="bb-linkbtn">Close</button>
           </div>
           <p id="bb-account-msg" class="bb-hint" role="status"></p>
         </form>
@@ -214,6 +210,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=170"></script>
+  <script src="app.js?v=171"></script>
 </body>
 </html>

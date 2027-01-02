@@ -282,6 +282,8 @@
 .board #bb-you :is(#bb-account-manage, #bb-recovery-delivery) > h2.bb-step:not(#_):not(#_) { margin-top:1rem !important; outline:none !important; }
 .board .bb-manage-recovery { display:flex !important; flex-wrap:wrap !important; gap:10px 16px !important; }
 .board .bb-manage-recovery p { flex-basis:100% !important; margin:0 !important; }
+.board .bb-dock-account { margin:2px 0 0 !important; }
+.board .bb-dock-account .bb-linkbtn { margin:0 !important; }
 .board .bb-dock-ask { margin:.9rem 0 .6rem !important; padding-top:1rem !important; border-top:1px solid var(--border) !important; }
 .board .bb-dock-ask p { margin:0 0 .7rem !important; }
 .board .bb-dock-join { display:flex !important; align-items:center !important; gap:16px !important; }

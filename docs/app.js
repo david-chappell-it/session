@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "170";
+  const VERSION = "171";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -1992,7 +1992,7 @@
       }
       if (!view) return;
       const rows = [
-        ["First name", m.name || "Not added"],
+        ["First name", !auth.get({}).token && (m.name || "Not added")],
         ["Address", m.address || "Not saved on this device"],
         ["Districts", [m.house && `House ${m.house}`, m.senate && `Senate ${m.senate}`].filter(Boolean).join(", ")],
       ].filter((r) => r[1]);
@@ -2032,7 +2032,10 @@
         return dock.replaceChildren(title, ul, ask);
       }
       // the popup it opens is also where you sign out
-      dock.replaceChildren(title, button("bb-linkbtn", token ? "manage account or sign out" : "change address", () => openPop()), ul);
+      const account = make("p", "bb-dock-account");
+      if (token) account.append("Signed in as ", make("strong", null, username), " ");
+      account.append(button("bb-linkbtn", token ? "manage account or sign out" : "change address", () => openPop()));
+      dock.replaceChildren(title, account, ul);
     }
 
     // One view at a time: guest (make an account), signed in, or managing the account.
@@ -2079,6 +2082,8 @@
       // An address and an account go together, so this holds even with an address saved on the device.
       // Before showModal, so no field grabs focus and raises a phone keyboard.
       if (pop.classList.contains("is-account-simple")) openForm(first === "signin" ? "signin" : "signup");
+      // Signed in, it goes straight to Manage account, unless a recovery still needs a new password
+      else if (auth.get({}).token && !auth.get({}).recovery) openAccountManage();
       pop.showModal();
       pop.scrollTop = 0; // the taller signup form would otherwise open scrolled to the guest button
     }
@@ -2302,7 +2307,6 @@
     function fillManage() {
       const m = me.get({});
       $("bb-manage-username").value = auth.get({}).username || "";
-      $("bb-manage-name").value = m.name || "";
       $("bb-manage-address").value = m.address || "";
       fillManageEmail();
     }
@@ -2331,7 +2335,7 @@
       pop.scrollTop = 0;
     }
     $("bb-manage-open").addEventListener("click", openAccountManage);
-    $("bb-manage-cancel").addEventListener("click", () => { managing = false; show(); });
+    $("bb-manage-cancel").addEventListener("click", dismiss);
     $("bb-sign-out").addEventListener("click", async () => {
       try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
       forgetMe();
@@ -2381,7 +2385,7 @@
         }
         const m = me.get({});
         const raw = $("bb-manage-address").value.trim();
-        const next = { ...m, name: $("bb-manage-name").value.trim(), address: raw };
+        const next = { ...m, address: raw };
         if (raw && (raw !== m.address || !m.pass)) {
           const out = await found.result;
           const { city } = splitAddress(raw);
@@ -2862,7 +2866,9 @@
     if (cfg.api && auth.get({}).token) {
       api("/api/me").then((out) => {
         auth.set({ ...auth.get({}), recovery: !!out.recovery });
-        usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
+        usePrefs(out.prefs); useProfile(out.profile);
+        if (managing) fillManage(); // it opened before the saved email and address arrived
+        show(); onChange();
       }).catch((err) => {
         if (err.status === 401) { auth.set({}); show(); if (pop.open) openForm("signin"); listWatches(); }
       });
