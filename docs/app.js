@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "190";
+  const VERSION = "192";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -110,7 +110,7 @@
       // Its card up there is gone, so put a keyboard user on the same bill's eye in the list
       if (inStrip) document.querySelector(`.bb-list .bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
       else if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        btn.closest(".bb-bill")?.animate({ translate: ["0", "-4px", "4px", "-3px", "2px", "0"] }, 320);
+        btn.closest(".bb-bill")?.animate({ translate: ["0 0", "0 -5px", "0 4px", "0 -3px", "0 2px", "0 0"] }, 320);
       }
       saveWatches();
     });
@@ -861,15 +861,11 @@
     if (!star || n < 2) return;
     const at = cards.indexOf(star);
     const row = Math.floor(at / n);
-    // Watching: the open bill takes the whole of its own row, and the rest fill in around it
-    if (list.classList.contains("bb-watch-list")) {
-      put(star, "grid-column", "1 / -1");
-      put(star, "grid-row", String(row + 1));
-      return;
-    }
-    const col = Math.min(at % n, n - 2); // the last column opens leftward
+    // An open bill is two regular cards wide, which is four of the half-width watched ones
+    const span = list.classList.contains("bb-watch-list") ? Math.min(4, n) : 2;
+    const col = Math.min(at % n, n - span); // the last columns open leftward
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-    put(star, "grid-column", `${col + 1} / span 2`);
+    put(star, "grid-column", `${col + 1} / span ${span}`);
     // the middle height, since cards sharing the bill's row are stretched right now
     const heights = cards.filter((c) => c !== star).map((c) => c.offsetHeight).sort((x, y) => x - y);
     const closed = heights[Math.floor(heights.length / 2)] || 1;
@@ -879,7 +875,7 @@
       if (c === star) return;
       const x = i % n, y = Math.floor(i / n);
       put(c, "grid-column", String(x + 1));
-      put(c, "grid-row", String(y + 1 + ((x === col || x === col + 1) && y >= row ? tall : 0)));
+      put(c, "grid-row", String(y + 1 + (x >= col && x < col + span && y >= row ? tall : 0)));
     });
   }
 
@@ -975,25 +971,6 @@
     hands.forEach((e) => window.removeEventListener(e, take));
   }
 
-  // Watched cards are small, so they get a plain motion: the layout changes once, then
-  // each card glides from where it was while the opened one is uncovered downward.
-  async function glide(list, star, change) {
-    const was = places(list);
-    change();
-    const timing = { duration: 280, easing: "cubic-bezier(.22, .8, .3, 1)" };
-    const opening = openCard(list) === star;
-    await Promise.all([...list.children].filter((c) => was.has(c)).map((c) => {
-      const from = was.get(c).box, to = trueBox(c);
-      const start = { translate: `${from.left - to.left}px ${from.top - to.top}px` };
-      const end = { translate: "0px 0px" };
-      if (c === star && opening) {
-        start.clipPath = `inset(-30px ${Math.max(0, to.width - from.width)}px ${Math.max(0, to.height - from.height)}px -30px)`;
-        end.clipPath = "inset(-30px -30px -30px -30px)";
-      } else if (c === star) start.opacity = .3;
-      return c.animate([start, end], timing).finished.catch(() => {});
-    }));
-  }
-
   // "change" opens or closes the star; this wraps it in the motion.
   let moving = false;
   async function jostle(list, star, change) {
@@ -1004,10 +981,6 @@
       return;
     }
     moving = true;
-    if (list.classList.contains("bb-watch-list")) {
-      try { await glide(list, star, change); } finally { moving = false; }
-      return;
-    }
     const clean = () => [...list.children].forEach((c) =>
       ["height", "width", "margin-bottom", "translate", "rotate", "scale"].forEach((k) => c.style.removeProperty(k)));
     try {
@@ -3172,6 +3145,16 @@
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
+    // Two watched columns sit over each column of the list, so the grid never changes
+    // when a bill opens, and it opens as wide as the bills below
+    function fitWatched() {
+      const strip = $("bb-watching");
+      if (strip.hidden) return;
+      const host = strip.querySelector("ul");
+      const cols = Math.max(1, Math.floor((host.clientWidth + 22) / 302)); // the list's 280px columns, 22px apart
+      host.style.setProperty("grid-template-columns", `repeat(${cols * 2}, minmax(0, 1fr))`, "important");
+    }
+
     // Watched bills above the search bar, newest watch first, whatever the filters say.
     // They're the same cards as in the list, drawn smaller until opened. No unwatching until one is open.
     let openTile = ""; // the watched bill that's open up here
@@ -3181,6 +3164,7 @@
       const strip = $("bb-watching");
       const host = strip.querySelector("ul");
       strip.hidden = !mine.length;
+      fitWatched();
       host.replaceChildren(...mine.map((b) => {
         const draft = !b.label; // unnumbered bills have nothing to open, so they jump to their card below
         const li = draft ? draftCard(b) : card(b, host, (on) => { openTile = on ? b.id : ""; });
@@ -3267,7 +3251,7 @@
       viewBar(render);
     }
 
-    window.addEventListener("resize", () => arrange(list));
+    window.addEventListener("resize", () => { fitWatched(); arrange($("bb-watching").querySelector("ul")); arrange(list); });
 
     function fillFilters() {
       const fs = $("f-status");

@@ -970,7 +970,7 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-watching h2.bb-step:not(#_):not(#_) { margin: 0 0 8px !important; font-size: 18px !important; }
 .board #bb-main > section.bb-watching { max-width: none !important; }
 .board .bb-watching > h2 { max-width: 728px !important; margin-left: auto !important; margin-right: auto !important; }
-.board .bb-list.bb-watch-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 14px 12px !important; grid-auto-flow: row dense !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.board .bb-list.bb-watch-list { gap: 14px 12px !important; grid-auto-flow: row dense !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 /* closed: the card cut down to its name, status and next meeting */
 .board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) { cursor: pointer !important; }
 .board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head { min-height: 0 !important; padding: 14px 14px 16px !important; gap: 10px !important; }
