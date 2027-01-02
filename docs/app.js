@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "174";
+  const VERSION = "175";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2033,7 +2033,7 @@
       }
       // the popup it opens is also where you sign out
       const account = make("p", "bb-dock-account");
-      if (token) account.append("Signed in as ", make("strong", null, username), " ");
+      if (token) account.append("Signed in as ", make("strong", null, username), " \u2738 ");
       account.append(button("bb-linkbtn", token ? "manage account or sign out" : "change address", () => openPop()));
       dock.replaceChildren(title, account, ul);
     }
