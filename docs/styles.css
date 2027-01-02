@@ -280,6 +280,7 @@
   background: var(--green-dark) !important;
 }
 .board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; margin:-.2rem 0 .8rem !important; font-size:14px !important; }
+.board #bb-guest-box { margin-top:12px !important; }
 .board .bb-account-manage { margin-top:.4rem !important; }
 .board .bb-account-manage .bb-grid { margin-top:.8rem !important; }
 .board .bb-manage-updates { margin:.4rem 0 .2rem 18px !important; }

@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "164";
+  const VERSION = "165";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2025,7 +2025,7 @@
       const known = has || !!auth.get({}).token;
       $("bb-guest-box").hidden = known;
       $("bb-guest").textContent = "Continue as guest";
-      $("bb-or").hidden = known;
+      $("bb-or").hidden = true;
       $("bb-done-row").hidden = !known;
       showSaved();
       if (m.name) $("bb-name").value = m.name;
