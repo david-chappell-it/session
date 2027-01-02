@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "143";
+  const VERSION = "144";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -1904,6 +1904,16 @@
     return { street, city, zip, unit };
   }
 
+  function isUtahAddress(address) {
+    const raw = `${address.street} ${address.city} ${address.zip}`;
+    const explicitState = raw.match(/\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|VT|VA|WA|WV|WI|WY)\b/i);
+    if (explicitState) return explicitState[1].toUpperCase() === "UT";
+    if (raw.match(/\bUtah\b/i) || raw.match(/\bUT\b/i)) return true;
+    if (!address.zip) return false;
+    const prefix = Number(address.zip.slice(0, 3));
+    return prefix >= 840 && prefix <= 847;
+  }
+
   const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
   function initYou(onChange) {
@@ -2694,6 +2704,9 @@
           const address = splitAddress(rawAddress);
           if (!address.street || (!address.zip && !address.city)) {
             throw new Error('Add your voting address, like "123 N 500 W, Provo 84601".');
+          }
+          if (!isUtahAddress(address)) {
+            throw new Error("You can't make an account because David's Bill Board only supports Utah addresses.");
           }
           $("bb-acct-go").disabled = true;
           $("bb-acct-go").textContent = "Checking address\u2026";
