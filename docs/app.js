@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "138";
+  const VERSION = "139";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2022,6 +2022,7 @@
         $("bb-or").hidden = true;
         $("bb-offer").hidden = true;
         $("bb-claim").hidden = true;
+        openForm("signup"); // before showModal, so no field grabs focus and raises a phone keyboard
       } else {
         pop.classList.remove("is-account-simple");
         show();
@@ -2352,7 +2353,8 @@
         if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
         return;
       }
-      const signIn = make("button", "bb-btn is-quiet", "Sign in");
+      const signIn = make("button", "bb-linkbtn", "I already have an account");
+      signIn.style.marginTop = "8px";
       const create = make("button", "bb-btn", "Make an account");
       signIn.type = create.type = "button";
       signIn.addEventListener("click", () => openForm("signin"));
@@ -2390,6 +2392,9 @@
         return;
       }
       signupAfterAddress = false;
+      // On the first-visit popup the form is always open, so this link swaps forms instead of closing
+      $("bb-acct-cancel").textContent = !pop.classList.contains("is-account-simple") ? "Cancel"
+        : m === "signup" ? "I already have an account" : "Make a new account";
       $("bb-acct-form").hidden = false;
       $("bb-acct-privacy").hidden = m !== "signup";
       $("bb-acct-privacy").open = false;
@@ -2665,6 +2670,7 @@
       }
     }
     $("bb-acct-cancel").addEventListener("click", () => {
+      if (pop.classList.contains("is-account-simple")) return openForm(mode === "signup" ? "signin" : "signup");
       $("bb-acct-form").hidden = true;
       $("bb-acct-line").hidden = false;
       $("bb-acct-msg").textContent = "";
