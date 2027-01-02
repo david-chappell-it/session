@@ -183,7 +183,7 @@ function setup(env) {
 function cors(req, env) {
   const origin = req.headers.get("Origin") || "";
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
-  const ok = allowed.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0],
     "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
@@ -389,6 +389,14 @@ async function prefs(req, env) {
 
 // Sign-ins and signups each allowed per minute from one internet address
 const SIGN_IN_TRIES = 10;
+
+// Lets the signup form say a name is taken before it's sent
+async function usernameTaken(req, env) {
+  if (await tooMany(env, req, "name", 30)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const u = String(new URL(req.url).searchParams.get("u") || "").trim().toLowerCase();
+  const taken = ["david", "d4u"].includes(u) || !!(await first(env, "SELECT 1 AS ok FROM users WHERE lower(username) = $1", [u]));
+  return json({ taken });
+}
 
 async function signup(req, env) {
   if (await tooMany(env, req, "signup", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
@@ -603,6 +611,16 @@ async function me(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   if (req.method === "PUT") {
     const body = await req.json().catch(() => ({}));
+    if (body.username != null) {
+      const username = String(body.username || "").trim();
+      if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) {
+        return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
+      }
+      if (["david", "d4u"].includes(username.toLowerCase())) {
+        return json({ error: "That username is taken." }, 409);
+      }
+      await all(env, "UPDATE users SET username = $1 WHERE id = $2", [username, u.id]);
+    }
     const profile = cleanProfile(body.profile);
     if (body.pass) {
       const home = await readPass(env, body.pass);
@@ -635,6 +653,21 @@ async function me(req, env) {
   return json({ username: row.username, profile: profileFrom(row), recovery: !!u.recovery, prefs: await prefsFor(env, u.id) });
 }
 
+async function deleteAccount(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const voter = `user:${u.id}`;
+  await together(env, [
+    ["DELETE FROM hidden_votes WHERE voter = $1", [voter]],
+    ["DELETE FROM votes WHERE voter = $1", [voter]],
+    ["DELETE FROM comments WHERE voter = $1", [voter]],
+    ["DELETE FROM members WHERE voter = $1", [voter]],
+    ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
+    ["DELETE FROM users WHERE id = $1", [u.id]],
+  ]);
+  return json({ ok: true });
+}
+
 async function logout(req, env) {
   const m = /^Bearer\s+([a-f0-9]{64})$/.exec(req.headers.get("Authorization") || "");
   if (m) await all(env, "DELETE FROM sessions WHERE token_hash = $1", [await sha256(m[1])]);
@@ -647,8 +680,6 @@ async function password(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   const next = String(body.password || "");
-  const least = (await permissionsFor(env, u)).has("private.notes") ? 12 : 6;
-  if (next.length < least) return json({ error: `Use at least ${least} characters for your password.` }, 400);
   if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
   if (u.recovery_session && !u.recovery) {
@@ -1202,6 +1233,7 @@ export default {
     try {
       await setup(env);
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
+      else if (pathname === "/api/username" && req.method === "GET") res = await usernameTaken(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
       else if (pathname === "/api/recovery/email" && req.method === "POST") res = await requestEmailRecovery(req, env);
       else if (pathname === "/api/recovery/link" && req.method === "POST") res = await completeEmailRecovery(req, env);
@@ -1212,6 +1244,7 @@ export default {
       else if (pathname === "/api/recovery/badge/rotate" && req.method === "POST") res = await rotateBadge(req, env);
       else if (pathname === "/api/recovery/credentials/rotate" && req.method === "POST") res = await rotateRecoveryCredentials(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
+      else if (pathname === "/api/account" && req.method === "DELETE") res = await deleteAccount(req, env);
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);
       else if (pathname === "/api/me") res = await me(req, env);

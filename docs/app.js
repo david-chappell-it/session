@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "161";
+  const VERSION = "164";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -17,7 +17,8 @@
   }
 
   const DATA = (f) => new URL(`data/${f}`, here).href;
-  const apiUrl = location.hostname === "session-test-site.david-chappell-office-it.workers.dev"
+  // Previews on your own computer use the test service too, so trying things out never touches real accounts
+  const apiUrl = ["session-test-site.david-chappell-office-it.workers.dev", "localhost", "127.0.0.1"].includes(location.hostname)
     ? "https://session-test.david-chappell-office-it.workers.dev"
     : "https://session.david-chappell-office-it.workers.dev";
   const cfg = Object.assign(
@@ -2030,6 +2031,19 @@
       if (m.name) $("bb-name").value = m.name;
       showDock();
       showAccount();
+      const signed = $("bb-signed-in");
+      if (auth.get({}).token) {
+        signed.hidden = false;
+        signed.replaceChildren(make("span", null, `Signed in as ${auth.get({}).username}`), (() => {
+          const manage = make("button", "bb-linkbtn", "Manage account");
+          manage.type = "button";
+          manage.addEventListener("click", openAccountManage);
+          return manage;
+        })());
+      } else {
+        signed.hidden = true;
+        signed.replaceChildren();
+      }
     }
 
     function openPop() {
@@ -2042,7 +2056,6 @@
       $("bb-acct-form").reset();
       $("bb-acct-form").hidden = true;
       $("bb-acct-msg").textContent = "";
-      $("bb-acct-address-error").textContent = "";
       $("bb-pass").type = "password";
       $("bb-pass").parentElement.querySelector(".bb-password-toggle").setAttribute("aria-label", "Show password");
       $("bb-recovery-tools").hidden = true;
@@ -2054,25 +2067,8 @@
       $("bb-recovery-delivery").hidden = true;
       $("bb-offer").hidden = true;
       $("bb-claim").hidden = true;
-      const simple = cfg.api && !hasInfo() && !auth.get({}).token;
-      pop.classList.toggle("is-account-simple", simple);
-      if (simple) {
-        parts.forEach((id) => { $(id).hidden = true; });
-        $("bb-guest-box").hidden = false;
-        acct.hidden = false;
-        $("bb-acct-line").hidden = false;
-        $("bb-acct-form").hidden = true;
-        show();
-        $("bb-saved").hidden = true;
-        $("bb-you-form").hidden = true;
-        $("bb-or").hidden = true;
-        $("bb-offer").hidden = true;
-        $("bb-claim").hidden = true;
-        openForm("signup"); // before showModal, so no field grabs focus and raises a phone keyboard
-      } else {
-        pop.classList.remove("is-account-simple");
-        show();
-      }
+      pop.classList.remove("is-account-simple");
+      show();
       pop.showModal();
       pop.scrollTop = 0; // the taller signup form would otherwise open scrolled to the guest button
     }
@@ -2414,9 +2410,83 @@
       create.addEventListener("click", () => openForm("signup"));
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
-      line.append(make("strong", null, "Create an account to vote, comment, and track bills."), make("span", "bb-hint", "Email is optional."), buttons);
+      line.append(
+        make("strong", null, "Create an account to vote, comment, and track bills."),
+        make("span", "bb-hint", "Save your legislators and make it easier to stay involved."),
+        make("span", "bb-hint", "Email is optional."),
+        buttons
+      );
       if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
     }
+    function openAccountManage() {
+      if (!auth.get({}).token) return;
+      const m = me.get({});
+      const a = auth.get({});
+      ["bb-acct", "bb-guest-box", "bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      $("bb-account-manage").hidden = false;
+      $("bb-manage-username").value = a.username || "";
+      $("bb-manage-name").value = m.name || "";
+      $("bb-manage-address").value = m.address || "";
+      $("bb-manage-email").value = myPrefs.email || "";
+      $("bb-manage-updates").checked = myPrefs.updates;
+      $("bb-account-msg").textContent = "";
+      $("bb-delete-msg").textContent = "";
+      $("bb-manage-username").focus();
+    }
+    function closeAccountManage() {
+      $("bb-account-manage").hidden = true;
+      show();
+    }
+    $("bb-manage-cancel").addEventListener("click", closeAccountManage);
+    $("bb-account-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const note = $("bb-account-msg");
+      note.textContent = "";
+      const m = me.get({});
+      const rawAddress = $("bb-manage-address").value.trim();
+      try {
+        let pass = m.pass;
+        let profile = profilePayload({ ...m, name: $("bb-manage-name").value.trim() });
+        if (rawAddress) {
+          const address = splitAddress(rawAddress);
+          if (!address.street || (!address.zip && !address.city)) throw new Error('Add your address, like "123 N 500 W, Provo 84601".');
+          const checked = await lookUp(address);
+          if (checked.status !== "found" || (!checked.house && !checked.senate)) throw new Error("Couldn't find that address. Check the street, city or ZIP.");
+          pass = checked.pass;
+          profile = profilePayload({ name: $("bb-manage-name").value.trim(), address: rawAddress, city: address.city ? titleCase(address.city) : "", house: checked.house, senate: checked.senate, pass });
+        }
+        const out = await api("/api/me", { method: "PUT", body: {
+          username: $("bb-manage-username").value.trim(),
+          pass,
+          profile,
+        } });
+        const oldAuth = auth.get({});
+        auth.set({ token: oldAuth.token, username: out.username, recovery: !!out.recovery });
+        useProfile(out.profile);
+        usePrefs(await api("/api/prefs", { method: "POST", body: {
+          updates: $("bb-manage-updates").checked,
+          email: $("bb-manage-email").value.trim(),
+        } }));
+        show();
+        note.textContent = "Account saved.";
+      } catch (err) {
+        note.textContent = err.message === "Failed to fetch" ? "We couldn't reach the account service. Please try again." : err.message;
+      }
+    });
+    $("bb-manage-password").addEventListener("click", () => {
+      $("bb-manage-password").replaceWith(passwordForm());
+    });
+    $("bb-delete-account").addEventListener("click", async () => {
+      if (!window.confirm("Delete your account and all associated account data permanently? This cannot be undone.")) return;
+      try {
+        await api("/api/account", { method: "DELETE" });
+        ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics", "bill-board-watch"]
+          .forEach((k) => localStorage.removeItem(k));
+        location.reload();
+      } catch (err) {
+        $("bb-delete-msg").textContent = err.message === "Failed to fetch" ? "We couldn't reach the account service. Please try again." : err.message;
+      }
+    });
     function openForm(m) {
       mode = m;
       $("bb-recovery-tools").hidden = true;
@@ -2427,7 +2497,7 @@
       $("bb-acct-updates-row").hidden = m !== "signup";
       $("bb-acct-email").required = false;
       if (m !== "signup") $("bb-acct-updates").checked = false;
-      $("bb-acct-address-error").textContent = "";
+      clearFieldErrors();
       if (m === "signup") {
         const saved = me.get({});
         if (saved.address) $("bb-acct-address").value = saved.address;
@@ -2736,13 +2806,80 @@
       $("bb-acct-line").hidden = false;
       $("bb-acct-msg").textContent = "";
     });
+    /* each field shows its own problem underneath, checked as you go */
+    const FIELDS = { user: "bb-user", pass: "bb-pass", email: "bb-acct-email", address: "bb-acct-address" };
+    function fieldError(key, text) {
+      $(`bb-err-${key}`).textContent = text || "";
+      $(FIELDS[key]).setAttribute("aria-invalid", String(!!text));
+      return !text;
+    }
+    const clearFieldErrors = () => Object.keys(FIELDS).forEach((k) => fieldError(k, ""));
+    const TAKEN = "That username is taken.";
+    async function checkUser() {
+      const u = $("bb-user").value.trim();
+      if (!u) return fieldError("user", mode === "signin" ? "Add your username or email." : "Pick a username.");
+      if (mode !== "signup") return fieldError("user", "");
+      if (!/^[A-Za-z0-9_.-]{3,30}$/.test(u)) return fieldError("user", "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.");
+      let taken = false;
+      try { taken = (await api(`/api/username?u=${encodeURIComponent(u)}`)).taken; } catch { /* signing up checks again */ }
+      if ($("bb-user").value.trim() !== u || mode !== "signup") return false; // they've typed on since
+      return fieldError("user", taken ? TAKEN : "");
+    }
+    const checkPass = () => fieldError("pass", $("bb-pass").value ? "" : "Add a password.");
+    function checkEmail() {
+      if (mode !== "signup") return true;
+      const email = $("bb-acct-email").value.trim();
+      if (!email) return fieldError("email", $("bb-acct-updates").checked ? "Add your email to get updates, or uncheck the box." : "");
+      return fieldError("email", /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? "" : "Check your email address.");
+    }
+    let found = { raw: "", result: null }; // the last address looked up, so signing up doesn't ask twice
+    async function checkAddress() {
+      if (mode !== "signup") return true;
+      const raw = $("bb-acct-address").value.trim();
+      const address = splitAddress(raw);
+      if (!address.street || (!address.zip && !address.city)) {
+        return fieldError("address", 'Add your voting address, like "123 N 500 W, Provo 84601".');
+      }
+      if (found.raw !== raw) {
+        const result = lookUp(address);
+        found = { raw, result };
+        result.catch(() => { if (found.result === result) found = { raw: "", result: null }; });
+      }
+      let out;
+      try { out = await found.result; } catch (err) { return fieldError("address", plainError(err)); }
+      if ($("bb-acct-address").value.trim() !== raw) return false;
+      const ok = out.status === "found" && (out.house || out.senate);
+      return fieldError("address", ok ? "" : "Couldn't find that address. Check the street, city or ZIP.");
+    }
+    const plainError = (err) => err.message === "no api" ? "Accounts aren't on yet."
+      : err.message === "Failed to fetch" || err.message === "Load failed"
+        ? "We couldn't reach the account service. Please try again." : err.message;
+    let userTimer;
+    $("bb-user").addEventListener("input", () => {
+      fieldError("user", "");
+      clearTimeout(userTimer);
+      if (mode === "signup" && $("bb-user").value.trim().length >= 3) userTimer = setTimeout(checkUser, 500);
+    });
+    ["pass", "email", "address"].forEach((k) => $(FIELDS[k]).addEventListener("input", () => fieldError(k, "")));
+    // Leaving a filled-in field checks it. Empty ones wait for the button, so tabbing past doesn't scold.
+    [["user", checkUser], ["pass", checkPass], ["email", checkEmail], ["address", checkAddress]].forEach(([k, check]) =>
+      $(FIELDS[k]).addEventListener("change", () => { if ($(FIELDS[k]).value.trim()) check(); }));
+    $("bb-acct-updates").addEventListener("change", checkEmail);
+
     $("bb-acct-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      clearTimeout(userTimer);
+      $("bb-acct-msg").textContent = "";
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
       const email = $("bb-acct-email").value.trim();
       const updates = mode === "signup" && $("bb-acct-updates").checked;
       try {
+        const results = await Promise.all([checkUser(), checkPass(), checkEmail(), checkAddress()]);
+        if (results.includes(false)) {
+          Object.values(FIELDS).map($).find((el) => el.getAttribute("aria-invalid") === "true")?.focus();
+          return;
+        }
         let m = me.get({});
         let out;
         if (mode === "signin") {
@@ -2750,18 +2887,9 @@
         } else {
           const rawAddress = $("bb-acct-address").value.trim();
           const address = splitAddress(rawAddress);
-          if (!address.street || (!address.zip && !address.city)) {
-            $("bb-acct-address-error").textContent = 'Add your voting address, like "123 N 500 W, Provo 84601".';
-            return;
-          }
-          $("bb-acct-address-error").textContent = "";
           $("bb-acct-go").disabled = true;
           $("bb-acct-go").textContent = "Checking address\u2026";
-          const checked = await lookUp(address);
-          if (checked.status !== "found" || (!checked.house && !checked.senate)) {
-            $("bb-acct-address-error").textContent = "Couldn't find that address. Check the street, city or ZIP.";
-            return;
-          }
+          const checked = await found.result;
           m = Object.assign(m, {
             address: rawAddress,
             city: address.city ? titleCase(address.city) : "",
@@ -2791,11 +2919,12 @@
         const now = me.get({});
         if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
-        $("bb-acct-msg").textContent = err.message === "no api"
-          ? "Accounts aren't on yet."
-          : err.message === "Failed to fetch" || err.message === "Load failed"
-            ? "We couldn't reach the account service. Please try again."
-            : err.message;
+        // Put the server's complaint under the field it's about
+        const text = plainError(err);
+        const key = /username or password|wrong password/i.test(text) ? "pass" : /^(that )?usernames? /i.test(text) ? "user"
+          : /email/i.test(text) ? "email" : /password/i.test(text) ? "pass" : /address/i.test(text) ? "address" : "";
+        if (key && !(mode === "signin" && (key === "email" || key === "address"))) fieldError(key, text);
+        else $("bb-acct-msg").textContent = text;
       } finally {
         $("bb-acct-go").disabled = false;
         $("bb-acct-go").textContent = mode === "signin" ? "Sign in" : "Create account";

@@ -279,6 +279,14 @@
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn:focus-visible {
   background: var(--green-dark) !important;
 }
+.board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; margin:-.2rem 0 .8rem !important; font-size:14px !important; }
+.board .bb-account-manage { margin-top:.4rem !important; }
+.board .bb-account-manage .bb-grid { margin-top:.8rem !important; }
+.board .bb-manage-updates { margin:.4rem 0 .2rem 18px !important; }
+.board .bb-manage-password { margin:.8rem 0 !important; }
+.board .bb-manage-delete { margin-top:1.2rem !important; padding-top:.8rem !important; border-top:1px solid var(--border) !important; }
+.board .bb-manage-delete h3 { color:#8b2d18 !important; font-size:17px !important; }
+.board .bb-danger { background:#b3362c !important; color:#fff !important; }
 .board .bb-wide { display: block !important; width: 100% !important; }
 .board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: 1.6rem 0 1.4rem !important; font-size: 13px !important; color: var(--muted) !important; }
 .board .bb-or::before, .board .bb-or::after { content: "" !important; flex: 1 !important; border-top: 1px solid var(--border) !important; }
@@ -960,3 +968,8 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-watch svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }
 .board .bb-watch[aria-pressed=true]:not(#_):not(#_) { border-color: var(--green) !important; background: var(--green) !important; color: #fff !important; }
 .board #bb-you #bb-acct-why { margin: 0 0 12px !important; text-align: left !important; font-size: 15px !important; font-style: italic !important; }
+/* every error: bright red, under the thing it's about */
+.board #bb-you p.bb-field-error:not(#_):not(#_), .board #bb-you #bb-acct-msg:not(#_):not(#_), .board #bb-you #bb-you-msg:not(#_):not(#_), .board #bb-you #bb-recovery-msg:not(#_):not(#_) { color: #e00000 !important; font-weight: 700 !important; font-size: 13.5px !important; line-height: 1.35 !important; text-align: left !important; }
+.board #bb-you p.bb-field-error { margin: 4px 0 0 !important; }
+.board #bb-you p.bb-field-error:empty { display: none !important; }
+.board #bb-you input[aria-invalid=true]:not(#_) { border-color: #e00000 !important; }
