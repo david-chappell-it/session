@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "139";
+  const VERSION = "140";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2353,7 +2353,7 @@
         if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
         return;
       }
-      const signIn = make("button", "bb-linkbtn", "I already have an account");
+      const signIn = make("button", "bb-linkbtn", "Sign In");
       signIn.style.marginTop = "8px";
       const create = make("button", "bb-btn", "Make an account");
       signIn.type = create.type = "button";
@@ -2394,7 +2394,7 @@
       signupAfterAddress = false;
       // On the first-visit popup the form is always open, so this link swaps forms instead of closing
       $("bb-acct-cancel").textContent = !pop.classList.contains("is-account-simple") ? "Cancel"
-        : m === "signup" ? "I already have an account" : "Make a new account";
+        : m === "signup" ? "Sign In" : "Make a new account";
       $("bb-acct-form").hidden = false;
       $("bb-acct-privacy").hidden = m !== "signup";
       $("bb-acct-privacy").open = false;
