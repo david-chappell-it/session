@@ -402,13 +402,19 @@ async function usernameTaken(req, env) {
   return json({ taken });
 }
 
+// Length is the only rule: a long phrase, spaces and all, beats forced symbols.
+// Checked when a password is set, never at sign-in, so older short ones still work.
+const MIN_PASSWORD = 12;
+export const passwordProblem = (password) => password.length < MIN_PASSWORD
+  ? `Use at least ${MIN_PASSWORD} characters for your password.` : "";
+
 async function signup(req, env) {
   if (await tooMany(env, req, "signup", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
-  if (!password) return json({ error: "Add a password." }, 400);
+  if (passwordProblem(password)) return json({ error: passwordProblem(password) }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const rawEmail = String(body.email == null ? "" : body.email).trim();
@@ -694,11 +700,7 @@ async function password(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   const next = String(body.password || "");
-  if (!next) return json({ error: "Add a new password." }, 400);
-  // Any password is fine for the public. The account that opens private notes still needs a long one.
-  if (next.length < 12 && (await permissionsFor(env, u)).has("private.notes")) {
-    return json({ error: "Use at least 12 characters for this account's password." }, 400);
-  }
+  if (passwordProblem(next)) return json({ error: passwordProblem(next) }, 400);
   if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
   if (u.recovery_session && !u.recovery) {

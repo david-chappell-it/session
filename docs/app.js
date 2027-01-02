@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "195";
+  const VERSION = "196";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2275,6 +2275,8 @@
       SAVED_HERE.forEach((k) => localStorage.removeItem(k));
       location.reload();
     }
+    // Matches the API. Only for setting a password, so older short ones can still sign in.
+    const newPasswordProblem = (v) => v.length < 12 ? "Use at least 12 characters for your password." : "";
     function passwordForm() {
       const form = make("form", "bb-pass-form");
       form.noValidate = true;
@@ -2291,11 +2293,13 @@
       save.type = "submit";
       const note = make("p", "bb-hint");
       note.setAttribute("role", "status");
+      note.textContent = "At least 12 characters. A phrase with spaces works well.";
       form.append(...[now && now.wrapper, next.wrapper, note, save].filter(Boolean));
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (now && !now.input.value) { fail(note, "Add your current password."); return now.input.focus(); }
-        if (!next.input.value) { fail(note, "Add a new password."); return next.input.focus(); }
+        const problem = newPasswordProblem(next.input.value);
+        if (problem) { fail(note, problem); return next.input.focus(); }
         save.disabled = true;
         try {
           await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
@@ -2474,7 +2478,7 @@
       $("bb-acct-why").hidden = m !== "signup";
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
-      $("bb-acct-msg").textContent = "";
+      $("bb-acct-msg").textContent = m === "signup" ? "Passwords need 12 or more characters. A phrase with spaces works well." : "";
       $("bb-user").focus();
     }
     $("bb-recovery-open").addEventListener("click", () => {
@@ -2782,7 +2786,8 @@
       if ($("bb-user").value.trim() !== u || mode !== "signup") return false; // they've typed on since
       return fieldError("user", problem);
     }
-    const checkPass = () => fieldError("pass", $("bb-pass").value ? "" : "Add a password.");
+    const checkPass = () => fieldError("pass", mode === "signup" ? newPasswordProblem($("bb-pass").value)
+      : $("bb-pass").value ? "" : "Add a password.");
     const checkEmail = () => mode !== "signup" || fieldError("email", emailProblem($("bb-acct-email").value.trim(), $("bb-acct-updates").checked));
     async function checkAddress() {
       if (mode !== "signup") return true;
