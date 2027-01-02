@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "158";
+  const VERSION = "159";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2791,7 +2791,11 @@
         const now = me.get({});
         if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
-        $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
+        $("bb-acct-msg").textContent = err.message === "no api"
+          ? "Accounts aren't on yet."
+          : err.message === "Failed to fetch" || err.message === "Load failed"
+            ? "We couldn't reach the account service. Please try again."
+            : err.message;
       } finally {
         $("bb-acct-go").disabled = false;
         $("bb-acct-go").textContent = mode === "signin" ? "Sign in" : "Create account";
