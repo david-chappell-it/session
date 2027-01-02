@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "116";
+  const VERSION = "143";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -17,16 +17,27 @@
   }
 
   const DATA = (f) => new URL(`data/${f}`, here).href;
+  const apiUrl = location.hostname === "session-test-site.david-chappell-office-it.workers.dev"
+    ? "https://session-test.david-chappell-office-it.workers.dev"
+    : "https://session.david-chappell-office-it.workers.dev";
   const cfg = Object.assign(
     {
       boardUrl: new URL("index.html", here).href,
       discussionUrl: new URL("discussion.html", here).href,
       // The Cloudflare Worker in worker/. Empty means accounts, shared vote
       // counts and AI answers are off, and the page still works without them.
-      api: "https://session.david-chappell-office-it.workers.dev",
+      api: apiUrl,
     },
     window.BILL_BOARD || {}
   );
+  const entryUrl = new URL(location.href);
+  const recoveryTokenFromUrl = entryUrl.searchParams.get("recovery");
+  const badgeCodeFromUrl = entryUrl.searchParams.get("badge");
+  if (recoveryTokenFromUrl || badgeCodeFromUrl) {
+    entryUrl.searchParams.delete("recovery");
+    entryUrl.searchParams.delete("badge");
+    history.replaceState(null, "", entryUrl);
+  }
   // Same Apps Script the Get Help form uses. action "districts" geocodes with UGRC
   // and returns House and Senate district numbers. It saves nothing.
   const DISTRICT_URL = "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec";
@@ -46,6 +57,7 @@
   }
   const votes = store("bill-votes-v0");
   const reasons = store("bill-board-reasons"); // bill id -> why it matters to you
+  const hiddenVotes = store("bill-board-hidden-votes"); // bill id -> true
   const me = store("bill-board-me-v2"); // { name, city, house, senate, pass, skipped }
   const auth = store("bill-board-auth-v1"); // { token, username }
   const deviceStore = store("bill-board-device");
@@ -54,6 +66,16 @@
     device = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
     deviceStore.set(device);
   }
+  const myTopics = store("bill-board-topics"); // topic keys picked for sorting
+  let myPrefs = { email: "", updates: false, recoveryEmailSet: false };
+  let viewAs = ""; // "", "volunteer", "account" or "everyone": the rep and volunteers previewing
+  const SUBSTACK = "https://davidforutah.substack.com/subscribe";
+  const hasMyAddress = () => {
+    if (viewAs === "everyone") return false;
+    if (viewAs === "account") return true;
+    const m = me.get({});
+    return !!m.pass || (!!auth.get({}).token && !!m.address);
+  };
 
   let people = [];
   let committees = [];
@@ -67,6 +89,53 @@
     if (text != null) n.textContent = text;
     return n;
   }
+
+  function passwordControl(input, label) {
+    const wrapper = make("div", "bb-password-field");
+    if (input.parentNode) input.replaceWith(wrapper);
+    wrapper.append(input);
+    const toggle = make("button", "bb-password-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", `Show ${label.toLowerCase()}`);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    const eye = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    eye.setAttribute("d", "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z");
+    const pupil = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    pupil.setAttribute("cx", "12");
+    pupil.setAttribute("cy", "12");
+    pupil.setAttribute("r", "3");
+    icon.append(eye, pupil);
+    toggle.append(icon);
+    toggle.addEventListener("click", () => {
+      const visible = input.type === "password";
+      input.type = visible ? "text" : "password";
+      toggle.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${label.toLowerCase()}`);
+    });
+    wrapper.append(toggle);
+    return { wrapper, input };
+  }
+
+  function sanitizeCommentText(value) {
+    return String(value == null ? "" : value)
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+      .replace(/[<>]/g, (ch) => ch === "<" ? "\uFF1C" : "\uFF1E")
+      .trim()
+      .slice(0, 2000);
+  }
+
+  function sanitizeCommentName(value) {
+    return String(value == null ? "" : value)
+      .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 40);
+  }
+
   function link(text, href, cls, external) {
     const a = make("a", cls, text);
     a.href = href;
@@ -88,6 +157,21 @@
     const out = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error(out.error || res.status), { status: res.status });
     return out;
+  }
+
+  let qrCodeLoader;
+  function loadQrCode() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrCodeLoader) {
+      qrCodeLoader = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("vendor/qrcode.js", here).href;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("The ranger badge QR generator couldn't load."));
+        document.head.appendChild(script);
+      });
+    }
+    return qrCodeLoader;
   }
 
   const PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
@@ -508,7 +592,7 @@
     const ul = make("ul", "bb-people");
     ul.append(personRow(p, role));
     pop.append(x, ul);
-    if (bill.stage && !["law", "dead"].includes(stageOf(bill).kind)) {
+    if (!may.rep && bill.stage && !["law", "dead"].includes(stageOf(bill).kind)) {
       const say = make("p", "bb-say", scriptFor(bill, "you"));
       pop.append(make("h3", "bb-sub", "What to say"), say);
     }
@@ -609,6 +693,10 @@
       group(yours, add);
     }
     box.append(side);
+    // Signed in as the representative there's nobody to call, so the section goes
+    box.dataset.comments = bill.id;
+    box.draw = () => { box.hidden = may.rep; };
+    box.draw();
     return box;
   }
 
@@ -1006,7 +1094,7 @@
     const result = make("div", "bb-result");
     const note = make("p", "bb-vote-note");
     note.setAttribute("role", "status");
-    const needsAddress = () => !!cfg.api && !me.get({}).pass;
+    const needsAddress = () => !!cfg.api && !hasMyAddress();
     // Without an address the buttons are greyed out, with the way in just above them
     const lock = make("div", "bb-lock");
     const addressLink = () => {
@@ -1068,6 +1156,8 @@
       showResult();
       // the call script says which way you voted
       document.querySelectorAll(`.bb-say[data-bill="${bill.id}"]`).forEach((n) => { n.textContent = scriptFor(bill, "you"); });
+      // and so does a comment preview
+      document.querySelectorAll(`[data-hide-vote="${bill.id}"]`).forEach((n) => n.dispatchEvent(new Event("synced")));
     };
     btns.forEach((b) => b.addEventListener("click", async () => {
       const was = votes.get({})[bill.id] || null;
@@ -1080,6 +1170,7 @@
         const t = await api("/api/vote", { method: "POST", body: { bill: bill.id, vote: next, device, pass: me.get({}).pass } });
         tallies[bill.id] = t;
         showResult();
+        loadComments(() => redrawComments(bill.id)); // your comments show the new vote
       } catch (err) {
         keep(was); // it didn't count, so don't show it as your vote
         note.textContent = err.status === 403 ? err.message : "Your vote didn't go through. Try again.";
@@ -1177,22 +1268,75 @@
   const unsent = {}; // text typed but not posted, so redrawing the list doesn't lose it
   const REP_NAME = "Representative Chappell";
   let talk = {}; // bill id -> comments, shared with everyone
-  let may = { rep: false, mod: false }; // what the server says this account can do
+  let may = {
+    rep: false, write: false, editOwn: false, editAny: false,
+    deleteOwn: false, deleteAny: false, hide: false, pin: false, notes: false,
+  };
   let canReply = false; // an older server would post a reply as a new comment
   let replyTo = null; // the comment whose reply box is open
-  let editId = null; // your own comment that's open for editing
+  let editingComment = null;
+
+  const hideParts = {}; // districts left off a comment being written, by form
+  let realMay = {}; // what the account can really do
+  let rawTalk = {};
+
+  function takeAccess(r) {
+    const p = r.permissions || {};
+    realMay = {
+      rep: !!r.rep, mod: !!r.mod, write: !!p.write,
+      editOwn: !!p.editOwn, editAny: !!p.editAny, deleteOwn: !!p.deleteOwn,
+      deleteAny: p.deleteAny == null ? (p.delete == null ? !!r.mod : !!p.delete) : !!p.deleteAny,
+      hide: p.hide == null ? !!r.mod : !!p.hide,
+      pin: p.pin == null ? !!r.rep : !!p.pin,
+      notes: !!p.notes,
+    };
+    applyView();
+  }
+
+  // The page is drawn from may and talk, so a preview only has to trim those
+  function applyView() {
+    const own = { editOwn: realMay.editOwn, deleteOwn: realMay.deleteOwn };
+    may = !viewAs ? realMay
+      : viewAs === "volunteer" ? { ...own, mod: true, hide: true, deleteAny: true }
+      : viewAs === "account" ? own
+      : {};
+    if (!viewAs) { talk = rawTalk; return; }
+    talk = {};
+    Object.entries(rawTalk).forEach(([id, list]) => {
+      const gone = new Set(may.hide ? [] : list.filter((c) => c.hidden).map((c) => c.id));
+      talk[id] = list.filter((c) => !gone.has(c.id) && !gone.has(c.parent))
+        .map((c) => (viewAs === "everyone" ? { ...c, mine: false } : c));
+    });
+  }
 
   function takeComments(r) {
-    talk = r.comments || {};
-    may = { rep: !!r.rep, mod: !!r.mod };
+    rawTalk = r.comments || {};
+    takeAccess(r);
     canReply = !!r.replies;
+  }
+
+  // A switch for the rep and volunteers to see the page the way others do
+  function viewBar(redraw) {
+    let bar = $("bb-viewas");
+    const roles = realMay.rep ? [["", "Representative"], ["volunteer", "Volunteer"]] : realMay.mod ? [["", "Volunteer"]] : null;
+    if (!roles) { if (bar) bar.remove(); viewAs = ""; return; }
+    roles.push(["account", "Account holder"], ["everyone", "Everyone"]);
+    if (!bar) {
+      bar = make("label", "bb-viewas");
+      bar.id = "bb-viewas";
+      $("bb-main").prepend(bar);
+    }
+    const pick = make("select");
+    roles.forEach(([v, word]) => pick.append(new Option(word, v, false, v === viewAs)));
+    pick.addEventListener("change", () => { viewAs = pick.value; applyView(); redraw(); });
+    bar.replaceChildren("View as ", pick, ...(viewAs ? [make("span", "bb-hint", " Preview only. Posting is off.")] : []));
   }
 
   function loadComments(done) {
     if (cfg.api) api("/api/comments").then((r) => { takeComments(r); done(); }).catch(() => {});
   }
 
-  const hasPin = (id) => (talk[id] || []).some((c) => c.pinned && !c.hidden);
+  const hasPin = (id) => (talk[id] || []).some((c) => c.superpinned && !c.hidden);
 
   function redrawComments(id) {
     document.querySelectorAll(`[data-comments="${id}"]`).forEach((n) => n.draw());
@@ -1212,26 +1356,107 @@
     return pic;
   }
 
+  // Your own comments know the saved choice; otherwise this browser remembers it
+  function voteIsHidden(id) {
+    const own = (talk[id] || []).find((c) => c.mine);
+    return own ? !!own.voteHidden : !!hiddenVotes.get({})[id];
+  }
+
+  function rememberHidden(id, hide) {
+    const all = hiddenVotes.get({});
+    if (hide) all[id] = true; else delete all[id];
+    hiddenVotes.set(all);
+  }
+
+  function voteSwitch(bill, problem) {
+    const label = make("label", "bb-check bb-hide-vote");
+    const box = make("input");
+    box.type = "checkbox";
+    box.dataset.hideVote = bill.id;
+    box.checked = voteIsHidden(bill.id);
+    box.addEventListener("change", async () => {
+      const hide = box.checked;
+      box.disabled = true;
+      problem.textContent = "";
+      try {
+        takeComments(await api("/api/vote-privacy", { method: "POST", body: { bill: bill.id, hide, device } }));
+        rememberHidden(bill.id, hide);
+        redrawComments(bill.id);
+      } catch (err) {
+        box.checked = !hide;
+        problem.textContent = `That didn't save: ${err.message}`;
+      }
+      box.disabled = false;
+      box.dispatchEvent(new Event("synced"));
+    });
+    label.title = "Keeps your yes or no off all your comments on this bill";
+    label.append(box, " Hide my vote");
+    return label;
+  }
+
+  // How the comment will look. Tapping your name, a district or your vote hides it.
+  function previewBlock(bill, text, hide, anon, voteBox) {
+    const box = make("div", "bb-preview");
+    const chip = (word, off, flip, what) => {
+      const b = make("button", "bb-chip", word);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(off));
+      b.setAttribute("aria-label", `${off ? "Show" : "Hide"} ${what}`);
+      b.addEventListener("click", () => { flip(); draw(); });
+      return b;
+    };
+    function draw() {
+      const m = me.get({});
+      const value = sanitizeCommentText(text.value);
+      box.hidden = !value || may.rep || !!viewAs;
+      if (box.hidden) return;
+      const who = make("p", "bb-say-who");
+      who.append(chip(m.name || "Anonymous", anon.checked, () => { anon.checked = !anon.checked; }, "your name"));
+      if (m.house) who.append(chip(`HD ${m.house}`, !!hide.house, () => { hide.house = !hide.house; }, "your House district"));
+      if (m.senate) who.append(chip(`SD ${m.senate}`, !!hide.senate, () => { hide.senate = !hide.senate; }, "your Senate district"));
+      const vote = votes.get({})[bill.id];
+      if (vote) who.append(chip(vote === "yea" ? "Yes" : "No", voteBox.checked, () => voteBox.click(), "your vote"));
+      box.replaceChildren(make("p", "bb-fine", "Preview. Tap anything crossed out to bring it back, or anything else to hide it."),
+        who, make("p", "bb-preview-text", value));
+    }
+    text.addEventListener("input", draw);
+    anon.addEventListener("change", draw);
+    voteBox.addEventListener("change", draw);
+    voteBox.addEventListener("synced", draw);
+    draw();
+    return box;
+  }
+
   function commentItem(c, bill) {
     const li = make("li", "bb-comment");
     if (c.rep) li.classList.add("is-rep");
+    if (c.deleted) li.classList.add("is-deleted");
     if (c.hidden) li.classList.add("is-hidden");
     const who = make("div", "bb-say-who");
     if (c.rep) who.append(repPicture());
-    who.append(make("strong", null, c.rep ? REP_NAME : c.name));
+    who.append(make("strong", null, c.rep ? REP_NAME : sanitizeCommentName(c.name)));
     // the representative's comments always show House District 62, and no Senate district
     const house = c.rep ? 62 : c.house;
     if (house) who.append(districtTag("bb-district", `HD ${house}`, "H", house));
     if (c.senate && !c.rep) who.append(districtTag("bb-district", `SD ${c.senate}`, "S", c.senate));
+    if (c.vote) who.append(make("span", `bb-voted is-${c.vote}`, c.vote === "yea" ? "Yes" : "No"));
     const date = make("time", "bb-hint", new Date(c.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     date.dateTime = c.at;
     who.append(date);
     if (c.edited) who.append(make("span", "bb-hint", "(edited)"));
-    if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
+    if (c.superpinned) who.append(make("span", "bb-hint", "\u{1F4CC} Superpinned"));
+    else if (c.pinned) who.append(make("span", "bb-hint", "\u{1F4CC} Pinned"));
     if (c.hidden) who.append(make("span", "bb-hint", "Hidden from everyone but moderators"));
-    li.append(who, c.mine && editId === c.id ? editForm(c, bill) : make("p", null, c.text));
-    const moderates = may.mod && (may.rep || !c.rep);
-    if (moderates || c.mine) {
+    li.append(who);
+    if (editingComment === c.id) li.append(commentEditForm(c, bill));
+    else li.append(make("p", null, sanitizeCommentText(c.text)));
+
+    const protectedOfficial = c.rep && !may.rep;
+    const canEdit = !c.deleted && !protectedOfficial && (may.editAny || (c.mine && may.editOwn));
+    const canDeleteOwn = !c.deleted && !protectedOfficial && c.mine && may.deleteOwn;
+    const canDeleteAny = may.deleteAny;
+    const canModerate = !c.deleted && !protectedOfficial;
+    if (canEdit || canDeleteOwn || canDeleteAny || (canModerate && (may.pin || may.hide))) {
       const tools = make("div", "bb-mod");
       const act = (label, action, ask) => {
         const b = make("button", "bb-linkbtn", label);
@@ -1245,58 +1470,87 @@
         });
         tools.append(b);
       };
-      if (may.rep && c.rep) act(c.pinned ? "Unpin" : "Pin", c.pinned ? "unpin" : "pin");
-      if (c.mine && editId !== c.id) {
+      if (canEdit) {
         const edit = make("button", "bb-linkbtn", "Edit");
         edit.type = "button";
         edit.addEventListener("click", () => {
-          editId = c.id;
+          editingComment = c.id;
           redrawComments(bill.id);
-          const box = document.querySelector(`[data-edit="${c.id}"]`);
-          if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+          const input = document.querySelector(`[data-edit="${c.id}"]`);
+          if (input) input.focus();
         });
         tools.append(edit);
       }
-      if (moderates) act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
-      act("Delete", "delete", "Delete this comment for good?");
-      li.append(tools);
+      if (canModerate && may.pin && !c.parent) {
+        if (!c.pinned) act("Pin", "pin");
+        if (!c.superpinned) act("Superpin", "superpin");
+        if (c.pinned || c.superpinned) act("Unpin", "unpin");
+      }
+      if (canModerate && may.hide) act(c.hidden ? "Unhide" : "Hide", c.hidden ? "show" : "hide");
+      if (canDeleteOwn) {
+        const replies = (talk[bill.id] || []).filter((r) => r.parent === c.id);
+        if (!replies.some((r) => r.rep)) {
+          act("Delete mine", "delete_own", replies.length
+            ? "Remove your comment but keep its replies visible?"
+            : "Delete your comment?");
+        }
+      }
+      if (c.hides && c.mine && !c.deleted && !c.rep) {
+        [["name", "name"], ["house", "HD"], ["senate", "SD"]].forEach(([part, word]) => {
+          const b = make("button", "bb-linkbtn", `${c.hides[part] ? "Show" : "Hide"} my ${word}`);
+          b.type = "button";
+          b.addEventListener("click", async () => {
+            try {
+              takeComments(await api("/api/comments/privacy", { method: "POST", body: { id: c.id, part, hide: !c.hides[part] } }));
+              redrawComments(bill.id);
+            } catch (err) { window.alert(err.message); }
+          });
+          tools.append(b);
+        });
+      }
+      if (canDeleteAny) act(c.parent ? "Delete" : "Delete thread", "delete_any", "Remove this comment and its replies from public view?");
+      if (tools.childElementCount) li.append(tools);
     }
     if (!c.parent) li.append(...replyParts(c, bill));
     return li;
   }
 
-  // Your own comment, open for changes in place
-  function editForm(c, bill) {
+  function commentEditForm(c, bill) {
     const form = make("form", "bb-compose bb-edit-form");
     const text = make("textarea");
-    text.rows = 2;
+    text.rows = 3;
     text.maxLength = 2000;
-    text.value = c.text;
+    text.setAttribute("aria-label", "Edit comment");
     text.dataset.edit = c.id;
-    text.setAttribute("aria-label", "Edit your comment");
+    text.value = unsent[`e${c.id}`] == null ? sanitizeCommentText(c.text) : sanitizeCommentText(unsent[`e${c.id}`]);
+    text.addEventListener("input", () => { unsent[`e${c.id}`] = text.value; });
     const row = make("div", "bb-compose-row");
-    const problem = make("p", "bb-fine");
-    problem.setAttribute("role", "status");
     const cancel = make("button", "bb-linkbtn", "Cancel");
     cancel.type = "button";
-    cancel.addEventListener("click", () => { editId = null; redrawComments(bill.id); });
+    cancel.addEventListener("click", () => {
+      editingComment = null;
+      delete unsent[`e${c.id}`];
+      redrawComments(bill.id);
+    });
     const save = make("button", "bb-btn", "Save");
     save.type = "submit";
-    row.append(make("span"), cancel, save);
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    row.append(cancel, save);
     form.append(text, row, problem);
-    text.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); cancel.click(); } });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
-      if (!value) { problem.textContent = "Write something, or delete the comment instead."; return; }
-      if (value === c.text) { cancel.click(); return; }
+      const value = sanitizeCommentText(text.value);
+      if (!value) return;
+      text.value = unsent[`e${c.id}`] = value;
       save.disabled = true;
       try {
-        takeComments(await api("/api/moderate", { method: "POST", body: { id: c.id, action: "edit", text: value } }));
-        editId = null;
+        takeComments(await api("/api/comments", { method: "PUT", body: { id: c.id, text: value } }));
+        editingComment = null;
+        delete unsent[`e${c.id}`];
         redrawComments(bill.id);
       } catch (err) {
-        problem.textContent = err.message;
+        problem.textContent = `That didn't save: ${err.message}`;
         save.disabled = false;
       }
     });
@@ -1312,7 +1566,7 @@
       ul.append(...kids.map((r) => commentItem(r, bill)));
       parts.push(ul);
     }
-    if (!canReply || c.hidden || (!may.rep && !me.get({}).pass)) return parts;
+    if (!canReply || c.deleted || c.hidden || (!may.rep && !hasMyAddress())) return parts;
     if (replyTo !== c.id) {
       const open = make("button", "bb-linkbtn bb-reply", "Reply");
       open.type = "button";
@@ -1341,24 +1595,32 @@
     tick.checked = !may.rep && !me.get({}).name;
     check.append(tick, " Post anonymously");
     check.hidden = may.rep; // the representative always posts by name
+    const problem = make("p", "bb-fine");
+    problem.setAttribute("role", "status");
+    const hide = (hideParts[`r${c.id}`] = hideParts[`r${c.id}`] || {});
+    const hideVoteLabel = voteSwitch(bill, problem);
+    const voteBox = hideVoteLabel.firstChild;
+    const picks = make("div", "bb-compose-picks");
+    picks.append(check, hideVoteLabel);
     const cancel = make("button", "bb-linkbtn", "Cancel");
     cancel.type = "button";
     cancel.addEventListener("click", () => { replyTo = null; redrawComments(bill.id); });
     const post = make("button", "bb-btn", "Reply");
     post.type = "submit";
-    row.append(check, cancel, post);
-    const problem = make("p", "bb-fine");
-    problem.setAttribute("role", "status");
-    form.append(text, row, problem);
+    row.append(picks, cancel, post);
+    post.disabled = !!viewAs;
+    form.append(text, previewBlock(bill, text, hide, tick, voteBox), row, problem);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
-      if (!value) return;
+      const value = sanitizeCommentText(text.value);
+      if (!value || viewAs) return;
+      text.value = unsent[`r${c.id}`] = value;
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
           bill: bill.id, parent: c.id, text: value, device, pass: me.get({}).pass,
-          name: tick.checked ? "" : me.get({}).name,
+          hideVote: voteIsHidden(bill.id),
+          name: me.get({}).name, hide: { ...hide, name: tick.checked },
         } }));
         unsent[`r${c.id}`] = "";
         replyTo = null;
@@ -1372,12 +1634,42 @@
     return parts;
   }
 
+  // The whip count loads only for the account that has private notes
+  let whipScript = null;
+  function loadWhip() {
+    return (whipScript = whipScript || new Promise((done, fail) => {
+      const s = document.createElement("script");
+      s.src = new URL("whip.js?v=" + VERSION, here).href;
+      s.onload = done;
+      s.onerror = () => { whipScript = null; s.remove(); fail(new Error("The whip count did not load.")); };
+      document.head.append(s);
+    }));
+  }
+
+  function whipBlock(bill) {
+    const box = make("div", "bb-whip");
+    box.dataset.comments = bill.id; // redrawn when we learn who is signed in
+    let shown = false;
+    box.draw = () => {
+      box.hidden = !may.notes;
+      if (!may.notes || shown) return;
+      shown = true;
+      loadWhip().then(() => window.BillWhip(box, {
+        api, make, bill, people, committees,
+        likely: (chamber) => estimatedCommittee(bill, { chamber }),
+        signInAgain: () => { auth.set({}); location.reload(); },
+      })).catch((err) => { shown = false; box.textContent = err.message; });
+    };
+    box.draw();
+    return box;
+  }
+
   // Pinned notes sit at the top of the open bill
   function pinBlock(bill) {
     const list = make("ul", "bb-comments bb-pins");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.pinned && !c.parent).map((c) => commentItem(c, bill)));
+      list.replaceChildren(...(talk[bill.id] || []).filter((c) => c.superpinned && !c.parent).map((c) => commentItem(c, bill)));
       list.hidden = !list.children.length;
     };
     list.draw();
@@ -1403,8 +1695,8 @@
     box.append(make("h2", "bb-step", "Discussion"));
     if (!cfg.api) return box;
     const isRep = may.rep;
-    const home = me.get({}).pass;
-    const locked = !isRep && !home;
+    const home = hasMyAddress();
+    const locked = !isRep && !may.write && !home;
 
     const form = make("form", "bb-compose");
     const text = make("textarea");
@@ -1422,19 +1714,28 @@
     // For the representative this pins; for everyone else it leaves their name off
     tick.checked = !isRep && !me.get({}).name;
     tick.disabled = locked;
+    check.hidden = isRep && !may.pin;
     check.append(tick, isRep ? " Pin to the top" : " Post anonymously");
     const post = make("button", "bb-btn", "Post");
     post.type = "submit";
     post.disabled = locked;
-    row.append(check, post);
-    form.append(text, row);
-
+    const hidden = (hideParts[bill.id] = hideParts[bill.id] || {});
     const problem = make("p", "bb-fine");
     problem.setAttribute("role", "status");
+    const hide = voteSwitch(bill, problem);
+    hide.firstChild.disabled = locked;
+    const picks = make("div", "bb-compose-picks");
+    picks.append(check, hide);
+    row.append(picks, post);
+    post.disabled = locked || !!viewAs;
+    form.append(text, previewBlock(bill, text, hidden, tick, hide.firstChild), row);
+
     const list = make("ul", "bb-comments");
     list.dataset.comments = bill.id;
     list.draw = () => {
-      const items = (talk[bill.id] || []).filter((c) => !c.pinned && !c.parent).map((c) => commentItem(c, bill));
+      hide.firstChild.checked = voteIsHidden(bill.id);
+      const items = (talk[bill.id] || []).filter((c) => !c.superpinned && !c.parent)
+        .sort((a, b) => b.pinned - a.pinned || b.id - a.id).map((c) => commentItem(c, bill));
       list.replaceChildren(...items);
       if (!items.length) list.append(make("li", "bb-hint", "No comments yet. Be the first."));
     };
@@ -1448,16 +1749,18 @@
     }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const value = text.value.trim();
-      if (!value) return;
+      const value = sanitizeCommentText(text.value);
+      if (!value || viewAs) return;
+      text.value = unsent[bill.id] = value;
       problem.textContent = "";
       post.disabled = true;
       try {
         takeComments(await api("/api/comments", { method: "POST", body: {
-          bill: bill.id, text: value, device, pass: me.get({}).pass,
-          name: tick.checked && !isRep ? "" : me.get({}).name, pinned: isRep && tick.checked,
+          bill: bill.id, text: value, device, pass: me.get({}).pass, hideVote: voteIsHidden(bill.id),
+          name: me.get({}).name, hide: { ...hidden, name: !isRep && tick.checked }, pinned: isRep && may.pin && tick.checked,
         } }));
         text.value = unsent[bill.id] = "";
+        text.dispatchEvent(new Event("input")); // clears the preview
         redrawComments(bill.id);
       } catch (err) {
         problem.textContent = `That didn't post: ${err.message}`;
@@ -1465,7 +1768,7 @@
       post.disabled = false;
     });
     box.append(form, problem);
-    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment and what districts you live in."));
+    if (!isRep && home) box.append(make("p", "bb-fine", "Everyone can see your comment, with your districts and vote unless you hide them."));
     box.append(list);
     return box;
   }
@@ -1613,7 +1916,9 @@
     let closing = false;
     let editing = false; // changing info that's already saved
     let asked = false; // offered an account since the popup opened
-    const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct"];
+    let signupAfterAddress = false;
+    const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row"];
+    passwordControl($("bb-pass"), "password");
 
     const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
     const findLabel = () => (hasInfo() ? "Save" : "Find my legislators");
@@ -1641,7 +1946,7 @@
       const rows = [
         ["Username", auth.get({}).token && username],
         ["First name", m.name || "Not added"],
-        ["Voting address", m.address || "Not saved on this device"],
+        ["Address", m.address || "Not saved on this device"],
         ["Districts", [m.house && `House ${m.house}`, m.senate && `Senate ${m.senate}`].filter(Boolean).join(", ")],
       ].filter((r) => r[1]);
       $("bb-saved-facts").replaceChildren(...rows.flatMap(([k, v]) => [make("dt", null, k), make("dd", null, v)]));
@@ -1670,10 +1975,12 @@
     function show() {
       const m = me.get({});
       const has = !!(m.house || m.senate);
-      // The top button is also the only way to close the popup, so it always shows
+      // Guests get a continue button at the top; known users get Done at the bottom.
       const known = has || !!auth.get({}).token;
-      $("bb-guest").textContent = known ? "Done" : "Continue as guest";
+      $("bb-guest-box").hidden = known;
+      $("bb-guest").textContent = "Continue as guest";
       $("bb-or").hidden = known;
+      $("bb-done-row").hidden = !known;
       showSaved();
       if (m.name) $("bb-name").value = m.name;
       showDock();
@@ -1685,6 +1992,20 @@
       msg.textContent = "";
       editing = false;
       asked = false;
+      mode = "signin";
+      signupAfterAddress = false;
+      $("bb-acct-form").reset();
+      $("bb-acct-form").hidden = true;
+      $("bb-acct-msg").textContent = "";
+      $("bb-pass").type = "password";
+      $("bb-pass").parentElement.querySelector(".bb-password-toggle").setAttribute("aria-label", "Show password");
+      $("bb-recovery-tools").hidden = true;
+      $("bb-recovery-email-form").reset();
+      $("bb-recovery-trail-form").reset();
+      $("bb-recovery-badge-form").reset();
+      $("bb-recovery-msg").textContent = "";
+      $("bb-recovery-delivery").replaceChildren();
+      $("bb-recovery-delivery").hidden = true;
       $("bb-offer").hidden = true;
       $("bb-claim").hidden = true;
       const simple = cfg.api && !hasInfo() && !auth.get({}).token;
@@ -1701,11 +2022,13 @@
         $("bb-or").hidden = true;
         $("bb-offer").hidden = true;
         $("bb-claim").hidden = true;
+        openForm("signup"); // before showModal, so no field grabs focus and raises a phone keyboard
       } else {
         pop.classList.remove("is-account-simple");
         show();
       }
       pop.showModal();
+      pop.scrollTop = 0; // the taller signup form would otherwise open scrolled to the guest button
     }
 
     // Close the popup by flying it up into the strip at the top of the page.
@@ -1766,6 +2089,7 @@
     }
 
     $("bb-guest").addEventListener("click", dismiss);
+    $("bb-done").addEventListener("click", dismiss);
     // "Is this your account?" in place of the rest of the popup
     function askClaim() {
       asked = true; // this question stands in for the account offer
@@ -1790,7 +2114,10 @@
       ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
       openForm("signup");
     });
-    pop.addEventListener("cancel", (e) => { e.preventDefault(); dismiss(); }); // Esc key
+    pop.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      if ($("bb-recovery-delivery").hidden) dismiss();
+    }); // Esc key
 
     // Our server checks the address and returns districts plus a voting pass.
     async function lookUp(a) {
@@ -1838,15 +2165,18 @@
           show();
           onChange();
           // Someone already has an account at this address: maybe it's this person
-          if (out.account && !auth.get({}).token) askClaim();
+          if (signupAfterAddress) {
+            signupAfterAddress = false;
+            openForm("signup");
+          } else if (out.account && !auth.get({}).token) askClaim();
           else dismiss();
         } else if (out.status === "not_found") {
           msg.textContent = "Couldn't find that address. Check the N/S/E/W and ZIP.";
         } else {
           throw new Error("unavailable");
         }
-      } catch {
-        msg.textContent = "The address lookup isn't working right now. You can still look at the bills.";
+      } catch (err) {
+        msg.textContent = err.message || "The address lookup isn't working right now. You can still look at the bills.";
       }
       btn.disabled = false;
       btn.textContent = findLabel();
@@ -1860,18 +2190,135 @@
 
     /* account: optional, only when the API is set up */
     let mode = "signin";
+    let recoveryNotice = "";
+    function profilePayload(m) {
+      const address = splitAddress(m.address || lastAddress);
+      address.city = address.city || m.city || "";
+      return { name: m.name || "", address, house: m.house, senate: m.senate };
+    }
     async function saveProfile() {
       const a = auth.get({});
       if (!cfg.api || !a.token) return;
       const m = me.get({});
-      try { await api("/api/me", { method: "PUT", body: { pass: m.pass, profile: { name: m.name, city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } }); } catch { /* fine */ }
+      await api("/api/me", { method: "PUT", body: { pass: m.pass, profile: profilePayload(m) } });
+    }
+    function formatAddress(address) {
+      if (!address) return "";
+      if (typeof address === "string") return address;
+      const street = [address.street, address.unit && `Apt ${address.unit}`].filter(Boolean).join(" ");
+      return [street, address.city, address.zip].filter(Boolean).join(", ");
+    }
+    function usePrefs(p) {
+      if (!p) return;
+      myPrefs = { email: p.email || "", updates: !!p.updates, recoveryEmailSet: !!p.recoveryEmailSet };
+      if (p.topics && p.topics.length) myTopics.set(p.topics);
+    }
+    // Save the recovery email and email-update preference from account settings.
+    function updatesForm() {
+      const form = make("form", "bb-updates");
+      const tick = make("input");
+      tick.type = "checkbox";
+      tick.checked = myPrefs.updates;
+      tick.id = "bb-settings-updates";
+      const label = make("label", "bb-check");
+      label.htmlFor = tick.id;
+      label.append(tick, " Also subscribe me to email updates");
+      const emailLabel = make("label", "bb-label", "Recovery email");
+      emailLabel.htmlFor = "bb-settings-email";
+      const email = make("input");
+      Object.assign(email, {
+        id: "bb-settings-email", type: "email", autocomplete: "email",
+        placeholder: myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com",
+        value: myPrefs.email,
+      });
+      const hint = make("p", "bb-hint", myPrefs.recoveryEmailSet && !myPrefs.email
+        ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
+        : myPrefs.recoveryEmailSet
+          ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
+          : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.");
+      const save = make("button", "bb-btn", "Save");
+      save.type = "submit";
+      const remove = make("button", "bb-linkbtn", "Remove email");
+      remove.type = "button";
+      remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
+      const note = make("span", "bb-hint");
+      note.setAttribute("role", "status");
+      form.append(emailLabel, email, label, save, hint, remove, note);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: tick.checked, email: email.value,
+          } }));
+          email.value = myPrefs.email;
+          email.placeholder = myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com";
+          hint.textContent = myPrefs.recoveryEmailSet && !myPrefs.email
+            ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
+            : myPrefs.recoveryEmailSet
+              ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
+              : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.";
+          remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
+          note.textContent = "Saved";
+        } catch (err) { note.textContent = err.message; }
+      });
+      remove.addEventListener("click", async () => {
+        if (!window.confirm("Remove your email from recovery and email updates?")) return;
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: false, email: "", clearRecoveryEmail: true,
+          } }));
+          show();
+        } catch (err) { note.textContent = err.message; }
+      });
+      return form;
     }
     function useProfile(p) {
-      if (!p || !(p.house || p.senate)) return;
+      if (!p) return;
       const was = me.get({});
       const pass = was.house === p.house && was.senate === p.senate ? was.pass : undefined;
-      me.set({ name: p.name || "", address: p.address || was.address, city: p.city || "", house: p.house, senate: p.senate, pass });
+      const address = formatAddress(p.address);
+      me.set({
+        name: p.name || "",
+        address: address || was.address,
+        city: p.address && typeof p.address === "object" ? p.address.city || "" : "",
+        house: p.house,
+        senate: p.senate,
+        pass,
+      });
     }
+    function passwordForm() {
+      const open = make("button", "bb-linkbtn", "Change password");
+      open.type = "button";
+      open.addEventListener("click", () => {
+        const form = make("form", "bb-compose");
+        const field = (label, auto) => {
+          const i = make("input");
+          Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
+          i.setAttribute("aria-label", label);
+          return passwordControl(i, label);
+        };
+        const recovering = !!auth.get({}).recovery;
+        const now = recovering ? null : field("Current password", "current-password");
+        const next = field("New password", "new-password");
+        const save = make("button", "bb-btn", recovering ? "Set new password" : "Save new password");
+        save.type = "submit";
+        const note = make("span", "bb-hint");
+        note.setAttribute("role", "status");
+        form.append(...[now && now.wrapper, next.wrapper, save, note].filter(Boolean));
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
+            auth.set({});
+            location.reload();
+          } catch (err) { note.textContent = err.message; }
+        });
+        open.replaceWith(form);
+        (now || next).input.focus();
+      });
+      return open;
+    }
+
     function showAccount() {
       if (!cfg.api) return;
       acct.hidden = false;
@@ -1879,38 +2326,354 @@
       const a = auth.get({});
       line.replaceChildren();
       line.className = a.token ? "bb-hint" : "bb-join";
+      $("bb-recovery-open-row").hidden = !!a.token || mode === "signup";
       if (a.token) {
         const out = make("button", "bb-linkbtn", "Sign out");
         out.type = "button";
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-device"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out);
+        const badge = make("button", "bb-linkbtn", "Get a new trail pass and badge");
+        badge.type = "button";
+        badge.addEventListener("click", async () => {
+          if (!window.confirm("Your current trail pass and ranger badge will stop working. Get new recovery credentials?")) return;
+          try {
+            const replacement = await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
+            showRecoveryDelivery(replacement, { replacing: true, returnToSettings: true });
+          } catch (err) {
+            recoveryNotice = err.message;
+            show();
+          }
+        });
+        const badgeWarning = make("p", "bb-fine", "Replacing these credentials invalidates your current trail pass and badge.");
+        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm(), badge, badgeWarning);
+        if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
         return;
       }
-      const signIn = make("button", "bb-btn is-quiet", "Sign in");
+      const signIn = make("button", "bb-linkbtn", "Sign In");
+      signIn.style.marginTop = "8px";
       const create = make("button", "bb-btn", "Make an account");
       signIn.type = create.type = "button";
       signIn.addEventListener("click", () => openForm("signin"));
       create.addEventListener("click", () => openForm("signup"));
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
-      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "No email needed."), buttons);
+      line.append(make("strong", null, "Create an account to track bills, vote, and comment."), make("span", "bb-hint", "Email is optional."), buttons);
+      if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
     }
     function openForm(m) {
       mode = m;
+      $("bb-recovery-tools").hidden = true;
+      $("bb-recovery-open-row").hidden = m !== "signin";
       $("bb-acct-line").hidden = true;
+      $("bb-acct-email-row").hidden = m !== "signup";
+      $("bb-acct-address-row").hidden = m !== "signup";
+      $("bb-acct-updates-row").hidden = m !== "signup";
+      $("bb-acct-email").required = false;
+      if (m !== "signup") $("bb-acct-updates").checked = false;
+      if (m === "signup") {
+        const saved = me.get({});
+        if (saved.address) $("bb-acct-address").value = saved.address;
+      }
+      document.querySelector('label[for="bb-user"]').textContent = m === "signin" ? "Username or email" : "Username";
+      $("bb-user").autocomplete = m === "signin" ? "username" : "username";
+      $("bb-user").type = "text";
+      if (m === "signup" && !me.get({}).pass && !pop.classList.contains("is-account-simple")) {
+        signupAfterAddress = true;
+        $("bb-acct-form").hidden = true;
+        $("bb-acct-msg").textContent = "Check your address before making an account.";
+        editing = true;
+        showSaved();
+        $("bb-you-form").hidden = false;
+        $("bb-saved").hidden = true;
+        $("bb-or").hidden = true;
+        $("bb-addr").focus();
+        return;
+      }
+      signupAfterAddress = false;
+      // On the first-visit popup the form is always open, so this link swaps forms instead of closing
+      $("bb-acct-cancel").textContent = !pop.classList.contains("is-account-simple") ? "Cancel"
+        : m === "signup" ? "Sign In" : "Make a new account";
       $("bb-acct-form").hidden = false;
+      $("bb-acct-privacy").hidden = m !== "signup";
+      $("bb-acct-privacy").open = false;
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
       $("bb-user").focus();
     }
+    $("bb-recovery-open").addEventListener("click", () => {
+      $("bb-acct-form").hidden = true;
+      $("bb-recovery-open-row").hidden = true;
+      $("bb-recovery-tools").hidden = false;
+      $("bb-recovery-email").focus();
+    });
+    $("bb-recovery-back").addEventListener("click", () => openForm("signin"));
+    $("bb-recovery-email-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const note = $("bb-recovery-msg");
+      note.textContent = "";
+      try {
+        await api("/api/recovery/email", { method: "POST", body: {
+          email: $("bb-recovery-email").value.trim(), returnUrl: new URL(cfg.boardUrl, location.href).href,
+        } });
+        note.textContent = "If that email is on an account, a one-time sign-in link is on its way. Check your inbox and spam folder.";
+      } catch (err) { note.textContent = err.message; }
+    });
+    async function useRecoveryCode(path, body) {
+      const note = $("bb-recovery-msg");
+      note.textContent = "";
+      try {
+        const out = await api(path, { method: "POST", body });
+        recoveryNotice = `Account recovered: ${out.username}. Set a new password in account settings within 30 minutes.`;
+        auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
+        takeAccess(out);
+        usePrefs(out.prefs);
+        useProfile(out.profile);
+        $("bb-acct-form").hidden = true;
+        $("bb-recovery-tools").hidden = true;
+        $("bb-recovery-open-row").hidden = true;
+        const cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete("recovery");
+        cleanUrl.searchParams.delete("badge");
+        history.replaceState(null, "", cleanUrl);
+        show();
+        if (!pop.open) pop.showModal();
+        onChange();
+        api("/api/comments").then((r) => { takeComments(r); onChange(); })
+          .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
+        return true;
+      } catch (err) {
+        note.textContent = err.message;
+        return false;
+      }
+    }
+    $("bb-recovery-trail-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      useRecoveryCode("/api/recovery/trail", { trailPass: $("bb-trail-pass").value });
+    });
+    $("bb-recovery-badge-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      useRecoveryCode("/api/recovery/badge", { badgeCode: $("bb-badge-code").value });
+    });
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[ch]);
+    }
+    async function downloadBadge(username, badgeCode, trailPass) {
+      await loadQrCode();
+      const target = new URL(cfg.boardUrl, location.href);
+      target.searchParams.set("badge", badgeCode);
+      const qr = window.qrcode(0, "M");
+      qr.addData(target.href);
+      qr.make();
+      const svg = qr.createSvgTag(5, 8);
+      const card = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ranger badge</title><style>body{font:16px Arial,sans-serif;color:#302316;margin:0;padding:24px}.card{box-sizing:border-box;border:3px solid #59841b;border-radius:14px;padding:22px;max-width:520px;text-align:center}h1{margin:0 0 8px;color:#426314}p{line-height:1.45}.warning{font-weight:bold;color:#8b2d18}.qr svg{width:220px;height:220px}small{display:block;color:#555;margin-top:8px}code{overflow-wrap:anywhere}@media print{body{padding:0}.card{max-width:none;width:100%}}</style><main class="card"><h1>Bill Board Ranger Badge</h1><p>Username: <strong>${escapeHtml(username)}</strong></p><div class="qr">${svg}</div><p class="warning">Anyone holding this card or trail pass can access your account. Keep them private and secure.</p><p>Trail pass: <code>${escapeHtml(trailPass)}</code></p><small>Scan the QR code to sign in and recover your account.</small><small>Manual badge code: <code>${escapeHtml(badgeCode)}</code></small></main></html>`;
+      const blob = new Blob([card], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const link = make("a");
+      link.href = url;
+      link.download = `ranger-badge-${username}.html`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function recoveryScreen() {
+      const box = $("bb-recovery-delivery");
+      box.replaceChildren();
+      box.hidden = false;
+      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-privacy", "bb-claim", "bb-offer", "bb-acct", "bb-done-row"]) {
+        $(id).hidden = true;
+      }
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-labelledby", "bb-recovery-delivery-title");
+      if (!pop.open) pop.showModal();
+      return box;
+    }
+    function recoveryHeading(box, text) {
+      const title = make("h2", "bb-step", text);
+      title.id = "bb-recovery-delivery-title";
+      title.tabIndex = -1;
+      box.append(title);
+      return title;
+    }
+    async function finishRecoverySetup(returnToSettings = false) {
+      const box = $("bb-recovery-delivery");
+      if (returnToSettings) {
+        box.replaceChildren();
+        box.hidden = true;
+        show();
+        return;
+      }
+      await dismiss();
+      box.replaceChildren();
+      box.hidden = true;
+      openTopics((savedTopics) => onChange(savedTopics), true);
+    }
+    async function openBadgeBackup(out, options = {}) {
+      const credentials = out.trailPass && out.badgeCode
+        ? out
+        : await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
+      showRecoveryDelivery(credentials, options);
+    }
+    function showSignupRecovery(out) {
+      if (myPrefs.recoveryEmailSet) {
+        showEmailRecoverySaved(out);
+        return;
+      }
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Don't get locked out");
+      box.append(make("p", "bb-hint", "Recommended: if you forget your password, we can email you a magic sign-in link."));
+      const form = make("form", "bb-recovery-email-setup");
+      const label = make("label", "bb-label", "Recovery email");
+      label.htmlFor = "bb-recovery-setup-email";
+      const email = make("input");
+      Object.assign(email, {
+        id: "bb-recovery-setup-email", type: "email", autocomplete: "email",
+        placeholder: "you@example.com", required: true,
+      });
+      const updates = make("input");
+      updates.type = "checkbox";
+      updates.id = "bb-recovery-setup-updates";
+      updates.checked = false;
+      const updatesLabel = make("label", "bb-check");
+      updatesLabel.htmlFor = updates.id;
+      updatesLabel.append(updates, " Also subscribe me to email updates");
+      form.append(label, email, updatesLabel,
+        make("p", "bb-hint", "Recovery email is stored as a hash. If you subscribe, your address is stored in plain text for updates."));
+      const save = make("button", "bb-btn", "Save recovery email");
+      save.type = "submit";
+      const note = make("p", "bb-hint");
+      note.setAttribute("role", "status");
+      form.append(save, note);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        save.disabled = true;
+        try {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates: updates.checked, email: email.value.trim(),
+          } }));
+          showEmailRecoverySaved(out);
+        } catch (err) {
+          note.textContent = err.message;
+          save.disabled = false;
+        }
+      });
+      box.append(form);
+      const badgeInstead = make("button", "bb-linkbtn", "No thanks — show me a ranger badge instead");
+      badgeInstead.type = "button";
+      badgeInstead.addEventListener("click", async () => {
+        badgeInstead.disabled = true;
+        try { await openBadgeBackup(out); }
+        catch (err) {
+          note.textContent = err.message;
+          badgeInstead.disabled = false;
+        }
+      });
+      box.append(badgeInstead);
+      title.focus();
+    }
+    function showEmailRecoverySaved(out) {
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Email recovery is ready");
+      box.append(make("p", "bb-hint", "If you forget your password, request a magic sign-in link using your recovery email. A ranger badge is another option for an offline backup."));
+      const actions = make("div", "bb-recovery-actions");
+      const done = make("button", "bb-btn", "Continue");
+      done.type = "button";
+      done.addEventListener("click", () => finishRecoverySetup());
+      const badgeToo = make("button", "bb-linkbtn", "Also save a ranger badge");
+      badgeToo.type = "button";
+      badgeToo.addEventListener("click", async () => {
+        badgeToo.disabled = true;
+        try { await openBadgeBackup(out); }
+        catch (err) {
+          const note = make("p", "bb-hint");
+          note.setAttribute("role", "status");
+          note.textContent = err.message;
+          actions.after(note);
+          badgeToo.disabled = false;
+        }
+      });
+      actions.append(done, badgeToo);
+      box.append(actions);
+      title.focus();
+    }
+    function showRecoveryDelivery(out, { replacing = false, returnToSettings = false } = {}) {
+      if (!out.trailPass || !out.badgeCode || !out.username) throw new Error("The server did not return the recovery credentials. Please try again.");
+      const box = recoveryScreen();
+      const title = recoveryHeading(box, "Save a ranger badge");
+      box.append(make("p", "bb-hint", "This trail pass can get you back into your account. We can only show it once."));
+      box.append(make("p", "bb-hint", "Download the ranger badge to save this phrase and its sign-in code together in one file."));
+      const passRow = make("div", "bb-recovery-pass-row");
+      passRow.append(make("code", "bb-recovery-secret", out.trailPass));
+      const note = make("p", "bb-hint");
+      note.setAttribute("role", "status");
+      const copy = make("button", "bb-btn is-quiet", "Copy");
+      copy.type = "button";
+      copy.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard access isn't available in this browser.");
+          await navigator.clipboard.writeText(out.trailPass);
+          note.textContent = "Trail pass copied.";
+        } catch (err) {
+          note.textContent = `${err.message} You can select the trail pass or download the badge.`;
+        }
+      });
+      passRow.append(copy);
+      box.append(passRow);
+      const download = make("button", "bb-btn is-quiet", "Download ranger badge");
+      download.type = "button";
+      download.addEventListener("click", async () => {
+        try {
+          await downloadBadge(out.username, out.badgeCode, out.trailPass);
+          note.textContent = "Badge downloaded with your trail pass.";
+        } catch (err) { note.textContent = err.message; }
+      });
+      box.append(download);
+      box.append(make("p", "bb-hint", "Anyone with this trail pass or badge can get into your account. Keep them private."));
+      if (replacing) {
+        box.append(make("p", "bb-hint", "Your previous trail pass and badge have stopped working."));
+      }
+      if (!myPrefs.recoveryEmailSet) {
+        box.append(make("p", "bb-hint bb-recovery-warning", replacing
+          ? "Without a recovery email or saved new credentials, you could lose access to your account."
+          : "Without a recovery email or a saved badge, you could lose access to your account if you forget your password."));
+      }
+      box.append(note);
+      const actions = make("div", "bb-recovery-actions");
+      const saved = make("button", "bb-btn", "I saved it");
+      saved.type = "button";
+      saved.addEventListener("click", () => finishRecoverySetup(returnToSettings));
+      const noBackup = make("button", "bb-linkbtn", myPrefs.recoveryEmailSet
+        ? "No thanks, continue with email recovery"
+        : "No, I don't want to back up my account");
+      noBackup.type = "button";
+      noBackup.addEventListener("click", () => finishRecoverySetup(returnToSettings));
+      actions.append(saved, noBackup);
+      box.append(actions);
+      title.focus();
+    }
+    async function recoverFromUrl() {
+      const token = recoveryTokenFromUrl;
+      const badgeCode = badgeCodeFromUrl;
+      if (!token && !badgeCode) return;
+      const recovered = await useRecoveryCode(token ? "/api/recovery/link" : "/api/recovery/badge",
+        token ? { token } : { badgeCode });
+      if (!recovered) {
+        recoveryNotice = $("bb-recovery-msg").textContent;
+        show();
+        if (!pop.open) pop.showModal();
+        openForm("signin");
+      }
+    }
     $("bb-acct-cancel").addEventListener("click", () => {
+      if (pop.classList.contains("is-account-simple")) return openForm(mode === "signup" ? "signin" : "signup");
       $("bb-acct-form").hidden = true;
       $("bb-acct-line").hidden = false;
       $("bb-acct-msg").textContent = "";
@@ -1919,28 +2682,67 @@
       e.preventDefault();
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
-      const m = me.get({});
+      const email = $("bb-acct-email").value.trim();
+      const updates = mode === "signup" && $("bb-acct-updates").checked;
       try {
-        const out = mode === "signin"
-          ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass, profile: { name: m.name || $("bb-name").value.trim(), city: m.city, address: m.address || lastAddress, house: m.house, senate: m.senate } } });
-        auth.set({ token: out.token, username: out.username });
+        let m = me.get({});
+        let out;
+        if (mode === "signin") {
+          out = await api("/api/login", { method: "POST", body: { username, password } });
+        } else {
+          const rawAddress = $("bb-acct-address").value.trim();
+          const address = splitAddress(rawAddress);
+          if (!address.street || (!address.zip && !address.city)) {
+            throw new Error('Add your voting address, like "123 N 500 W, Provo 84601".');
+          }
+          $("bb-acct-go").disabled = true;
+          $("bb-acct-go").textContent = "Checking address\u2026";
+          const checked = await lookUp(address);
+          if (checked.status !== "found" || (!checked.house && !checked.senate)) {
+            throw new Error("Couldn't find that address. Check the street, city or ZIP.");
+          }
+          m = Object.assign(m, {
+            address: rawAddress,
+            city: address.city ? titleCase(address.city) : "",
+            house: checked.house,
+            senate: checked.senate,
+            pass: checked.pass,
+          });
+          me.set(m);
+          out = await api("/api/signup", { method: "POST", body: { username, password, pass: checked.pass,
+            profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
+            email,
+            updates,
+            deferRecoveryCredentials: true } });
+        }
+        auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
+        takeAccess(out);
+        usePrefs(out.prefs);
+        const joined = mode === "signup";
         $("bb-pass").value = "";
         $("bb-acct-form").hidden = true;
         useProfile(out.profile);
         show();
+        if (joined) showSignupRecovery(out);
         onChange();
-        loadComments(onChange);
+        api("/api/comments").then((r) => { takeComments(r); onChange(); })
+          .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
         const now = me.get({});
-        if (now.house || now.senate) dismiss();
+        if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
         $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
+      } finally {
+        $("bb-acct-go").disabled = false;
+        $("bb-acct-go").textContent = mode === "signin" ? "Sign in" : "Create account";
       }
     });
 
     // Signed in on this browser already: pull the saved info.
     if (cfg.api && auth.get({}).token) {
-      api("/api/me").then((out) => { useProfile(out.profile); show(); onChange(); }).catch((err) => {
+      api("/api/me").then((out) => {
+        auth.set({ ...auth.get({}), recovery: !!out.recovery });
+        usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
+      }).catch((err) => {
         if (err.status === 401) { auth.set({}); show(); }
       });
     }
@@ -1948,6 +2750,7 @@
     // First visit only. Closing it or continuing as a guest is remembered.
     const m = me.get({});
     if (!(m.house || m.senate || m.skipped || auth.get({}).token)) openPop();
+    recoverFromUrl();
   }
 
   /* ---------- search ---------- */
@@ -1985,6 +2788,71 @@
       if (k.includes(" ") && lq.includes(k) && SYNONYMS[k].some((a) => hay.includes(a))) score += 3;
     });
     return score;
+  }
+
+  /* ---------- topics you care about ---------- */
+
+  // Matched against the Legislature's subject tags, or the title when a bill has none
+  const TOPICS = [
+    ["schools", "Schools", /education|school/i],
+    ["housing", "Housing and land", /housing|real property|land use|landlord|rental|zoning/i],
+    ["health", "Health care", /health|medicaid|medical|insurance/i],
+    ["crime", "Crime and courts", /crime|criminal|judicial|court|punishment|sentencing|law enforcement|offense|peace officer/i],
+    ["taxes", "Taxes and budget", /\btax|revenue|appropriation|budget/i],
+    ["nature", "Water, air and wildlife", /water|environment|natural resource|wildlife|air quality/i],
+    ["roads", "Roads and transit", /transportation|road|motor vehicle|transit|highway/i],
+    ["work", "Jobs and business", /business|labor|employment|licensing|economic|workforce/i],
+    ["elections", "Elections", /election|campaign|ballot|voter/i],
+    ["energy", "Energy and tech", /energy|utilit|technology|data center|artificial intelligence/i],
+    ["family", "Kids and families", /child|family|foster|adoption|human services|parent/i],
+    ["local", "Cities and counties", /political subdivision|count(y|ies)|municipal|local government/i],
+    ["guns", "Guns", /weapon|firearm/i],
+    ["veterans", "Veterans and military", /veteran|military/i],
+  ];
+  const topicText = (b) => (b.subjects && b.subjects.length ? b.subjects.join(" | ") : b.title);
+  function topicScore(b) {
+    const mine = myTopics.get([]);
+    const text = topicText(b);
+    return TOPICS.filter(([key, , re]) => mine.includes(key) && re.test(text)).length;
+  }
+
+  function openTopics(done, joined) {
+    const pop = make("dialog", "bb-card-pop bb-topics");
+    pop.setAttribute("aria-label", "Topics you care about");
+    const form = make("form");
+    const picks = make("div", "bb-topic-picks");
+    const mine = myTopics.get([]);
+    TOPICS.forEach(([key, word]) => {
+      const label = make("label");
+      const box = make("input");
+      box.type = "checkbox";
+      box.value = key;
+      box.checked = mine.includes(key);
+      label.append(box, " ", word);
+      picks.append(label);
+    });
+    const row = make("div", "bb-row");
+    const save = make("button", "bb-btn", "Sort my bills");
+    save.type = "submit";
+    const skip = make("button", "bb-linkbtn", "Skip");
+    skip.type = "button";
+    skip.addEventListener("click", () => pop.close());
+    row.append(save, skip);
+    form.append(make("h2", "bb-step", "What do you care about?"),
+      make("p", "bb-hint", "Bills on these topics go to the top of your list."), picks, row);
+    let saved = false;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const topics = [...picks.querySelectorAll("input:checked")].map((i) => i.value);
+      myTopics.set(topics);
+      saved = true;
+      if (auth.get({}).token) api("/api/prefs", { method: "POST", body: { topics } }).catch(() => {});
+      pop.close();
+    });
+    pop.addEventListener("close", () => { pop.remove(); done(saved); });
+    pop.append(form);
+    document.querySelector(".board").append(pop);
+    pop.showModal();
   }
 
   /* ---------- board ---------- */
@@ -2050,6 +2918,7 @@
       p.append(voteBlock(bill));
       p.append(callBlock(bill));
       p.append(discussionBlock(bill));
+      p.append(whipBlock(bill));
       return p;
     }
 
@@ -2139,6 +3008,7 @@
       long: (a, b) => (b.words || 0) - (a.words || 0),
       short: (a, b) => (a.words || 1e9) - (b.words || 1e9),
       sections: (a, b) => (b.sections || 0) - (a.sections || 0),
+      topics: (a, b) => topicScore(b) - topicScore(a),
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
@@ -2198,6 +3068,7 @@
       status.hidden = any > 0 || unranked;
       status.textContent = any ? "" : "No bills match. Try fewer filters or other words.";
       saveView();
+      viewBar(render);
     }
 
     window.addEventListener("resize", () => arrange(list));
@@ -2213,7 +3084,16 @@
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
       ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
+      $("f-sort").addEventListener("change", () => { if ($("f-sort").value === "topics" && !myTopics.get([]).length) pickTopics(); });
+      $("bb-pick-topics").addEventListener("click", pickTopics);
     }
+
+    function sortByTopics() {
+      $("f-sort").value = myTopics.get([]).length ? "topics" : "number";
+      limit = PAGE;
+      render();
+    }
+    function pickTopics() { openTopics(sortByTopics); }
 
     // Opens a bill from a search result, clearing the filters if they're hiding it.
     function openBill(id) {
@@ -2395,7 +3275,8 @@
       $("bb-more").addEventListener("click", () => { limit += PAGE; render(); });
       comingUp();
       drafts = data.drafts || [];
-      initYou(render);
+      // true means topics were just saved, so the list should use them
+      initYou((topicsSaved) => (topicsSaved ? sortByTopics() : render()));
       render();
       loadComments(render);
       if (cfg.api) api("/api/tallies").then((t) => { tallies = t; talliesLoaded = true; render(); }).catch(() => {});

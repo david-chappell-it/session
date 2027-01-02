@@ -1,14 +1,18 @@
 {
   "name": "session",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test"
   },
   "devDependencies": {
     "wrangler": "^4.176.0"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2"
+    "@neondatabase/serverless": "^1.2.2",
+    "@scure/bip39": "^2.5.0",
+    "qrcode-generator": "^2.0.4"
   }
 }

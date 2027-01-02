@@ -1,5 +1,6 @@
 // Cloudflare Worker for the bill board: optional accounts, shared yea/nay
-// counts and the AI search box. Workers Builds deploys it on every push to main.
+// counts and the AI search box. GitHub Actions deploys test on pushes to test
+// and production on pushes to main.
 // The data is in Neon Postgres: add the DATABASE_URL secret before deploying.
 {
   "name": "session",
@@ -7,11 +8,37 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "ai": { "binding": "AI" },
+  // Private bill notes and whip counts, see worker/private.js
+  "d1_databases": [{ "binding": "NOTES", "database_name": "session-private", "database_id": "363a4589-2d13-40e1-a3c5-1499b8a37b46" }],
   // Deploys fail until this secret exists, so the running Worker stays up
   "secrets": { "required": ["DATABASE_URL"] },
   "vars": {
     "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
     "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
     "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+  },
+  "env": {
+    "test": {
+      "ai": { "binding": "AI" },
+      "d1_databases": [{
+        "binding": "NOTES",
+        "database_name": "session-private-test",
+        "database_id": "47d99f83-f0cd-4308-a72a-c79e0078c75b"
+      }],
+      "secrets": { "required": ["DATABASE_URL"] },
+      "vars": {
+        "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNVB8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
+        "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
+        "ALLOWED_ORIGINS": "https://session-test-site.david-chappell-office-it.workers.dev,http://localhost:8000"
+      }
+    }
+  },
+  "previews": {
+    "vars": {
+      "DISTRICT_URL": "https://script.google.com/macros/s/AKfycbxzOfcYK_dvjrSphJiinHaRZdBfNV8OqwIZEauPKOn8eiJQjumYSPSXMQjQvgt2VZJ2Q/exec",
+      "SITE_DATA": "https://david-chappell-it.github.io/session/data/",
+      "ALLOWED_ORIGINS": "https://www.davidforutah.com,https://davidforutah.com,https://david-chappell-it.github.io"
+    },
+    "ai": { "binding": "AI" }
   }
 }

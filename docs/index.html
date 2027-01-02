@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=117">
+  <link rel="stylesheet" href="styles.css?v=143">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -17,6 +18,11 @@
     <div class="bb-dock" id="bb-dock"></div>
 
     <dialog class="bb-you" id="bb-you" aria-label="Your info">
+      <header class="bb-welcome">
+        <h2>David's Bill Board</h2>
+        <p>Track bills, stay informed, learn David's positions, and take action.</p>
+      </header>
+
       <div id="bb-guest-box">
         <button type="button" id="bb-guest" class="bb-btn bb-wide" autofocus>Continue as guest</button>
         <p class="bb-or" id="bb-or">or add your voting address</p>
@@ -35,7 +41,7 @@
             <input id="bb-name" type="text" autocomplete="given-name" placeholder="Sam">
           </div>
           <div>
-            <label class="bb-label" for="bb-addr">Voting address</label>
+            <label class="bb-label" for="bb-addr">Address</label>
             <input id="bb-addr" type="text" autocomplete="street-address" placeholder="123 N 500 W, Provo 84601">
           </div>
         </div>
@@ -58,11 +64,8 @@
 
       <div id="bb-offer" class="bb-ask" hidden>
         <h2 class="bb-ask-head">Want an account?</h2>
-        <p class="bb-hint">It's free. You only need a username and password, no email.</p>
-        <ul class="bb-ask-list">
-          <li>Your info and votes are saved, so they're here next time, on any device.</li>
-          <li>You can edit or delete your comments.</li>
-        </ul>
+        <p class="bb-hint">It's free. You need a username, password, and checked address. Email is optional.</p>
+        <ul class="bb-ask-list"></ul>
         <div class="bb-join-btns">
           <button type="button" id="bb-ask-no" class="bb-btn is-quiet">No thanks</button>
           <button type="button" id="bb-ask-yes" class="bb-btn">Make an account</button>
@@ -70,24 +73,68 @@
       </div>
 
       <div id="bb-acct" class="bb-acct" hidden>
-        <p id="bb-acct-line" class="bb-hint"></p>
+        <div id="bb-acct-line" class="bb-hint"></div>
         <form id="bb-acct-form" hidden>
           <div class="bb-grid">
             <div>
               <label class="bb-label" for="bb-user">Username</label>
-              <input id="bb-user" type="text" autocomplete="username" maxlength="30">
+              <input id="bb-user" type="text" autocomplete="username" maxlength="254">
             </div>
             <div>
               <label class="bb-label" for="bb-pass">Password</label>
               <input id="bb-pass" type="password" autocomplete="current-password">
             </div>
+            <div id="bb-acct-email-row" hidden>
+              <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
+              <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            </div>
+            <label id="bb-acct-updates-row" class="bb-check" hidden>
+              <input id="bb-acct-updates" type="checkbox">
+              Subscribe me to email updates
+            </label>
+            <div id="bb-acct-address-row" hidden>
+              <label class="bb-label" for="bb-acct-address">Address</label>
+              <input id="bb-acct-address" type="text" autocomplete="street-address" maxlength="254" placeholder="123 N 500 W, Provo 84601">
+            </div>
           </div>
+          <details class="bb-privacy" id="bb-acct-privacy" hidden>
+            <summary>Address privacy</summary>
+            <p>Your checked street address is used to look up your House and Senate districts and to allow voting and commenting. With an account, it is saved in the account database. Your address is not shown in public comments or results. District lookup sends the address to our district-lookup service and UGRC. The page also saves your name and district information in this browser. David and our campaign IT director can access account database information. An optional recovery email is stored only as a lowercase SHA-256 hash. If you opt into email updates, the email is also stored in plain text for that list and can be removed in account settings. Account deletion and data export are not currently available. For privacy questions, <a href="mailto:info@davidforutah.com?subject=Privacy%20question">email us</a>.</p>
+          </details>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
             <button type="button" class="bb-linkbtn" id="bb-acct-cancel">Cancel</button>
           </div>
           <p id="bb-acct-msg" class="bb-hint" role="status"></p>
         </form>
+        <p id="bb-recovery-open-row" class="bb-fine" hidden>
+          <button type="button" id="bb-recovery-open" class="bb-linkbtn">Forgot your username or password?</button>
+        </p>
+        <div id="bb-recovery-tools" hidden>
+          <h3 class="bb-step">Recover your account</h3>
+          <p class="bb-hint">Choose an option you set up. An email address is optional; a trail pass or ranger badge can also restore access.</p>
+          <form id="bb-recovery-email-form">
+            <label class="bb-label" for="bb-recovery-email">Email recovery</label>
+            <input id="bb-recovery-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button type="submit" class="bb-btn">Email me a sign-in link</button>
+          </form>
+          <form id="bb-recovery-trail-form">
+            <label class="bb-label" for="bb-trail-pass">Trail pass</label>
+            <input id="bb-trail-pass" type="text" autocomplete="off" placeholder="juniper-canyon-lantern-otter" required>
+            <button type="submit" class="bb-btn">Use trail pass</button>
+          </form>
+          <form id="bb-recovery-badge-form">
+            <label class="bb-label" for="bb-badge-code">Ranger badge code</label>
+            <input id="bb-badge-code" type="text" autocomplete="off" placeholder="Enter the code from your badge">
+            <button type="submit" class="bb-btn">Use badge code</button>
+          </form>
+          <p id="bb-recovery-msg" class="bb-hint" role="status"></p>
+          <button type="button" id="bb-recovery-back" class="bb-linkbtn">Back to sign in</button>
+        </div>
+      </div>
+      <div id="bb-recovery-delivery" hidden></div>
+      <div id="bb-done-row" class="bb-row bb-done-row" hidden>
+        <button type="button" id="bb-done" class="bb-btn bb-wide">Done</button>
       </div>
     </dialog>
 
@@ -110,6 +157,7 @@
         </select></label>
         <label><span class="bb-label">Sort</span><select id="f-sort">
           <option value="number">Bill number</option>
+          <option value="topics">My topics</option>
           <option value="supported">Most supported</option>
           <option value="contested">Most contested</option>
           <option value="high">High profile</option>
@@ -120,6 +168,7 @@
           <option value="recent">Recently updated</option>
         </select></label>
       </div>
+      <p class="bb-fine"><button type="button" class="bb-linkbtn" id="bb-pick-topics">Pick the topics you care about</button></p>
       <p class="bb-fine" id="sort-note" role="status" hidden></p>
       <p id="count" class="bb-count bb-lines"></p>
       <ol id="bill-list" class="bb-list"></ol>
@@ -128,6 +177,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=117"></script>
+  <script src="app.js?v=143"></script>
 </body>
 </html>

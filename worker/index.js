@@ -1,12 +1,12 @@
-// Bill board API. Small on purpose: accounts are a username and password,
-// no email, no 2FA. Voting needs an address: it's checked once, and up to 8
-// voters (accounts or browsers) per address can vote on every bill. The address
-// is not stored for voting, only a keyed hash of it. Nothing here proves a voter
-// lives there, so this is not a verified count of real voters.
+// Bill board API. Accounts use a username and password, with optional recovery
+// by email, trail pass, or ranger badge. Accounts store a checked address; up
+// to 8 voters (accounts or browsers) per address can vote on every bill.
 
 // The data is in Postgres on Neon. DATABASE_URL is a Worker secret holding the
 // connection string; it is never written in this public repo.
 import { neon } from "@neondatabase/serverless";
+import { wordlist as TRAIL_WORDS } from "@scure/bip39/wordlists/english.js";
+import { readBill, writeBill } from "./private.js";
 
 // Times are kept as UTC text, "2027-01-19 17:05:00"
 const NOW = "to_char(now() AT TIME ZONE 'utc', 'YYYY-MM-DD HH24:MI:SS')";
@@ -17,16 +17,79 @@ const SCHEMA = [
      username TEXT NOT NULL,
      pass_hash TEXT NOT NULL,
      salt TEXT NOT NULL,
-     profile TEXT NOT NULL DEFAULT '{}',
+     name TEXT NOT NULL DEFAULT '',
+     house INTEGER,
+     senate INTEGER,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users (lower(username))`,
-  // the household (keyed hash of the address, never the address) the account last saved
-  `ALTER TABLE users ADD COLUMN IF NOT EXISTS home TEXT`,
-  `CREATE INDEX IF NOT EXISTS users_home ON users (home)`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS house INTEGER`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS senate INTEGER`,
+  `CREATE TABLE IF NOT EXISTS addresses (
+     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+     street TEXT NOT NULL,
+     city TEXT NOT NULL DEFAULT '',
+     zip TEXT NOT NULL DEFAULT '',
+     unit TEXT NOT NULL DEFAULT '')`,
+  `DO $$ BEGIN
+     IF EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'profile'
+     ) THEN
+       EXECUTE $migration$
+         UPDATE users SET
+           name = COALESCE(NULLIF(name, ''), COALESCE(profile::jsonb->>'name', '')),
+           house = COALESCE(house, CASE WHEN COALESCE(profile::jsonb->>'house', '') ~ '^[0-9]{1,2}$'
+             THEN (profile::jsonb->>'house')::integer END),
+           senate = COALESCE(senate, CASE WHEN COALESCE(profile::jsonb->>'senate', '') ~ '^[0-9]{1,2}$'
+             THEN (profile::jsonb->>'senate')::integer END)
+       $migration$;
+       EXECUTE $migration$
+         INSERT INTO addresses (user_id, street, city)
+         SELECT id, profile::jsonb->>'address', COALESCE(profile::jsonb->>'city', '')
+         FROM users
+         WHERE COALESCE(profile::jsonb->>'address', '') <> ''
+         ON CONFLICT (user_id) DO NOTHING
+       $migration$;
+       ALTER TABLE users DROP COLUMN profile;
+     END IF;
+   END $$`,
+  `CREATE INDEX IF NOT EXISTS users_districts ON users (house, senate)`,
+  `DROP INDEX IF EXISTS users_home`,
+  `ALTER TABLE users DROP COLUMN IF EXISTS home`,
+  `CREATE TABLE IF NOT EXISTS permissions (
+     permission_key TEXT PRIMARY KEY,
+     description TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS user_permissions (
+     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     permission_key TEXT NOT NULL REFERENCES permissions(permission_key) ON DELETE CASCADE,
+     granted_at TEXT NOT NULL DEFAULT ${NOW},
+     granted_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+     PRIMARY KEY (user_id, permission_key))`,
+  `INSERT INTO permissions (permission_key, description) VALUES
+     ('comments.edit_own', 'Edit your own comments'),
+     ('comments.edit_any', 'Edit any comment'),
+     ('comments.delete_own', 'Soft-delete your own comments'),
+     ('comments.delete_any', 'Soft-delete any comment and its replies'),
+     ('comments.hide', 'Hide or unhide comments'),
+     ('comments.pin', 'Pin or unpin comments'),
+     ('comments.official', 'Post as the official representative'),
+     ('private.notes', 'Sign in to private notes and whip counts')
+   ON CONFLICT (permission_key) DO NOTHING`,
+  `DELETE FROM user_permissions WHERE permission_key = 'comments.write'`,
+  `DELETE FROM permissions WHERE permission_key = 'comments.write'`,
+  `INSERT INTO user_permissions (user_id, permission_key, granted_at, granted_by)
+   SELECT user_id, 'comments.delete_any', granted_at, granted_by
+   FROM user_permissions WHERE permission_key = 'comments.delete'
+   ON CONFLICT (user_id, permission_key) DO NOTHING`,
+  `DELETE FROM user_permissions WHERE permission_key = 'comments.delete'`,
+  `DELETE FROM permissions WHERE permission_key = 'comments.delete'`,
   `CREATE TABLE IF NOT EXISTS sessions (
      token_hash TEXT PRIMARY KEY,
      user_id INTEGER NOT NULL,
+     recovery BOOLEAN NOT NULL DEFAULT FALSE,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
+  `ALTER TABLE sessions ADD COLUMN IF NOT EXISTS recovery BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE TABLE IF NOT EXISTS votes (
      bill TEXT NOT NULL,
      voter TEXT NOT NULL,
@@ -52,13 +115,42 @@ const SCHEMA = [
      text TEXT NOT NULL,
      house INTEGER,
      senate INTEGER,
-     pinned INTEGER NOT NULL DEFAULT 0,
-     hidden INTEGER NOT NULL DEFAULT 0,
+     pinned BOOLEAN NOT NULL DEFAULT FALSE,
+     hidden BOOLEAN NOT NULL DEFAULT FALSE,
+     official BOOLEAN NOT NULL DEFAULT FALSE,
+     tombstone BOOLEAN NOT NULL DEFAULT FALSE,
      created_at TEXT NOT NULL DEFAULT ${NOW})`,
   // a reply points at the comment it answers; replies to replies aren't allowed
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS parent INTEGER`,
-  // set when the author changes the text, so readers can see it was edited
   `ALTER TABLE comments ADD COLUMN IF NOT EXISTS edited_at TEXT`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_at TEXT`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS tombstone BOOLEAN NOT NULL DEFAULT FALSE`,
+  `CREATE INDEX IF NOT EXISTS comments_live_by_bill ON comments (bill, id DESC) WHERE deleted_at IS NULL`,
+  // superpinned sits above the briefing, pinned sits on top of the comments
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS superpinned BOOLEAN NOT NULL DEFAULT FALSE`,
+  // parts of a comment its author chose not to show
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_name BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_house BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE comments ADD COLUMN IF NOT EXISTS hide_senate BOOLEAN NOT NULL DEFAULT FALSE`,
+  // topics picked for sorting, and the optional email list
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS topics TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS wants_email BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_email_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS trail_pass_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS badge_hash TEXT`,
+  `CREATE INDEX IF NOT EXISTS users_recovery_email_hash ON users (recovery_email_hash) WHERE recovery_email_hash IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_trail_pass_hash ON users (trail_pass_hash) WHERE trail_pass_hash IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS users_badge_hash ON users (badge_hash) WHERE badge_hash IS NOT NULL`,
+  `CREATE TABLE IF NOT EXISTS account_recovery_tokens (
+     token_hash TEXT PRIMARY KEY,
+     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     expires_at TEXT NOT NULL,
+     used_at TEXT)`,
+  // a row here keeps this voter's yes or no off their comments on that bill
+  `CREATE TABLE IF NOT EXISTS hidden_votes (bill TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (bill, voter))`,
   `CREATE TABLE IF NOT EXISTS secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)`,
 ];
 
@@ -79,6 +171,7 @@ let ready = null;
 function setup(env) {
   if (!ready) {
     ready = together(env, [lock("schema"), ...SCHEMA.map((s) => [s])])
+      .then(() => migrateRecoveryEmails(env))
       .catch((e) => { ready = null; throw e; });
   }
   return ready;
@@ -113,25 +206,162 @@ async function hashPassword(password, salt) {
   return hex(bits);
 }
 
-// Only these profile fields are kept. Everything is optional.
+function cleanAddress(value) {
+  const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
+  const address = value || {};
+  return {
+    street: str(address.street, 120),
+    city: str(address.city, 60),
+    zip: str(address.zip, 10),
+    unit: normalUnit(str(address.unit, 20)),
+  };
+}
+
 function cleanProfile(p) {
   p = p || {};
   const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
   const num = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 && Number(v) < 100 ? Number(v) : null);
-  return { name: str(p.name, 80), address: str(p.address, 160), city: str(p.city, 60), house: num(p.house), senate: num(p.senate) };
+  return { name: str(p.name, 80), address: cleanAddress(p.address), house: num(p.house), senate: num(p.senate) };
+}
+
+function profileFrom(row) {
+  return {
+    name: row.name || "",
+    address: row.street ? { street: row.street, city: row.city || "", zip: row.zip || "", unit: row.unit || "" } : null,
+    house: row.house,
+    senate: row.senate,
+  };
+}
+
+export function addressMatchesPass(profile, home) {
+  return !!home && !!profile && !!profile.address && !!profile.address.street &&
+    !!(profile.address.city || profile.address.zip) &&
+    home.house === profile.house && home.senate === profile.senate;
 }
 
 async function userFrom(req, env) {
   const m = /^Bearer\s+([a-f0-9]{64})$/.exec(req.headers.get("Authorization") || "");
   if (!m) return null;
-  return first(env, "SELECT u.id, u.username, u.profile FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1",
+  return first(env, `SELECT u.id, u.username, s.recovery AS recovery_session,
+      (s.recovery AND s.created_at > to_char(now() AT TIME ZONE 'utc' - interval '30 minutes', 'YYYY-MM-DD HH24:MI:SS')) AS recovery
+    FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1`,
     [await sha256(m[1])]);
 }
 
-async function newSession(env, userId) {
+async function permissionsFor(env, user) {
+  if (!user) return new Set();
+  const rows = await all(env, "SELECT permission_key FROM user_permissions WHERE user_id = $1", [user.id]);
+  return new Set(rows.map((row) => row.permission_key));
+}
+
+function permissionState(permissions) {
+  const rep = permissions.has("comments.official");
+  const hide = permissions.has("comments.hide");
+  const deleteAny = permissions.has("comments.delete_any");
+  const pin = permissions.has("comments.pin");
+  const mod = hide || deleteAny || pin;
+  return {
+    rep,
+    mod,
+    role: rep ? "rep" : mod ? "volunteer" : "account",
+    permissions: {
+      write: rep,
+      editOwn: permissions.has("comments.edit_own"),
+      editAny: permissions.has("comments.edit_any"),
+      deleteOwn: permissions.has("comments.delete_own"),
+      deleteAny,
+      hide,
+      pin,
+      notes: permissions.has("private.notes"),
+    },
+  };
+}
+
+async function commentAccess(env, user) {
+  return permissionState(await permissionsFor(env, user));
+}
+
+async function newSession(env, userId, recovery) {
   const token = randomHex(32);
-  await all(env, "INSERT INTO sessions (token_hash, user_id) VALUES ($1, $2)", [await sha256(token), userId]);
+  await all(env, "INSERT INTO sessions (token_hash, user_id, recovery) VALUES ($1, $2, $3)",
+    [await sha256(token), userId, !!recovery]);
   return token;
+}
+
+/* ---------- preferences ---------- */
+
+export const TOPICS = ["schools", "housing", "health", "crime", "taxes", "nature", "roads", "work", "elections", "energy", "family", "local", "guns", "veterans"];
+export const cleanTopics = (list) => TOPICS.filter((t) => Array.isArray(list) && list.includes(t));
+export function cleanEmail(value) {
+  const email = String(value == null ? "" : value).trim().slice(0, 254);
+  return /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? email : "";
+}
+
+export function cleanRecoveryEmail(value) {
+  const email = cleanEmail(value);
+  return email ? email.toLowerCase() : "";
+}
+
+export function generateTrailPass() {
+  const indexes = crypto.getRandomValues(new Uint16Array(4));
+  return [...indexes].map((index) => TRAIL_WORDS[index % TRAIL_WORDS.length]).join("-");
+}
+
+async function migrateRecoveryEmails(env) {
+  const rows = await all(env, `SELECT id, email FROM users
+    WHERE email <> '' AND recovery_email_hash IS NULL`);
+  for (const row of rows) {
+    const email = cleanRecoveryEmail(row.email);
+    if (email) {
+      await all(env, "UPDATE users SET recovery_email_hash = $1 WHERE id = $2 AND recovery_email_hash IS NULL",
+        [await sha256(email), row.id]);
+    }
+  }
+}
+
+async function prefsFor(env, userId) {
+  const row = await first(env, "SELECT topics, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
+  return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email,
+    recoveryEmailSet: !!row.recovery_email_hash };
+}
+
+async function subscribeToSubstack(email) {
+  try {
+    const body = new URLSearchParams({ email, source: "subscribe_page" });
+    const response = await fetch("https://davidforutah.substack.com/api/v1/free?nojs=true", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
+      },
+      body,
+    });
+    if (!response.ok) console.error("Substack subscription returned", response.status);
+  } catch (error) {
+    console.error("Substack subscription request failed", error);
+  }
+}
+
+// Saves whichever of the two was sent
+async function prefs(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const body = await req.json().catch(() => ({}));
+  if (Array.isArray(body.topics)) {
+    await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
+  }
+  if (typeof body.updates === "boolean") {
+    const rawEmail = String(body.email == null ? "" : body.email).trim();
+    const email = cleanEmail(rawEmail);
+    if (body.updates && !email) return json({ error: "Check your email address." }, 400);
+    if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
+    const hash = email ? await sha256(email.toLowerCase()) : null;
+    await all(env, `UPDATE users SET email = $1, wants_email = $2,
+      recovery_email_hash = CASE WHEN $3 THEN NULL ELSE COALESCE($4, recovery_email_hash) END WHERE id = $5`,
+    [body.updates ? email : "", body.updates, body.clearRecoveryEmail === true, hash, u.id]);
+    if (body.updates) await subscribeToSubstack(email);
+  }
+  return json(await prefsFor(env, u.id));
 }
 
 /* ---------- accounts ---------- */
@@ -146,15 +376,54 @@ async function signup(req, env) {
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
   if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
-  // Nobody can newly claim the representative or moderator names
-  if ([...MODERATORS, "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  // Keep reserved public identities separate from permission grants.
+  if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
+  const rawEmail = String(body.email == null ? "" : body.email).trim();
+  const email = cleanEmail(rawEmail);
+  if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
+  if (body.updates === true && !email) return json({ error: "Check your email address, or uncheck email updates." }, 400);
+  const deferRecoveryCredentials = body.deferRecoveryCredentials === true;
+  const trailPass = deferRecoveryCredentials ? null : generateTrailPass();
+  const badgeCode = deferRecoveryCredentials ? null : randomHex(32);
+  const trailHash = trailPass ? await sha256(trailPass) : null;
+  const badgeHash = badgeCode ? await sha256(badgeCode) : null;
+  const recoveryEmailHash = email ? await sha256(email.toLowerCase()) : null;
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
   const home = await readPass(env, body.pass);
+  if (!addressMatchesPass(profile, home) ||
+      (await addressHousehold(env, profile.address, profile.house, profile.senate)) !== home.household) {
+    return json({ error: "Check your address before creating an account." }, 400);
+  }
   try {
-    const r = await first(env, "INSERT INTO users (username, pass_hash, salt, profile, home) VALUES ($1, $2, $3, $4, $5) RETURNING id",
-      [username, await hashPassword(password, salt), salt, JSON.stringify(profile), home ? home.household : null]);
-    return json({ token: await newSession(env, r.id), username, profile });
+    const r = await first(env, `WITH new_user AS (
+      INSERT INTO users (username, pass_hash, salt, name, house, senate, recovery_email_hash, trail_pass_hash, badge_hash)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id
+    ), new_address AS (
+      INSERT INTO addresses (user_id, street, city, zip, unit)
+      SELECT id, $10, $11, $12, $13 FROM new_user RETURNING user_id
+    ), default_grants AS (
+      INSERT INTO user_permissions (user_id, permission_key)
+      SELECT new_user.id, p.permission_key
+      FROM new_user CROSS JOIN permissions p
+      WHERE p.permission_key IN ('comments.edit_own', 'comments.delete_own')
+      RETURNING user_id
+    )
+    SELECT new_user.id FROM new_user
+    JOIN new_address ON new_address.user_id = new_user.id
+    JOIN default_grants ON default_grants.user_id = new_user.id
+    LIMIT 1`, [username, await hashPassword(password, salt), salt, profile.name, home.house, home.senate,
+      recoveryEmailHash, trailHash, badgeHash,
+      profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
+    const user = { id: r.id, username };
+    if (body.updates === true) {
+      await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+      await subscribeToSubstack(email);
+    }
+    const result = { token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
+      prefs: await prefsFor(env, r.id) };
+    if (trailPass && badgeCode) Object.assign(result, { trailPass, badgeCode });
+    return json(result);
   } catch (e) {
     if (e.code === "23505") return json({ error: "That username is taken." }, 409);
     throw e;
@@ -164,12 +433,149 @@ async function signup(req, env) {
 async function login(req, env) {
   if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
-  const u = await first(env, "SELECT id, username, pass_hash, salt, profile FROM users WHERE lower(username) = lower($1)",
-    [String(body.username || "").trim()]);
+  const loginName = String(body.username || "").trim();
+  let u;
+  if (loginName.includes("@")) {
+    const emailHash = await sha256(cleanRecoveryEmail(loginName));
+    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+      a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id
+    WHERE u.recovery_email_hash = $1`,
+    [emailHash]);
+  } else {
+    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+      a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id
+    WHERE lower(u.username) = lower($1)`,
+    [loginName]);
+  }
+  // The notes account takes only so many tries an hour, from anywhere
+  if (u && (await permissionsFor(env, u)).has("private.notes")) {
+    const hour = new Date().toISOString().slice(0, 13);
+    const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, hour]);
+    if (n > 10) return json({ error: "Too many tries. Wait an hour." }, 429);
+  }
   if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
     return json({ error: "Wrong username or password." }, 401);
   }
-  return json({ token: await newSession(env, u.id), username: u.username, profile: JSON.parse(u.profile) });
+  return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u), prefs: await prefsFor(env, u.id) });
+}
+
+async function recoverySession(env, userId) {
+  const row = await first(env, `SELECT u.id, u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [userId]);
+  const user = { id: row.id, username: row.username };
+  return { token: await newSession(env, userId, true), username: row.username, profile: profileFrom(row), recovery: true,
+    ...await commentAccess(env, user), prefs: await prefsFor(env, userId) };
+}
+
+function recoveryBaseUrl(value, env) {
+  try {
+    const url = new URL(String(value || ""));
+    const allowed = env.ALLOWED_ORIGINS.split(",").map((origin) => origin.trim());
+    if (!allowed.includes(url.origin)) return null;
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function sendRecoveryEmail(env, email, user, baseUrl) {
+  await all(env, `DELETE FROM account_recovery_tokens WHERE expires_at <= ${NOW} OR used_at IS NOT NULL`);
+  const token = randomHex(32);
+  const tokenHash = await sha256(token);
+  await all(env, `INSERT INTO account_recovery_tokens (token_hash, user_id, expires_at)
+    VALUES ($1, $2, to_char(now() AT TIME ZONE 'utc' + interval '30 minutes', 'YYYY-MM-DD HH24:MI:SS'))`,
+  [tokenHash, user.id]);
+  const link = new URL(baseUrl);
+  link.searchParams.set("recovery", token);
+  let response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.RECOVERY_FROM,
+        to: [email],
+        subject: "Your account recovery link",
+        text: `We received a request to recover the Bill Board account ${user.username}.\n\nOpen this one-time sign-in link within 30 minutes:\n${link}\n\nIf you didn't request this, you can ignore this email.`,
+        html: `<p>We received a request to recover the Bill Board account <strong>${user.username}</strong>.</p><p><a href="${link}">Sign in to your account</a>. This one-time link expires in 30 minutes.</p><p>If you didn't request this, you can ignore this email.</p>`,
+      }),
+    });
+  } catch (error) {
+    await all(env, "DELETE FROM account_recovery_tokens WHERE token_hash = $1", [tokenHash]);
+    console.error("Recovery email provider request failed", error);
+    return false;
+  }
+  if (!response.ok) {
+    await all(env, "DELETE FROM account_recovery_tokens WHERE token_hash = $1", [tokenHash]);
+    console.error("Recovery email provider returned", response.status);
+    return false;
+  }
+  return true;
+}
+
+async function requestEmailRecovery(req, env) {
+  if (await tooMany(env, req, "recovery-email", 5)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  if (!env.RESEND_API_KEY || !env.RECOVERY_FROM) {
+    return json({ error: "Email recovery isn't configured yet. Please use your trail pass or ranger badge." }, 503);
+  }
+  const body = await req.json().catch(() => ({}));
+  const email = cleanRecoveryEmail(body.email);
+  if (!email) return json({ error: "Enter a valid email address." }, 400);
+  const baseUrl = recoveryBaseUrl(body.returnUrl, env);
+  if (!baseUrl) return json({ error: "Recovery links aren't available from this page." }, 400);
+  const hash = await sha256(email);
+  const targetLimit = await first(env, COUNT_ASK, [`recovery-to:${hash}`, new Date().toISOString().slice(0, 16)]);
+  if (targetLimit.n > 3) return json({ error: "Too many requests for that email. Wait a minute." }, 429);
+  const users = await all(env, "SELECT id, username FROM users WHERE recovery_email_hash = $1", [hash]);
+  let failed = false;
+  for (const user of users) {
+    if (!(await sendRecoveryEmail(env, email, user, baseUrl))) failed = true;
+  }
+  if (failed) return json({ error: "We couldn't send the recovery email. Please try again later." }, 502);
+  return json({ ok: true });
+}
+
+async function completeEmailRecovery(req, env) {
+  if (await tooMany(env, req, "recovery-link", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const body = await req.json().catch(() => ({}));
+  const token = String(body.token || "");
+  if (!/^[a-f0-9]{64}$/.test(token)) return json({ error: "This recovery link is invalid or expired." }, 400);
+  const row = await first(env, `UPDATE account_recovery_tokens SET used_at = ${NOW}
+    WHERE token_hash = $1 AND used_at IS NULL AND expires_at > ${NOW} RETURNING user_id`, [await sha256(token)]);
+  if (!row) return json({ error: "This recovery link is invalid or expired." }, 400);
+  return json(await recoverySession(env, row.user_id));
+}
+
+async function recoverWithSecret(req, env, column, value, validate) {
+  if (await tooMany(env, req, "recovery-code", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const body = await req.json().catch(() => ({}));
+  const secret = String(body[value] || "").trim().toLowerCase();
+  if (!validate.test(secret)) return json({ error: "That recovery code didn't match." }, 401);
+  const user = await first(env, `SELECT id FROM users WHERE ${column} = $1`, [await sha256(secret)]);
+  if (!user) return json({ error: "That recovery code didn't match." }, 401);
+  return json(await recoverySession(env, user.id));
+}
+
+async function rotateRecoveryCredentials(req, env) {
+  const user = await userFrom(req, env);
+  if (!user) return json({ error: "Not signed in." }, 401);
+  const trailPass = generateTrailPass();
+  const badgeCode = randomHex(32);
+  await all(env, "UPDATE users SET trail_pass_hash = $1, badge_hash = $2 WHERE id = $3",
+    [await sha256(trailPass), await sha256(badgeCode), user.id]);
+  return json({ username: user.username, trailPass, badgeCode });
+}
+
+async function rotateBadge(req, env) {
+  const user = await userFrom(req, env);
+  if (!user) return json({ error: "Not signed in." }, 401);
+  const badgeCode = randomHex(32);
+  await all(env, "UPDATE users SET badge_hash = $1 WHERE id = $2", [await sha256(badgeCode), user.id]);
+  return json({ username: user.username, badgeCode });
 }
 
 async function me(req, env) {
@@ -178,12 +584,35 @@ async function me(req, env) {
   if (req.method === "PUT") {
     const body = await req.json().catch(() => ({}));
     const profile = cleanProfile(body.profile);
-    const home = await readPass(env, body.pass);
-    await all(env, "UPDATE users SET profile = $1, home = COALESCE($3, home) WHERE id = $2",
-      [JSON.stringify(profile), u.id, home ? home.household : null]);
-    return json({ username: u.username, profile });
+    if (body.pass) {
+      const home = await readPass(env, body.pass);
+      if (!addressMatchesPass(profile, home) ||
+          (await addressHousehold(env, profile.address, profile.house, profile.senate)) !== home.household) {
+        return json({ error: "Check your address before saving it." }, 400);
+      }
+      await together(env, [
+        ["UPDATE users SET name = $1, house = $2, senate = $3 WHERE id = $4",
+          [profile.name, home.house, home.senate, u.id]],
+        [`INSERT INTO addresses (user_id, street, city, zip, unit) VALUES ($1, $2, $3, $4, $5)
+          ON CONFLICT (user_id) DO UPDATE SET street = excluded.street, city = excluded.city,
+            zip = excluded.zip, unit = excluded.unit`,
+          [u.id, profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]],
+      ]);
+    } else {
+      if (body.profile && (Object.prototype.hasOwnProperty.call(body.profile, "address") ||
+          Object.prototype.hasOwnProperty.call(body.profile, "house") ||
+          Object.prototype.hasOwnProperty.call(body.profile, "senate"))) {
+        return json({ error: "Check your address before saving it." }, 400);
+      }
+      await all(env, "UPDATE users SET name = $1 WHERE id = $2", [profile.name, u.id]);
+    }
+    const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+      FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
+    return json({ username: row.username, profile: profileFrom(row) });
   }
-  return json({ username: u.username, profile: JSON.parse(u.profile) });
+  const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
+  return json({ username: row.username, profile: profileFrom(row), recovery: !!u.recovery, prefs: await prefsFor(env, u.id) });
 }
 
 async function logout(req, env) {
@@ -192,113 +621,251 @@ async function logout(req, env) {
   return json({ ok: true });
 }
 
+// A new password signs the account out everywhere
+async function password(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const body = await req.json().catch(() => ({}));
+  const next = String(body.password || "");
+  const least = (await permissionsFor(env, u)).has("private.notes") ? 12 : 6;
+  if (next.length < least) return json({ error: `Use at least ${least} characters for your password.` }, 400);
+  if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
+  if (u.recovery_session && !u.recovery) {
+    return json({ error: "Your recovery sign-in expired. Recover the account again before setting a new password." }, 403);
+  }
+  if (!u.recovery && (await hashPassword(String(body.current || ""), salt)) !== pass_hash) {
+    return json({ error: "Wrong current password." }, 403);
+  }
+  const fresh = randomHex(16);
+  await together(env, [
+    ["UPDATE users SET pass_hash = $1, salt = $2 WHERE id = $3", [await hashPassword(next, fresh), fresh, u.id]],
+    ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
+  ]);
+  return json({ ok: true });
+}
+
+/* ---------- private notes ---------- */
+
+// Board sessions don't expire, so private notes ask for a sign-in from the last 12 hours
+async function privateNotes(req, env) {
+  const u = await userFrom(req, env);
+  if (!u || !(await permissionsFor(env, u)).has("private.notes")) return json({ error: "Not allowed." }, 403);
+  const token = req.headers.get("Authorization").slice(7).trim();
+  const fresh = await first(env, `SELECT 1 AS ok FROM sessions WHERE token_hash = $1
+    AND created_at > to_char(now() AT TIME ZONE 'utc' - interval '12 hours', 'YYYY-MM-DD HH24:MI:SS')`, [await sha256(token)]);
+  if (!fresh) return json({ error: "Sign in again to open your notes." }, 401);
+  const url = new URL(req.url);
+  let out;
+  if (req.method === "GET" && url.pathname === "/api/private") {
+    out = await readBill(env.NOTES, url.searchParams.get("bill") || "", url.searchParams.get("title"));
+  } else if (req.method === "POST" && /^\/api\/private\/(note|position)$/.test(url.pathname)) {
+    out = await writeBill(env.NOTES, url.pathname.split("/").pop(), (await req.json().catch(() => null)) || {});
+  } else {
+    return json({ error: "Not found." }, 404);
+  }
+  return json(out.error ? { error: out.error } : out, out.status || 200, { "Cache-Control": "no-store" });
+}
+
 /* ---------- comments ---------- */
 
-// The representative posts, pins and moderates. Moderators can hide or delete
-// other people's comments, but not the representative's. Anyone signed in can
-// delete their own.
-const REP_ACCOUNT = "david";
-const MODERATORS = [REP_ACCOUNT, "volunteer"];
-const role = (u) => ({
-  rep: !!u && u.username.toLowerCase() === REP_ACCOUNT,
-  mod: !!u && MODERATORS.includes(u.username.toLowerCase()),
-});
+// Comments are rendered as text, never HTML. Map markup characters
+// at the API boundary and remove control characters so legacy clients cannot
+// store executable or bidirectional text. PostgreSQL values always use parameters.
+export function sanitizeCommentText(value) {
+  return String(value == null ? "" : value)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, (ch) => ch === "<" ? "\uFF1C" : "\uFF1E")
+    .trim()
+    .slice(0, 2000);
+}
+
+export function sanitizeCommentName(value) {
+  return String(value == null ? "" : value)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g, "")
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
+// What one stored comment looks like from outside. Anything its author hid,
+// and a hidden vote, never leaves the server.
+export function shapeComment(r, userId) {
+  const rep = !!r.is_official;
+  const deleted = !!r.tombstone;
+  const mine = !!userId && r.voter === `user:${userId}`;
+  const show = (hidden) => !deleted && (rep || !hidden);
+  return {
+    id: r.id, parent: r.parent,
+    name: deleted ? "Deleted" : show(r.hide_name) ? sanitizeCommentName(r.name) : "Anonymous",
+    text: deleted ? "This comment was deleted by its author." : sanitizeCommentText(r.text),
+    house: show(r.hide_house) ? r.house : null, senate: show(r.hide_senate) ? r.senate : null,
+    at: r.created_at.replace(" ", "T") + "Z",
+    edited: !deleted && !!r.edited_at, deleted, mine,
+    vote: deleted || r.vote_hidden ? null : r.vote,
+    ...(mine && { voteHidden: !!r.vote_hidden, hides: { name: !!r.hide_name, house: !!r.hide_house, senate: !!r.hide_senate } }),
+    rep: !deleted && rep, pinned: !!r.pinned, superpinned: !!r.superpinned, hidden: !!r.hidden,
+  };
+}
 
 async function comments(req, env) {
-  const u = await userFrom(req, env);
-  const { rep, mod } = role(u);
+  const user = await userFrom(req, env);
+  const permissions = await permissionsFor(env, user);
+  const access = permissionState(permissions);
+  const canHide = permissions.has("comments.hide");
   const results = await all(env,
-    `SELECT c.*, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id
+    `SELECT c.*, c.official AS is_official, v.vote, h.voter IS NOT NULL AS vote_hidden FROM comments c
      LEFT JOIN comments p ON p.id = c.parent
-     ${mod ? "" : "WHERE c.hidden = 0 AND (c.parent IS NULL OR p.hidden = 0)"} ORDER BY c.pinned DESC, c.id DESC LIMIT 3000`);
+     LEFT JOIN votes v ON v.bill = c.bill AND v.voter = c.voter
+     LEFT JOIN hidden_votes h ON h.bill = c.bill AND h.voter = c.voter
+     WHERE (c.deleted_at IS NULL OR c.tombstone = TRUE)
+       AND (c.parent IS NULL OR (p.id IS NOT NULL AND (p.deleted_at IS NULL OR p.tombstone = TRUE)))
+     ${canHide ? "" : "AND c.hidden = FALSE AND (c.parent IS NULL OR p.hidden = FALSE)"}
+     ORDER BY c.superpinned DESC, c.pinned DESC, c.id DESC LIMIT 3000`);
   const out = {};
-  for (const r of results) {
-    const isRep = String(r.username || "").toLowerCase() === REP_ACCOUNT;
-    (out[r.bill] = out[r.bill] || []).push({
-      id: r.id, parent: r.parent, name: r.name, text: r.text, house: r.house, senate: r.senate,
-      at: r.created_at.replace(" ", "T") + "Z",
-      rep: isRep, pinned: !!r.pinned, hidden: !!r.hidden,
-      mine: !!u && r.voter === `user:${u.id}`,
-      edited: !!r.edited_at,
-    });
-  }
-  return { comments: out, rep, mod, replies: true };
+  for (const r of results) (out[r.bill] = out[r.bill] || []).push(shapeComment(r, user && user.id));
+  return { comments: out, ...access, replies: true };
 }
 
 // Only the representative can look like the representative.
-function commenterName(name) {
-  const n = String(name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+export function commenterName(name) {
+  const n = sanitizeCommentName(name);
   return !n || /chappell|^(rep|sen|representative|senator)\b|d4u/i.test(n) ? "Anonymous" : n;
 }
 
 async function postComment(req, env) {
   const body = await req.json().catch(() => ({}));
   const bill = String(body.bill || "");
-  const text = String(body.text || "").trim().slice(0, 2000);
+  const text = sanitizeCommentText(body.text);
   if (!/^[A-Z]{1,4}[0-9]{4}$/.test(bill) || !text) return json({ error: "Write something first." }, 400);
   const u = await userFrom(req, env);
-  const { rep } = role(u);
-  const home = await readPass(env, body.pass);
+  const permissions = await permissionsFor(env, u);
+  const rep = permissions.has("comments.official");
+  const home = await readPass(env, body.pass) || (u && await homeForUser(env, u));
   if (!home && !rep) return json({ error: "Add your address to comment." }, 403);
   const device = String(body.device || "");
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
   const parent = Number(body.parent) || null;
-  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = 0", [parent, bill]))) {
+  const voter = u ? `user:${u.id}` : `dev:${device}`;
+  if (parent && !(await first(env, "SELECT 1 FROM comments WHERE id = $1 AND bill = $2 AND parent IS NULL AND hidden = FALSE AND deleted_at IS NULL", [parent, bill]))) {
     return json({ error: "You can't reply to that comment." }, 400);
   }
-  await all(env, "INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
-    [bill, u ? `user:${u.id}` : `dev:${device}`, rep ? "Rep. David Chappell" : commenterName(body.name), text,
-      home ? home.house : null, home ? home.senate : null, rep && body.pinned && !parent ? 1 : 0, parent]);
+  if (body.hideVote === true) await hideVote(env, bill, voter, true);
+  const hide = (!rep && body.hide) || {};
+  await all(env, `INSERT INTO comments (bill, voter, name, text, house, senate, pinned, parent, official, hide_name, hide_house, hide_senate)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+    [bill, voter, rep ? "Rep. David Chappell" : commenterName(body.name), text,
+      home ? home.house : null, home ? home.senate : null, Boolean(permissions.has("comments.pin") && body.pinned && !parent),
+      parent, rep, hide.name === true, hide.house === true, hide.senate === true]);
   return json(await comments(req, env));
 }
 
-// action: hide, show, delete, pin, unpin, or edit (with text)
-async function moderate(req, env) {
+const hideVote = (env, bill, voter, hide) => all(env, hide
+  ? "INSERT INTO hidden_votes (bill, voter) VALUES ($1, $2) ON CONFLICT DO NOTHING"
+  : "DELETE FROM hidden_votes WHERE bill = $1 AND voter = $2", [bill, voter]);
+
+// Hide or show your own vote next to your comments on one bill
+async function votePrivacy(req, env) {
+  const body = await req.json().catch(() => ({}));
+  const bill = String(body.bill || "");
+  if (!/^[A-Z]{2,4}\d{4}$/.test(bill) || typeof body.hide !== "boolean") return json({ error: "Bad request." }, 400);
   const u = await userFrom(req, env);
-  if (!u) return json({ error: "Sign in to do that." }, 401);
-  const { rep, mod } = role(u);
+  const device = String(body.device || "");
+  if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
+  if (await tooMany(env, req, "privacy", 20)) return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  await hideVote(env, bill, u ? `user:${u.id}` : `dev:${device}`, body.hide);
+  return json(await comments(req, env));
+}
+
+// Hide or show your name or a district on a comment you already posted
+async function commentPrivacy(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   const id = Number(body.id) || 0;
-  const row = await first(env,
-    "SELECT c.voter, u.username FROM comments c LEFT JOIN users u ON c.voter = 'user:' || u.id WHERE c.id = $1", [id]);
+  const column = { name: "hide_name", house: "hide_house", senate: "hide_senate" }[body.part];
+  if (!Number.isInteger(id) || id < 1 || !column || typeof body.hide !== "boolean") return json({ error: "Bad request." }, 400);
+  if (await tooMany(env, req, "privacy", 20)) return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  const done = await all(env, `UPDATE comments SET ${column} = $1 WHERE id = $2 AND voter = $3 AND deleted_at IS NULL RETURNING id`,
+    [body.hide, id, `user:${u.id}`]);
+  if (!done.length) return json({ error: "You can only change your own comments." }, 403);
+  return json(await comments(req, env));
+}
+
+async function editComment(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const permissions = await permissionsFor(env, u);
+  const body = await req.json().catch(() => ({}));
+  const id = Number(body.id) || 0;
+  const text = sanitizeCommentText(body.text);
+  if (!Number.isInteger(id) || id < 1 || !text) return json({ error: "Write something first." }, 400);
+  const canEditAny = permissions.has("comments.edit_any");
+  const canEditOwn = permissions.has("comments.edit_own");
+  if (!canEditAny && !canEditOwn) return json({ error: "You don't have permission to edit comments." }, 403);
+  if (!permissions.has("comments.official") && await tooMany(env, req, "say", 5)) {
+    return json({ error: "Slow down a little. Try again in a minute." }, 429);
+  }
+  const comment = await first(env, "SELECT voter, official AS is_official FROM comments WHERE id = $1 AND deleted_at IS NULL", [id]);
+  if (!comment) return json({ error: "That comment is already gone." }, 404);
+  if (comment.is_official && !permissions.has("comments.official")) {
+    return json({ error: "Only an official account can edit that comment." }, 403);
+  }
+  const owns = comment.voter === `user:${u.id}`;
+  if (!canEditAny && !(owns && canEditOwn)) {
+    return json({ error: "You can't edit that comment." }, 403);
+  }
+  await all(env, `UPDATE comments SET text = $1, edited_at = ${NOW} WHERE id = $2`, [text, id]);
+  return json(await comments(req, env));
+}
+
+// action: hide, show, delete_own, delete_any, pin, superpin or unpin
+async function moderate(req, env) {
+  const u = await userFrom(req, env);
+  const permissions = await permissionsFor(env, u);
+  const body = await req.json().catch(() => ({}));
+  const id = Number(body.id) || 0;
+  const action = body.action === "delete" ? "delete_any" : body.action;
+  if (action === "delete_own" && !u) return json({ error: "Not signed in." }, 401);
+  const required = {
+    hide: "comments.hide", show: "comments.hide",
+    delete_own: "comments.delete_own", delete_any: "comments.delete_any",
+    pin: "comments.pin", superpin: "comments.pin", unpin: "comments.pin",
+  };
+  const permission = required[action];
+  if (!permission) return json({ error: "You can't do that." }, 403);
+  if (!permissions.has(permission)) return json({ error: "You don't have permission to do that." }, 403);
+  const row = await first(env, `SELECT voter, official AS is_official
+    FROM comments WHERE id = $1
+      AND (deleted_at IS NULL OR (tombstone = TRUE AND $2 = 'delete_any'))`, [id, action]);
   if (!row) return json({ error: "That comment is already gone." }, 404);
-  // Only the author edits, moderators included: the sign-in token says who that is
-  if (body.action === "edit") {
-    if (row.voter !== `user:${u.id}`) return json({ error: "You can only edit your own comments." }, 403);
-    const text = String(body.text || "").trim().slice(0, 2000);
-    if (!text) return json({ error: "Write something first." }, 400);
-    if (!rep && (await tooMany(env, req, "say", 5))) return json({ error: "Slow down a little. Try again in a minute." }, 429);
-    await all(env, `UPDATE comments SET text = $2, edited_at = ${NOW} WHERE id = $1`, [id, text]);
-    return json(await comments(req, env));
+  if (action === "delete_own" && row.voter !== `user:${u.id}`) {
+    return json({ error: "You can only delete your own comments." }, 403);
   }
-  if (!mod) {
-    // Who wrote it comes from the sign-in token, never from the request body
-    if (body.action !== "delete" || row.voter !== `user:${u.id}`) {
-      return json({ error: "You can only delete your own comments." }, 403);
+  if (action !== "delete_any" && row.is_official && !permissions.has("comments.official")) {
+    return json({ error: "Only an official account can change that comment." }, 403);
+  }
+  if (action === "delete_own") {
+    const replies = await all(env, "SELECT official FROM comments WHERE parent = $1 AND deleted_at IS NULL", [id]);
+    if (replies.some((reply) => reply.official)) {
+      return json({ error: "An official account replied to this comment. A moderator must review the thread." }, 409);
     }
-    // Replies go with a comment, so it stays if anyone else has answered it
-    const gone = await all(env,
-      `DELETE FROM comments WHERE (id = $1 OR parent = $1)
-         AND NOT EXISTS (SELECT 1 FROM comments WHERE parent = $1 AND voter <> $2) RETURNING id`, [id, row.voter]);
-    if (!gone.length) return json({ error: "Someone replied to this, so only a moderator can delete it." }, 403);
-    return json(await comments(req, env));
+    const tombstone = replies.length > 0;
+    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2,
+      tombstone = $3, hidden = FALSE, pinned = FALSE, superpinned = FALSE WHERE id = $1 AND deleted_at IS NULL`, [id, u.id, tombstone]);
+  } else if (action === "delete_any") {
+    await all(env, `UPDATE comments SET deleted_at = ${NOW}, deleted_by = $2, tombstone = FALSE
+      WHERE (id = $1 OR parent = $1) AND (deleted_at IS NULL OR tombstone = TRUE)`, [id, u.id]);
+  } else if (action === "hide" || action === "show") {
+    await all(env, "UPDATE comments SET hidden = $1 WHERE id = $2", [action === "hide", id]);
+  } else {
+    // a comment holds one kind of pin at a time, and replies can't be pinned
+    await all(env, "UPDATE comments SET pinned = $1, superpinned = $2 WHERE id = $3 AND parent IS NULL",
+      [action === "pin", action === "superpin", id]);
   }
-  if (!rep && String(row.username || "").toLowerCase() === REP_ACCOUNT) return json({ error: "Only the representative can change that one." }, 403);
-  // Deleting a comment takes its replies with it, so a moderator can't remove the representative's that way
-  if (body.action === "delete" && !rep && (await first(env,
-    "SELECT 1 FROM comments c JOIN users u ON c.voter = 'user:' || u.id WHERE c.parent = $1 AND lower(u.username) = $2", [id, REP_ACCOUNT]))) {
-    return json({ error: "The representative replied to this, so only they can delete it. You can hide it." }, 403);
-  }
-  const sql = {
-    hide: "UPDATE comments SET hidden = 1 WHERE id = $1",
-    show: "UPDATE comments SET hidden = 0 WHERE id = $1",
-    delete: "DELETE FROM comments WHERE id = $1 OR parent = $1",
-    pin: rep && "UPDATE comments SET pinned = 1 WHERE id = $1",
-    unpin: rep && "UPDATE comments SET pinned = 0 WHERE id = $1",
-  }[body.action];
-  if (!sql) return json({ error: "You can't do that." }, 403);
-  await all(env, sql, [id]);
   return json(await comments(req, env));
 }
 
@@ -307,9 +874,16 @@ async function moderate(req, env) {
 const PER_HOUSEHOLD = 8;
 
 async function sign(env, text) {
+  return signWith(await householdKey(env), text);
+}
+
+async function householdKey(env) {
   await all(env, "INSERT INTO secrets (name, value) VALUES ('household', $1) ON CONFLICT DO NOTHING", [randomHex(32)]);
   const { value } = await first(env, "SELECT value FROM secrets WHERE name = 'household'");
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(value), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(value), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+}
+
+async function signWith(key, text) {
   return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
 }
 
@@ -320,6 +894,59 @@ function normalStreet(street) {
   return String(street).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
     .filter((w) => w && !/^(street|st|avenue|ave|road|rd|drive|dr|lane|ln|way|circle|cir|court|ct|boulevard|blvd|place|pl)$/.test(w))
     .map((w) => short[w] || w).join(" ");
+}
+
+function normalUnit(unit) {
+  return String(unit || "").toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
+}
+
+function storedAddress(row) {
+  let text = ` ${String(row.street || "").replace(/\s+/g, " ").trim()} `;
+  let zip = row.zip || "";
+  if (!zip) {
+    const match = text.match(/^(.*\S)\s+(\d{5})(?:-\d{4})?\s*$/);
+    if (match) { zip = match[2]; text = match[1]; }
+  }
+  text = text.replace(/[,\s]+(UT|Utah)\.?[,\s]*$/i, "").trim();
+  let unit = row.unit || "";
+  const unitMatch = text.match(/[,\s]+((?:apt|apartment|unit|ste|suite|bldg|#)\.?\s*#?[\w-]+)/i);
+  if (!unit && unitMatch) unit = unitMatch[1];
+  if (unitMatch) text = (text.slice(0, unitMatch.index) + text.slice(unitMatch.index + unitMatch[0].length)).trim();
+  const parts = text.split(",").map((part) => part.trim()).filter(Boolean);
+  let street = parts[0] || "";
+  let city = row.city || "";
+  if (!city && parts.length > 1) city = parts.slice(1).join(" ");
+  else if (!city) {
+    const match = street.match(/^(.*\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|way|cir|circle|ct|court|blvd|boulevard|pkwy|parkway|pl|place|ter|terrace|hwy|highway|loop|trl|trail|cv|cove|row|\d+\s+[NSEW]|[NSEW]))\.?\s+([A-Za-z][A-Za-z .'-]*)$/i);
+    if (match && !/\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|way|blvd|cir|ct|pkwy|pl)\.?$/i.test(match[2])) {
+      street = match[1];
+      city = match[2].trim();
+    }
+  }
+  return { street, city, zip, unit: normalUnit(unit) };
+}
+
+async function addressHouseholdWithKey(key, address, house, senate) {
+  const text = `home|${house}|${senate}|${normalStreet(address.street)}|${address.unit}`;
+  return (await signWith(key, text)).slice(0, 32);
+}
+
+async function addressHousehold(env, address, house, senate) {
+  if (!address.street || !house || !senate) return null;
+  return addressHouseholdWithKey(await householdKey(env), address, house, senate);
+}
+
+async function homeForUser(env, user) {
+  const row = await first(env, `SELECT a.street, a.city, a.zip, a.unit, u.house, u.senate
+    FROM users u JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [user.id]);
+  if (!row || !row.house || !row.senate) return null;
+  const address = storedAddress(row);
+  if (!address.street) return null;
+  return {
+    household: await addressHousehold(env, address, row.house, row.senate),
+    house: row.house,
+    senate: row.senate,
+  };
 }
 
 // Addresses with no household limit. Kept in the OPEN_ADDRESSES secret, not in
@@ -338,7 +965,7 @@ async function household(req, env) {
   const body = await req.json().catch(() => ({}));
   const str = (v, n) => String(v || "").trim().slice(0, n);
   const street = str(body.street, 120), city = str(body.city, 60), zip = str(body.zip, 10);
-  const unit = str(body.unit, 20).toLowerCase().replace(/^(apartment|apt|unit|suite|ste|bldg)\.?|[^a-z0-9]/g, "");
+  const unit = normalUnit(str(body.unit, 20));
   if (!street || (!city && !zip)) return json({ error: "Add your street and your city or ZIP." }, 400);
   if (await tooMany(env, req, "home", 10)) return json({ error: "Too many tries. Wait a minute." }, 429);
 
@@ -352,17 +979,28 @@ async function household(req, env) {
   const house = Number(found.house), senate = Number(found.senate);
   if (found.status !== "found" || !house || !senate) return json({ error: "The address lookup isn't working right now." }, 502);
 
-  const id = (await sign(env, `home|${house}|${senate}|${normalStreet(street)}|${unit}`)).slice(0, 32);
+  const address = { street, city, zip, unit };
+  const key = await householdKey(env);
+  const id = await addressHouseholdWithKey(key, address, house, senate);
   // Noted on the server only, so the pass looks like any other
   await all(env, isOpenAddress(env, street, city, zip)
     ? "INSERT INTO open_homes (household) VALUES ($1) ON CONFLICT DO NOTHING"
     : "DELETE FROM open_homes WHERE household = $1", [id]);
   const claim = `${id}.${house}.${senate}`;
-  // For someone not signed in: does an account already use this address? Only
-  // yes or no, never which account, so they can be offered the sign-in.
-  const account = !(await userFrom(req, env)) && !!(await first(env,
-    `SELECT 1 FROM users WHERE home = $1
-     UNION ALL SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1`, [id]));
+  let account = false;
+  if (!(await userFrom(req, env))) {
+    const candidates = await all(env, `SELECT a.street, a.city, a.zip, a.unit
+      FROM users u JOIN addresses a ON a.user_id = u.id WHERE u.house = $1 AND u.senate = $2`,
+      [house, senate]);
+    for (const row of candidates) {
+      if (await addressHouseholdWithKey(key, storedAddress(row), house, senate) === id) {
+        account = true;
+        break;
+      }
+    }
+    if (!account) account = !!(await first(env,
+      "SELECT 1 FROM members WHERE household = $1 AND voter LIKE 'user:%' LIMIT 1", [id]));
+  }
   return json({ status: "found", house, senate, account, pass: `${claim}.${await sign(env, claim)}` });
 }
 
@@ -381,6 +1019,11 @@ async function joinHousehold(env, home, voter, device) {
       `UPDATE members SET voter = $1 WHERE household = $2 AND voter = $3
          AND NOT EXISTS (SELECT 1 FROM members WHERE household = $2 AND voter = $1) RETURNING voter`, [voter, home, was]);
     if (moved.length) {
+      // the hide choice moves first, so a moved comment never shows a hidden vote
+      await all(env,
+        `INSERT INTO hidden_votes (bill, voter) SELECT bill, $1 FROM hidden_votes WHERE voter = $2 ON CONFLICT DO NOTHING`,
+        [voter, was]);
+      await all(env, "UPDATE comments SET voter = $1 WHERE voter = $2", [voter, was]);
       await all(env,
         `UPDATE votes v SET voter = $1 WHERE voter = $2
            AND NOT EXISTS (SELECT 1 FROM votes x WHERE x.bill = v.bill AND x.voter = $1)`, [voter, was]);
@@ -435,7 +1078,7 @@ async function vote(req, env) {
   if (!u && !/^[a-f0-9]{32}$/.test(device)) return json({ error: "Missing device id." }, 400);
   const voter = u ? `user:${u.id}` : `dev:${device}`;
   if (body.vote === "yea" || body.vote === "nay") {
-    const home = await readPass(env, body.pass);
+    const home = await readPass(env, body.pass) || (u && await homeForUser(env, u));
     if (!home) return json({ error: "Add your voting address to vote." }, 403);
     if (!(await joinHousehold(env, home.household, voter, /^[a-f0-9]{32}$/.test(device) ? device : ""))) {
       return json({ error: `${PER_HOUSEHOLD} people from this address are already voting. That's the limit.` }, 403);
@@ -540,8 +1183,20 @@ export default {
       await setup(env);
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
+      else if (pathname === "/api/recovery/email" && req.method === "POST") res = await requestEmailRecovery(req, env);
+      else if (pathname === "/api/recovery/link" && req.method === "POST") res = await completeEmailRecovery(req, env);
+      else if (pathname === "/api/recovery/trail" && req.method === "POST") res = await recoverWithSecret(req, env,
+        "trail_pass_hash", "trailPass", /^[a-z]+(?:-[a-z]+){3}$/);
+      else if (pathname === "/api/recovery/badge" && req.method === "POST") res = await recoverWithSecret(req, env,
+        "badge_hash", "badgeCode", /^[a-f0-9]{64}$/);
+      else if (pathname === "/api/recovery/badge/rotate" && req.method === "POST") res = await rotateBadge(req, env);
+      else if (pathname === "/api/recovery/credentials/rotate" && req.method === "POST") res = await rotateRecoveryCredentials(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
+      else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
+      else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
+      else if (pathname === "/api/prefs" && req.method === "POST") res = await prefs(req, env);
+      else if (pathname === "/api/comments/privacy" && req.method === "POST") res = await commentPrivacy(req, env);
       else if (pathname === "/api/tallies" && req.method === "GET") res = json(await tallies(env));
       else if (pathname === "/api/results" && req.method === "GET") res = await results(req, env);
       else if (pathname === "/api/vote" && req.method === "POST") res = await vote(req, env);
@@ -549,6 +1204,8 @@ export default {
       else if (pathname === "/api/ask" && req.method === "POST") res = await ask(req, env);
       else if (pathname === "/api/comments" && req.method === "GET") res = json(await comments(req, env));
       else if (pathname === "/api/comments" && req.method === "POST") res = await postComment(req, env);
+      else if (pathname === "/api/comments" && req.method === "PUT") res = await editComment(req, env);
+      else if (pathname === "/api/vote-privacy" && req.method === "POST") res = await votePrivacy(req, env);
       else if (pathname === "/api/moderate" && req.method === "POST") res = await moderate(req, env);
       else if (pathname === "/") res = json({ ok: true, service: "bill board api" });
       else res = json({ error: "Not found." }, 404);
