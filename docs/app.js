@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "140";
+  const VERSION = "141";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -1946,7 +1946,7 @@
       const rows = [
         ["Username", auth.get({}).token && username],
         ["First name", m.name || "Not added"],
-        ["Voting address", m.address || "Not saved on this device"],
+        ["Address", m.address || "Not saved on this device"],
         ["Districts", [m.house && `House ${m.house}`, m.senate && `Senate ${m.senate}`].filter(Boolean).join(", ")],
       ].filter((r) => r[1]);
       $("bb-saved-facts").replaceChildren(...rows.flatMap(([k, v]) => [make("dt", null, k), make("dd", null, v)]));
