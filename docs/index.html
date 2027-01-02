@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=132">
+  <link rel="stylesheet" href="styles.css?v=133">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -95,6 +95,10 @@
               <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
               <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
             </div>
+            <div id="bb-acct-address-row" hidden>
+              <label class="bb-label" for="bb-acct-address">Voting address</label>
+              <input id="bb-acct-address" type="text" autocomplete="street-address" maxlength="254" placeholder="123 N 500 W, Provo 84601">
+            </div>
           </div>
           <details class="bb-privacy" id="bb-acct-privacy" hidden>
             <summary>Address privacy</summary>
@@ -176,6 +180,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=132"></script>
+  <script src="app.js?v=133"></script>
 </body>
 </html>

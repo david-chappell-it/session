@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "132";
+  const VERSION = "133";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2368,7 +2368,12 @@
       $("bb-recovery-open-row").hidden = m !== "signin";
       $("bb-acct-line").hidden = true;
       $("bb-acct-email-row").hidden = m !== "signup";
+      $("bb-acct-address-row").hidden = m !== "signup";
       $("bb-acct-email").required = false;
+      if (m === "signup") {
+        const saved = me.get({});
+        if (saved.address) $("bb-acct-address").value = saved.address;
+      }
       document.querySelector('label[for="bb-user"]').textContent = m === "signin" ? "Username or email" : "Username";
       $("bb-user").autocomplete = m === "signin" ? "username" : "username";
       $("bb-user").type = "text";
@@ -2669,14 +2674,36 @@
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
       const email = $("bb-acct-email").value.trim();
-      const m = me.get({});
       try {
-        const out = mode === "signin"
-          ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
+        let m = me.get({});
+        let out;
+        if (mode === "signin") {
+          out = await api("/api/login", { method: "POST", body: { username, password } });
+        } else {
+          const rawAddress = $("bb-acct-address").value.trim();
+          const address = splitAddress(rawAddress);
+          if (!address.street || (!address.zip && !address.city)) {
+            throw new Error('Add your voting address, like "123 N 500 W, Provo 84601".');
+          }
+          $("bb-acct-go").disabled = true;
+          $("bb-acct-go").textContent = "Checking address\u2026";
+          const checked = await lookUp(address);
+          if (checked.status !== "found" || (!checked.house && !checked.senate)) {
+            throw new Error("Couldn't find that address. Check the street, city or ZIP.");
+          }
+          m = Object.assign(m, {
+            address: rawAddress,
+            city: address.city ? titleCase(address.city) : "",
+            house: checked.house,
+            senate: checked.senate,
+            pass: checked.pass,
+          });
+          me.set(m);
+          out = await api("/api/signup", { method: "POST", body: { username, password, pass: checked.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
             email,
             deferRecoveryCredentials: true } });
+        }
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);
         usePrefs(out.prefs);
@@ -2693,6 +2720,9 @@
         if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
         $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
+      } finally {
+        $("bb-acct-go").disabled = false;
+        $("bb-acct-go").textContent = mode === "signin" ? "Sign in" : "Create account";
       }
     });
 
