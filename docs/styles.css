@@ -274,7 +274,7 @@
 .board #bb-guest-box { margin-top:12px !important; }
 .board .bb-account-manage { margin-top:.4rem !important; }
 .board .bb-account-manage .bb-grid { margin-top:.8rem !important; }
-.board .bb-manage-updates { margin:.4rem 0 .2rem 18px !important; }
+.board .bb-manage-updates { margin:-4px 0 .2rem 18px !important; }
 .board .bb-manage-password { margin:1rem 0 .7rem !important; }
 .board .bb-pass-form { display:grid !important; gap:10px !important; max-width:340px !important; margin-top:.7rem !important; }
 .board .bb-pass-form p { margin:0 !important; }
@@ -297,7 +297,7 @@
 .board .bb-privacy summary { cursor: pointer !important; text-decoration: underline !important; text-underline-offset: 2px !important; }
 .board .bb-privacy p { margin: .45rem 0 0 !important; }
 .board .bb-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px 12px !important; }
-.board #bb-acct-updates-row { margin: -6px 0 6px 18px !important; }
+.board #bb-acct-updates-row { margin: -14px 0 6px 18px !important; }
 .board .bb-row { display: flex !important; align-items: center !important; gap: 14px !important; flex-wrap: wrap !important; margin-top: 10px !important; }
 .board .bb-you .bb-hint[role=status]:not(:empty) { margin-top: 8px !important; }
 .board .bb-acct { margin-top: 1rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
