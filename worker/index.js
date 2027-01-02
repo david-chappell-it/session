@@ -412,11 +412,22 @@ async function signup(req, env) {
 async function login(req, env) {
   if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
-  const u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+  const loginName = String(body.username || "").trim();
+  let u;
+  if (loginName.includes("@")) {
+    const emailHash = await sha256(cleanRecoveryEmail(loginName));
+    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+      a.street, a.city, a.zip, a.unit
+    FROM users u LEFT JOIN addresses a ON a.user_id = u.id
+    WHERE u.recovery_email_hash = $1`,
+    [emailHash]);
+  } else {
+    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
       a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id
     WHERE lower(u.username) = lower($1)`,
-    [String(body.username || "").trim()]);
+    [loginName]);
+  }
   // The notes account takes only so many tries an hour, from anywhere
   if (u && (await permissionsFor(env, u)).has("private.notes")) {
     const hour = new Date().toISOString().slice(0, 13);

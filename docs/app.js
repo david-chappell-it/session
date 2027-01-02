@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "128";
+  const VERSION = "130";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2367,6 +2367,11 @@
       $("bb-recovery-tools").hidden = true;
       $("bb-recovery-open-row").hidden = m !== "signin";
       $("bb-acct-line").hidden = true;
+      $("bb-acct-email-row").hidden = m !== "signup";
+      $("bb-acct-email").required = false;
+      document.querySelector('label[for="bb-user"]').textContent = m === "signin" ? "Username or email" : "Username";
+      $("bb-user").autocomplete = m === "signin" ? "username" : "username";
+      $("bb-user").type = "text";
       if (m === "signup" && !me.get({}).pass && !pop.classList.contains("is-account-simple")) {
         signupAfterAddress = true;
         $("bb-acct-form").hidden = true;
@@ -2663,12 +2668,14 @@
       e.preventDefault();
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
+      const email = $("bb-acct-email").value.trim();
       const m = me.get({});
       try {
         const out = mode === "signin"
           ? await api("/api/login", { method: "POST", body: { username, password } })
           : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
+            email,
             deferRecoveryCredentials: true } });
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);

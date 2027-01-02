@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=128">
+  <link rel="stylesheet" href="styles.css?v=130">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -19,8 +19,12 @@
 
     <dialog class="bb-you" id="bb-you" aria-label="Your info">
       <header class="bb-welcome">
-        <h2>Welcome to David's Bill Board</h2>
-        <p>Follow Utah bills, find your legislators, and make your voice heard.</p>
+        <h2>Want an account?</h2>
+        <p>It's free. You need a username, password, and checked address. Email is optional.</p>
+        <ul>
+          <li>Your info and votes are saved, so they're here next time, on any device.</li>
+          <li>You can edit or delete your comments.</li>
+        </ul>
       </header>
 
       <div id="bb-guest-box">
@@ -81,11 +85,15 @@
           <div class="bb-grid">
             <div>
               <label class="bb-label" for="bb-user">Username</label>
-              <input id="bb-user" type="text" autocomplete="username" maxlength="30">
+              <input id="bb-user" type="text" autocomplete="username" maxlength="254">
             </div>
             <div>
               <label class="bb-label" for="bb-pass">Password</label>
               <input id="bb-pass" type="password" autocomplete="current-password">
+            </div>
+            <div id="bb-acct-email-row" hidden>
+              <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
+              <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
             </div>
           </div>
           <details class="bb-privacy" id="bb-acct-privacy" hidden>
@@ -168,6 +176,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=128"></script>
+  <script src="app.js?v=130"></script>
 </body>
 </html>
