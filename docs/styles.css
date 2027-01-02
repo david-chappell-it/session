@@ -283,12 +283,14 @@
 .board .bb-manage-recovery { display:flex !important; flex-wrap:wrap !important; gap:10px 16px !important; }
 .board .bb-manage-recovery p { flex-basis:100% !important; margin:0 !important; }
 .board .bb-dock-account { margin:2px 0 0 !important; }
+.board #bb-signed-name:not(#_):not(#_), .board .bb-dock-account:not(#_):not(#_), .board .bb-dock-account strong:not(#_):not(#_) { color:var(--green) !important; }
 .board .bb-dock-account .bb-linkbtn { margin:0 !important; }
 .board .bb-dock-ask { margin:.9rem 0 .6rem !important; padding-top:1rem !important; border-top:1px solid var(--border) !important; }
 .board .bb-dock-ask p { margin:0 0 .7rem !important; }
 .board .bb-dock-join { display:flex !important; align-items:center !important; gap:16px !important; }
 .board .bb-manage-delete { margin-top:1.2rem !important; padding-top:.8rem !important; border-top:1px solid var(--border) !important; }
 .board .bb-manage-delete h3 { color:#8b2d18 !important; font-size:17px !important; }
+.board .bb-manage-delete h3 + p { margin-bottom:14px !important; }
 .board .bb-danger { background:#b3362c !important; color:#fff !important; }
 .board .bb-wide { display: block !important; width: 100% !important; }
 .board .bb-you-why { margin-bottom: .8rem !important; }
