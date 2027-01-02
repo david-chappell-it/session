@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "181";
+  const VERSION = "182";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3089,8 +3089,8 @@
         section("Full Text:", link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true))
       );
       const next = nextMeeting(bill);
-      // "No meeting set" already shows under Who to call, so the card skips it
-      if (next && !next.none) text.append(section("Next Meeting:", make("span", "bb-deadline",
+      // "No meeting set" already shows under Who to call, so only a watched card says it up top
+      if (next && (!next.none || host !== list)) text.append(section("Next Meeting:", make("span", "bb-deadline",
         next.committee ? `${next.text}, or comment at the meeting` : next.text)));
       head.append(masthead(make("span", "bb-num", bill.label), bill.title), faces(bill), text, make("button", "bb-open", "Learn more"), toggle);
       head.querySelector(".bb-open").type = "button";
