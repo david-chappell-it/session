@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "147";
+  const VERSION = "149";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -69,17 +69,18 @@
   const myTopics = store("bill-board-topics"); // topic keys picked for sorting
   let myPrefs = { email: "", updates: false, recoveryEmailSet: false };
 
-  // Watched bills. add and remove hold changes the account hasn't saved yet, including a guest's.
+  // Watched bills, for accounts only. add and remove hold changes the account hasn't saved yet.
   const watchStore = store("bill-board-watch"); // { ids, add, remove }
   const watching = () => ({ ids: [], add: [], remove: [], ...watchStore.get({}) });
   const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  let askForAccount = () => {}; // set by initYou, which owns the popup
+  const isWatched = (id) => !!auth.get({}).token && watching().ids.includes(id);
   function paintWatch(btn, on) {
     btn.setAttribute("aria-pressed", String(on));
-    btn.title = on ? "Stop watching this bill" : "Watch this bill";
+    btn.title = !auth.get({}).token ? "Make an account to watch bills" : on ? "Stop watching this bill" : "Watch this bill";
   }
   const paintAllWatches = () => {
-    const ids = new Set(watching().ids);
-    document.querySelectorAll(".bb-watch").forEach((b) => paintWatch(b, ids.has(b.dataset.bill)));
+    document.querySelectorAll(".bb-watch").forEach((b) => paintWatch(b, isWatched(b.dataset.bill)));
   };
   function watchButton(id, label) {
     const btn = make("button", "bb-watch");
@@ -87,8 +88,9 @@
     btn.dataset.bill = id;
     btn.innerHTML = EYE;
     btn.setAttribute("aria-label", `Watch ${label}`);
-    paintWatch(btn, watching().ids.includes(id));
+    paintWatch(btn, isWatched(id));
     btn.addEventListener("click", () => {
+      if (!auth.get({}).token) return askForAccount();
       const w = watching();
       const on = !w.ids.includes(id);
       const without = (list) => list.filter((x) => x !== id);
@@ -2732,6 +2734,10 @@
         openForm("signin");
       }
     }
+    askForAccount = () => {
+      openPop();
+      if (!pop.classList.contains("is-account-simple")) openForm("signup");
+    };
     $("bb-acct-cancel").addEventListener("click", () => {
       if (pop.classList.contains("is-account-simple")) return openForm(mode === "signup" ? "signin" : "signup");
       $("bb-acct-form").hidden = true;
@@ -2806,7 +2812,7 @@
         auth.set({ ...auth.get({}), recovery: !!out.recovery });
         usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
       }).catch((err) => {
-        if (err.status === 401) { auth.set({}); show(); }
+        if (err.status === 401) { auth.set({}); show(); paintAllWatches(); }
       });
     }
     show();
