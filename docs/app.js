@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "173";
+  const VERSION = "174";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2315,7 +2315,6 @@
       // Recovery emails are stored scrambled, so one that isn't also on the update list can't be shown again
       $("bb-manage-email").placeholder = myPrefs.recoveryEmailSet && !myPrefs.email ? "Saved (type a new one to replace it)" : "you@example.com";
       $("bb-manage-updates").checked = myPrefs.updates;
-      $("bb-remove-email").hidden = !(myPrefs.recoveryEmailSet || myPrefs.email);
     }
     function openAccountManage() {
       if (!auth.get({}).token) return;
@@ -2416,15 +2415,6 @@
         else if (/address/i.test(text)) fieldError("manage-address", text);
         else fail(note, text);
       } finally { save.disabled = false; }
-    });
-    $("bb-remove-email").addEventListener("click", async () => {
-      if (!window.confirm("Remove your email from recovery and email updates?")) return;
-      try {
-        usePrefs(await api("/api/prefs", { method: "POST", body: { updates: false, email: "", clearRecoveryEmail: true } }));
-        fillManageEmail();
-        fail($("bb-recovery-note"), "");
-        $("bb-recovery-note").textContent = "Email removed.";
-      } catch (err) { fail($("bb-recovery-note"), plainError(err)); }
     });
     $("bb-new-badge").addEventListener("click", async () => {
       if (!window.confirm("Your current trail pass and ranger badge will stop working. Get new ones?")) return;
