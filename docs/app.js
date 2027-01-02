@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "178";
+  const VERSION = "179";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -103,38 +103,42 @@
       });
       const card = btn.closest(".bb-bill");
       const list = card?.parentElement;
-      const before = new Map([...(list?.children || [])].map((c) => [c.id, c.getBoundingClientRect()]));
+      const from = card?.getBoundingClientRect();
       listWatches();
-      if (on && list) flyToTop(list, before, card.id);
+      const fresh = card && $(card.id); // the list was redrawn
+      if (on && fresh) flyToTop(list, fresh, from);
       // The list was redrawn, so put a keyboard user back on the same eye, without scrolling
-      document.querySelector(`.bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+      const eye = `.bb-watch[data-bill="${CSS.escape(id)}"]`;
+      (list?.querySelector(eye) || document.querySelector(`.bb-list ${eye}`))?.focus({ preventScroll: true });
       saveWatches();
     });
     return btn;
   }
-  // The watched bill lifts off the page, flies to its new spot and lands. The rest slide over to make room.
-  function flyToTop(list, before, id) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    [...list.children].forEach((card) => {
-      const was = before.get(card.id);
-      if (!was || !card.animate) return;
-      const now = card.getBoundingClientRect();
-      const from = `${was.left - now.left}px ${was.top - now.top}px`;
-      if (card.id !== id) {
-        if (from !== "0px 0px") card.animate([{ translate: from }, { translate: "0px 0px" }], { duration: 600, delay: 250, easing: "ease-in-out", fill: "backwards" });
-        return;
-      }
-      const flat = "drop-shadow(0 0 0 rgba(48, 35, 22, 0))";
-      const raised = "drop-shadow(0 34px 22px rgba(48, 35, 22, .45))";
-      card.classList.add("is-flying");
-      const flight = card.animate([
-        { translate: from, scale: 1, filter: flat, easing: "ease-out" },
-        { translate: from, scale: 1.12, filter: raised, offset: .25, easing: "ease-in-out" },
-        { translate: "0px 0px", scale: 1.12, filter: raised, offset: .8, easing: "ease-in" },
-        { translate: "0px 0px", scale: 1, filter: flat },
-      ], { duration: 1200 });
-      flight.onfinish = flight.oncancel = () => card.classList.remove("is-flying");
-    });
+  // A copy of the card lifts off the page, flies up to its small tile and becomes it
+  function flyToTop(list, card, from) {
+    const tile = document.querySelector(`#bb-watching [data-mini="${CSS.escape(card.id)}"]`);
+    if (!tile || !tile.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = tile.getBoundingClientRect();
+    const ghost = card.cloneNode(true);
+    ghost.removeAttribute("id");
+    ghost.classList.add("is-flying");
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.inert = true;
+    Object.entries({ position: "fixed", left: `${from.left}px`, top: `${from.top}px`, width: `${card.offsetWidth}px`, height: `${card.offsetHeight}px`, margin: "0" })
+      .forEach(([k, v]) => ghost.style.setProperty(k, v, "important"));
+    list.append(ghost);
+    const dx = to.left + to.width / 2 - (from.left + card.offsetWidth / 2);
+    const dy = to.top + to.height / 2 - (from.top + card.offsetHeight / 2);
+    const flat = "drop-shadow(0 0 0 rgba(48, 35, 22, 0))";
+    const raised = "drop-shadow(0 34px 22px rgba(48, 35, 22, .45))";
+    const flight = ghost.animate([
+      { translate: "0px 0px", scale: 1, opacity: 1, filter: flat, easing: "ease-out" },
+      { translate: "0px 0px", scale: 1.12, opacity: 1, filter: raised, offset: .25, easing: "ease-in-out" },
+      { translate: `${dx}px ${dy}px`, scale: to.width / card.offsetWidth, opacity: .9, filter: raised, offset: .85, easing: "ease-in" },
+      { translate: `${dx}px ${dy}px`, scale: to.width / card.offsetWidth, opacity: 0, filter: flat },
+    ], { duration: 1200, fill: "forwards" });
+    flight.onfinish = flight.oncancel = () => ghost.remove();
+    tile.animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: 1200 });
   }
   async function saveWatches() {
     const sent = watching();
@@ -2262,6 +2266,7 @@
         const w = watching();
         watchStore.set({ ...w, ids: [...p.watched.filter((x) => !w.add.includes(x)), ...w.add].filter((x) => !w.remove.includes(x)) });
         paintAllWatches();
+        listWatches();
         saveWatches();
       }
     }
@@ -3170,9 +3175,30 @@
         .catch((err) => { notesProblem = `Your private notes didn't load, so only pinned notes are on top. ${err.message}`; render(); });
     }
 
+    // Watched bills, small, above the search bar: newest watch first, whatever the filters say
+    function paintWatched() {
+      const ids = auth.get({}).token ? watching().ids : [];
+      const mine = [...ids].reverse().map((id) => bills.find((b) => b.id === id) || drafts.find((d) => d.id === id)).filter(Boolean);
+      const strip = $("bb-watching");
+      strip.hidden = !mine.length;
+      strip.querySelector("ul").replaceChildren(...mine.map((b) => {
+        const li = make("li", "bb-mini");
+        li.dataset.mini = `bill-${b.id}`;
+        const open = make("button", "bb-mini-open");
+        open.type = "button";
+        open.title = b.title;
+        open.append(make("strong", null, b.label || "No number yet"), make("span", "bb-mini-title", b.title));
+        if (b.label) open.append(make("span", "bb-mini-status", plainStatus(stageOf(b))));
+        open.addEventListener("click", () => openBill(b.id));
+        li.append(watchButton(b.id, b.label || b.title), open);
+        return li;
+      }));
+    }
+
     listWatches = () => render();
     function render() {
       const q = $("filter").value.trim();
+      paintWatched();
       const mine = may.rep || may.notes;
       $("f-sort").querySelector('[value="notes"]').hidden = !mine;
       const fStatus = $("f-status").value;
@@ -3208,11 +3234,8 @@
       early.sort((x, y) => found.includes(y.id) - found.includes(x.id));
       const opened = [...list.querySelectorAll('.bb-toggle[aria-expanded="true"]')].map((t) => t.closest("li").id);
       matched = shown;
-      // Watched bills come first, the newest watch on top. A search stays in best-match order.
       const unnumbered = new Set(early);
       const rows = [...shown, ...early];
-      const watched = auth.get({}).token ? watching().ids : []; // oldest watch first
-      if (!q) rows.sort((x, y) => watched.indexOf(y.id) - watched.indexOf(x.id));
       const byNotes = sort === "notes" && mine && !q;
       if (byNotes) {
         if (may.notes && privateNoted === null) loadNoted();
