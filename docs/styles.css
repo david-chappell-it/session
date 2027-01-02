@@ -965,6 +965,8 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-mod { display: flex !important; flex-wrap: wrap !important; gap: 2px 14px !important; }
 .board .bb-mod .bb-linkbtn { margin: 0 !important; white-space: nowrap !important; }
 @media (max-width: 380px) { .board dialog.bb-you .bb-join-btns .bb-btn:not(#_) { padding: 0 6px !important; font-size: 14px !important; } }
+/* a bill being watched passes over the others on its way to the top */
+.board .bb-bill.is-flying:not(#_):not(#_) { position: relative !important; z-index: 20 !important; }
 /* the eye in the top left corner of each bill */
 .board .bb-watch:not(#_):not(#_) { position: absolute !important; top: 10px !important; left: 10px !important; z-index: 2 !important; display: grid !important; place-items: center !important; width: 32px !important; height: 32px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 1.5px solid var(--border) !important; border-radius: 6px !important; background: #fdfbf4 !important; box-shadow: none !important; color: var(--muted) !important; cursor: pointer !important; }
 .board .bb-watch svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }

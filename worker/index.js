@@ -366,9 +366,11 @@ async function prefs(req, env) {
     await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
   }
   if (body.watch) {
-    // Adds and removes, not the whole list, so a second device can't wipe the first one's picks
-    await all(env, `UPDATE users SET watched = (SELECT COALESCE(string_agg(DISTINCT x, ','), '')
-      FROM unnest(string_to_array(watched, ',') || $1::text[]) AS x WHERE x <> '' AND x <> ALL($2::text[])) WHERE id = $3`,
+    // Adds and removes, not the whole list, so a second device can't wipe the first one's picks.
+    // The list is kept oldest watch first; the page shows the newest on top.
+    await all(env, `UPDATE users SET watched = (SELECT COALESCE(string_agg(x, ',' ORDER BY n), '') FROM (
+        SELECT x, MAX(n) AS n FROM unnest(string_to_array(watched, ',') || $1::text[]) WITH ORDINALITY AS t(x, n)
+        WHERE x <> '' AND x <> ALL($2::text[]) GROUP BY x) AS kept) WHERE id = $3`,
     [cleanBillIds(body.watch.add), cleanBillIds(body.watch.remove), u.id]);
   }
   if (typeof body.updates === "boolean") {
