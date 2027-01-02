@@ -965,8 +965,6 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-mod { display: flex !important; flex-wrap: wrap !important; gap: 2px 14px !important; }
 .board .bb-mod .bb-linkbtn { margin: 0 !important; white-space: nowrap !important; }
 @media (max-width: 380px) { .board dialog.bb-you .bb-join-btns .bb-btn:not(#_) { padding: 0 6px !important; font-size: 14px !important; } }
-/* the copy of a newly watched bill passes over everything on its way to the top */
-.board .bb-bill.is-flying:not(#_):not(#_) { z-index: 20 !important; pointer-events: none !important; }
 /* watched bills, condensed */
 .board .bb-watching { margin: 0 0 1rem !important; }
 .board .bb-watching[hidden] { display: none !important; }

@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "186";
+  const VERSION = "187";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -101,44 +101,14 @@
         add: on ? [...without(w.add), id] : without(w.add),
         remove: on ? without(w.remove) : [...without(w.remove), id],
       });
-      const card = btn.closest(".bb-bill");
-      const list = card?.parentElement;
-      const from = card?.getBoundingClientRect();
+      const list = btn.closest(".bb-bill")?.parentElement;
       listWatches();
-      const fresh = card && $(card.id); // the list was redrawn
-      if (on && fresh) flyToTop(list, fresh, from);
       // The list was redrawn, so put a keyboard user back on the same eye, without scrolling
       const eye = `.bb-watch[data-bill="${CSS.escape(id)}"]`;
       (list?.querySelector(eye) || document.querySelector(`.bb-list ${eye}`))?.focus({ preventScroll: true });
       saveWatches();
     });
     return btn;
-  }
-  // A copy of the card lifts off the page, flies up to its small tile and becomes it
-  function flyToTop(list, card, from) {
-    const tile = document.querySelector(`#bb-watching [data-mini="${CSS.escape(card.id)}"]`);
-    if (!tile || !tile.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const to = tile.getBoundingClientRect();
-    const ghost = card.cloneNode(true);
-    ghost.removeAttribute("id");
-    ghost.classList.add("is-flying");
-    ghost.setAttribute("aria-hidden", "true");
-    ghost.inert = true;
-    Object.entries({ position: "fixed", left: `${from.left}px`, top: `${from.top}px`, width: `${card.offsetWidth}px`, height: `${card.offsetHeight}px`, margin: "0" })
-      .forEach(([k, v]) => ghost.style.setProperty(k, v, "important"));
-    list.append(ghost);
-    const dx = to.left + to.width / 2 - (from.left + card.offsetWidth / 2);
-    const dy = to.top + to.height / 2 - (from.top + card.offsetHeight / 2);
-    const flat = "drop-shadow(0 0 0 rgba(48, 35, 22, 0))";
-    const raised = "drop-shadow(0 34px 22px rgba(48, 35, 22, .45))";
-    const flight = ghost.animate([
-      { translate: "0px 0px", scale: 1, opacity: 1, filter: flat, easing: "ease-out" },
-      { translate: "0px 0px", scale: 1.12, opacity: 1, filter: raised, offset: .25, easing: "ease-in-out" },
-      { translate: `${dx}px ${dy}px`, scale: to.width / card.offsetWidth, opacity: .9, filter: raised, offset: .85, easing: "ease-in" },
-      { translate: `${dx}px ${dy}px`, scale: to.width / card.offsetWidth, opacity: 0, filter: flat },
-    ], { duration: 1200, fill: "forwards" });
-    flight.onfinish = flight.oncancel = () => ghost.remove();
-    tile.animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: 1200 });
   }
   async function saveWatches() {
     const sent = watching();
