@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "187";
+  const VERSION = "189";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -101,11 +101,17 @@
         add: on ? [...without(w.add), id] : without(w.add),
         remove: on ? without(w.remove) : [...without(w.remove), id],
       });
-      const list = btn.closest(".bb-bill")?.parentElement;
+      // The Watching section above grows or shrinks, so hold what's on screen where it is
+      const inStrip = btn.closest("#bb-watching");
+      const anchor = inStrip ? inStrip.nextElementSibling : btn;
+      const top = anchor.getBoundingClientRect().top;
       listWatches();
-      // The list was redrawn, so put a keyboard user back on the same eye, without scrolling
-      const eye = `.bb-watch[data-bill="${CSS.escape(id)}"]`;
-      (list?.querySelector(eye) || document.querySelector(`.bb-list ${eye}`))?.focus({ preventScroll: true });
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+      // Its card up there is gone, so put a keyboard user on the same bill's eye in the list
+      if (inStrip) document.querySelector(`.bb-list .bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+      else if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        btn.closest(".bb-bill")?.animate({ translate: ["0", "-4px", "4px", "-3px", "2px", "0"] }, 320);
+      }
       saveWatches();
     });
     return btn;
@@ -3157,7 +3163,8 @@
       host.querySelector(`#watch-${CSS.escape(openTile || "none")} .bb-toggle`)?.click();
     }
 
-    listWatches = () => render();
+    // Only the Watching section and the eyes change; the list below is left alone
+    listWatches = () => { paintWatched(); paintAllWatches(); };
     // Each bill's place in the shuffle holds while the list redraws; choosing Shuffle again deals anew
     let deal = new Map();
     const dealt = (b) => deal.get(b.id) ?? deal.set(b.id, Math.random()).get(b.id);
