@@ -410,12 +410,6 @@ async function signup(req, env) {
   const recoveryEmailHash = email ? await sha256(email.toLowerCase()) : null;
   const salt = randomHex(16);
   const profile = cleanProfile(body.profile);
-  const zipPrefix = Number(String(profile.address.zip || "").slice(0, 3));
-  const cityAndState = `${profile.address.city || ""} ${profile.address.state || ""}`;
-  const explicitState = cityAndState.match(/\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|VT|VA|WA|WV|WI|WY)\b/i);
-  if (explicitState || !Number.isFinite(zipPrefix) || zipPrefix < 840 || zipPrefix > 847) {
-    return json({ error: "You can't make an account because David's Bill Board only supports Utah addresses." }, 400);
-  }
   const home = await readPass(env, body.pass);
   if (!addressMatchesPass(profile, home) ||
       (await addressHousehold(env, profile.address, profile.house, profile.senate)) !== home.household) {
