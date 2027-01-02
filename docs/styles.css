@@ -975,10 +975,26 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-watching > h2 { max-width: 728px !important; margin-left: auto !important; margin-right: auto !important; }
 .board .bb-list.bb-watch-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 14px 12px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 .board .bb-list.bb-watch-list:has(.bb-toggle[aria-expanded="true"]) { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; gap: 26px 22px !important; }
-/* closed: the same card, drawn smaller */
-.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) { zoom: .68 !important; cursor: pointer !important; }
-.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head { min-height: 0 !important; }
+/* closed: the card cut down to its name, status and next meeting */
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) { cursor: pointer !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head { min-height: 0 !important; padding: 14px 14px 16px !important; gap: 10px !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head::before,
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-faces,
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-open,
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-sec:has(.bb-billlink),
 .board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-watch:not(#_):not(#_) { display: none !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-mast { align-items: flex-start !important; text-align: left !important; gap: 2px !important; padding-right: 30px !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-mast .bb-num { font-size: 24px !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-name-line { font-size: 16px !important; line-height: 1.3 !important; text-align: left !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head-text { border: 0 !important; padding: 0 !important; gap: 8px !important; font-size: 14px !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head-text :is(strong, .bb-status, .bb-deadline) { font-size: 14px !important; line-height: 1.35 !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-sec { display: block !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-sec:first-child > strong { display: none !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-sec > strong { margin-right: 4px !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-sec > .bb-deadline { display: inline !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head-text .bb-status:not(.is-pinned) { border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; text-align: left !important; justify-content: flex-start !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head-text .bb-status:not(.is-pinned) { display: block !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-q { display: inline-grid !important; margin-right: 5px !important; vertical-align: middle !important; }
 /* the eye in the top left corner of each bill */
 .board .bb-watch:not(#_):not(#_) { position: absolute !important; top: 10px !important; left: 10px !important; z-index: 2 !important; display: grid !important; place-items: center !important; width: 32px !important; height: 32px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 1.5px solid var(--border) !important; border-radius: 6px !important; background: #fdfbf4 !important; box-shadow: none !important; color: var(--muted) !important; cursor: pointer !important; }
 .board .bb-watch svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }

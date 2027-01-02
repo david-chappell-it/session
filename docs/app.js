@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "182";
+  const VERSION = "184";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3154,8 +3154,8 @@
 
     const sorters = {
       number: () => 0,
-      notes: () => 0, // bill number order, then the noted ones are lifted to the top below
-      comments: () => 0, // the same, for bills you've commented on
+      comments: () => 0, // bill number order, then your notes and comments are lifted to the top below
+      shuffle: () => 0, // dealt out below
       supported: (a, b) => share(b, "yea") - share(a, "yea") || voteCount(b) - voteCount(a),
       contested: (a, b) => share(b, "nay") - share(a, "nay") || voteCount(b) - voteCount(a),
       high: (a, b) => voteCount(b) - voteCount(a),
@@ -3167,14 +3167,14 @@
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
-    // "My notes first" is for the representative: pinned notes, plus private ones, which stay in memory only
+    // The representative's private notes, for sorting. Only their bill ids, kept in memory only.
     let privateNoted = null; // bill ids once asked for
     let notesProblem = "";
     function loadNoted() {
       privateNoted = [];
       notesProblem = "";
       api("/api/private/list").then((r) => { privateNoted = r.bills; render(); })
-        .catch((err) => { notesProblem = `Your private notes didn't load, so only pinned notes are on top. ${err.message}`; render(); });
+        .catch((err) => { notesProblem = `Your private notes didn't load, so they aren't counted in this sort. ${err.message}`; render(); });
     }
 
     // Watched bills above the search bar, newest watch first, whatever the filters say.
@@ -3198,16 +3198,18 @@
     }
 
     listWatches = () => render();
+    // Each bill's place in the shuffle holds while the list redraws; choosing Shuffle again deals anew
+    let deal = new Map();
+    const dealt = (b) => deal.get(b.id) ?? deal.set(b.id, Math.random()).get(b.id);
+
     function render() {
       const q = $("filter").value.trim();
       paintWatched();
-      const mine = may.rep || may.notes;
-      $("f-sort").querySelector('[value="notes"]').hidden = !mine;
-      const signedIn = !!auth.get({}).token;
-      $("f-sort").querySelector('[value="comments"]').hidden = !signedIn;
+      $("f-sort").querySelector('[value="comments"]').hidden = !auth.get({}).token;
       const fStatus = $("f-status").value;
       const fCom = $("f-com").value;
       const fParty = $("f-party").value;
+      if (!sorters[$("f-sort").value]) $("f-sort").value = "number"; // a remembered sort that's gone
       const sort = $("f-sort").value;
 
       let shown = bills.filter((b) => {
@@ -3240,15 +3242,16 @@
       matched = shown;
       const unnumbered = new Set(early);
       const rows = [...shown, ...early];
-      const byNotes = sort === "notes" && mine && !q;
-      if (byNotes) {
-        if (may.notes && privateNoted === null) loadNoted();
-        const noted = (b) => hasPin(b.id) || (!!may.notes && (privateNoted || []).includes(b.id));
-        rows.sort((x, y) => noted(y) - noted(x));
-      }
-      const byComments = sort === "comments" && signedIn && !q;
-      const spoke = (b) => (talk[b.id] || []).some((c) => c.mine && !c.deleted);
-      if (byComments) rows.sort((x, y) => spoke(y) - spoke(x));
+      // Your notes first (private or pinned), then bills you've commented on
+      const signedIn = !!auth.get({}).token;
+      const byMine = sort === "comments" && signedIn && !q;
+      if (byMine && may.notes && privateNoted === null) loadNoted();
+      const rank = (b) => {
+        if ((may.rep && hasPin(b.id)) || (may.notes && (privateNoted || []).includes(b.id))) return 2;
+        // the representative's posts count however they were signed in when writing them
+        return (talk[b.id] || []).some((c) => !c.deleted && (c.mine || (may.rep && c.rep))) ? 1 : 0;
+      };
+      if (byMine) rows.sort((x, y) => rank(y) - rank(x));
       order = rows.map((x) => x.id);
       list.replaceChildren(...rows.slice(0, limit).map((b) => {
         if (unnumbered.has(b)) return draftCard(b);
@@ -3261,7 +3264,7 @@
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       arrange(list);
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
-      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : byNotes ? notesProblem : byComments && !rows.some(spoke) ? "You haven't commented on any bills yet." : "";
+      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : !byMine ? "" : notesProblem || (rows.some(rank) ? "" : "You haven't written a note or comment on any of these bills.");
       $("sort-note").hidden = !sortNote;
       $("sort-note").textContent = sortNote;
       const any = shown.length + early.length;
@@ -3287,7 +3290,7 @@
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
-      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; privateNoted = null; render(); }));
+      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; privateNoted = null; if (id === "f-sort") deal = new Map(); render(); }));
       $("f-sort").addEventListener("change", () => { if ($("f-sort").value === "topics" && !myTopics.get([]).length) pickTopics(); });
       $("bb-pick-topics").addEventListener("click", pickTopics);
     }
