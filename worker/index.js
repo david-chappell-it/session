@@ -141,6 +141,7 @@ const SCHEMA = [
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_email_hash TEXT`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS trail_pass_hash TEXT`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS badge_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS watched TEXT NOT NULL DEFAULT ''`,
   `CREATE INDEX IF NOT EXISTS users_recovery_email_hash ON users (recovery_email_hash) WHERE recovery_email_hash IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_trail_pass_hash ON users (trail_pass_hash) WHERE trail_pass_hash IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_badge_hash ON users (badge_hash) WHERE badge_hash IS NOT NULL`,
@@ -291,6 +292,8 @@ async function newSession(env, userId, recovery) {
 /* ---------- preferences ---------- */
 
 export const TOPICS = ["schools", "housing", "health", "crime", "taxes", "nature", "roads", "work", "elections", "energy", "family", "local", "guns", "veterans"];
+export const cleanBillIds = (list) => (Array.isArray(list) ? list : [])
+  .filter((id) => typeof id === "string" && /^[A-Za-z0-9._-]{1,20}$/.test(id)).slice(0, 500);
 export const cleanTopics = (list) => TOPICS.filter((t) => Array.isArray(list) && list.includes(t));
 export function cleanEmail(value) {
   const email = String(value == null ? "" : value).trim().slice(0, 254);
@@ -320,8 +323,9 @@ async function migrateRecoveryEmails(env) {
 }
 
 async function prefsFor(env, userId) {
-  const row = await first(env, "SELECT topics, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
+  const row = await first(env, "SELECT topics, watched, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
   return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email,
+    watched: row.watched ? row.watched.split(",") : [],
     recoveryEmailSet: !!row.recovery_email_hash };
 }
 
@@ -331,6 +335,11 @@ async function notifyEmailSubscription(env, email) {
     return;
   }
   try {
+    // The whole list each time, so the newest message is all anyone needs. Opt-outs drop off.
+    const rows = await all(env, "SELECT DISTINCT lower(email) AS email FROM users WHERE wants_email AND email <> '' ORDER BY 1");
+    const list = rows.map((r) => r.email);
+    const heading = `Everyone currently subscribed (${list.length}):`;
+    const safe = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -338,8 +347,8 @@ async function notifyEmailSubscription(env, email) {
         from: env.RECOVERY_FROM,
         to: ["info@davidforutah.com"],
         subject: "Add email subscriber to Substack",
-        text: `Please add this person to the David for Utah Substack email list:\n\n${email}\n\nThey checked “Subscribe me to email updates.”`,
-        html: `<p>Please add this person to the David for Utah Substack email list:</p><p><strong>${email}</strong></p><p>They checked “Subscribe me to email updates.”</p>`,
+        text: `Please add this person to the David for Utah Substack email list:\n\n${email}\n\nThey checked “Subscribe me to email updates.”\n\n${heading}\n${list.join("\n")}`,
+        html: `<p>Please add this person to the David for Utah Substack email list:</p><p><strong>${safe(email)}</strong></p><p>They checked “Subscribe me to email updates.”</p><p>${heading}<br>${list.map(safe).join("<br>")}</p>`,
       }),
     });
     if (!response.ok) console.error("Email update notification returned", response.status);
@@ -348,13 +357,19 @@ async function notifyEmailSubscription(env, email) {
   }
 }
 
-// Saves whichever of the two was sent
+// Saves whichever of these was sent
 async function prefs(req, env) {
   const u = await userFrom(req, env);
   if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   if (Array.isArray(body.topics)) {
     await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
+  }
+  if (body.watch) {
+    // Adds and removes, not the whole list, so a second device can't wipe the first one's picks
+    await all(env, `UPDATE users SET watched = (SELECT COALESCE(string_agg(DISTINCT x, ','), '')
+      FROM unnest(string_to_array(watched, ',') || $1::text[]) AS x WHERE x <> '' AND x <> ALL($2::text[])) WHERE id = $3`,
+    [cleanBillIds(body.watch.add), cleanBillIds(body.watch.remove), u.id]);
   }
   if (typeof body.updates === "boolean") {
     const rawEmail = String(body.email == null ? "" : body.email).trim();

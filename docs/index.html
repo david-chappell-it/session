@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=145">
+  <link rel="stylesheet" href="styles.css?v=147">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -75,6 +75,7 @@
       <div id="bb-acct" class="bb-acct" hidden>
         <div id="bb-acct-line" class="bb-hint"></div>
         <form id="bb-acct-form" hidden>
+          <p id="bb-acct-why" class="bb-hint" hidden>Create an account to vote, comment, and track bills.</p>
           <div class="bb-grid">
             <div>
               <label class="bb-label" for="bb-user">Username</label>
@@ -84,14 +85,14 @@
               <label class="bb-label" for="bb-pass">Password</label>
               <input id="bb-pass" type="password" autocomplete="current-password">
             </div>
-            <div id="bb-acct-email-row" hidden>
-              <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
-              <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
-            </div>
             <label id="bb-acct-updates-row" class="bb-check" hidden>
               <input id="bb-acct-updates" type="checkbox">
               Subscribe me to email updates
             </label>
+            <div id="bb-acct-email-row" hidden>
+              <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
+              <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            </div>
             <div id="bb-acct-address-row" hidden>
               <label class="bb-label" for="bb-acct-address">Address</label>
               <input id="bb-acct-address" type="text" autocomplete="street-address" maxlength="254" placeholder="123 N 500 W, Provo 84601">
@@ -99,7 +100,7 @@
           </div>
           <details class="bb-privacy" id="bb-acct-privacy" hidden>
             <summary>Address privacy</summary>
-            <p>Your checked street address is used to look up your House and Senate districts and to allow voting and commenting. With an account, it is saved in the account database. Your address is not shown in public comments or results. District lookup sends the address to our district-lookup service and UGRC. The page also saves your name and district information in this browser. David and our campaign IT director can access account database information. An optional recovery email is stored only as a lowercase SHA-256 hash. If you opt into email updates, the email is also stored in plain text for that list and can be removed in account settings. Account deletion and data export are not currently available. For privacy questions, <a href="mailto:info@davidforutah.com?subject=Privacy%20question">email us</a>.</p>
+            <p>You need an account to enter an address, and an account needs a Utah address. Your address is sent to our district-lookup service and UGRC to find your House and Senate districts, which let you vote and comment. Your account saves your username, a hashed copy of your password, your name, address, districts, votes, comments, topics and watched bills. Your address is not shown in public comments or results. This browser also saves your name, address and districts until you sign out. David and our campaign IT director can access account database information. Email is optional. For account recovery it is stored only as a SHA-256 hash. If you subscribe to email updates, it is also stored in plain text and sent to our campaign inbox, with the subscriber list, to be added to our Substack. Turning updates off in account settings removes the plain-text copy from your account, but not from past emails or Substack. Account deletion and data export are not currently available. For privacy questions, <a href="mailto:info@davidforutah.com?subject=Privacy%20question">email us</a>.</p>
           </details>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
@@ -177,6 +178,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=145"></script>
+  <script src="app.js?v=147"></script>
 </body>
 </html>

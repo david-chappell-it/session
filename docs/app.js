@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "145";
+  const VERSION = "147";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -68,6 +68,49 @@
   }
   const myTopics = store("bill-board-topics"); // topic keys picked for sorting
   let myPrefs = { email: "", updates: false, recoveryEmailSet: false };
+
+  // Watched bills. add and remove hold changes the account hasn't saved yet, including a guest's.
+  const watchStore = store("bill-board-watch"); // { ids, add, remove }
+  const watching = () => ({ ids: [], add: [], remove: [], ...watchStore.get({}) });
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function paintWatch(btn, on) {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? "Stop watching this bill" : "Watch this bill";
+  }
+  const paintAllWatches = () => {
+    const ids = new Set(watching().ids);
+    document.querySelectorAll(".bb-watch").forEach((b) => paintWatch(b, ids.has(b.dataset.bill)));
+  };
+  function watchButton(id, label) {
+    const btn = make("button", "bb-watch");
+    btn.type = "button";
+    btn.dataset.bill = id;
+    btn.innerHTML = EYE;
+    btn.setAttribute("aria-label", `Watch ${label}`);
+    paintWatch(btn, watching().ids.includes(id));
+    btn.addEventListener("click", () => {
+      const w = watching();
+      const on = !w.ids.includes(id);
+      const without = (list) => list.filter((x) => x !== id);
+      watchStore.set({
+        ids: on ? [...w.ids, id] : without(w.ids),
+        add: on ? [...without(w.add), id] : without(w.add),
+        remove: on ? without(w.remove) : [...without(w.remove), id],
+      });
+      paintAllWatches();
+      saveWatches();
+    });
+    return btn;
+  }
+  async function saveWatches() {
+    const sent = watching();
+    if (!auth.get({}).token || !(sent.add.length || sent.remove.length)) return;
+    try {
+      await api("/api/prefs", { method: "POST", body: { watch: { add: sent.add, remove: sent.remove } } });
+      const now = watching(); // more clicks may have landed while this was saving
+      watchStore.set({ ...now, add: now.add.filter((x) => !sent.add.includes(x)), remove: now.remove.filter((x) => !sent.remove.includes(x)) });
+    } catch { /* kept in add and remove, so it's sent again next time */ }
+  }
   let viewAs = ""; // "", "volunteer", "account" or "everyone": the rep and volunteers previewing
   const SUBSTACK = "https://davidforutah.substack.com/subscribe";
   const hasMyAddress = () => {
@@ -978,7 +1021,7 @@
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
     else if (d.committee) mug.append(committeeFace(d.committee));
     head.append(masthead(make("span", "bb-num", d.chamber === "S" ? "S. ___" : "H. ___"), d.title), mug, text);
-    li.append(head);
+    li.append(watchButton(d.id, d.title), head);
     return li;
   }
 
@@ -2222,6 +2265,12 @@
       if (!p) return;
       myPrefs = { email: p.email || "", updates: !!p.updates, recoveryEmailSet: !!p.recoveryEmailSet };
       if (p.topics && p.topics.length) myTopics.set(p.topics);
+      if (p.watched) {
+        const w = watching();
+        watchStore.set({ ...w, ids: [...new Set([...p.watched, ...w.add])].filter((x) => !w.remove.includes(x)) });
+        paintAllWatches();
+        saveWatches();
+      }
     }
     // Save the recovery email and email-update preference from account settings.
     function updatesForm() {
@@ -2343,7 +2392,7 @@
         out.addEventListener("click", async () => {
           try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
           // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics"]
+          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics", "bill-board-watch"]
             .forEach((k) => localStorage.removeItem(k));
           location.reload();
         });
@@ -2372,7 +2421,7 @@
       create.addEventListener("click", () => openForm("signup"));
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
-      line.append(make("strong", null, "Create an account to track bills, vote, and comment."), make("span", "bb-hint", "Email is optional."), buttons);
+      line.append(make("strong", null, "Create an account to vote, comment, and track bills."), make("span", "bb-hint", "Email is optional."), buttons);
       if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
     }
     function openForm(m) {
@@ -2411,6 +2460,7 @@
       $("bb-acct-form").hidden = false;
       $("bb-acct-privacy").hidden = m !== "signup";
       $("bb-acct-privacy").open = false;
+      $("bb-acct-why").hidden = m !== "signup";
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
@@ -2992,7 +3042,7 @@
         // Redraws and search results click from code, and those don't need the show
         if (e.isTrusted) jostle(list, li, change); else change();
       });
-      li.append(head);
+      li.append(watchButton(bill.id, bill.label), head);
       return li;
     }
 
