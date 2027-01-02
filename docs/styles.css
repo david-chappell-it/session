@@ -284,6 +284,7 @@
 .board .bb-or::before, .board .bb-or::after { content: "" !important; flex: 1 !important; border-top: 1px solid var(--border) !important; }
 .board .bb-you-why { margin-bottom: .8rem !important; }
 .board .bb-privacy { margin-top: .8rem !important; font-size: 12.5px !important; color: var(--muted) !important; }
+.board #bb-acct-privacy { margin-left: 18px !important; }
 .board .bb-privacy summary { cursor: pointer !important; text-decoration: underline !important; text-underline-offset: 2px !important; }
 .board .bb-privacy p { margin: .45rem 0 0 !important; }
 .board .bb-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px 12px !important; }
