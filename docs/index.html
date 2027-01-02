@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=123">
+  <link rel="stylesheet" href="styles.css?v=196">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -18,9 +18,17 @@
     <div class="bb-dock" id="bb-dock"></div>
 
     <dialog class="bb-you" id="bb-you" aria-label="Your info">
-      <div id="bb-guest-box">
-        <button type="button" id="bb-guest" class="bb-btn bb-wide" autofocus>Continue as guest</button>
-        <p class="bb-or" id="bb-or">or add your voting address</p>
+      <button type="button" id="bb-x" class="bb-x" aria-label="Close" hidden>&times;</button>
+      <header class="bb-welcome">
+        <h2>David's Bill Board</h2>
+        <p>Track bills, stay informed, learn David's positions, and take action.</p>
+      </header>
+      <div id="bb-signed-in" class="bb-signed-in" hidden>
+        <strong id="bb-signed-name"></strong>
+        <span>
+          <button type="button" id="bb-manage-open" class="bb-linkbtn">Manage account</button>
+          <button type="button" id="bb-sign-out" class="bb-linkbtn">Sign out</button>
+        </span>
       </div>
 
       <div id="bb-saved" hidden>
@@ -36,7 +44,7 @@
             <input id="bb-name" type="text" autocomplete="given-name" placeholder="Sam">
           </div>
           <div>
-            <label class="bb-label" for="bb-addr">Voting address</label>
+            <label class="bb-label" for="bb-addr">Address</label>
             <input id="bb-addr" type="text" autocomplete="street-address" placeholder="123 N 500 W, Provo 84601">
           </div>
         </div>
@@ -47,47 +55,40 @@
         <p id="bb-you-msg" class="bb-hint" role="status"></p>
       </div>
 
-      <details class="bb-privacy" id="bb-privacy">
-        <summary>Address privacy</summary>
-        <p>Your address is used to look up your districts and help you comment and vote. It isn't shown publicly, and we never sell it to companies. We send it to our district-lookup service to find your districts. If you create an account, we save it on our server. Email is optional; if provided, we store a hash for account recovery. If you subscribe to updates, we also store your email in plain text for that purpose, and you can turn that off any time. Only David and our IT director on our team could access your saved information; we don't go browsing through addresses. To request account deletion, <a href="mailto:info@davidforutah.com?subject=Account%20deletion%20request">email us</a>.</p>
-      </details>
-
-      <div id="bb-claim" class="bb-ask" hidden>
-        <h2 class="bb-ask-head">Is this your account?</h2>
-        <p class="bb-hint">An account already uses this address. If it's yours, sign in to get your saved info and votes back.</p>
-        <div class="bb-join-btns">
-          <button type="button" id="bb-claim-in" class="bb-btn">Yes, sign in</button>
-          <button type="button" id="bb-claim-new" class="bb-btn is-quiet">No, make my own</button>
-        </div>
-        <p class="bb-claim-skip"><button type="button" id="bb-claim-skip" class="bb-linkbtn">Continue as guest</button></p>
-      </div>
-
-      <div id="bb-offer" class="bb-ask" hidden>
-        <h2 class="bb-ask-head">Want an account?</h2>
-        <p class="bb-hint">It's free. You need a username, password, and checked address. Email is optional.</p>
-        <ul class="bb-ask-list">
-          <li>Your info and votes are saved, so they're here next time, on any device.</li>
-          <li>You can edit or delete your comments.</li>
-        </ul>
-        <div class="bb-join-btns">
-          <button type="button" id="bb-ask-no" class="bb-btn is-quiet">No thanks</button>
-          <button type="button" id="bb-ask-yes" class="bb-btn">Make an account</button>
-        </div>
-      </div>
-
       <div id="bb-acct" class="bb-acct" hidden>
         <div id="bb-acct-line" class="bb-hint"></div>
-        <form id="bb-acct-form" hidden>
+        <form id="bb-acct-form" novalidate hidden>
+          <p id="bb-acct-why" class="bb-hint" hidden>Create an account to vote, comment, and track bills.</p>
           <div class="bb-grid">
             <div>
               <label class="bb-label" for="bb-user">Username</label>
-              <input id="bb-user" type="text" autocomplete="username" maxlength="30">
+              <input id="bb-user" type="text" autocomplete="username" maxlength="254" aria-describedby="bb-err-user">
+              <p id="bb-err-user" class="bb-field-error" role="alert"></p>
             </div>
             <div>
               <label class="bb-label" for="bb-pass">Password</label>
-              <input id="bb-pass" type="password" autocomplete="current-password">
+              <input id="bb-pass" type="password" autocomplete="current-password" aria-describedby="bb-err-pass">
+              <p id="bb-err-pass" class="bb-field-error" role="alert"></p>
+            </div>
+            <div id="bb-acct-email-row" hidden>
+              <label class="bb-label" for="bb-acct-email">Recovery email <i>(optional)</i></label>
+              <input id="bb-acct-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="bb-err-email">
+              <p id="bb-err-email" class="bb-field-error" role="alert"></p>
+            </div>
+            <label id="bb-acct-updates-row" class="bb-check" hidden>
+              <input id="bb-acct-updates" type="checkbox">
+              Subscribe me to email updates
+            </label>
+            <div id="bb-acct-address-row" hidden>
+              <label class="bb-label" for="bb-acct-address">Address</label>
+              <input id="bb-acct-address" aria-describedby="bb-err-address" type="text" autocomplete="street-address" maxlength="254" placeholder="123 N 500 W, Provo 84601">
+              <p id="bb-err-address" class="bb-field-error" role="alert"></p>
             </div>
           </div>
+          <details class="bb-privacy" id="bb-acct-privacy" hidden>
+            <summary>Privacy</summary>
+            <p>You need a Utah address to create an account. We use it to find your House and Senate districts, so you can comment, vote, and do other cool stuff on the site. Your account saves your username, protected password (we can't see it), name, address, districts, votes, comments, topics and watched bills. Your personal info stays private. Email is optional. Your recovery email is stored in scrambled form, so we can't send you an email unless you opt in. Opt out via Substack. <a href="mailto:info@davidforutah.com?subject=Privacy%20question">Privacy questions?</a></p>
+          </details>
           <div class="bb-row">
             <button type="submit" class="bb-btn" id="bb-acct-go">Sign in</button>
             <button type="button" class="bb-linkbtn" id="bb-acct-cancel">Cancel</button>
@@ -119,6 +120,49 @@
           <button type="button" id="bb-recovery-back" class="bb-linkbtn">Back to sign in</button>
         </div>
       </div>
+      <div id="bb-guest-box">
+        <button type="button" id="bb-guest" class="bb-btn bb-wide" autofocus>Continue as guest</button>
+      </div>
+      <div id="bb-account-manage" class="bb-account-manage" hidden>
+        <form id="bb-account-form" novalidate>
+          <div class="bb-grid">
+            <div>
+              <label class="bb-label" for="bb-manage-username">Change username</label>
+              <input id="bb-manage-username" type="text" autocomplete="username" maxlength="30" aria-describedby="bb-err-manage-username">
+              <p id="bb-err-manage-username" class="bb-field-error" role="alert"></p>
+            </div>
+            <div>
+              <label class="bb-label" for="bb-manage-address">Change address</label>
+              <input id="bb-manage-address" type="text" autocomplete="street-address" maxlength="254" aria-describedby="bb-err-manage-address">
+              <p id="bb-err-manage-address" class="bb-field-error" role="alert"></p>
+            </div>
+            <div>
+              <label class="bb-label" for="bb-manage-email">Change recovery email <i>(optional)</i></label>
+              <input id="bb-manage-email" type="email" autocomplete="email" maxlength="254" aria-describedby="bb-err-manage-email">
+              <p id="bb-err-manage-email" class="bb-field-error" role="alert"></p>
+            </div>
+          </div>
+          <label class="bb-check bb-manage-updates">
+            <input id="bb-manage-updates" type="checkbox">
+            Subscribe me to email updates
+          </label>
+          <div class="bb-row">
+            <button type="submit" class="bb-btn">Save account</button>
+          </div>
+          <p id="bb-account-msg" class="bb-hint" role="status"></p>
+        </form>
+        <div id="bb-manage-password" class="bb-manage-password"></div>
+        <div class="bb-manage-recovery">
+          <button type="button" id="bb-new-badge" class="bb-linkbtn">Get a new trail pass and badge</button>
+          <p id="bb-recovery-note" class="bb-hint" role="status"></p>
+        </div>
+        <div class="bb-manage-delete">
+          <h3>Delete account</h3>
+          <p class="bb-hint">Permanently delete your account, address, votes, comments and account settings.</p>
+          <button type="button" id="bb-delete-account" class="bb-btn bb-danger">Delete account and all data</button>
+          <p id="bb-delete-msg" class="bb-hint" role="status"></p>
+        </div>
+      </div>
       <div id="bb-recovery-delivery" hidden></div>
       <div id="bb-done-row" class="bb-row bb-done-row" hidden>
         <button type="button" id="bb-done" class="bb-btn bb-wide">Done</button>
@@ -127,6 +171,11 @@
 
     <div id="bb-main">
       <div id="bb-extras"></div>
+
+      <section id="bb-watching" class="bb-watching" aria-label="Bills you're watching" hidden>
+        <h2 class="bb-step">Watching</h2>
+        <ul class="bb-list bb-watch-list"></ul>
+      </section>
 
       <div class="bb-searchbox" id="bb-searchbox">
       <form class="bb-search" id="bb-search" role="search">
@@ -144,6 +193,7 @@
         </select></label>
         <label><span class="bb-label">Sort</span><select id="f-sort">
           <option value="number">Bill number</option>
+          <option value="repnotes">Notes from Rep. Chappell first</option>
           <option value="topics">My topics</option>
           <option value="supported">Most supported</option>
           <option value="contested">Most contested</option>
@@ -153,6 +203,7 @@
           <option value="short">Shortest bill</option>
           <option value="sections">Most laws changed</option>
           <option value="recent">Recently updated</option>
+          <option value="shuffle">Shuffle</option>
         </select></label>
       </div>
       <p class="bb-fine"><button type="button" class="bb-linkbtn" id="bb-pick-topics">Pick the topics you care about</button></p>
@@ -164,6 +215,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=123"></script>
+  <script src="app.js?v=196"></script>
 </body>
 </html>

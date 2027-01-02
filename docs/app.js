@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "121";
+  const VERSION = "196";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -17,7 +17,8 @@
   }
 
   const DATA = (f) => new URL(`data/${f}`, here).href;
-  const apiUrl = location.hostname === "session-test-site.david-chappell-office-it.workers.dev"
+  // Previews on your own computer use the test service too, so trying things out never touches real accounts
+  const apiUrl = ["session-test-site.david-chappell-office-it.workers.dev", "localhost", "127.0.0.1"].includes(location.hostname)
     ? "https://session-test.david-chappell-office-it.workers.dev"
     : "https://session.david-chappell-office-it.workers.dev";
   const cfg = Object.assign(
@@ -68,6 +69,62 @@
   }
   const myTopics = store("bill-board-topics"); // topic keys picked for sorting
   let myPrefs = { email: "", updates: false, recoveryEmailSet: false };
+
+  // Watched bills, for accounts only. add and remove hold changes the account hasn't saved yet.
+  const watchStore = store("bill-board-watch"); // { ids, add, remove }
+  const watching = () => ({ ids: [], add: [], remove: [], ...watchStore.get({}) });
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  let listWatches = () => {}; // set by the bill list, which keeps watched bills on top
+  let askForAccount = () => {}; // set by initYou, which owns the popup
+  const isWatched = (id) => !!auth.get({}).token && watching().ids.includes(id);
+  function paintWatch(btn, on) {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.title = !auth.get({}).token ? "Make an account to watch bills" : on ? "Stop watching this bill" : "Watch this bill";
+  }
+  const paintAllWatches = () => {
+    document.querySelectorAll(".bb-watch").forEach((b) => paintWatch(b, isWatched(b.dataset.bill)));
+  };
+  function watchButton(id, label) {
+    const btn = make("button", "bb-watch");
+    btn.type = "button";
+    btn.dataset.bill = id;
+    btn.innerHTML = EYE;
+    btn.setAttribute("aria-label", `Watch ${label}`);
+    paintWatch(btn, isWatched(id));
+    btn.addEventListener("click", () => {
+      if (!auth.get({}).token) return askForAccount();
+      const w = watching();
+      const on = !w.ids.includes(id);
+      const without = (list) => list.filter((x) => x !== id);
+      watchStore.set({
+        ids: on ? [...w.ids, id] : without(w.ids),
+        add: on ? [...without(w.add), id] : without(w.add),
+        remove: on ? without(w.remove) : [...without(w.remove), id],
+      });
+      // Unwatching up in the Watching section leaves the scroll alone. From the list below,
+      // that section grows or shrinks overhead, so the card just clicked is held where it is.
+      const inStrip = btn.closest("#bb-watching");
+      const top = btn.getBoundingClientRect().top;
+      listWatches();
+      if (!inStrip) window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
+      // Its card up there is gone, so put a keyboard user on the same bill's eye in the list
+      if (inStrip) document.querySelector(`.bb-list .bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+      else if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        btn.closest(".bb-bill")?.animate({ translate: ["0 0", "0 -5px", "0 4px", "0 -3px", "0 2px", "0 0"] }, 320);
+      }
+      saveWatches();
+    });
+    return btn;
+  }
+  async function saveWatches() {
+    const sent = watching();
+    if (!auth.get({}).token || !(sent.add.length || sent.remove.length)) return;
+    try {
+      await api("/api/prefs", { method: "POST", body: { watch: { add: sent.add, remove: sent.remove } } });
+      const now = watching(); // more clicks may have landed while this was saving
+      watchStore.set({ ...now, add: now.add.filter((x) => !sent.add.includes(x)), remove: now.remove.filter((x) => !sent.remove.includes(x)) });
+    } catch { /* kept in add and remove, so it's sent again next time */ }
+  }
   let viewAs = ""; // "", "volunteer", "account" or "everyone": the rep and volunteers previewing
   const SUBSTACK = "https://davidforutah.substack.com/subscribe";
   const hasMyAddress = () => {
@@ -798,25 +855,34 @@
   function arrange(list) {
     const cards = [...list.children];
     const put = (c, k, v) => (v ? c.style.setProperty(k, v, "important") : c.style.removeProperty(k));
-    cards.forEach((c) => { put(c, "grid-column", ""); put(c, "grid-row", ""); });
+    cards.forEach((c) => { put(c, "grid-column", ""); put(c, "grid-row", ""); put(c, "align-self", ""); });
+    put(list, "grid-template-rows", "");
     const star = openCard(list);
     const n = columns(list);
     if (!star || n < 2) return;
     const at = cards.indexOf(star);
     const row = Math.floor(at / n);
-    const col = Math.min(at % n, n - 2); // the last column opens leftward
+    // An open bill is two regular cards wide, which is four of the half-width watched ones
+    const span = list.classList.contains("bb-watch-list") ? Math.min(4, n) : 2;
+    const col = Math.min(at % n, n - span); // the last columns open leftward
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-    put(star, "grid-column", `${col + 1} / span 2`);
+    put(star, "grid-column", `${col + 1} / span ${span}`);
     // the middle height, since cards sharing the bill's row are stretched right now
     const heights = cards.filter((c) => c !== star).map((c) => c.offsetHeight).sort((x, y) => x - y);
     const closed = heights[Math.floor(heights.length / 2)] || 1;
     const tall = Math.max(1, Math.ceil((star.offsetHeight + gap) / (closed + gap)));
     put(star, "grid-row", `${row + 1} / span ${tall}`);
+    // Watched cards are short, so the grid would stretch their rows to the open bill's height.
+    // Rows stay as tall as their cards, and the last one the bill covers takes what's left over.
+    const slack = list.classList.contains("bb-watch-list") ? row + tall : 0;
+    if (slack > 1) put(list, "grid-template-rows", `repeat(${slack - 1}, min-content) 1fr`);
     cards.forEach((c, i) => {
       if (c === star) return;
       const x = i % n, y = Math.floor(i / n);
+      const line = y + 1 + (x >= col && x < col + span && y >= row ? tall : 0);
       put(c, "grid-column", String(x + 1));
-      put(c, "grid-row", String(y + 1 + ((x === col || x === col + 1) && y >= row ? tall : 0)));
+      put(c, "grid-row", String(line));
+      if (line === slack) put(c, "align-self", "start");
     });
   }
 
@@ -978,7 +1044,7 @@
     if (d.sponsor) mug.append(face(d.sponsor, d.sponsor_id, d.chamber, "Sponsor", d.sponsor_party));
     else if (d.committee) mug.append(committeeFace(d.committee));
     head.append(masthead(make("span", "bb-num", d.chamber === "S" ? "S. ___" : "H. ___"), d.title), mug, text);
-    li.append(head);
+    li.append(watchButton(d.id, d.title), head);
     return li;
   }
 
@@ -1915,11 +1981,12 @@
     let lastAddress = "";
     let closing = false;
     let editing = false; // changing info that's already saved
-    let asked = false; // offered an account since the popup opened
-    let signupAfterAddress = false;
+    let managing = false; // the Manage account panel is open
     const parts = ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row"];
     passwordControl($("bb-pass"), "password");
 
+    // A bright red problem, or "" to clear it
+    const fail = (el, text) => { el.textContent = text; el.classList.toggle("is-error", !!text); };
     const hasInfo = () => !!(me.get({}).house || me.get({}).senate);
     const findLabel = () => (hasInfo() ? "Save" : "Find my legislators");
 
@@ -1929,24 +1996,21 @@
       // A device that has no voting pass yet has to confirm the address once
       const confirm = hasInfo() && !!cfg.api && !m.pass;
       const view = hasInfo() && !editing && !confirm;
-      if (!$("bb-offer").hidden || !$("bb-claim").hidden) return;
-      $("bb-guest-box").hidden = false;
       $("bb-saved").hidden = !view;
       $("bb-you-form").hidden = view;
+      $("bb-change").hidden = !!auth.get({}).token; // Manage account covers it
       $("bb-keep").hidden = !(editing && !confirm);
       pop.querySelector(".bb-you-why").hidden = hasInfo();
       btn.textContent = findLabel();
       if (hasInfo() && !view) {
         $("bb-name").value = m.name || "";
         $("bb-addr").value = m.address || "";
-        if (confirm) msg.textContent = m.address ? "Press Save to confirm your address on this device, so you can vote and comment." : "Enter your address again so you can vote and comment.";
+        if (confirm && !msg.classList.contains("is-error")) msg.textContent = m.address ? "Press Save to confirm your address on this device, so you can vote and comment." : "Enter your address again so you can vote and comment.";
       }
       if (!view) return;
-      const username = auth.get({}).username;
       const rows = [
-        ["Username", auth.get({}).token && username],
-        ["First name", m.name || "Not added"],
-        ["Voting address", m.address || "Not saved on this device"],
+        ["First name", !auth.get({}).token && (m.name || "Not added")],
+        ["Address", m.address || "Not saved on this device"],
         ["Districts", [m.house && `House ${m.house}`, m.senate && `Senate ${m.senate}`].filter(Boolean).join(", ")],
       ].filter((r) => r[1]);
       $("bb-saved-facts").replaceChildren(...rows.flatMap(([k, v]) => [make("dt", null, k), make("dd", null, v)]));
@@ -1954,46 +2018,72 @@
 
     // The strip at the top of the page. It's where the popup goes when closed.
     function showDock() {
-      const m = me.get({});
       const reps = [myLegislator("H"), myLegislator("S")].filter(Boolean);
-      const open = make("button", reps.length ? "bb-linkbtn" : "bb-btn", reps.length ? "Change" : "Add my info");
-      open.type = "button";
-      open.addEventListener("click", openPop);
+      const { token, username } = auth.get({});
+      const guest = !!cfg.api && !token;
+      const button = (cls, text, go) => {
+        const b = make("button", cls, text);
+        b.type = "button";
+        b.addEventListener("click", go);
+        return b;
+      };
+      const join = () => {
+        const row = make("div", "bb-dock-join");
+        row.append(button("bb-btn", "Create account", () => openPop("signup")), button("bb-linkbtn", "Sign In", () => openPop("signin")));
+        return row;
+      };
+      const why = "Create an account to vote, comment, and track bills.";
       dock.classList.toggle("is-bar", !reps.length);
       if (!reps.length) {
-        const who = auth.get({}).username;
-        dock.replaceChildren(make("p", null, who ? `Signed in as ${who}. Add your voting address to see your legislators.` : "Enter your address to look up your legislators, fill in your call script, and vote on each bill."), open);
+        if (guest) return dock.replaceChildren(make("p", null, why), join());
+        dock.replaceChildren(make("p", null, token ? `Signed in as ${username}. Add your address to see your legislators.`
+          : "Enter your address to look up your legislators."), button("bb-btn", "Add my address", () => openPop()));
         return;
       }
       const ul = make("ul", "bb-people");
       reps.forEach((p) => ul.append(personRow(p, `Your ${memberTitle(p.chamber)}`)));
+      const title = make("h2", "bb-step", "Your legislators");
+      if (guest) {
+        const ask = make("div", "bb-dock-ask");
+        ask.append(make("p", null, `${why} It also saves your legislators, so they're here on any device.`), join());
+        return dock.replaceChildren(title, ul, ask);
+      }
       // the popup it opens is also where you sign out
-      open.textContent = auth.get({}).token ? "change address or log out" : "change address";
-      dock.replaceChildren(make("h2", "bb-step", "Your legislators"), open, ul);
+      const account = make("p", "bb-dock-account");
+      if (token) account.append("Signed in as ", make("strong", null, username), " \u2738 ");
+      account.append(button("bb-linkbtn", token ? "manage account or sign out" : "change address", () => openPop()));
+      dock.replaceChildren(title, account, ul);
     }
 
+    // One view at a time: guest (make an account), signed in, or managing the account.
     function show() {
       const m = me.get({});
-      const has = !!(m.house || m.senate);
-      // Guests get a continue button at the top; known users get Done at the bottom.
-      const known = has || !!auth.get({}).token;
-      $("bb-guest-box").hidden = known;
-      $("bb-guest").textContent = "Continue as guest";
-      $("bb-or").hidden = known;
-      $("bb-done-row").hidden = !known;
-      showSaved();
-      if (m.name) $("bb-name").value = m.name;
+      const { token, username } = auth.get({});
+      const guest = !!cfg.api && !token;
       showDock();
+      if (!$("bb-recovery-delivery").hidden) return; // the recovery screens stand alone
+      pop.classList.toggle("is-account-simple", guest);
+      if (!token) managing = false;
+      $("bb-guest-box").hidden = !guest && (hasInfo() || !!token);
+      $("bb-done-row").hidden = guest || managing || !(hasInfo() || token);
+      if (m.name) $("bb-name").value = m.name;
+      showSaved();
+      if (guest || managing) ["bb-saved", "bb-you-form"].forEach((id) => { $(id).hidden = true; });
       showAccount();
+      $("bb-account-manage").hidden = !managing;
+      $("bb-signed-in").hidden = !token;
+      $("bb-signed-name").textContent = token ? `Signed in as ${username}` : "";
+      $("bb-manage-open").hidden = managing;
+      pop.classList.toggle("is-managing", managing);
+      $("bb-x").hidden = !managing;
     }
 
-    function openPop() {
+    function openPop(first) {
       if (pop.open) return;
-      msg.textContent = "";
+      fail(msg, "");
       editing = false;
-      asked = false;
+      managing = false;
       mode = "signin";
-      signupAfterAddress = false;
       $("bb-acct-form").reset();
       $("bb-acct-form").hidden = true;
       $("bb-acct-msg").textContent = "";
@@ -2006,23 +2096,20 @@
       $("bb-recovery-msg").textContent = "";
       $("bb-recovery-delivery").replaceChildren();
       $("bb-recovery-delivery").hidden = true;
-      $("bb-offer").hidden = true;
-      $("bb-claim").hidden = true;
       show();
+      // Signed out always gets the same popup: make an account (or sign in), or continue as guest.
+      // An address and an account go together, so this holds even with an address saved on the device.
+      // Before showModal, so no field grabs focus and raises a phone keyboard.
+      if (pop.classList.contains("is-account-simple")) openForm(first === "signin" ? "signin" : "signup");
+      // Signed in, it goes straight to Manage account, unless a recovery still needs a new password
+      else if (auth.get({}).token && !auth.get({}).recovery) openAccountManage();
       pop.showModal();
+      pop.scrollTop = 0; // the taller signup form would otherwise open scrolled to the guest button
     }
 
     // Close the popup by flying it up into the strip at the top of the page.
     async function dismiss() {
       if (!pop.open || closing) return;
-      // A guest gets one offer of an account before the popup goes away
-      if (cfg.api && !auth.get({}).token && !asked) {
-        asked = true;
-        parts.forEach((id) => { $(id).hidden = true; });
-        $("bb-offer").hidden = false;
-        $("bb-ask-yes").focus();
-        return;
-      }
       closing = true;
       const m = me.get({});
       // a name typed by a new visitor counts; an unsaved edit doesn't
@@ -2067,30 +2154,6 @@
 
     $("bb-guest").addEventListener("click", dismiss);
     $("bb-done").addEventListener("click", dismiss);
-    // "Is this your account?" in place of the rest of the popup
-    function askClaim() {
-      asked = true; // this question stands in for the account offer
-      parts.forEach((id) => { $(id).hidden = true; });
-      $("bb-claim").hidden = false;
-      $("bb-claim-in").focus();
-    }
-    const fromClaim = (m) => {
-      $("bb-claim").hidden = true;
-      show();
-      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
-      openForm(m);
-    };
-    $("bb-claim-in").addEventListener("click", () => fromClaim("signin"));
-    $("bb-claim-new").addEventListener("click", () => fromClaim("signup"));
-    $("bb-claim-skip").addEventListener("click", dismiss);
-    $("bb-ask-no").addEventListener("click", dismiss);
-    $("bb-ask-yes").addEventListener("click", () => {
-      $("bb-offer").hidden = true;
-      show();
-      // keep the top button so they can still leave as a guest
-      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
-      openForm("signup");
-    });
     pop.addEventListener("cancel", (e) => {
       e.preventDefault();
       if ($("bb-recovery-delivery").hidden) dismiss();
@@ -2125,12 +2188,12 @@
         return;
       }
       if (!a.street || (!a.zip && !a.city)) {
-        msg.textContent = 'Add your city or ZIP, like "123 N 500 W, Provo 84601".';
+        fail(msg, 'Add your city or ZIP, like "123 N 500 W, Provo 84601".');
         return;
       }
       btn.disabled = true;
       btn.textContent = "Looking\u2026";
-      msg.textContent = "";
+      fail(msg, "");
       try {
         const out = await lookUp(a);
         if (out.status === "found" && (out.house || out.senate)) {
@@ -2141,19 +2204,14 @@
           editing = false;
           show();
           onChange();
-          // Someone already has an account at this address: maybe it's this person
-          if (signupAfterAddress) {
-            signupAfterAddress = false;
-            openForm("signup");
-          } else if (out.account && !auth.get({}).token) askClaim();
-          else dismiss();
+          dismiss();
         } else if (out.status === "not_found") {
-          msg.textContent = "Couldn't find that address. Check the N/S/E/W and ZIP.";
+          fail(msg, "Couldn't find that address. Check the N/S/E/W and ZIP.");
         } else {
           throw new Error("unavailable");
         }
       } catch (err) {
-        msg.textContent = err.message || "The address lookup isn't working right now. You can still look at the bills.";
+        fail(msg, err.message === "unavailable" ? "The address lookup isn't working right now. You can still look at the bills." : plainError(err));
       }
       btn.disabled = false;
       btn.textContent = findLabel();
@@ -2189,65 +2247,13 @@
       if (!p) return;
       myPrefs = { email: p.email || "", updates: !!p.updates, recoveryEmailSet: !!p.recoveryEmailSet };
       if (p.topics && p.topics.length) myTopics.set(p.topics);
-    }
-    // Save the recovery email and email-update preference from account settings.
-    function updatesForm() {
-      const form = make("form", "bb-updates");
-      const tick = make("input");
-      tick.type = "checkbox";
-      tick.checked = myPrefs.updates;
-      tick.id = "bb-settings-updates";
-      const label = make("label", "bb-check");
-      label.htmlFor = tick.id;
-      label.append(tick, " Also subscribe me to email updates");
-      const emailLabel = make("label", "bb-label", "Recovery email");
-      emailLabel.htmlFor = "bb-settings-email";
-      const email = make("input");
-      Object.assign(email, {
-        id: "bb-settings-email", type: "email", autocomplete: "email",
-        placeholder: myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com",
-        value: myPrefs.email,
-      });
-      const hint = make("p", "bb-hint", myPrefs.recoveryEmailSet && !myPrefs.email
-        ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
-        : myPrefs.recoveryEmailSet
-          ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
-          : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.");
-      const save = make("button", "bb-btn", "Save");
-      save.type = "submit";
-      const remove = make("button", "bb-linkbtn", "Remove email");
-      remove.type = "button";
-      remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
-      const note = make("span", "bb-hint");
-      note.setAttribute("role", "status");
-      form.append(emailLabel, email, label, save, hint, remove, note);
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        try {
-          usePrefs(await api("/api/prefs", { method: "POST", body: {
-            updates: tick.checked, email: email.value,
-          } }));
-          email.value = myPrefs.email;
-          email.placeholder = myPrefs.recoveryEmailSet && !myPrefs.email ? "Recovery email is set" : "you@example.com";
-          hint.textContent = myPrefs.recoveryEmailSet && !myPrefs.email
-            ? "A recovery email is set, but it is stored only as a hash and can't be displayed again. Enter a new address to replace it."
-            : myPrefs.recoveryEmailSet
-              ? "For recovery, this address is stored as a hash. If you subscribe, it is also stored in plain text for updates."
-              : "Add an email for recovery. If you subscribe, your address is stored in plain text to send updates.";
-          remove.hidden = !(myPrefs.recoveryEmailSet || myPrefs.email || myPrefs.updates);
-          note.textContent = "Saved";
-        } catch (err) { note.textContent = err.message; }
-      });
-      remove.addEventListener("click", async () => {
-        if (!window.confirm("Remove your email from recovery and email updates?")) return;
-        try {
-          usePrefs(await api("/api/prefs", { method: "POST", body: {
-            updates: false, email: "", clearRecoveryEmail: true,
-          } }));
-          show();
-        } catch (err) { note.textContent = err.message; }
-      });
-      return form;
+      if (p.watched) {
+        const w = watching();
+        watchStore.set({ ...w, ids: [...p.watched.filter((x) => !w.add.includes(x)), ...w.add].filter((x) => !w.remove.includes(x)) });
+        paintAllWatches();
+        listWatches();
+        saveWatches();
+      }
     }
     function useProfile(p) {
       if (!p) return;
@@ -2263,105 +2269,216 @@
         pass,
       });
     }
+    const SAVED_HERE = ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics", "bill-board-watch"];
+    // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
+    function forgetMe() {
+      SAVED_HERE.forEach((k) => localStorage.removeItem(k));
+      location.reload();
+    }
+    // Matches the API. Only for setting a password, so older short ones can still sign in.
+    const newPasswordProblem = (v) => v.length < 12 ? "Use at least 12 characters for your password." : "";
     function passwordForm() {
-      const open = make("button", "bb-linkbtn", "Change password");
-      open.type = "button";
-      open.addEventListener("click", () => {
-        const form = make("form", "bb-compose");
-        const field = (label, auto) => {
-          const i = make("input");
-          Object.assign(i, { type: "password", autocomplete: auto, placeholder: label, required: true });
-          i.setAttribute("aria-label", label);
-          return passwordControl(i, label);
-        };
-        const recovering = !!auth.get({}).recovery;
-        const now = recovering ? null : field("Current password", "current-password");
-        const next = field("New password", "new-password");
-        const save = make("button", "bb-btn", recovering ? "Set new password" : "Save new password");
-        save.type = "submit";
-        const note = make("span", "bb-hint");
-        note.setAttribute("role", "status");
-        form.append(...[now && now.wrapper, next.wrapper, save, note].filter(Boolean));
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
-            auth.set({});
-            location.reload();
-          } catch (err) { note.textContent = err.message; }
-        });
-        open.replaceWith(form);
-        (now || next).input.focus();
+      const form = make("form", "bb-pass-form");
+      form.noValidate = true;
+      const field = (label, auto) => {
+        const i = make("input");
+        Object.assign(i, { type: "password", autocomplete: auto, placeholder: label });
+        i.setAttribute("aria-label", label);
+        return passwordControl(i, label);
+      };
+      const recovering = !!auth.get({}).recovery;
+      const now = recovering ? null : field("Current password", "current-password");
+      const next = field("New password", "new-password");
+      const save = make("button", "bb-btn", recovering ? "Set new password" : "Save new password");
+      save.type = "submit";
+      const note = make("p", "bb-hint");
+      note.setAttribute("role", "status");
+      note.textContent = "At least 12 characters. A phrase with spaces works well.";
+      form.append(...[now && now.wrapper, next.wrapper, note, save].filter(Boolean));
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (now && !now.input.value) { fail(note, "Add your current password."); return now.input.focus(); }
+        const problem = newPasswordProblem(next.input.value);
+        if (problem) { fail(note, problem); return next.input.focus(); }
+        save.disabled = true;
+        try {
+          await api("/api/password", { method: "POST", body: { current: now ? now.input.value : "", password: next.input.value } });
+          window.alert("Password changed. Sign in with your new password.");
+          auth.set({});
+          location.reload();
+        } catch (err) {
+          fail(note, plainError(err));
+          save.disabled = false;
+        }
       });
-      return open;
+      return form;
     }
 
+    // Guests get the account form here. Signed in, it's only for setting a password after a recovery.
     function showAccount() {
       if (!cfg.api) return;
-      acct.hidden = false;
+      const { token, recovery } = auth.get({});
       const line = $("bb-acct-line");
-      const a = auth.get({});
       line.replaceChildren();
-      line.className = a.token ? "bb-hint" : "bb-join";
-      $("bb-recovery-open-row").hidden = !!a.token || mode === "signup";
-      if (a.token) {
-        const out = make("button", "bb-linkbtn", "Sign out");
-        out.type = "button";
-        out.addEventListener("click", async () => {
-          try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
-          // Leave nothing behind on a shared computer: info, votes, reasons, sign-in, device id
-          ["bill-board-auth-v1", "bill-board-me-v2", "bill-votes-v0", "bill-board-reasons", "bill-board-hidden-votes", "bill-whip-unsent", "bill-board-device", "bill-board-topics"]
-            .forEach((k) => localStorage.removeItem(k));
-          location.reload();
-        });
-        const badge = make("button", "bb-linkbtn", "Get a new trail pass and badge");
-        badge.type = "button";
-        badge.addEventListener("click", async () => {
-          if (!window.confirm("Your current trail pass and ranger badge will stop working. Get new recovery credentials?")) return;
-          try {
-            const replacement = await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
-            showRecoveryDelivery(replacement, { replacing: true, returnToSettings: true });
-          } catch (err) {
-            recoveryNotice = err.message;
-            show();
-          }
-        });
-        const badgeWarning = make("p", "bb-fine", "Replacing these credentials invalidates your current trail pass and badge.");
-        line.append(`Signed in as ${a.username}. Your info is saved. `, out, " ", passwordForm(), updatesForm(), badge, badgeWarning);
-        if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
-        return;
-      }
-      const signIn = make("button", "bb-btn is-quiet", "Sign in");
-      const create = make("button", "bb-btn", "Make an account");
-      signIn.type = create.type = "button";
-      signIn.addEventListener("click", () => openForm("signin"));
-      create.addEventListener("click", () => openForm("signup"));
-      const buttons = make("span", "bb-join-btns");
-      buttons.append(signIn, create);
-      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "Email is optional."), buttons);
-      if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
+      line.hidden = !token;
+      acct.hidden = !!token && (managing || !recovery);
+      if (!token) return;
+      $("bb-acct-form").hidden = true;
+      $("bb-recovery-tools").hidden = true;
+      $("bb-recovery-open-row").hidden = true;
+      if (recovery) line.append(make("p", null, recoveryNotice || "Set a new password to finish recovering your account."), passwordForm());
     }
+    function fillManage() {
+      const m = me.get({});
+      $("bb-manage-username").value = auth.get({}).username || "";
+      $("bb-manage-address").value = m.address || "";
+      fillManageEmail();
+    }
+    function fillManageEmail() {
+      $("bb-manage-email").value = myPrefs.email || "";
+      // Recovery emails are stored scrambled, so one that isn't also on the update list can't be shown again
+      $("bb-manage-email").placeholder = myPrefs.recoveryEmailSet && !myPrefs.email ? "Saved (type a new one to replace it)" : "you@example.com";
+      $("bb-manage-updates").checked = myPrefs.updates;
+    }
+    function openAccountManage() {
+      if (!auth.get({}).token) return;
+      managing = true;
+      clearFieldErrors();
+      fillManage();
+      ["bb-account-msg", "bb-recovery-note", "bb-delete-msg"].forEach((id) => fail($(id), ""));
+      const change = make("button", "bb-linkbtn", "Change password");
+      change.type = "button";
+      change.addEventListener("click", () => {
+        const form = passwordForm();
+        change.replaceWith(form);
+        form.querySelector("input").focus();
+      });
+      $("bb-manage-password").replaceChildren(change);
+      show();
+      pop.scrollTop = 0;
+    }
+    $("bb-manage-open").addEventListener("click", openAccountManage);
+    $("bb-x").addEventListener("click", dismiss);
+    $("bb-sign-out").addEventListener("click", async () => {
+      try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
+      forgetMe();
+    });
+
+    /* Manage account checks each box as you go, like the signup form */
+    async function checkManageUser() {
+      const u = $("bb-manage-username").value.trim();
+      const same = u.toLowerCase() === String(auth.get({}).username).toLowerCase();
+      const problem = same ? "" : nameShape(u) || await nameTaken(u);
+      return $("bb-manage-username").value.trim() === u && fieldError("manage-username", problem);
+    }
+    async function checkManageAddress() {
+      const raw = $("bb-manage-address").value.trim();
+      const m = me.get({});
+      // Nothing to look up if it's the one already confirmed, or there never was one
+      const problem = raw === (m.address || "") && (m.pass || !raw) ? "" : await addressProblem(raw);
+      return $("bb-manage-address").value.trim() === raw && fieldError("manage-address", problem);
+    }
+    const checkManageEmail = () => fieldError("manage-email",
+      emailProblem($("bb-manage-email").value.trim(), $("bb-manage-updates").checked));
+    function watchManageFields() {
+      let timer;
+      $("bb-manage-username").addEventListener("input", () => {
+        fieldError("manage-username", "");
+        clearTimeout(timer);
+        if ($("bb-manage-username").value.trim().length >= 3) timer = setTimeout(checkManageUser, 500);
+      });
+      ["manage-address", "manage-email"].forEach((k) => $(FIELDS[k]).addEventListener("input", () => fieldError(k, "")));
+      $("bb-manage-username").addEventListener("change", checkManageUser);
+      $("bb-manage-address").addEventListener("change", checkManageAddress);
+      $("bb-manage-email").addEventListener("change", checkManageEmail);
+      $("bb-manage-updates").addEventListener("change", checkManageEmail);
+    }
+    $("bb-account-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const note = $("bb-account-msg");
+      const save = $("bb-account-form").querySelector("[type=submit]");
+      fail(note, "");
+      save.disabled = true;
+      let step = "";
+      try {
+        const results = await Promise.all([checkManageUser(), checkManageAddress(), checkManageEmail()]);
+        if (results.includes(false)) {
+          $("bb-account-form").querySelector("[aria-invalid=true]")?.focus();
+          return;
+        }
+        const m = me.get({});
+        const raw = $("bb-manage-address").value.trim();
+        const next = { ...m, address: raw };
+        if (raw && (raw !== m.address || !m.pass)) {
+          const out = await found.result;
+          const { city } = splitAddress(raw);
+          Object.assign(next, { city: city ? titleCase(city) : "", house: out.house, senate: out.senate, pass: out.pass });
+        }
+        const out = await api("/api/me", { method: "PUT", body: {
+          username: $("bb-manage-username").value.trim(), pass: next.pass, profile: profilePayload(next),
+        } });
+        auth.set({ ...auth.get({}), username: out.username });
+        useProfile(out.profile);
+        me.set({ ...me.get({}), pass: next.pass }); // new districts come with a new voting pass
+        step = "email";
+        const email = $("bb-manage-email").value.trim();
+        const updates = $("bb-manage-updates").checked;
+        if (email !== myPrefs.email || updates !== myPrefs.updates) {
+          usePrefs(await api("/api/prefs", { method: "POST", body: {
+            updates, email, ...(!email && myPrefs.email && { clearRecoveryEmail: true }),
+          } }));
+        }
+        fillManage();
+        show();
+        note.textContent = "Account saved.";
+        onChange();
+      } catch (err) {
+        const text = plainError(err);
+        if (/username/i.test(text)) fieldError("manage-username", text);
+        else if (step === "email" && /email/i.test(text)) fieldError("manage-email", text);
+        else if (/address/i.test(text)) fieldError("manage-address", text);
+        else fail(note, text);
+      } finally { save.disabled = false; }
+    });
+    $("bb-new-badge").addEventListener("click", async () => {
+      if (!window.confirm("Your current trail pass and ranger badge will stop working. Get new ones?")) return;
+      try {
+        const replacement = await api("/api/recovery/credentials/rotate", { method: "POST", body: {} });
+        showRecoveryDelivery(replacement, { replacing: true, returnToSettings: true });
+      } catch (err) { fail($("bb-recovery-note"), plainError(err)); }
+    });
+    $("bb-delete-account").addEventListener("click", async () => {
+      if (!window.confirm("Delete your account and all its data permanently? This cannot be undone.")) return;
+      try {
+        await api("/api/account", { method: "DELETE" });
+        forgetMe();
+      } catch (err) { fail($("bb-delete-msg"), plainError(err)); }
+    });
     function openForm(m) {
       mode = m;
       $("bb-recovery-tools").hidden = true;
       $("bb-recovery-open-row").hidden = m !== "signin";
-      if (m === "signup" && !me.get({}).pass) {
-        signupAfterAddress = true;
-        $("bb-acct-form").hidden = true;
-        $("bb-acct-msg").textContent = "Check your address before making an account.";
-        editing = true;
-        showSaved();
-        $("bb-you-form").hidden = false;
-        $("bb-saved").hidden = true;
-        $("bb-or").hidden = true;
-        $("bb-addr").focus();
-        return;
+      $("bb-acct-line").hidden = true;
+      $("bb-acct-email-row").hidden = m !== "signup";
+      $("bb-acct-address-row").hidden = m !== "signup";
+      $("bb-acct-updates-row").hidden = m !== "signup";
+      $("bb-acct-email").required = false;
+      if (m !== "signup") $("bb-acct-updates").checked = false;
+      clearFieldErrors();
+      if (m === "signup") {
+        const saved = me.get({});
+        if (saved.address) $("bb-acct-address").value = saved.address;
       }
-      signupAfterAddress = false;
+      document.querySelector('label[for="bb-user"]').textContent = m === "signin" ? "Username or email" : "Username";
+      // The form is always open, so this link swaps forms instead of closing
+      $("bb-acct-cancel").textContent = m === "signup" ? "Sign In" : "Make a new account";
       $("bb-acct-form").hidden = false;
+      $("bb-acct-privacy").hidden = m !== "signup";
+      $("bb-acct-privacy").open = false;
+      $("bb-acct-why").hidden = m !== "signup";
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
-      $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
+      $("bb-acct-msg").textContent = m === "signup" ? "Passwords need 12 or more characters. A phrase with spaces works well." : "";
       $("bb-user").focus();
     }
     $("bb-recovery-open").addEventListener("click", () => {
@@ -2374,20 +2491,20 @@
     $("bb-recovery-email-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const note = $("bb-recovery-msg");
-      note.textContent = "";
+      fail(note, "");
       try {
         await api("/api/recovery/email", { method: "POST", body: {
           email: $("bb-recovery-email").value.trim(), returnUrl: new URL(cfg.boardUrl, location.href).href,
         } });
         note.textContent = "If that email is on an account, a one-time sign-in link is on its way. Check your inbox and spam folder.";
-      } catch (err) { note.textContent = err.message; }
+      } catch (err) { fail(note, plainError(err)); }
     });
     async function useRecoveryCode(path, body) {
       const note = $("bb-recovery-msg");
-      note.textContent = "";
+      fail(note, "");
       try {
         const out = await api(path, { method: "POST", body });
-        recoveryNotice = `Account recovered: ${out.username}. Set a new password in account settings within 30 minutes.`;
+        recoveryNotice = `Account recovered: ${out.username}. Set a new password within 30 minutes.`;
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);
         usePrefs(out.prefs);
@@ -2406,7 +2523,7 @@
           .catch((err) => window.alert(`Signed in, but comments couldn't refresh: ${err.message}`));
         return true;
       } catch (err) {
-        note.textContent = err.message;
+        fail(note, plainError(err));
         return false;
       }
     }
@@ -2446,7 +2563,7 @@
       const box = $("bb-recovery-delivery");
       box.replaceChildren();
       box.hidden = false;
-      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-privacy", "bb-claim", "bb-offer", "bb-acct", "bb-done-row"]) {
+      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row", "bb-signed-in", "bb-account-manage", "bb-x"]) {
         $(id).hidden = true;
       }
       box.setAttribute("role", "group");
@@ -2519,18 +2636,18 @@
           } }));
           showEmailRecoverySaved(out);
         } catch (err) {
-          note.textContent = err.message;
+          fail(note, plainError(err));
           save.disabled = false;
         }
       });
       box.append(form);
-      const badgeInstead = make("button", "bb-linkbtn", "No thanks — show me a ranger badge instead");
+      const badgeInstead = make("button", "bb-linkbtn", "No thanks, show me a ranger badge instead");
       badgeInstead.type = "button";
       badgeInstead.addEventListener("click", async () => {
         badgeInstead.disabled = true;
         try { await openBadgeBackup(out); }
         catch (err) {
-          note.textContent = err.message;
+          fail(note, plainError(err));
           badgeInstead.disabled = false;
         }
       });
@@ -2553,7 +2670,7 @@
         catch (err) {
           const note = make("p", "bb-hint");
           note.setAttribute("role", "status");
-          note.textContent = err.message;
+          fail(note, plainError(err));
           actions.after(note);
           badgeToo.disabled = false;
         }
@@ -2591,7 +2708,7 @@
         try {
           await downloadBadge(out.username, out.badgeCode, out.trailPass);
           note.textContent = "Badge downloaded with your trail pass.";
-        } catch (err) { note.textContent = err.message; }
+        } catch (err) { fail(note, plainError(err)); }
       });
       box.append(download);
       box.append(make("p", "bb-hint", "Anyone with this trail pass or badge can get into your account. Keep them private."));
@@ -2624,24 +2741,115 @@
       const recovered = await useRecoveryCode(token ? "/api/recovery/link" : "/api/recovery/badge",
         token ? { token } : { badgeCode });
       if (!recovered) {
-        recoveryNotice = $("bb-recovery-msg").textContent;
-        show();
-        if (!pop.open) pop.showModal();
-        openForm("signin");
+        const why = $("bb-recovery-msg").textContent;
+        if (!pop.open) openPop("signin");
+        if (!auth.get({}).token) { openForm("signin"); $("bb-acct-msg").textContent = why; }
       }
     }
-    $("bb-acct-cancel").addEventListener("click", () => { $("bb-acct-form").hidden = true; });
+    askForAccount = () => openPop("signup");
+    $("bb-acct-cancel").addEventListener("click", () => openForm(mode === "signup" ? "signin" : "signup"));
+    /* each field shows its own problem underneath, checked as you go */
+    const FIELDS = { user: "bb-user", pass: "bb-pass", email: "bb-acct-email", address: "bb-acct-address",
+      "manage-username": "bb-manage-username", "manage-address": "bb-manage-address", "manage-email": "bb-manage-email" };
+    function fieldError(key, text) {
+      $(`bb-err-${key}`).textContent = text || "";
+      $(FIELDS[key]).setAttribute("aria-invalid", String(!!text));
+      return !text;
+    }
+    const clearFieldErrors = () => Object.keys(FIELDS).forEach((k) => fieldError(k, ""));
+    const TAKEN = "That username is taken.";
+    const nameShape = (u) => (/^[A-Za-z0-9_.-]{3,30}$/.test(u) ? "" : "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.");
+    async function nameTaken(u) {
+      try { return (await api(`/api/username?u=${encodeURIComponent(u)}`)).taken ? TAKEN : ""; } catch { return ""; } // saving checks again
+    }
+    const emailProblem = (email, updates) => !email ? (updates ? "Add your email to get updates, or uncheck the box." : "")
+      : /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? "" : "Check your email address.";
+    let found = { raw: "", result: null }; // the last address looked up, so saving doesn't ask twice
+    async function addressProblem(raw) {
+      const address = splitAddress(raw);
+      if (!address.street || (!address.zip && !address.city)) return 'Add your address, like "123 N 500 W, Provo 84601".';
+      if (found.raw !== raw) {
+        const result = lookUp(address);
+        found = { raw, result };
+        result.catch(() => { if (found.result === result) found = { raw: "", result: null }; });
+      }
+      try {
+        const out = await found.result;
+        return out.status === "found" && (out.house || out.senate) ? "" : "Couldn't find that address. Check the street, city or ZIP.";
+      } catch (err) { return plainError(err); }
+    }
+    async function checkUser() {
+      const u = $("bb-user").value.trim();
+      if (!u) return fieldError("user", mode === "signin" ? "Add your username or email." : "Pick a username.");
+      if (mode !== "signup") return fieldError("user", "");
+      const problem = nameShape(u) || await nameTaken(u);
+      if ($("bb-user").value.trim() !== u || mode !== "signup") return false; // they've typed on since
+      return fieldError("user", problem);
+    }
+    const checkPass = () => fieldError("pass", mode === "signup" ? newPasswordProblem($("bb-pass").value)
+      : $("bb-pass").value ? "" : "Add a password.");
+    const checkEmail = () => mode !== "signup" || fieldError("email", emailProblem($("bb-acct-email").value.trim(), $("bb-acct-updates").checked));
+    async function checkAddress() {
+      if (mode !== "signup") return true;
+      const raw = $("bb-acct-address").value.trim();
+      const problem = await addressProblem(raw);
+      if ($("bb-acct-address").value.trim() !== raw) return false;
+      return fieldError("address", problem);
+    }
+    const plainError = (err) => err.message === "no api" ? "Accounts aren't on yet."
+      : err.message === "Failed to fetch" || err.message === "Load failed"
+        ? "We couldn't reach the account service. Please try again." : err.message;
+    let userTimer;
+    $("bb-user").addEventListener("input", () => {
+      fieldError("user", "");
+      clearTimeout(userTimer);
+      if (mode === "signup" && $("bb-user").value.trim().length >= 3) userTimer = setTimeout(checkUser, 500);
+    });
+    ["pass", "email", "address"].forEach((k) => $(FIELDS[k]).addEventListener("input", () => fieldError(k, "")));
+    // Leaving a filled-in field checks it. Empty ones wait for the button, so tabbing past doesn't scold.
+    [["user", checkUser], ["pass", checkPass], ["email", checkEmail], ["address", checkAddress]].forEach(([k, check]) =>
+      $(FIELDS[k]).addEventListener("change", () => { if ($(FIELDS[k]).value.trim()) check(); }));
+    $("bb-acct-updates").addEventListener("change", checkEmail);
+    watchManageFields();
+
     $("bb-acct-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      clearTimeout(userTimer);
+      $("bb-acct-msg").textContent = "";
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
-      const m = me.get({});
+      const email = $("bb-acct-email").value.trim();
+      const updates = mode === "signup" && $("bb-acct-updates").checked;
       try {
-        const out = mode === "signin"
-          ? await api("/api/login", { method: "POST", body: { username, password } })
-          : await api("/api/signup", { method: "POST", body: { username, password, pass: m.pass,
+        const results = await Promise.all([checkUser(), checkPass(), checkEmail(), checkAddress()]);
+        if (results.includes(false)) {
+          Object.values(FIELDS).map($).find((el) => el.getAttribute("aria-invalid") === "true")?.focus();
+          return;
+        }
+        let m = me.get({});
+        let out;
+        if (mode === "signin") {
+          out = await api("/api/login", { method: "POST", body: { username, password } });
+        } else {
+          const rawAddress = $("bb-acct-address").value.trim();
+          const address = splitAddress(rawAddress);
+          $("bb-acct-go").disabled = true;
+          $("bb-acct-go").textContent = "Checking address\u2026";
+          const checked = await found.result;
+          m = Object.assign(m, {
+            address: rawAddress,
+            city: address.city ? titleCase(address.city) : "",
+            house: checked.house,
+            senate: checked.senate,
+            pass: checked.pass,
+          });
+          me.set(m);
+          out = await api("/api/signup", { method: "POST", body: { username, password, pass: checked.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
+            email,
+            updates,
             deferRecoveryCredentials: true } });
+        }
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
         takeAccess(out);
         usePrefs(out.prefs);
@@ -2657,7 +2865,15 @@
         const now = me.get({});
         if ((now.house || now.senate) && !joined) await dismiss();
       } catch (err) {
-        $("bb-acct-msg").textContent = err.message === "no api" ? "Accounts aren't on yet." : err.message;
+        // Put the server's complaint under the field it's about
+        const text = plainError(err);
+        const key = /username or password|wrong password/i.test(text) ? "pass" : /^(that )?usernames? /i.test(text) ? "user"
+          : /email/i.test(text) ? "email" : /password/i.test(text) ? "pass" : /address/i.test(text) ? "address" : "";
+        if (key && !(mode === "signin" && (key === "email" || key === "address"))) fieldError(key, text);
+        else $("bb-acct-msg").textContent = text;
+      } finally {
+        $("bb-acct-go").disabled = false;
+        $("bb-acct-go").textContent = mode === "signin" ? "Sign in" : "Create account";
       }
     });
 
@@ -2665,9 +2881,11 @@
     if (cfg.api && auth.get({}).token) {
       api("/api/me").then((out) => {
         auth.set({ ...auth.get({}), recovery: !!out.recovery });
-        usePrefs(out.prefs); useProfile(out.profile); show(); onChange();
+        usePrefs(out.prefs); useProfile(out.profile);
+        if (managing) fillManage(); // it opened before the saved email and address arrived
+        show(); onChange();
       }).catch((err) => {
-        if (err.status === 401) { auth.set({}); show(); }
+        if (err.status === 401) { auth.set({}); show(); if (pop.open) openForm("signin"); listWatches(); }
       });
     }
     show();
@@ -2764,11 +2982,6 @@
     row.append(save, skip);
     form.append(make("h2", "bb-step", "What do you care about?"),
       make("p", "bb-hint", "Bills on these topics go to the top of your list."), picks, row);
-    if (joined && myPrefs.updates) {
-      const p = make("p", "bb-hint", "You're on our update list. Want the Substack too? ");
-      p.append(link("Subscribe there", SUBSTACK, null, true));
-      form.append(p);
-    }
     let saved = false;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -2851,7 +3064,7 @@
       return p;
     }
 
-    function card(bill) {
+    function card(bill, host = list, toggled) {
       const li = make("li", "bb-bill");
       li.id = `bill-${bill.id}`;
       const head = make("div", "bb-head");
@@ -2866,8 +3079,8 @@
         section("Full Text:", link("Read the bill on le.utah.gov", bill.url, "bb-billlink", true))
       );
       const next = nextMeeting(bill);
-      // "No meeting set" already shows under Who to call, so the card skips it
-      if (next && !next.none) text.append(section("Next Meeting:", make("span", "bb-deadline",
+      // "No meeting set" already shows under Who to call, so only a watched card says it up top
+      if (next && (!next.none || host !== list)) text.append(section("Next Meeting:", make("span", "bb-deadline",
         next.committee ? `${next.text}, or comment at the meeting` : next.text)));
       head.append(masthead(make("span", "bb-num", bill.label), bill.title), faces(bill), text, make("button", "bb-open", "Learn more"), toggle);
       head.querySelector(".bb-open").type = "button";
@@ -2877,9 +3090,10 @@
         const open = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!open));
         const body = li.querySelector(".bb-body");
-        if (open) { if (body) body.remove(); arrange(list); return; }
+        toggled?.(!open);
+        if (open) { if (body) body.remove(); arrange(host); return; }
         // One bill at a time. Closing one above would slide this one up, so hold it in place.
-        list.querySelectorAll('.bb-toggle[aria-expanded="true"]').forEach((t) => {
+        host.querySelectorAll('.bb-toggle[aria-expanded="true"]').forEach((t) => {
           if (t === toggle) return;
           t.setAttribute("aria-expanded", "false");
           t.closest("li").querySelector(".bb-body")?.remove();
@@ -2887,28 +3101,28 @@
         const content = panel(bill);
         const shutBtn = make("button", "bb-btn bb-wide bb-close", "Close bill");
         shutBtn.type = "button";
-        shutBtn.addEventListener("click", () => jostle(list, li, change));
+        shutBtn.addEventListener("click", () => jostle(host, li, change));
         content.append(shutBtn);
         li.append(content);
         if (window.ResizeObserver) {
           let high = 0;
           new ResizeObserver(([entry]) => {
             const now = Math.round(entry.contentRect.height);
-            if (high && now !== high && !moving && content.isConnected) arrange(list);
+            if (high && now !== high && !moving && content.isConnected) arrange(host);
             high = now;
           }).observe(content);
         }
         if (li.isConnected) {
-          arrange(list);
+          arrange(host);
           window.scrollBy({ top: li.getBoundingClientRect().top - top, behavior: "instant" });
         }
       };
       head.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
         // Redraws and search results click from code, and those don't need the show
-        if (e.isTrusted) jostle(list, li, change); else change();
+        if (e.isTrusted) jostle(host, li, change); else change();
       });
-      li.append(head);
+      li.append(watchButton(bill.id, bill.label), head);
       return li;
     }
 
@@ -2930,6 +3144,8 @@
 
     const sorters = {
       number: () => 0,
+      repnotes: () => 0, // bill number order, then bills with a note from Rep. Chappell are lifted to the top below
+      shuffle: () => 0, // dealt out below
       supported: (a, b) => share(b, "yea") - share(a, "yea") || voteCount(b) - voteCount(a),
       contested: (a, b) => share(b, "nay") - share(a, "nay") || voteCount(b) - voteCount(a),
       high: (a, b) => voteCount(b) - voteCount(a),
@@ -2941,11 +3157,50 @@
       recent: (a, b) => String((b.stage || {}).status_date || "").localeCompare(String((a.stage || {}).status_date || "")),
     };
 
+    // Two watched columns sit over each column of the list, so the grid never changes
+    // when a bill opens, and it opens as wide as the bills below
+    function fitWatched() {
+      const strip = $("bb-watching");
+      if (strip.hidden) return;
+      const host = strip.querySelector("ul");
+      const cols = Math.max(1, Math.floor((host.clientWidth + 22) / 302)); // the list's 280px columns, 22px apart
+      host.style.setProperty("grid-template-columns", `repeat(${cols * 2}, minmax(0, 1fr))`, "important");
+    }
+
+    // Watched bills above the search bar, newest watch first, whatever the filters say.
+    // They're the same cards as in the list, drawn smaller until opened. Each has its eye for unwatching.
+    let openTile = ""; // the watched bill that's open up here
+    function paintWatched() {
+      const ids = auth.get({}).token ? watching().ids : [];
+      const mine = [...ids].reverse().map((id) => bills.find((b) => b.id === id) || drafts.find((d) => d.id === id)).filter(Boolean);
+      const strip = $("bb-watching");
+      const host = strip.querySelector("ul");
+      strip.hidden = !mine.length;
+      fitWatched();
+      host.replaceChildren(...mine.map((b) => {
+        const draft = !b.label; // unnumbered bills have nothing to open, so they jump to their card below
+        const li = draft ? draftCard(b) : card(b, host, (on) => { openTile = on ? b.id : ""; });
+        li.id = `watch-${b.id}`;
+        li.dataset.mini = `bill-${b.id}`;
+        if (draft) li.addEventListener("click", (e) => { if (!e.target.closest(".bb-watch")) openBill(b.id); });
+        return li;
+      }));
+      host.querySelector(`#watch-${CSS.escape(openTile || "none")} .bb-toggle`)?.click();
+    }
+
+    // Only the Watching section and the eyes change; the list below is left alone
+    listWatches = () => { paintWatched(); paintAllWatches(); };
+    // Each bill's place in the shuffle holds while the list redraws; choosing Shuffle again deals anew
+    let deal = new Map();
+    const dealt = (b) => deal.get(b.id) ?? deal.set(b.id, Math.random()).get(b.id);
+
     function render() {
       const q = $("filter").value.trim();
+      paintWatched();
       const fStatus = $("f-status").value;
       const fCom = $("f-com").value;
       const fParty = $("f-party").value;
+      if (!sorters[$("f-sort").value]) $("f-sort").value = "number"; // a remembered sort that's gone
       const sort = $("f-sort").value;
 
       let shown = bills.filter((b) => {
@@ -2976,19 +3231,27 @@
       early.sort((x, y) => found.includes(y.id) - found.includes(x.id));
       const opened = [...list.querySelectorAll('.bb-toggle[aria-expanded="true"]')].map((t) => t.closest("li").id);
       matched = shown;
-      order = [...shown, ...early].map((x) => x.id);
-      list.replaceChildren(...shown.slice(0, limit).map((b) => {
+      const unnumbered = new Set(early);
+      const rows = [...shown, ...early];
+      // Bills carrying the "Note from Rep. Chappell" label first
+      const byNotes = sort === "repnotes" && !q;
+      if (byNotes) rows.sort((x, y) => hasPin(y.id) - hasPin(x.id));
+      if (sort === "shuffle" && !q) rows.sort((x, y) => dealt(x) - dealt(y));
+      order = rows.map((x) => x.id);
+      list.replaceChildren(...rows.slice(0, limit).map((b) => {
+        if (unnumbered.has(b)) return draftCard(b);
         const li = card(b);
         const com = committees.find((c) => c.id === fCom);
         if (com) li.querySelector(".bb-num-row .bb-status").replaceWith(statusPill(b, com));
         return li;
-      }), ...early.slice(0, Math.max(0, limit - shown.length)).map(draftCard));
+      }));
       $("bb-more").hidden = order.length <= limit;
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       arrange(list);
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
-      $("sort-note").hidden = !unranked;
-      $("sort-note").textContent = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : "";
+      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : byNotes && !rows.some((b) => hasPin(b.id)) ? "None of these bills has a note from Rep. Chappell yet." : "";
+      $("sort-note").hidden = !sortNote;
+      $("sort-note").textContent = sortNote;
       const any = shown.length + early.length;
       // Protected requests aren't published, so their number is what's left of a typical session's total.
       const hidden = Math.max(0, SESSION_REQUESTS - bills.length - drafts.length);
@@ -3000,7 +3263,7 @@
       viewBar(render);
     }
 
-    window.addEventListener("resize", () => arrange(list));
+    window.addEventListener("resize", () => { fitWatched(); arrange($("bb-watching").querySelector("ul")); arrange(list); });
 
     function fillFilters() {
       const fs = $("f-status");
@@ -3012,7 +3275,7 @@
       const fc = $("f-com");
       fc.append(new Option("Any committee", ""));
       committees.filter((c) => !c.id.endsWith("RUL")).forEach((c) => fc.append(new Option(c.name.replace(/ Committee$/, ""), c.id)));
-      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; render(); }));
+      ["f-status", "f-com", "f-party", "f-sort"].forEach((id) => $(id).addEventListener("change", () => { limit = PAGE; if (id === "f-sort") deal = new Map(); render(); }));
       $("f-sort").addEventListener("change", () => { if ($("f-sort").value === "topics" && !myTopics.get([]).length) pickTopics(); });
       $("bb-pick-topics").addEventListener("click", pickTopics);
     }
@@ -3237,9 +3500,10 @@
         if (rep && !rep.email) rep.email = "info@davidforutah.com";
         done(bills);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Bill list load failed", err);
         status.hidden = false;
-        status.textContent = "Bill list did not load. Try again in a bit.";
+        status.textContent = "The bill list didn't load. Try again in a bit.";
       });
   }
 

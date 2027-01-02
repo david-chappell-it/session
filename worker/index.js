@@ -141,6 +141,7 @@ const SCHEMA = [
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_email_hash TEXT`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS trail_pass_hash TEXT`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS badge_hash TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS watched TEXT NOT NULL DEFAULT ''`,
   `CREATE INDEX IF NOT EXISTS users_recovery_email_hash ON users (recovery_email_hash) WHERE recovery_email_hash IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_trail_pass_hash ON users (trail_pass_hash) WHERE trail_pass_hash IS NOT NULL`,
   `CREATE UNIQUE INDEX IF NOT EXISTS users_badge_hash ON users (badge_hash) WHERE badge_hash IS NOT NULL`,
@@ -182,10 +183,10 @@ function setup(env) {
 function cors(req, env) {
   const origin = req.headers.get("Origin") || "";
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
-  const ok = allowed.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin);
+  const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0],
-    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -291,6 +292,8 @@ async function newSession(env, userId, recovery) {
 /* ---------- preferences ---------- */
 
 export const TOPICS = ["schools", "housing", "health", "crime", "taxes", "nature", "roads", "work", "elections", "energy", "family", "local", "guns", "veterans"];
+export const cleanBillIds = (list) => (Array.isArray(list) ? list : [])
+  .filter((id) => typeof id === "string" && /^[A-Za-z0-9._-]{1,20}$/.test(id)).slice(0, 500);
 export const cleanTopics = (list) => TOPICS.filter((t) => Array.isArray(list) && list.includes(t));
 export function cleanEmail(value) {
   const email = String(value == null ? "" : value).trim().slice(0, 254);
@@ -320,12 +323,41 @@ async function migrateRecoveryEmails(env) {
 }
 
 async function prefsFor(env, userId) {
-  const row = await first(env, "SELECT topics, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
+  const row = await first(env, "SELECT topics, watched, email, wants_email, recovery_email_hash FROM users WHERE id = $1", [userId]);
   return { topics: row.topics ? row.topics.split(",") : [], email: row.email, updates: !!row.wants_email,
+    watched: row.watched ? row.watched.split(",") : [],
     recoveryEmailSet: !!row.recovery_email_hash };
 }
 
-// Saves whichever of the two was sent
+async function notifyEmailSubscription(env, email) {
+  if (!env.RESEND_API_KEY || !env.RECOVERY_FROM) {
+    console.error("Email update notification not sent: Resend is not configured");
+    return;
+  }
+  try {
+    // The whole list each time, so the newest message is all anyone needs. Opt-outs drop off.
+    const rows = await all(env, "SELECT DISTINCT lower(email) AS email FROM users WHERE wants_email AND email <> '' ORDER BY 1");
+    const list = rows.map((r) => r.email);
+    const heading = `Everyone currently subscribed (${list.length}):`;
+    const safe = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.RECOVERY_FROM,
+        to: ["info@davidforutah.com"],
+        subject: "Add email subscriber to Substack",
+        text: `Please add this person to the David for Utah Substack email list:\n\n${email}\n\nThey checked “Subscribe me to email updates.”\n\n${heading}\n${list.join("\n")}`,
+        html: `<p>Please add this person to the David for Utah Substack email list:</p><p><strong>${safe(email)}</strong></p><p>They checked “Subscribe me to email updates.”</p><p>${heading}<br>${list.map(safe).join("<br>")}</p>`,
+      }),
+    });
+    if (!response.ok) console.error("Email update notification returned", response.status);
+  } catch (error) {
+    console.error("Email update notification request failed", error);
+  }
+}
+
+// Saves whichever of these was sent
 async function prefs(req, env) {
   const u = await userFrom(req, env);
   if (!u) return json({ error: "Not signed in." }, 401);
@@ -333,15 +365,26 @@ async function prefs(req, env) {
   if (Array.isArray(body.topics)) {
     await all(env, "UPDATE users SET topics = $1 WHERE id = $2", [cleanTopics(body.topics).join(","), u.id]);
   }
+  if (body.watch) {
+    // Adds and removes, not the whole list, so a second device can't wipe the first one's picks.
+    // The list is kept oldest watch first; the page shows the newest on top.
+    await all(env, `UPDATE users SET watched = (SELECT COALESCE(string_agg(x, ',' ORDER BY n), '') FROM (
+        SELECT x, MAX(n) AS n FROM unnest(string_to_array(watched, ',') || $1::text[]) WITH ORDINALITY AS t(x, n)
+        WHERE x <> '' AND x <> ALL($2::text[]) GROUP BY x) AS kept) WHERE id = $3`,
+    [cleanBillIds(body.watch.add), cleanBillIds(body.watch.remove), u.id]);
+  }
   if (typeof body.updates === "boolean") {
     const rawEmail = String(body.email == null ? "" : body.email).trim();
     const email = cleanEmail(rawEmail);
     if (body.updates && !email) return json({ error: "Check your email address." }, 400);
     if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
     const hash = email ? await sha256(email.toLowerCase()) : null;
+    const was = await first(env, "SELECT email, wants_email FROM users WHERE id = $1", [u.id]);
     await all(env, `UPDATE users SET email = $1, wants_email = $2,
       recovery_email_hash = CASE WHEN $3 THEN NULL ELSE COALESCE($4, recovery_email_hash) END WHERE id = $5`,
     [body.updates ? email : "", body.updates, body.clearRecoveryEmail === true, hash, u.id]);
+    const already = was.wants_email && was.email.toLowerCase() === email.toLowerCase();
+    if (body.updates && !already) await notifyEmailSubscription(env, email);
   }
   return json(await prefsFor(env, u.id));
 }
@@ -351,13 +394,27 @@ async function prefs(req, env) {
 // Sign-ins and signups each allowed per minute from one internet address
 const SIGN_IN_TRIES = 10;
 
+// Lets the signup form say a name is taken before it's sent
+async function usernameTaken(req, env) {
+  if (await tooMany(env, req, "name", 30)) return json({ error: "Too many tries. Wait a minute." }, 429);
+  const u = String(new URL(req.url).searchParams.get("u") || "").trim().toLowerCase();
+  const taken = ["david", "d4u"].includes(u) || !!(await first(env, "SELECT 1 AS ok FROM users WHERE lower(username) = $1", [u]));
+  return json({ taken });
+}
+
+// Length is the only rule: a long phrase, spaces and all, beats forced symbols.
+// Checked when a password is set, never at sign-in, so older short ones still work.
+const MIN_PASSWORD = 12;
+export const passwordProblem = (password) => password.length < MIN_PASSWORD
+  ? `Use at least ${MIN_PASSWORD} characters for your password.` : "";
+
 async function signup(req, env) {
   if (await tooMany(env, req, "signup", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
-  if (password.length < 6) return json({ error: "Use at least 6 characters for your password." }, 400);
+  if (passwordProblem(password)) return json({ error: passwordProblem(password) }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const rawEmail = String(body.email == null ? "" : body.email).trim();
@@ -398,7 +455,10 @@ async function signup(req, env) {
       recoveryEmailHash, trailHash, badgeHash,
       profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
-    if (body.updates === true) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+    if (body.updates === true) {
+      await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+      await notifyEmailSubscription(env, email);
+    }
     const result = { token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
       prefs: await prefsFor(env, r.id) };
     if (trailPass && badgeCode) Object.assign(result, { trailPass, badgeCode });
@@ -409,23 +469,30 @@ async function signup(req, env) {
   }
 }
 
+// The notes account takes only so many tries an hour, from anywhere
+async function mayTryPassword(env, u) {
+  if (!(await permissionsFor(env, u)).has("private.notes")) return true;
+  const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, new Date().toISOString().slice(0, 13)]);
+  return n <= 10;
+}
+
 async function login(req, env) {
   if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
-  const u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+  const loginName = String(body.username || "").trim();
+  const byEmail = loginName.includes("@");
+  const matches = await all(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
       a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id
-    WHERE lower(u.username) = lower($1)`,
-    [String(body.username || "").trim()]);
-  // The notes account takes only so many tries an hour, from anywhere
-  if (u && (await permissionsFor(env, u)).has("private.notes")) {
-    const hour = new Date().toISOString().slice(0, 13);
-    const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, hour]);
-    if (n > 10) return json({ error: "Too many tries. Wait an hour." }, 429);
+    WHERE ${byEmail ? "u.recovery_email_hash = $1" : "lower(u.username) = lower($1)"}
+    ORDER BY u.id LIMIT 5`, [byEmail ? await sha256(cleanRecoveryEmail(loginName)) : loginName]);
+  // A recovery email can be on more than one account, so the password picks which
+  let u = null;
+  for (const row of matches) {
+    if (!(await mayTryPassword(env, row))) return json({ error: "Too many tries. Wait an hour." }, 429);
+    if ((await hashPassword(String(body.password || ""), row.salt)) === row.pass_hash) { u = row; break; }
   }
-  if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
-    return json({ error: "Wrong username or password." }, 401);
-  }
+  if (!u) return json({ error: "Wrong username or password." }, 401);
   return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u), prefs: await prefsFor(env, u.id) });
 }
 
@@ -551,6 +618,17 @@ async function me(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   if (req.method === "PUT") {
     const body = await req.json().catch(() => ({}));
+    const username = body.username == null ? u.username : String(body.username).trim();
+    const renamed = username !== u.username;
+    if (renamed) {
+      if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) {
+        return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
+      }
+      const other = await first(env, "SELECT 1 AS ok FROM users WHERE lower(username) = lower($1) AND id <> $2", [username, u.id]);
+      if (other || (["david", "d4u"].includes(username.toLowerCase()) && username.toLowerCase() !== u.username.toLowerCase())) {
+        return json({ error: "That username is taken." }, 409);
+      }
+    }
     const profile = cleanProfile(body.profile);
     if (body.pass) {
       const home = await readPass(env, body.pass);
@@ -574,6 +652,14 @@ async function me(req, env) {
       }
       await all(env, "UPDATE users SET name = $1 WHERE id = $2", [profile.name, u.id]);
     }
+    if (renamed) {
+      try {
+        await all(env, "UPDATE users SET username = $1 WHERE id = $2", [username, u.id]);
+      } catch (e) {
+        if (e.code === "23505") return json({ error: "That username is taken." }, 409);
+        throw e;
+      }
+    }
     const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
       FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
     return json({ username: row.username, profile: profileFrom(row) });
@@ -581,6 +667,25 @@ async function me(req, env) {
   const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
   return json({ username: row.username, profile: profileFrom(row), recovery: !!u.recovery, prefs: await prefsFor(env, u.id) });
+}
+
+async function deleteAccount(req, env) {
+  const u = await userFrom(req, env);
+  if (!u) return json({ error: "Not signed in." }, 401);
+  const voter = `user:${u.id}`;
+  await together(env, [
+    ["DELETE FROM hidden_votes WHERE voter = $1", [voter]],
+    ["DELETE FROM votes WHERE voter = $1", [voter]],
+    // A comment other people answered stays as an emptied "deleted" spot, so their replies don't vanish
+    [`UPDATE comments c SET voter = 'deleted', name = '', text = '', house = NULL, senate = NULL,
+        deleted_at = ${NOW}, tombstone = TRUE, hidden = FALSE, pinned = FALSE, superpinned = FALSE
+      WHERE c.voter = $1 AND EXISTS (SELECT 1 FROM comments r WHERE r.parent = c.id AND r.deleted_at IS NULL AND r.voter <> $1)`, [voter]],
+    ["DELETE FROM comments WHERE voter = $1", [voter]],
+    ["DELETE FROM members WHERE voter = $1", [voter]],
+    ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
+    ["DELETE FROM users WHERE id = $1", [u.id]],
+  ]);
+  return json({ ok: true });
 }
 
 async function logout(req, env) {
@@ -595,8 +700,7 @@ async function password(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   const next = String(body.password || "");
-  const least = (await permissionsFor(env, u)).has("private.notes") ? 12 : 6;
-  if (next.length < least) return json({ error: `Use at least ${least} characters for your password.` }, 400);
+  if (passwordProblem(next)) return json({ error: passwordProblem(next) }, 400);
   if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
   if (u.recovery_session && !u.recovery) {
@@ -1150,6 +1254,7 @@ export default {
     try {
       await setup(env);
       if (pathname === "/api/signup" && req.method === "POST") res = await signup(req, env);
+      else if (pathname === "/api/username" && req.method === "GET") res = await usernameTaken(req, env);
       else if (pathname === "/api/login" && req.method === "POST") res = await login(req, env);
       else if (pathname === "/api/recovery/email" && req.method === "POST") res = await requestEmailRecovery(req, env);
       else if (pathname === "/api/recovery/link" && req.method === "POST") res = await completeEmailRecovery(req, env);
@@ -1160,6 +1265,7 @@ export default {
       else if (pathname === "/api/recovery/badge/rotate" && req.method === "POST") res = await rotateBadge(req, env);
       else if (pathname === "/api/recovery/credentials/rotate" && req.method === "POST") res = await rotateRecoveryCredentials(req, env);
       else if (pathname === "/api/logout" && req.method === "POST") res = await logout(req, env);
+      else if (pathname === "/api/account" && req.method === "DELETE") res = await deleteAccount(req, env);
       else if (pathname === "/api/password" && req.method === "POST") res = await password(req, env);
       else if (pathname.startsWith("/api/private")) res = await privateNotes(req, env);
       else if (pathname === "/api/me") res = await me(req, env);
