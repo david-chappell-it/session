@@ -16,6 +16,13 @@
   src: url("https://static1.squarespace.com/static/6a0cdd8dbef19f4286fea8b0/t/6a10c5c7842261086b8666c1/1779484103995/VSTrailhead-Clean.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "VS Outdoor Script";
+  src: url("https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/6a0cdd8dbef19f4286fea8b0/assets/a5d7e020-3e81-4a74-90dd-c3484f774792/font.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Same palette and shapes as the Get Help page (gethelp.html).
    Everything sits under .board and resets what Squarespace adds to lists,
@@ -217,10 +224,14 @@
 .board dialog.bb-you .bb-welcome {
   order: -2 !important;
   margin: 0 0 1rem !important;
-  font-size: 22px !important;
+  font-family: "VS Outdoor Script", cursive !important;
+  font-size: 30px !important;
   line-height: 1.25 !important;
   text-align: center !important;
   color: var(--brown-dark) !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: common-ligatures contextual discretionary-ligatures !important;
+  font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "dlig" 1 !important;
 }
 .board dialog.bb-you.is-account-simple #bb-acct {
   order: 1 !important;
