@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "166";
+  const VERSION = "167";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2025,7 +2025,6 @@
       const known = has || !!auth.get({}).token;
       $("bb-guest-box").hidden = known;
       $("bb-guest").textContent = "Continue as guest";
-      $("bb-or").hidden = true;
       $("bb-done-row").hidden = !known;
       showSaved();
       if (m.name) $("bb-name").value = m.name;
@@ -2142,7 +2141,7 @@
     const fromClaim = (m) => {
       $("bb-claim").hidden = true;
       show();
-      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      ["bb-saved", "bb-you-form"].forEach((id) => { $(id).hidden = true; });
       openForm(m);
     };
     $("bb-claim-in").addEventListener("click", () => fromClaim("signin"));
@@ -2153,7 +2152,7 @@
       $("bb-offer").hidden = true;
       show();
       // keep the top button so they can still leave as a guest
-      ["bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      ["bb-saved", "bb-you-form"].forEach((id) => { $(id).hidden = true; });
       openForm("signup");
     });
     pop.addEventListener("cancel", (e) => {
@@ -2422,7 +2421,7 @@
       if (!auth.get({}).token) return;
       const m = me.get({});
       const a = auth.get({});
-      ["bb-acct", "bb-guest-box", "bb-saved", "bb-you-form", "bb-or"].forEach((id) => { $(id).hidden = true; });
+      ["bb-acct", "bb-guest-box", "bb-saved", "bb-you-form"].forEach((id) => { $(id).hidden = true; });
       $("bb-account-manage").hidden = false;
       $("bb-manage-username").value = a.username || "";
       $("bb-manage-name").value = m.name || "";
@@ -2513,7 +2512,6 @@
         showSaved();
         $("bb-you-form").hidden = false;
         $("bb-saved").hidden = true;
-        $("bb-or").hidden = true;
         $("bb-addr").focus();
         return;
       }
