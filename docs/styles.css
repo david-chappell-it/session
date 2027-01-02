@@ -243,8 +243,9 @@
 .board dialog.bb-you .bb-welcome p {
   margin: .35rem 0 0 !important;
   color: #fff !important;
-  font-size: 14px !important;
+  font-size: 11.5px !important;
   line-height: 1.4 !important;
+  white-space: nowrap !important;
 }
 .board dialog.bb-you .bb-welcome ul {
   margin: .55rem 0 0 !important;
@@ -690,6 +691,7 @@
 
 /* the account part of the popup: browns and the brand yellows (D4U Palette), so it sits back from the rest */
 .board #bb-you #bb-acct { margin: 1.2rem -1.2rem -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; border: 0 !important; background: #eadbb0 !important; color: var(--brown) !important; }
+.board #bb-you.is-account-simple #bb-acct { margin: 0 -1.2rem -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; }
 .board #bb-you #bb-acct :is(p, span, strong, label, i, .bb-linkbtn) { color: var(--brown) !important; }
 .board #bb-you #bb-acct .bb-join strong { font-size: 14.5px !important; font-weight: 600 !important; }
 .board #bb-you #bb-acct .bb-btn,
