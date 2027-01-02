@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "135";
+  const VERSION = "136";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2359,7 +2359,7 @@
       create.addEventListener("click", () => openForm("signup"));
       const buttons = make("span", "bb-join-btns");
       buttons.append(signIn, create);
-      line.append(make("strong", null, "Sign in or make an account to save your details for next time."), make("span", "bb-hint", "Email is optional."), buttons);
+      line.append(make("strong", null, "Create an account to track bills, vote, and comment."), make("span", "bb-hint", "Email is optional."), buttons);
       if (recoveryNotice) line.append(make("p", "bb-hint", recoveryNotice));
     }
     function openForm(m) {
