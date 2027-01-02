@@ -291,7 +291,7 @@
 .board #bb-acct-updates-row { margin: -6px 0 6px 18px !important; }
 .board .bb-row { display: flex !important; align-items: center !important; gap: 14px !important; flex-wrap: wrap !important; margin-top: 10px !important; }
 .board .bb-you .bb-hint[role=status]:not(:empty) { margin-top: 8px !important; }
-.board #bb-you #bb-acct-address-error.bb-acct-address-error:not(#_):not(#_) { min-height: 0 !important; margin: 6px 0 0 !important; color: #8b2d18 !important; font-size: 13px !important; font-weight: 700 !important; }
+.board #bb-you #bb-acct-address-error.bb-acct-address-error:not(#_):not(#_) { min-height: 0 !important; margin: 6px 0 0 !important; color: #d93025 !important; font-size: 13px !important; font-weight: 700 !important; }
 .board .bb-acct-address-error:empty { display: none !important; }
 .board #bb-acct-msg:not(:empty) { color: #8b2d18 !important; font-weight: 700 !important; }
 .board .bb-acct { margin-top: 1rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
