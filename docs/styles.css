@@ -216,7 +216,7 @@
 .board dialog.bb-you::backdrop { background: rgba(74, 46, 7, .55) !important; transition: background .45s !important; }
 .board dialog.bb-you.is-closing { overflow: hidden !important; }
 .board dialog.bb-you.is-closing::backdrop { background: transparent !important; }
-.board dialog.bb-you.is-account-simple {
+.board dialog.bb-you.is-account-simple[open] {
   display: flex !important;
   flex-direction: column !important;
   padding-bottom: 1.2rem !important;
@@ -247,17 +247,6 @@
   line-height: 1.4 !important;
   text-wrap: balance !important;
 }
-.board dialog.bb-you .bb-welcome ul {
-  margin: .55rem 0 0 !important;
-  padding-left: 1.2em !important;
-  color: #fff !important;
-  font-size: 13.5px !important;
-  line-height: 1.4 !important;
-  text-align: left !important;
-}
-.board dialog.bb-you .bb-welcome li {
-  margin: .2rem 0 !important;
-}
 .board dialog.bb-you.is-account-simple #bb-acct {
   order: 1 !important;
   margin: 0 -1.2rem !important;
@@ -279,18 +268,27 @@
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn:focus-visible {
   background: var(--green-dark) !important;
 }
-.board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; margin:-.2rem 0 .8rem !important; font-size:14px !important; }
+.board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:space-between !important; flex-wrap:wrap !important; gap:6px 14px !important; margin:1rem 0 .8rem !important; font-size:15px !important; }
+.board .bb-signed-in[hidden] { display:none !important; }
+.board .bb-signed-in span { display:flex !important; gap:14px !important; }
 .board #bb-guest-box { margin-top:12px !important; }
 .board .bb-account-manage { margin-top:.4rem !important; }
 .board .bb-account-manage .bb-grid { margin-top:.8rem !important; }
 .board .bb-manage-updates { margin:.4rem 0 .2rem 18px !important; }
-.board .bb-manage-password { margin:.8rem 0 !important; }
+.board .bb-manage-password { margin:1rem 0 .7rem !important; }
+.board .bb-pass-form { display:grid !important; gap:10px !important; max-width:340px !important; margin-top:.7rem !important; }
+.board .bb-pass-form p { margin:0 !important; }
+.board .bb-pass-form p:empty { display:none !important; }
+.board #bb-you :is(#bb-account-manage, #bb-recovery-delivery) > h2.bb-step:not(#_):not(#_) { margin-top:1rem !important; outline:none !important; }
+.board .bb-manage-recovery { display:flex !important; flex-wrap:wrap !important; gap:10px 16px !important; }
+.board .bb-manage-recovery p { flex-basis:100% !important; margin:0 !important; }
+.board .bb-dock-ask { margin:.9rem 0 .6rem !important; padding-top:1rem !important; border-top:1px solid var(--border) !important; }
+.board .bb-dock-ask p { margin:0 0 .7rem !important; }
+.board .bb-dock-join { display:flex !important; align-items:center !important; gap:16px !important; }
 .board .bb-manage-delete { margin-top:1.2rem !important; padding-top:.8rem !important; border-top:1px solid var(--border) !important; }
 .board .bb-manage-delete h3 { color:#8b2d18 !important; font-size:17px !important; }
 .board .bb-danger { background:#b3362c !important; color:#fff !important; }
 .board .bb-wide { display: block !important; width: 100% !important; }
-.board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: 1.6rem 0 1.4rem !important; font-size: 13px !important; color: var(--muted) !important; }
-.board .bb-or::before, .board .bb-or::after { content: "" !important; flex: 1 !important; border-top: 1px solid var(--border) !important; }
 .board .bb-you-why { margin-bottom: .8rem !important; }
 .board .bb-privacy { margin-top: .8rem !important; font-size: 12.5px !important; color: var(--muted) !important; }
 .board #bb-acct-privacy { margin-left: 18px !important; }
@@ -300,12 +298,9 @@
 .board #bb-acct-updates-row { margin: -6px 0 6px 18px !important; }
 .board .bb-row { display: flex !important; align-items: center !important; gap: 14px !important; flex-wrap: wrap !important; margin-top: 10px !important; }
 .board .bb-you .bb-hint[role=status]:not(:empty) { margin-top: 8px !important; }
-.board #bb-you #bb-acct-address-error.bb-acct-address-error:not(#_):not(#_) { min-height: 0 !important; margin: 6px 0 0 !important; color: #d93025 !important; font-size: 13px !important; font-weight: 700 !important; }
-.board .bb-acct-address-error:empty { display: none !important; }
-.board #bb-acct-msg:not(:empty) { color: #8b2d18 !important; font-weight: 700 !important; }
 .board .bb-acct { margin-top: 1rem !important; padding-top: .8rem !important; border-top: 1px solid var(--border) !important; }
 .board .bb-acct form { margin-top: 0 !important; }
-.board #bb-you #bb-acct input[type=email] {
+.board #bb-you :is(#bb-acct, #bb-account-manage, #bb-recovery-delivery) input[type=email] {
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 4px 0 8px !important;
@@ -878,8 +873,6 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 /* the account offer a guest sees before the popup closes */
 .board #bb-you .bb-ask { text-align: left !important; }
 .board #bb-you .bb-ask-head { font-size: 20px !important; line-height: 1.3 !important; margin: 0 0 6px !important; }
-.board #bb-you .bb-ask-list { margin: 10px 0 18px !important; padding-left: 1.2em !important; font-size: 15px !important; line-height: 1.5 !important; }
-.board #bb-you .bb-ask-list li { margin: 4px 0 !important; }
 
 /* Closing the popup: the box reshapes into the strip at the top, and the
    popup's words blur away as the strip's words blur in, so one becomes the other */
@@ -970,7 +963,7 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-watch[aria-pressed=true]:not(#_):not(#_) { border-color: var(--green) !important; background: var(--green) !important; color: #fff !important; }
 .board #bb-you #bb-acct-why { margin: 0 0 12px !important; text-align: left !important; font-size: 15px !important; font-style: italic !important; }
 /* every error: bright red, under the thing it's about */
-.board #bb-you p.bb-field-error:not(#_):not(#_), .board #bb-you #bb-acct-msg:not(#_):not(#_), .board #bb-you #bb-you-msg:not(#_):not(#_), .board #bb-you #bb-recovery-msg:not(#_):not(#_) { color: #e00000 !important; font-weight: 700 !important; font-size: 13.5px !important; line-height: 1.35 !important; text-align: left !important; }
+.board #bb-you p.bb-field-error:not(#_):not(#_), .board #bb-you #bb-acct-msg:not(#_):not(#_), .board #bb-you .is-error:not(#_):not(#_) { color: #e00000 !important; font-weight: 700 !important; font-size: 13.5px !important; line-height: 1.35 !important; text-align: left !important; }
 .board #bb-you p.bb-field-error { margin: 4px 0 0 !important; }
 .board #bb-you p.bb-field-error:empty { display: none !important; }
 .board #bb-you input[aria-invalid=true]:not(#_) { border-color: #e00000 !important; }

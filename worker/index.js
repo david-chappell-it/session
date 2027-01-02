@@ -186,7 +186,7 @@ function cors(req, env) {
   const ok = allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : allowed[0],
-    "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -377,10 +377,12 @@ async function prefs(req, env) {
     if (body.updates && !email) return json({ error: "Check your email address." }, 400);
     if (rawEmail && !email) return json({ error: "Check your email address." }, 400);
     const hash = email ? await sha256(email.toLowerCase()) : null;
+    const was = await first(env, "SELECT email, wants_email FROM users WHERE id = $1", [u.id]);
     await all(env, `UPDATE users SET email = $1, wants_email = $2,
       recovery_email_hash = CASE WHEN $3 THEN NULL ELSE COALESCE($4, recovery_email_hash) END WHERE id = $5`,
     [body.updates ? email : "", body.updates, body.clearRecoveryEmail === true, hash, u.id]);
-    if (body.updates) await notifyEmailSubscription(env, email);
+    const already = was.wants_email && was.email.toLowerCase() === email.toLowerCase();
+    if (body.updates && !already) await notifyEmailSubscription(env, email);
   }
   return json(await prefsFor(env, u.id));
 }
@@ -404,6 +406,7 @@ async function signup(req, env) {
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
   if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
+  if (!password) return json({ error: "Add a password." }, 400);
   // Keep reserved public identities separate from permission grants.
   if (["david", "d4u"].includes(username.toLowerCase())) return json({ error: "That username is taken." }, 409);
   const rawEmail = String(body.email == null ? "" : body.email).trim();
@@ -458,34 +461,30 @@ async function signup(req, env) {
   }
 }
 
+// The notes account takes only so many tries an hour, from anywhere
+async function mayTryPassword(env, u) {
+  if (!(await permissionsFor(env, u)).has("private.notes")) return true;
+  const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, new Date().toISOString().slice(0, 13)]);
+  return n <= 10;
+}
+
 async function login(req, env) {
   if (await tooMany(env, req, "login", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const body = await req.json().catch(() => ({}));
   const loginName = String(body.username || "").trim();
-  let u;
-  if (loginName.includes("@")) {
-    const emailHash = await sha256(cleanRecoveryEmail(loginName));
-    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
+  const byEmail = loginName.includes("@");
+  const matches = await all(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
       a.street, a.city, a.zip, a.unit
     FROM users u LEFT JOIN addresses a ON a.user_id = u.id
-    WHERE u.recovery_email_hash = $1`,
-    [emailHash]);
-  } else {
-    u = await first(env, `SELECT u.id, u.username, u.pass_hash, u.salt, u.name, u.house, u.senate,
-      a.street, a.city, a.zip, a.unit
-    FROM users u LEFT JOIN addresses a ON a.user_id = u.id
-    WHERE lower(u.username) = lower($1)`,
-    [loginName]);
+    WHERE ${byEmail ? "u.recovery_email_hash = $1" : "lower(u.username) = lower($1)"}
+    ORDER BY u.id LIMIT 5`, [byEmail ? await sha256(cleanRecoveryEmail(loginName)) : loginName]);
+  // A recovery email can be on more than one account, so the password picks which
+  let u = null;
+  for (const row of matches) {
+    if (!(await mayTryPassword(env, row))) return json({ error: "Too many tries. Wait an hour." }, 429);
+    if ((await hashPassword(String(body.password || ""), row.salt)) === row.pass_hash) { u = row; break; }
   }
-  // The notes account takes only so many tries an hour, from anywhere
-  if (u && (await permissionsFor(env, u)).has("private.notes")) {
-    const hour = new Date().toISOString().slice(0, 13);
-    const { n } = await first(env, COUNT_ASK, [`pw:${u.id}`, hour]);
-    if (n > 10) return json({ error: "Too many tries. Wait an hour." }, 429);
-  }
-  if (!u || (await hashPassword(String(body.password || ""), u.salt)) !== u.pass_hash) {
-    return json({ error: "Wrong username or password." }, 401);
-  }
+  if (!u) return json({ error: "Wrong username or password." }, 401);
   return json({ token: await newSession(env, u.id), username: u.username, profile: profileFrom(u), ...await commentAccess(env, u), prefs: await prefsFor(env, u.id) });
 }
 
@@ -611,15 +610,16 @@ async function me(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   if (req.method === "PUT") {
     const body = await req.json().catch(() => ({}));
-    if (body.username != null) {
-      const username = String(body.username || "").trim();
+    const username = body.username == null ? u.username : String(body.username).trim();
+    const renamed = username !== u.username;
+    if (renamed) {
       if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) {
         return json({ error: "Usernames are 3 to 30 letters, numbers, dots, dashes or underscores." }, 400);
       }
-      if (["david", "d4u"].includes(username.toLowerCase())) {
+      const other = await first(env, "SELECT 1 AS ok FROM users WHERE lower(username) = lower($1) AND id <> $2", [username, u.id]);
+      if (other || (["david", "d4u"].includes(username.toLowerCase()) && username.toLowerCase() !== u.username.toLowerCase())) {
         return json({ error: "That username is taken." }, 409);
       }
-      await all(env, "UPDATE users SET username = $1 WHERE id = $2", [username, u.id]);
     }
     const profile = cleanProfile(body.profile);
     if (body.pass) {
@@ -644,6 +644,14 @@ async function me(req, env) {
       }
       await all(env, "UPDATE users SET name = $1 WHERE id = $2", [profile.name, u.id]);
     }
+    if (renamed) {
+      try {
+        await all(env, "UPDATE users SET username = $1 WHERE id = $2", [username, u.id]);
+      } catch (e) {
+        if (e.code === "23505") return json({ error: "That username is taken." }, 409);
+        throw e;
+      }
+    }
     const row = await first(env, `SELECT u.username, u.name, u.house, u.senate, a.street, a.city, a.zip, a.unit
       FROM users u LEFT JOIN addresses a ON a.user_id = u.id WHERE u.id = $1`, [u.id]);
     return json({ username: row.username, profile: profileFrom(row) });
@@ -660,6 +668,10 @@ async function deleteAccount(req, env) {
   await together(env, [
     ["DELETE FROM hidden_votes WHERE voter = $1", [voter]],
     ["DELETE FROM votes WHERE voter = $1", [voter]],
+    // A comment other people answered stays as an emptied "deleted" spot, so their replies don't vanish
+    [`UPDATE comments c SET voter = 'deleted', name = '', text = '', house = NULL, senate = NULL,
+        deleted_at = ${NOW}, tombstone = TRUE, hidden = FALSE, pinned = FALSE, superpinned = FALSE
+      WHERE c.voter = $1 AND EXISTS (SELECT 1 FROM comments r WHERE r.parent = c.id AND r.deleted_at IS NULL AND r.voter <> $1)`, [voter]],
     ["DELETE FROM comments WHERE voter = $1", [voter]],
     ["DELETE FROM members WHERE voter = $1", [voter]],
     ["DELETE FROM sessions WHERE user_id = $1", [u.id]],
@@ -680,6 +692,11 @@ async function password(req, env) {
   if (!u) return json({ error: "Not signed in." }, 401);
   const body = await req.json().catch(() => ({}));
   const next = String(body.password || "");
+  if (!next) return json({ error: "Add a new password." }, 400);
+  // Any password is fine for the public. The account that opens private notes still needs a long one.
+  if (next.length < 12 && (await permissionsFor(env, u)).has("private.notes")) {
+    return json({ error: "Use at least 12 characters for this account's password." }, 400);
+  }
   if (await tooMany(env, req, "password", SIGN_IN_TRIES)) return json({ error: "Too many tries. Wait a minute." }, 429);
   const { salt, pass_hash } = await first(env, "SELECT salt, pass_hash FROM users WHERE id = $1", [u.id]);
   if (u.recovery_session && !u.recovery) {

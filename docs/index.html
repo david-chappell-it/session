@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>2027 General Session</title>
-  <link rel="stylesheet" href="styles.css?v=167">
+  <link rel="stylesheet" href="styles.css?v=169">
 </head>
 <body>
   <div id="bill-board" class="board">
@@ -22,7 +22,13 @@
         <h2>David's Bill Board</h2>
         <p>Track bills, stay informed, learn David's positions, and take action.</p>
       </header>
-      <div id="bb-signed-in" class="bb-signed-in" hidden></div>
+      <div id="bb-signed-in" class="bb-signed-in" hidden>
+        <strong id="bb-signed-name"></strong>
+        <span>
+          <button type="button" id="bb-manage-open" class="bb-linkbtn">Manage account</button>
+          <button type="button" id="bb-sign-out" class="bb-linkbtn">Sign out</button>
+        </span>
+      </div>
 
       <div id="bb-saved" hidden>
         <dl class="bb-saved-facts" id="bb-saved-facts"></dl>
@@ -46,26 +52,6 @@
           <button type="button" id="bb-keep" class="bb-linkbtn" hidden>Cancel</button>
         </div>
         <p id="bb-you-msg" class="bb-hint" role="status"></p>
-      </div>
-
-      <div id="bb-claim" class="bb-ask" hidden>
-        <h2 class="bb-ask-head">Is this your account?</h2>
-        <p class="bb-hint">An account already uses this address. If it's yours, sign in to get your saved info and votes back.</p>
-        <div class="bb-join-btns">
-          <button type="button" id="bb-claim-in" class="bb-btn">Yes, sign in</button>
-          <button type="button" id="bb-claim-new" class="bb-btn is-quiet">No, make my own</button>
-        </div>
-        <p class="bb-claim-skip"><button type="button" id="bb-claim-skip" class="bb-linkbtn">Continue as guest</button></p>
-      </div>
-
-      <div id="bb-offer" class="bb-ask" hidden>
-        <h2 class="bb-ask-head">Want an account?</h2>
-        <p class="bb-hint">It's free. You need a username, password, and checked address. Email is optional.</p>
-        <ul class="bb-ask-list"></ul>
-        <div class="bb-join-btns">
-          <button type="button" id="bb-ask-no" class="bb-btn is-quiet">No thanks</button>
-          <button type="button" id="bb-ask-yes" class="bb-btn">Make an account</button>
-        </div>
       </div>
 
       <div id="bb-acct" class="bb-acct" hidden>
@@ -138,11 +124,12 @@
       </div>
       <div id="bb-account-manage" class="bb-account-manage" hidden>
         <h2 class="bb-step">Manage account</h2>
-        <form id="bb-account-form">
+        <form id="bb-account-form" novalidate>
           <div class="bb-grid">
             <div>
               <label class="bb-label" for="bb-manage-username">Username</label>
-              <input id="bb-manage-username" type="text" autocomplete="username" maxlength="30">
+              <input id="bb-manage-username" type="text" autocomplete="username" maxlength="30" aria-describedby="bb-err-manage-username">
+              <p id="bb-err-manage-username" class="bb-field-error" role="alert"></p>
             </div>
             <div>
               <label class="bb-label" for="bb-manage-name">Name</label>
@@ -150,11 +137,13 @@
             </div>
             <div>
               <label class="bb-label" for="bb-manage-address">Address</label>
-              <input id="bb-manage-address" type="text" autocomplete="street-address" maxlength="254">
+              <input id="bb-manage-address" type="text" autocomplete="street-address" maxlength="254" aria-describedby="bb-err-manage-address">
+              <p id="bb-err-manage-address" class="bb-field-error" role="alert"></p>
             </div>
             <div>
-              <label class="bb-label" for="bb-manage-email">Email <i>(optional)</i></label>
-              <input id="bb-manage-email" type="email" autocomplete="email" maxlength="254">
+              <label class="bb-label" for="bb-manage-email">Recovery email <i>(optional)</i></label>
+              <input id="bb-manage-email" type="email" autocomplete="email" maxlength="254" aria-describedby="bb-err-manage-email">
+              <p id="bb-err-manage-email" class="bb-field-error" role="alert"></p>
             </div>
           </div>
           <label class="bb-check bb-manage-updates">
@@ -163,12 +152,15 @@
           </label>
           <div class="bb-row">
             <button type="submit" class="bb-btn">Save account</button>
-            <button type="button" id="bb-manage-cancel" class="bb-linkbtn">Cancel</button>
+            <button type="button" id="bb-manage-cancel" class="bb-linkbtn">Back</button>
           </div>
           <p id="bb-account-msg" class="bb-hint" role="status"></p>
         </form>
-        <div class="bb-manage-password">
-          <button type="button" id="bb-manage-password" class="bb-linkbtn">Change password</button>
+        <div id="bb-manage-password" class="bb-manage-password"></div>
+        <div class="bb-manage-recovery">
+          <button type="button" id="bb-remove-email" class="bb-linkbtn">Remove my email</button>
+          <button type="button" id="bb-new-badge" class="bb-linkbtn">Get a new trail pass and badge</button>
+          <p id="bb-recovery-note" class="bb-hint" role="status"></p>
         </div>
         <div class="bb-manage-delete">
           <h3>Delete account</h3>
@@ -222,6 +214,6 @@
       <p class="bb-fine">Bill status refreshes every hour from le.utah.gov. Vote counts are from visitors to this page, not a poll.</p>
     </div>
   </div>
-  <script src="app.js?v=167"></script>
+  <script src="app.js?v=169"></script>
 </body>
 </html>
