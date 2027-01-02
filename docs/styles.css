@@ -214,6 +214,14 @@
   flex-direction: column !important;
   padding-bottom: 1.2rem !important;
 }
+.board dialog.bb-you .bb-welcome {
+  order: -2 !important;
+  margin: 0 0 1rem !important;
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  color: var(--brown-dark) !important;
+}
 .board dialog.bb-you.is-account-simple #bb-acct {
   order: 1 !important;
   margin: 0 -1.2rem !important;
@@ -226,14 +234,14 @@
   margin-top: 12px !important;
 }
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn {
-  background: #fff !important;
-  color: var(--brown) !important;
-  border: 1.5px solid var(--border) !important;
+  background: var(--green) !important;
+  color: #fff !important;
+  border: 0 !important;
   box-shadow: none !important;
 }
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn:hover,
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn:focus-visible {
-  background: #fff1c9 !important;
+  background: var(--green-dark) !important;
 }
 .board .bb-wide { display: block !important; width: 100% !important; }
 .board .bb-or { display: flex !important; align-items: center !important; gap: 10px !important; margin: 1.6rem 0 1.4rem !important; font-size: 13px !important; color: var(--muted) !important; }

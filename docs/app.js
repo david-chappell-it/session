@@ -2381,6 +2381,8 @@
       }
       signupAfterAddress = false;
       $("bb-acct-form").hidden = false;
+      $("bb-acct-privacy").hidden = m !== "signup";
+      $("bb-acct-privacy").open = false;
       $("bb-acct-go").textContent = m === "signin" ? "Sign in" : "Create account";
       $("bb-pass").autocomplete = m === "signin" ? "current-password" : "new-password";
       $("bb-acct-msg").textContent = m === "signup" ? "Pick any username. Passwords need 6 or more characters." : "";
