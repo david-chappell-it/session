@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "165";
+  const VERSION = "166";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3502,9 +3502,10 @@
         if (rep && !rep.email) rep.email = "info@davidforutah.com";
         done(bills);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Bill list load failed", err);
         status.hidden = false;
-        status.textContent = "Bill list did not load. Try again in a bit.";
+        status.textContent = `Bill list did not load: ${err && err.message ? err.message : "Try again in a bit."}`;
       });
   }
 
