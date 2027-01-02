@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "192";
+  const VERSION = "193";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3156,7 +3156,7 @@
     }
 
     // Watched bills above the search bar, newest watch first, whatever the filters say.
-    // They're the same cards as in the list, drawn smaller until opened. No unwatching until one is open.
+    // They're the same cards as in the list, drawn smaller until opened. Each has its eye for unwatching.
     let openTile = ""; // the watched bill that's open up here
     function paintWatched() {
       const ids = auth.get({}).token ? watching().ids : [];
@@ -3170,7 +3170,7 @@
         const li = draft ? draftCard(b) : card(b, host, (on) => { openTile = on ? b.id : ""; });
         li.id = `watch-${b.id}`;
         li.dataset.mini = `bill-${b.id}`;
-        if (draft) li.addEventListener("click", () => openBill(b.id));
+        if (draft) li.addEventListener("click", (e) => { if (!e.target.closest(".bb-watch")) openBill(b.id); });
         return li;
       }));
       host.querySelector(`#watch-${CSS.escape(openTile || "none")} .bb-toggle`)?.click();
