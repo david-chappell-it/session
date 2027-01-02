@@ -6,7 +6,7 @@
 // connection string; it is never written in this public repo.
 import { neon } from "@neondatabase/serverless";
 import { wordlist as TRAIL_WORDS } from "@scure/bip39/wordlists/english.js";
-import { notedBills, readBill, writeBill } from "./private.js";
+import { readBill, writeBill } from "./private.js";
 
 // Times are kept as UTC text, "2027-01-19 17:05:00"
 const NOW = "to_char(now() AT TIME ZONE 'utc', 'YYYY-MM-DD HH24:MI:SS')";
@@ -727,9 +727,7 @@ async function privateNotes(req, env) {
   if (!fresh) return json({ error: "Sign in again to open your notes." }, 401);
   const url = new URL(req.url);
   let out;
-  if (req.method === "GET" && url.pathname === "/api/private/list") {
-    out = await notedBills(env.NOTES);
-  } else if (req.method === "GET" && url.pathname === "/api/private") {
+  if (req.method === "GET" && url.pathname === "/api/private") {
     out = await readBill(env.NOTES, url.searchParams.get("bill") || "", url.searchParams.get("title"));
   } else if (req.method === "POST" && /^\/api\/private\/(note|position)$/.test(url.pathname)) {
     out = await writeBill(env.NOTES, url.pathname.split("/").pop(), (await req.json().catch(() => null)) || {});

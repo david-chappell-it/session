@@ -39,13 +39,6 @@ export async function readBill(db, bill, title) {
   return { note: note ? note.text : "", positions: results };
 }
 
-// Which bills have a note, for sorting them to the top
-export async function notedBills(db) {
-  await setup(db);
-  const { results } = await db.prepare("SELECT bill FROM notes").bind().all();
-  return { bills: results.map((r) => r.bill) };
-}
-
 export async function writeBill(db, kind, body) {
   const bill = String(body.bill || "");
   if (!BILL.test(bill)) return { error: "Bad request.", status: 400 };
