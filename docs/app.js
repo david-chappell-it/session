@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "179";
+  const VERSION = "180";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3175,24 +3175,53 @@
         .catch((err) => { notesProblem = `Your private notes didn't load, so only pinned notes are on top. ${err.message}`; render(); });
     }
 
-    // Watched bills, small, above the search bar: newest watch first, whatever the filters say
+    // Watched bills above the search bar, newest watch first, whatever the filters say.
+    // A tile opens in place; watching is only turned off from inside it (or from the bill below).
+    let openTile = ""; // the watched bill that's open up here
     function paintWatched() {
       const ids = auth.get({}).token ? watching().ids : [];
       const mine = [...ids].reverse().map((id) => bills.find((b) => b.id === id) || drafts.find((d) => d.id === id)).filter(Boolean);
       const strip = $("bb-watching");
       strip.hidden = !mine.length;
-      strip.querySelector("ul").replaceChildren(...mine.map((b) => {
-        const li = make("li", "bb-mini");
-        li.dataset.mini = `bill-${b.id}`;
-        const open = make("button", "bb-mini-open");
-        open.type = "button";
-        open.title = b.title;
-        open.append(make("strong", null, b.label || "No number yet"), make("span", "bb-mini-title", b.title));
-        if (b.label) open.append(make("span", "bb-mini-status", plainStatus(stageOf(b))));
+      strip.querySelector("ul").replaceChildren(...mine.map(watchedTile));
+    }
+    function watchedTile(b) {
+      const draft = !b.label; // unnumbered bills have nothing to open, so they jump to their card
+      const li = make("li", "bb-mini");
+      li.dataset.mini = `bill-${b.id}`;
+      const open = make("button", "bb-mini-open");
+      open.type = "button";
+      open.append(make("strong", null, b.label || "No number yet"), make("span", "bb-mini-title", b.title));
+      if (!draft) {
+        open.append(statusPill(b));
+        const next = nextMeeting(b);
+        if (next && !next.none) open.append(make("span", "bb-mini-next", `Next meeting: ${next.text}`));
+      }
+      li.append(open);
+      const show = li.show = (on) => {
+        li.classList.toggle("is-open", on);
+        open.setAttribute("aria-expanded", String(on));
+        li.querySelectorAll(".bb-mini-more").forEach((n) => n.remove());
+        if (!on) return;
+        const more = make("div", "bb-mini-more");
+        const shut = make("button", "bb-btn bb-wide bb-close", "Close bill");
+        shut.type = "button";
+        shut.addEventListener("click", () => { openTile = ""; show(false); open.focus(); });
+        more.append(watchButton(b.id, b.label), link("Read the bill on le.utah.gov", b.url, "bb-billlink", true), panel(b), shut);
+        li.append(more);
+      };
+      if (draft) {
         open.addEventListener("click", () => openBill(b.id));
-        li.append(watchButton(b.id, b.label || b.title), open);
         return li;
-      }));
+      }
+      open.addEventListener("click", () => {
+        const on = openTile !== b.id;
+        openTile = on ? b.id : "";
+        $("bb-watching").querySelectorAll(".bb-mini.is-open").forEach((other) => other !== li && other.show(false));
+        show(on);
+      });
+      show(openTile === b.id);
+      return li;
     }
 
     listWatches = () => render();
