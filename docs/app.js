@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "193";
+  const VERSION = "194";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -101,12 +101,12 @@
         add: on ? [...without(w.add), id] : without(w.add),
         remove: on ? without(w.remove) : [...without(w.remove), id],
       });
-      // The Watching section above grows or shrinks, so hold what's on screen where it is
+      // Unwatching up in the Watching section leaves the scroll alone. From the list below,
+      // that section grows or shrinks overhead, so the card just clicked is held where it is.
       const inStrip = btn.closest("#bb-watching");
-      const anchor = inStrip ? inStrip.nextElementSibling : btn;
-      const top = anchor.getBoundingClientRect().top;
+      const top = btn.getBoundingClientRect().top;
       listWatches();
-      window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+      if (!inStrip) window.scrollBy({ top: btn.getBoundingClientRect().top - top, behavior: "instant" });
       // Its card up there is gone, so put a keyboard user on the same bill's eye in the list
       if (inStrip) document.querySelector(`.bb-list .bb-watch[data-bill="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
       else if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
