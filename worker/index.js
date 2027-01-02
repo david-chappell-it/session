@@ -325,6 +325,23 @@ async function prefsFor(env, userId) {
     recoveryEmailSet: !!row.recovery_email_hash };
 }
 
+async function subscribeToSubstack(email) {
+  try {
+    const body = new URLSearchParams({ email, source: "subscribe_page" });
+    const response = await fetch("https://davidforutah.substack.com/api/v1/free?nojs=true", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
+      },
+      body,
+    });
+    if (!response.ok) console.error("Substack subscription returned", response.status);
+  } catch (error) {
+    console.error("Substack subscription request failed", error);
+  }
+}
+
 // Saves whichever of the two was sent
 async function prefs(req, env) {
   const u = await userFrom(req, env);
@@ -342,6 +359,7 @@ async function prefs(req, env) {
     await all(env, `UPDATE users SET email = $1, wants_email = $2,
       recovery_email_hash = CASE WHEN $3 THEN NULL ELSE COALESCE($4, recovery_email_hash) END WHERE id = $5`,
     [body.updates ? email : "", body.updates, body.clearRecoveryEmail === true, hash, u.id]);
+    if (body.updates) await subscribeToSubstack(email);
   }
   return json(await prefsFor(env, u.id));
 }
@@ -398,7 +416,10 @@ async function signup(req, env) {
       recoveryEmailHash, trailHash, badgeHash,
       profile.address.street, profile.address.city, profile.address.zip, profile.address.unit]);
     const user = { id: r.id, username };
-    if (body.updates === true) await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+    if (body.updates === true) {
+      await all(env, "UPDATE users SET email = $1, wants_email = TRUE WHERE id = $2", [email, r.id]);
+      await subscribeToSubstack(email);
+    }
     const result = { token: await newSession(env, r.id), username, profile, ...await commentAccess(env, user),
       prefs: await prefsFor(env, r.id) };
     if (trailPass && badgeCode) Object.assign(result, { trailPass, badgeCode });

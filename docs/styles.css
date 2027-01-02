@@ -245,7 +245,7 @@
   color: #fff !important;
   font-size: 16px !important;
   line-height: 1.4 !important;
-  white-space: nowrap !important;
+  text-wrap: balance !important;
 }
 .board dialog.bb-you .bb-welcome ul {
   margin: .55rem 0 0 !important;
@@ -319,7 +319,7 @@
 .board .bb-join { text-align: center !important; }
 .board .bb-join strong { display: block !important; font-size: 17px !important; line-height: 1.4 !important; }
 .board .bb-join .bb-hint { display: block !important; margin-top: 2px !important; }
-.board .bb-join-btns { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-top: 12px !important; }
+.board .bb-join-btns { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin-top: 12px !important; }
 .board .bb-join-btns .bb-btn { width: 100% !important; }
 /* every button in the popup is the same size */
 .board dialog.bb-you .bb-btn { box-sizing: border-box !important; height: 48px !important; padding: 0 18px !important; }
@@ -691,7 +691,7 @@
 
 /* the account part of the popup: browns and the brand yellows (D4U Palette), so it sits back from the rest */
 .board #bb-you #bb-acct { margin: 1.2rem -1.2rem -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; border: 0 !important; background: #eadbb0 !important; color: var(--brown) !important; }
-.board #bb-you.is-account-simple #bb-acct { margin: 0 -1.2rem -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; }
+.board #bb-you.is-account-simple #bb-acct { margin: 0 -1.2rem !important; padding: 1.1rem 1.2rem 1.2rem !important; }
 .board #bb-you #bb-acct :is(p, span, strong, label, i, .bb-linkbtn) { color: var(--brown) !important; }
 .board #bb-you #bb-acct .bb-join strong { font-size: 14.5px !important; font-weight: 600 !important; }
 .board #bb-you #bb-acct .bb-btn,
@@ -949,3 +949,4 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-floor svg[aria-label^=Senate] { min-width: 600px !important; }
 .board .bb-mod { display: flex !important; flex-wrap: wrap !important; gap: 2px 14px !important; }
 .board .bb-mod .bb-linkbtn { margin: 0 !important; white-space: nowrap !important; }
+@media (max-width: 380px) { .board dialog.bb-you .bb-join-btns .bb-btn:not(#_) { padding: 0 6px !important; font-size: 14px !important; } }

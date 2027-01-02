@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "141";
+  const VERSION = "143";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2028,6 +2028,7 @@
         show();
       }
       pop.showModal();
+      pop.scrollTop = 0; // the taller signup form would otherwise open scrolled to the guest button
     }
 
     // Close the popup by flying it up into the strip at the top of the page.
@@ -2371,7 +2372,9 @@
       $("bb-acct-line").hidden = true;
       $("bb-acct-email-row").hidden = m !== "signup";
       $("bb-acct-address-row").hidden = m !== "signup";
+      $("bb-acct-updates-row").hidden = m !== "signup";
       $("bb-acct-email").required = false;
+      if (m !== "signup") $("bb-acct-updates").checked = false;
       if (m === "signup") {
         const saved = me.get({});
         if (saved.address) $("bb-acct-address").value = saved.address;
@@ -2680,6 +2683,7 @@
       const username = $("bb-user").value.trim();
       const password = $("bb-pass").value;
       const email = $("bb-acct-email").value.trim();
+      const updates = mode === "signup" && $("bb-acct-updates").checked;
       try {
         let m = me.get({});
         let out;
@@ -2708,6 +2712,7 @@
           out = await api("/api/signup", { method: "POST", body: { username, password, pass: checked.pass,
             profile: profilePayload({ ...m, name: m.name || $("bb-name").value.trim() }),
             email,
+            updates,
             deferRecoveryCredentials: true } });
         }
         auth.set({ token: out.token, username: out.username, recovery: !!out.recovery });
@@ -2835,11 +2840,6 @@
     row.append(save, skip);
     form.append(make("h2", "bb-step", "What do you care about?"),
       make("p", "bb-hint", "Bills on these topics go to the top of your list."), picks, row);
-    if (joined && myPrefs.updates) {
-      const p = make("p", "bb-hint", "You're on our update list. Want the Substack too? ");
-      p.append(link("Subscribe there", SUBSTACK, null, true));
-      form.append(p);
-    }
     let saved = false;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
