@@ -268,7 +268,11 @@
 .board dialog.bb-you.is-account-simple #bb-guest-box .bb-btn:focus-visible {
   background: var(--green-dark) !important;
 }
-.board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:space-between !important; flex-wrap:wrap !important; gap:6px 14px !important; margin:1rem 0 .8rem !important; font-size:15px !important; }
+.board .bb-signed-in { display:flex !important; align-items:center !important; justify-content:flex-start !important; flex-wrap:wrap !important; gap:6px 14px !important; margin:1rem 0 .8rem !important; font-size:15px !important; }
+.board dialog.bb-you.is-managing .bb-welcome { display:none !important; }
+.board dialog.bb-you.is-managing .bb-signed-in { margin-top:0 !important; padding-right:36px !important; }
+.board #bb-you #bb-x:not(#_):not(#_) { position:absolute !important; top:8px !important; right:10px !important; width:32px !important; height:32px !important; min-height:0 !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; color:var(--brown) !important; font-size:26px !important; line-height:1 !important; cursor:pointer !important; }
+.board #bb-you #bb-x[hidden] { display:none !important; }
 .board .bb-signed-in[hidden] { display:none !important; }
 .board .bb-signed-in span { display:flex !important; gap:14px !important; }
 .board #bb-guest-box { margin-top:12px !important; }

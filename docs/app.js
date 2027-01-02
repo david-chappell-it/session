@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "175";
+  const VERSION = "176";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -2057,6 +2057,8 @@
       $("bb-signed-in").hidden = !token;
       $("bb-signed-name").textContent = token ? `Signed in as ${username}` : "";
       $("bb-manage-open").hidden = managing;
+      pop.classList.toggle("is-managing", managing);
+      $("bb-x").hidden = !managing;
     }
 
     function openPop(first) {
@@ -2334,7 +2336,7 @@
       pop.scrollTop = 0;
     }
     $("bb-manage-open").addEventListener("click", openAccountManage);
-    $("bb-manage-cancel").addEventListener("click", dismiss);
+    $("bb-x").addEventListener("click", dismiss);
     $("bb-sign-out").addEventListener("click", async () => {
       try { await api("/api/logout", { method: "POST" }); } catch { /* fine */ }
       forgetMe();
@@ -2539,7 +2541,7 @@
       const box = $("bb-recovery-delivery");
       box.replaceChildren();
       box.hidden = false;
-      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row", "bb-signed-in", "bb-account-manage"]) {
+      for (const id of ["bb-guest-box", "bb-saved", "bb-you-form", "bb-acct", "bb-done-row", "bb-signed-in", "bb-account-manage", "bb-x"]) {
         $(id).hidden = true;
       }
       box.setAttribute("role", "group");
