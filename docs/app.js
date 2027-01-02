@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "180";
+  const VERSION = "181";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -3074,7 +3074,7 @@
       return p;
     }
 
-    function card(bill) {
+    function card(bill, host = list, toggled) {
       const li = make("li", "bb-bill");
       li.id = `bill-${bill.id}`;
       const head = make("div", "bb-head");
@@ -3100,9 +3100,10 @@
         const open = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!open));
         const body = li.querySelector(".bb-body");
-        if (open) { if (body) body.remove(); arrange(list); return; }
+        toggled?.(!open);
+        if (open) { if (body) body.remove(); arrange(host); return; }
         // One bill at a time. Closing one above would slide this one up, so hold it in place.
-        list.querySelectorAll('.bb-toggle[aria-expanded="true"]').forEach((t) => {
+        host.querySelectorAll('.bb-toggle[aria-expanded="true"]').forEach((t) => {
           if (t === toggle) return;
           t.setAttribute("aria-expanded", "false");
           t.closest("li").querySelector(".bb-body")?.remove();
@@ -3110,26 +3111,26 @@
         const content = panel(bill);
         const shutBtn = make("button", "bb-btn bb-wide bb-close", "Close bill");
         shutBtn.type = "button";
-        shutBtn.addEventListener("click", () => jostle(list, li, change));
+        shutBtn.addEventListener("click", () => jostle(host, li, change));
         content.append(shutBtn);
         li.append(content);
         if (window.ResizeObserver) {
           let high = 0;
           new ResizeObserver(([entry]) => {
             const now = Math.round(entry.contentRect.height);
-            if (high && now !== high && !moving && content.isConnected) arrange(list);
+            if (high && now !== high && !moving && content.isConnected) arrange(host);
             high = now;
           }).observe(content);
         }
         if (li.isConnected) {
-          arrange(list);
+          arrange(host);
           window.scrollBy({ top: li.getBoundingClientRect().top - top, behavior: "instant" });
         }
       };
       head.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
         // Redraws and search results click from code, and those don't need the show
-        if (e.isTrusted) jostle(list, li, change); else change();
+        if (e.isTrusted) jostle(host, li, change); else change();
       });
       li.append(watchButton(bill.id, bill.label), head);
       return li;
@@ -3154,6 +3155,7 @@
     const sorters = {
       number: () => 0,
       notes: () => 0, // bill number order, then the noted ones are lifted to the top below
+      comments: () => 0, // the same, for bills you've commented on
       supported: (a, b) => share(b, "yea") - share(a, "yea") || voteCount(b) - voteCount(a),
       contested: (a, b) => share(b, "nay") - share(a, "nay") || voteCount(b) - voteCount(a),
       high: (a, b) => voteCount(b) - voteCount(a),
@@ -3176,52 +3178,23 @@
     }
 
     // Watched bills above the search bar, newest watch first, whatever the filters say.
-    // A tile opens in place; watching is only turned off from inside it (or from the bill below).
+    // They're the same cards as in the list, drawn smaller until opened. No unwatching until one is open.
     let openTile = ""; // the watched bill that's open up here
     function paintWatched() {
       const ids = auth.get({}).token ? watching().ids : [];
       const mine = [...ids].reverse().map((id) => bills.find((b) => b.id === id) || drafts.find((d) => d.id === id)).filter(Boolean);
       const strip = $("bb-watching");
+      const host = strip.querySelector("ul");
       strip.hidden = !mine.length;
-      strip.querySelector("ul").replaceChildren(...mine.map(watchedTile));
-    }
-    function watchedTile(b) {
-      const draft = !b.label; // unnumbered bills have nothing to open, so they jump to their card
-      const li = make("li", "bb-mini");
-      li.dataset.mini = `bill-${b.id}`;
-      const open = make("button", "bb-mini-open");
-      open.type = "button";
-      open.append(make("strong", null, b.label || "No number yet"), make("span", "bb-mini-title", b.title));
-      if (!draft) {
-        open.append(statusPill(b));
-        const next = nextMeeting(b);
-        if (next && !next.none) open.append(make("span", "bb-mini-next", `Next meeting: ${next.text}`));
-      }
-      li.append(open);
-      const show = li.show = (on) => {
-        li.classList.toggle("is-open", on);
-        open.setAttribute("aria-expanded", String(on));
-        li.querySelectorAll(".bb-mini-more").forEach((n) => n.remove());
-        if (!on) return;
-        const more = make("div", "bb-mini-more");
-        const shut = make("button", "bb-btn bb-wide bb-close", "Close bill");
-        shut.type = "button";
-        shut.addEventListener("click", () => { openTile = ""; show(false); open.focus(); });
-        more.append(watchButton(b.id, b.label), link("Read the bill on le.utah.gov", b.url, "bb-billlink", true), panel(b), shut);
-        li.append(more);
-      };
-      if (draft) {
-        open.addEventListener("click", () => openBill(b.id));
+      host.replaceChildren(...mine.map((b) => {
+        const draft = !b.label; // unnumbered bills have nothing to open, so they jump to their card below
+        const li = draft ? draftCard(b) : card(b, host, (on) => { openTile = on ? b.id : ""; });
+        li.id = `watch-${b.id}`;
+        li.dataset.mini = `bill-${b.id}`;
+        if (draft) li.addEventListener("click", () => openBill(b.id));
         return li;
-      }
-      open.addEventListener("click", () => {
-        const on = openTile !== b.id;
-        openTile = on ? b.id : "";
-        $("bb-watching").querySelectorAll(".bb-mini.is-open").forEach((other) => other !== li && other.show(false));
-        show(on);
-      });
-      show(openTile === b.id);
-      return li;
+      }));
+      host.querySelector(`#watch-${CSS.escape(openTile || "none")} .bb-toggle`)?.click();
     }
 
     listWatches = () => render();
@@ -3230,6 +3203,8 @@
       paintWatched();
       const mine = may.rep || may.notes;
       $("f-sort").querySelector('[value="notes"]').hidden = !mine;
+      const signedIn = !!auth.get({}).token;
+      $("f-sort").querySelector('[value="comments"]').hidden = !signedIn;
       const fStatus = $("f-status").value;
       const fCom = $("f-com").value;
       const fParty = $("f-party").value;
@@ -3271,6 +3246,9 @@
         const noted = (b) => hasPin(b.id) || (!!may.notes && (privateNoted || []).includes(b.id));
         rows.sort((x, y) => noted(y) - noted(x));
       }
+      const byComments = sort === "comments" && signedIn && !q;
+      const spoke = (b) => (talk[b.id] || []).some((c) => c.mine && !c.deleted);
+      if (byComments) rows.sort((x, y) => spoke(y) - spoke(x));
       order = rows.map((x) => x.id);
       list.replaceChildren(...rows.slice(0, limit).map((b) => {
         if (unnumbered.has(b)) return draftCard(b);
@@ -3283,7 +3261,7 @@
       opened.forEach((id) => { const t = $(id); if (t) t.querySelector(".bb-toggle").click(); });
       arrange(list);
       const unranked = NEEDS_VOTES[sort] && !bills.some((b) => voteCount(b) >= MIN_VOTES);
-      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : byNotes ? notesProblem : "";
+      const sortNote = unranked ? `Not enough votes to sort by ${NEEDS_VOTES[sort]}. A bill needs at least ${MIN_VOTES}.` : byNotes ? notesProblem : byComments && !rows.some(spoke) ? "You haven't commented on any bills yet." : "";
       $("sort-note").hidden = !sortNote;
       $("sort-note").textContent = sortNote;
       const any = shown.length + early.length;

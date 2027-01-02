@@ -971,16 +971,14 @@ body:has(> #bill-board) { margin: 0 !important; background: #f4f0e1 !important; 
 .board .bb-watching { margin: 0 0 1rem !important; }
 .board .bb-watching[hidden] { display: none !important; }
 .board .bb-watching h2.bb-step:not(#_):not(#_) { margin: 0 0 8px !important; font-size: 18px !important; }
-.board .bb-watching ul { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; grid-auto-flow: row dense !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
-.board .bb-mini { display: flex !important; flex-direction: column !important; min-width: 0 !important; margin: 0 !important; padding: 10px !important; border: 1px solid var(--border) !important; border-radius: 5px !important; background: var(--light) !important; }
-.board .bb-mini.is-open { grid-column: 1 / -1 !important; }
-.board .bb-mini .bb-mini-open:not(#_):not(#_) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 3px !important; flex: 1 !important; width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--brown) !important; font: inherit !important; font-size: 13px !important; line-height: 1.35 !important; text-align: left !important; cursor: pointer !important; }
-.board .bb-mini-open strong { font-size: 15px !important; }
-.board .bb-mini-open .bb-status { white-space: normal !important; text-align: left !important; margin: 2px 0 0 !important; }
-.board .bb-mini-next { opacity: .8 !important; font-size: 12.5px !important; }
-.board .bb-mini-more { margin-top: 10px !important; border-top: 3px double var(--brown) !important; padding-top: 10px !important; }
-.board .bb-mini-more .bb-watch:not(#_):not(#_) { position: static !important; float: right !important; }
-.board .bb-mini-more .bb-body { clear: both !important; padding: 12px 0 !important; border: 0 !important; }
+.board #bb-main > section.bb-watching { max-width: none !important; }
+.board .bb-watching > h2 { max-width: 728px !important; margin-left: auto !important; margin-right: auto !important; }
+.board .bb-list.bb-watch-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 14px 12px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.board .bb-list.bb-watch-list:has(.bb-toggle[aria-expanded="true"]) { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; gap: 26px 22px !important; }
+/* closed: the same card, drawn smaller */
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) { zoom: .68 !important; cursor: pointer !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-head { min-height: 0 !important; }
+.board .bb-watch-list .bb-bill:not(:has(.bb-toggle[aria-expanded="true"])) .bb-watch:not(#_):not(#_) { display: none !important; }
 /* the eye in the top left corner of each bill */
 .board .bb-watch:not(#_):not(#_) { position: absolute !important; top: 10px !important; left: 10px !important; z-index: 2 !important; display: grid !important; place-items: center !important; width: 32px !important; height: 32px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 1.5px solid var(--border) !important; border-radius: 6px !important; background: #fdfbf4 !important; box-shadow: none !important; color: var(--muted) !important; cursor: pointer !important; }
 .board .bb-watch svg { width: 20px !important; height: 20px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }
