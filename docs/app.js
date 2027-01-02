@@ -7,7 +7,7 @@
   const here = document.currentScript.src;
   // Bump with every style change. The Squarespace loader only copies the page body,
   // so the stylesheet is added here with a version to get past browser caches.
-  const VERSION = "194";
+  const VERSION = "195";
   if (!document.querySelector('link[data-bb-css="' + VERSION + '"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -855,7 +855,8 @@
   function arrange(list) {
     const cards = [...list.children];
     const put = (c, k, v) => (v ? c.style.setProperty(k, v, "important") : c.style.removeProperty(k));
-    cards.forEach((c) => { put(c, "grid-column", ""); put(c, "grid-row", ""); });
+    cards.forEach((c) => { put(c, "grid-column", ""); put(c, "grid-row", ""); put(c, "align-self", ""); });
+    put(list, "grid-template-rows", "");
     const star = openCard(list);
     const n = columns(list);
     if (!star || n < 2) return;
@@ -871,11 +872,17 @@
     const closed = heights[Math.floor(heights.length / 2)] || 1;
     const tall = Math.max(1, Math.ceil((star.offsetHeight + gap) / (closed + gap)));
     put(star, "grid-row", `${row + 1} / span ${tall}`);
+    // Watched cards are short, so the grid would stretch their rows to the open bill's height.
+    // Rows stay as tall as their cards, and the last one the bill covers takes what's left over.
+    const slack = list.classList.contains("bb-watch-list") ? row + tall : 0;
+    if (slack > 1) put(list, "grid-template-rows", `repeat(${slack - 1}, min-content) 1fr`);
     cards.forEach((c, i) => {
       if (c === star) return;
       const x = i % n, y = Math.floor(i / n);
+      const line = y + 1 + (x >= col && x < col + span && y >= row ? tall : 0);
       put(c, "grid-column", String(x + 1));
-      put(c, "grid-row", String(y + 1 + (x >= col && x < col + span && y >= row ? tall : 0)));
+      put(c, "grid-row", String(line));
+      if (line === slack) put(c, "align-self", "start");
     });
   }
 
