@@ -223,15 +223,28 @@
 }
 .board dialog.bb-you .bb-welcome {
   order: -2 !important;
-  margin: 0 0 1rem !important;
+  margin: -1.1rem -1.2rem 1rem !important;
+  padding: 1.1rem 1.2rem 1rem !important;
+  background: var(--green) !important;
+  color: #fff !important;
+  text-align: center !important;
+  border-radius: 5px 5px 0 0 !important;
+}
+.board dialog.bb-you .bb-welcome h2 {
+  margin: 0 !important;
   font-family: "VS Outdoor Script", cursive !important;
   font-size: 30px !important;
   line-height: 1.25 !important;
-  text-align: center !important;
-  color: var(--brown-dark) !important;
+  color: #fff !important;
   font-kerning: normal !important;
   font-variant-ligatures: common-ligatures contextual discretionary-ligatures !important;
   font-feature-settings: "liga" 1, "clig" 1, "calt" 1, "dlig" 1 !important;
+}
+.board dialog.bb-you .bb-welcome p {
+  margin: .35rem 0 0 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
 }
 .board dialog.bb-you.is-account-simple #bb-acct {
   order: 1 !important;
